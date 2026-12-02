@@ -1,0 +1,17 @@
+# Only the marketing website serves these public demo paths.
+services:
+  - type: web
+    name: driveforma-marketing
+    runtime: static
+    repo: https://github.com/weholdings2026/driveforma-website
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: bash build.sh
+    staticPublishPath: public
+    routes:
+      - type: rewrite
+        source: /demo
+        destination: https://driveforma-ui-preview.onrender.com/demo/
+      - type: rewrite
+        source: /demo/*
+        destination: https://driveforma-ui-preview.onrender.com/demo/*
