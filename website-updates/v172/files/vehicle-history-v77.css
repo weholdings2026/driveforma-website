@@ -1,0 +1,24 @@
+/* Vehicle history in website previews. */
+.native-history-v159 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #495761;
+}
+.native-history-pill-v159 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.native-history-pill-v159.is-clear { color: #10794a; background: #e9f5ee; }
+.native-history-pill-v159.is-review { color: #9a4608; background: #fbf1e3; }
+.native-history-pill-v159.is-quiet { color: #495761; background: #f1f2f3; }
+.vh77-static-history{margin-top:18px}
+.vh77-static-history>.vh77-label{margin:0;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:0;color:#657078}
+.inventory-context-v67 .cabin-oem-v77{width:100%;height:auto;aspect-ratio:2856/1600;object-fit:contain;object-position:center;transform:none;filter:none}

@@ -1,0 +1,31 @@
+.home-page .hero-video-controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+}
+
+.home-page .hero-video-toggle {
+  margin-inline-start: auto;
+}
+
+.home-page .hero-listing-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-page .home-product-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-start: 10px;
+  color: #4b46c8;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-page .home-product-link:focus-visible {
+  outline: 2px solid #4b46c8;
+  outline-offset: 3px;
+}

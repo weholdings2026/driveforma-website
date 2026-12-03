@@ -1,0 +1,23 @@
+.walkthrough-video-copy .walkthrough-scheduling-note {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.walkthrough-video-preview #walkthrough-form-title {
+  scroll-margin-top: 42px;
+}
+
+/* Keep the destination in its final position before measuring and moving focus there. */
+html.inner-motion-v55 .walkthrough-video-preview .form-panel:focus-within,
+html.inner-motion-v55 .walkthrough-video-preview .form-panel:has(#walkthrough-form-title:target) {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+
+.walkthrough-video-preview #walkthrough-form-title:focus-visible {
+  outline: 2px solid #4b46c8;
+  outline-offset: 4px;
+}
