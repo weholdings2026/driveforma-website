@@ -24,6 +24,7 @@ python3 retire_legacy_website_content.py --output "$release_tmp/public" --manife
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v173
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v174
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v175
+python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v176
 test -s "$release_tmp/public/index.html"
 test -s "$release_tmp/public/navigation-v63.css"
 test -s "$release_tmp/public/navigation-v63.js"
@@ -32,4 +33,4 @@ test -s "$release_tmp/public/brand-assets/walkthrough-lettering.svg"
 test -s "$release_tmp/public/video-preview/driveforma-owner-film-loop.mp4"
 rm -rf -- public
 mv "$release_tmp/public" public
-printf 'DriveForma marketing website v175 ready.\n'
+printf 'DriveForma marketing website v176 ready.\n'
