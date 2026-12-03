@@ -1,0 +1,57 @@
+/* Marketing examples use the warm surfaces and controls from the staff workspace. */
+:is(#inventory-demo .inventory-app-v158, #customer-presentation .presentation-app-v160,
+    #followup-journey .followup-app-v161) {
+  --muted: #495761;
+}
+
+#team-leaders .team-lead-app-v164 { --td-muted: #495761; }
+#team-staff-workspace-v164 { --staff-muted-v164: #495761; }
+
+:is(.ai-workspace-window-v71, .inventory-app-v158, .presentation-app-v160,
+    .followup-app-v161, .team-lead-app-v164, #team-staff-workspace-v164,
+    .answer-app-v151) :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #4b46c8;
+  outline-offset: 3px;
+}
+
+#publishing-workflow .mwf-vehicle figcaption :is(.mwf-stock, span:last-child),
+#publishing-workflow .nwm143-vehicle :is(.mwf-stock, figcaption span),
+#customer-presentation :is(.presentation-estimate-note-v160, .estimate-field-note-v84, .estimate-tax-notes-v84) {
+  color: #495761;
+}
+
+#publishing-workflow .mwf-vehicle figcaption :is(.mwf-stock, span:last-child),
+#publishing-workflow .nwm143-vehicle :is(.mwf-stock, figcaption span) {
+  font-size: 13px;
+}
+
+#ai-workspace .ai-vehicle-v71 figcaption > :first-child,
+#ai-workspace .ai-ui-kicker-v71 {
+  color: #495761;
+}
+
+#marketing-questions .marketing-editor-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #cdc8e8;
+  border-radius: 7px;
+  color: #3b35aa;
+  background: #efedf8;
+  cursor: pointer;
+  font: 650 14px/1.4 var(--df-ui-font);
+}
+
+@media (max-width: 359px) {
+  .site-navigation-v31 .navigation-shell-v31 {
+    padding-inline: 12px;
+    column-gap: 8px;
+  }
+
+  .site-navigation-v31 .navigation-actions-v31 { column-gap: 6px; }
+
+  .video-hero-preview .site-navigation-v31:not([data-video-scrolled], [data-video-menu-open]) {
+    background-color: #111a20;
+  }
+}

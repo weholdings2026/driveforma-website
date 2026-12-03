@@ -1,0 +1,29 @@
+.legal-page .legal-meta {
+  align-items: baseline;
+}
+
+.legal-page .policy-shortcuts {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-block-start: 14px;
+}
+
+.legal-page .policy-shortcut {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #4b46c8;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media print {
+  .legal-page .policy-shortcuts,
+  .legal-page .legal-meta p:has(.policy-shortcut) {
+    display: none;
+  }
+}
