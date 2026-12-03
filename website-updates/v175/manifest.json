@@ -1,0 +1,14 @@
+{
+  "walkthrough.html": {
+    "before": "32dba411b1c35cbd55f8950aede185e30daa341d882b08571d692cdc6b4b3d91",
+    "after": "f1e0f6ad0e4a08f2d632c7ca4d386628ac6ff96fbfc5fdcdc3c008c3185b419d"
+  },
+  "walkthrough-entry.css": {
+    "before": "ee6bf873c03860973466213640231c37472af794e118188f0714038a0fa3ceb8",
+    "after": "784c19065060dc8c39c125c8f6e7d7862799ea27a131627ab657ba03356605d7"
+  },
+  "walkthrough-submit-v119.js": {
+    "before": "fde59297f7e01cca40b2ba531e24b3267b801a04f61fdf0f54824c3ca95b540d",
+    "after": "10377b492bd6b8cc227fbf32934b5633bee17e88fd2ad16a4fe6df219ec70538"
+  }
+}

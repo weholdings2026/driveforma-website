@@ -1,0 +1,117 @@
+.walkthrough-video-copy .walkthrough-scheduling-note {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.walkthrough-video-preview #walkthrough-form-title {
+  scroll-margin-top: 42px;
+}
+
+/* Keep the destination in its final position before measuring and moving focus there. */
+html.inner-motion-v55 .walkthrough-video-preview .form-panel:focus-within,
+html.inner-motion-v55 .walkthrough-video-preview .form-panel:has(#walkthrough-form-title:target) {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+
+.walkthrough-video-preview #walkthrough-form-title:focus-visible {
+  outline: 2px solid #4b46c8;
+  outline-offset: 4px;
+}
+
+
+.walkthrough-fieldset {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.walkthrough-fieldset + .walkthrough-fieldset {
+  border-top: 1px solid #dcd9d2;
+}
+
+.walkthrough-fieldset legend {
+  margin: 0 0 12px;
+  padding: 0 10px 0 0;
+  color: #202c35;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Keep each control at its own height when another field in the row expands. */
+.walkthrough-fieldset .form-grid { align-items: start; }
+
+.walkthrough-fieldset .field {
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.walkthrough-fieldset .field :is(input, select, textarea) {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  scroll-margin-block: 110px 18px;
+}
+
+.walkthrough-fieldset small,
+.walkthrough-enquiry-privacy {
+  color: #495761;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.walkthrough-enquiry-privacy { margin: 0 0 16px; }
+.walkthrough-enquiry-privacy a { color: #3b35aa; text-underline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .walkthrough-fieldset .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .walkthrough-fieldset .field :is(input, select, textarea) { font-size: 16px; }
+}
+
+@media (min-width: 1001px) {
+  #walkthrough-request .form-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(36px, 5vw, 72px);
+  }
+}
+
+.walkthrough-fieldset .field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 28px;
+  background:
+    linear-gradient(45deg, transparent 50%, #495761 50%) calc(100% - 18px) center / 5px 5px no-repeat,
+    linear-gradient(135deg, #495761 50%, transparent 50%) calc(100% - 13px) center / 5px 5px no-repeat,
+    #fff;
+}
+
+@media (forced-colors: active) {
+  .walkthrough-fieldset .field select {
+    appearance: auto;
+    background: Field;
+  }
+}
+
+
+.walkthrough-field-pair { min-width: 0; }
+.walkthrough-field-pair .field + .field { margin-top: 12px; }
+.walkthrough-fieldset [hidden] { display: none; }
+
+.walkthrough-website-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+}
+
+.walkthrough-website-feedback a {
+  color: #3b35aa;
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+
+#walkthrough-website[aria-invalid="true"] { border-color: #9a353c; }
