@@ -20,6 +20,7 @@ python3 website_v168_patch.py --source "$release_tmp/v167" --output "$release_tm
 python3 website_v170_patch.py --source "$release_tmp/v168" --output "$release_tmp/v170"
 python3 website_v171_patch.py --source "$release_tmp/v170" --output "$release_tmp/v171"
 python3 apply_website_update.py --source "$release_tmp/v171" --output "$release_tmp/public" --release website-updates/v172
+python3 retire_legacy_website_content.py --output "$release_tmp/public" --manifest website-updates/v172/manifest.json
 test -s "$release_tmp/public/index.html"
 test -s "$release_tmp/public/navigation-v63.css"
 test -s "$release_tmp/public/navigation-v63.js"
