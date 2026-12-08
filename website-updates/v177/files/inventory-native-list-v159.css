@@ -1,0 +1,79 @@
+/* Native staff inventory density and plain vehicle-history summaries. */
+body[data-native-history-v159] .native-history-v159 { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; color: #5f6b70; }
+body[data-native-history-v159] .native-history-pill-v159 { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; line-height: 1.45; }
+body[data-native-history-v159] .native-history-pill-v159.is-clear { color: #10794a; background: #e9f5ee; }
+body[data-native-history-v159] .native-history-pill-v159.is-review { color: #b45309; background: #fbf1e3; }
+body[data-native-history-v159] .native-history-pill-v159.is-quiet { color: #5f6b70; background: #f1f2f3; }
+#inventory-demo .inventory-app-rail-v158 li { font-size: 13px; }
+#inventory-demo .inventory-search-panel-v158 { padding: 0; border: 0; border-radius: 0; background: transparent; }
+#inventory-demo .inventory-search-label-v158 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#inventory-demo .inventory-app-v158 .searchbox { max-width: 570px; }
+#inventory-demo .inventory-app-v158 .searchhint { margin: 8px 0 12px; }
+#inventory-demo .inventory-app-v158 .inventory-queries > span { display: none; }
+#inventory-demo .inventory-app-v158 .inventory-results-bar { gap: 12px; margin: 20px 0 12px; }
+#inventory-demo .inventory-app-v158 .inventory-results-bar h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 17px; }
+#inventory-demo .inventory-native-count-v159 { color: #5f6b70; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+#inventory-demo .inventory-sort-v159 { display: flex; align-items: center; gap: 8px; min-width: 0; color: #495761; font-size: 12px; }
+#inventory-demo .inventory-sort-v159 select { min-width: 0; min-height: 44px; max-width: 190px; padding: 9px 30px 9px 10px; border: 1px solid #c7c6c1; border-radius: 7px; background: #fff; color: #202c35; font: inherit; font-weight: 600; }
+#inventory-demo .inventory-native-list-v159 { overflow: hidden; border: 1px solid #dfdcd5; border-radius: 8px; background: #fff; }
+#inventory-demo .inventory-native-columns-v159,
+#inventory-demo .inventory-app-v158 .stock-card { display: grid; grid-template-columns: 64px minmax(0, 1fr) 78px 145px 130px; gap: 4px 12px; }
+#inventory-demo .inventory-native-columns-v159 { align-items: center; padding: 11px 12px; border-bottom: 1px solid #dfdcd5; background: #f2f0ea; color: #5f6b70; font-size: 11px; font-weight: 600; }
+#inventory-demo .inventory-native-columns-v159 > :nth-child(3),
+#inventory-demo .inventory-native-columns-v159 > :nth-child(4) { text-align: right; }
+#inventory-demo .inventory-app-v158 .stock-list { display: block; }
+#inventory-demo .inventory-app-v158 .stock-card { align-items: start; min-height: 91px; margin: 0; padding: 12px; border: 0; border-bottom: 1px solid #e7e4de; border-radius: 0; }
+#inventory-demo .inventory-app-v158 .stock-card:last-child { border-bottom: 0; }
+#inventory-demo .inventory-app-v158 .inventory-car-photo { grid-column: 1; grid-row: 1 / 4; align-self: center; width: 64px; height: 48px; margin: 0; aspect-ratio: 4 / 3; border-radius: 5px; }
+#inventory-demo .inventory-app-v158 .inventory-car-info,
+#inventory-demo .inventory-app-v158 .inventory-price-row { display: contents; }
+#inventory-demo .inventory-app-v158 .stock-card h3 { grid-column: 2; grid-row: 1; font-size: 14px; line-height: 1.4; }
+#inventory-demo .inventory-app-v158 .inventory-powertrain { grid-column: 2; grid-row: 2; font-size: 12px; }
+#inventory-demo .inventory-app-v158 .inventory-body-facts { grid-column: 2; grid-row: 3; font-size: 12px; }
+#inventory-demo .inventory-app-v158 .inventory-price-row strong { grid-column: 4; grid-row: 1; text-align: right; font-size: 16px; white-space: nowrap; }
+#inventory-demo .inventory-app-v158 .inventory-price-row > span { grid-column: 3; grid-row: 1 / 4; padding-top: 2px; text-align: right; font-size: 12px; }
+#inventory-demo .inventory-app-v158 .inventory-price-row .inventory-price-disclosure-v158 { grid-column: 4; grid-row: 2 / 4; max-width: none; margin: 0; text-align: right; font-size: 10.5px; line-height: 1.5; }
+#inventory-demo .inventory-app-v158 .inventory-car-history { grid-column: 5; grid-row: 1 / 4; margin: 0; padding-top: 1px; }
+@media (max-width: 1180px) {
+  #inventory-demo .inventory-native-columns-v159 { display: none; }
+  #inventory-demo .inventory-app-v158 .stock-card { grid-template-columns: 52px minmax(0, 1fr) minmax(116px, min-content); gap: 4px 12px; min-height: 112px; }
+  #inventory-demo .inventory-app-v158 .inventory-car-photo { grid-column: 1; grid-row: 1 / 5; width: 52px; height: 40px; align-self: start; margin-top: 2px; }
+  #inventory-demo .inventory-app-v158 .stock-card h3 { grid-column: 2; grid-row: 1; }
+  #inventory-demo .inventory-app-v158 .inventory-powertrain { grid-column: 2 / -1; grid-row: 2; font-size: 13px; }
+  #inventory-demo .inventory-app-v158 .inventory-body-facts { grid-column: 2 / -1; grid-row: 4; font-size: 13px; }
+  #inventory-demo .inventory-app-v158 .inventory-price-row strong { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 4px; grid-column: 3; grid-row: 1; }
+  #inventory-demo .inventory-app-v158 .inventory-price-row strong > small { margin-left: 0; }
+  #inventory-demo .inventory-app-v158 .inventory-price-row > span { grid-column: 2 / -1; grid-row: 3; padding: 0; text-align: left; }
+  #inventory-demo .inventory-app-v158 .inventory-price-row .inventory-price-disclosure-v158 { grid-column: 2 / -1; grid-row: 6; text-align: left; font-size: 12px; }
+  #inventory-demo .inventory-app-v158 .inventory-car-history { grid-column: 2 / -1; grid-row: 5; padding: 0; }
+  #inventory-demo .inventory-app-v158 .native-history-v159 { gap: 0; }
+  #inventory-demo .inventory-app-v158 .native-history-pill-v159 { display: inline; min-height: 0; padding: 0; border-radius: 0; background: transparent; color: #5f6b70; font-size: 13px; font-weight: 500; }
+  #inventory-demo .inventory-app-v158 .native-history-pill-v159 + .native-history-pill-v159::before { content: ' · '; padding: 0 4px; }
+}
+@media (max-width: 600px) {
+  #inventory-demo .inventory-app-v158 .searchbox { max-width: none; }
+  #inventory-demo .inventory-app-v158 .searchhint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #inventory-demo .inventory-app-v158 .inventory-queries { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 10px 0 0; padding: 0 20px 3px 0; scrollbar-width: thin; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
+  #inventory-demo .inventory-app-v158 .inventory-queries button { flex: 0 0 auto; white-space: nowrap; }
+  #inventory-demo .inventory-app-v158 .inventory-results-bar { align-items: center; gap: 8px; margin-top: 15px; }
+  #inventory-demo .inventory-app-v158 .inventory-results-bar h3 { display: grid; gap: 2px; font-size: 15px; }
+  #inventory-demo .inventory-sort-v159 > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #inventory-demo .inventory-sort-v159 select { max-width: 160px; font-size: 16px; }
+  #inventory-demo .inventory-app-v158 .stock-card { grid-template-columns: 44px minmax(0, 1fr) minmax(94px, min-content); gap: 4px 8px; padding: 12px 10px; }
+  #inventory-demo .inventory-app-v158 .inventory-car-photo { width: 44px; height: 36px; }
+  #inventory-demo .inventory-app-v158 .stock-card h3 { font-size: 14px; }
+  #inventory-demo .inventory-app-v158 .inventory-price-row strong { font-size: 15px; }
+}
+@media (max-width: 900px), (pointer: coarse) {
+  #inventory-demo .inventory-sort-v159 select { font-size: 16px; }
+}
+
+.inner-page .inventory-hero-v177 {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 12 / 5;
+}
+.inner-page .inventory-hero-v177 img { object-position: center 65%; }
+@media (max-width: 700px) {
+  .inner-page .inventory-hero-v177 { aspect-ratio: 4 / 3; }
+}

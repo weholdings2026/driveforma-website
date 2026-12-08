@@ -25,12 +25,15 @@ python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v174
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v175
 python3 website_v173_enquiry.py --public "$release_tmp/public" --overlay website-updates/v176
-test -s "$release_tmp/public/index.html"
-test -s "$release_tmp/public/navigation-v63.css"
-test -s "$release_tmp/public/navigation-v63.js"
-test -s "$release_tmp/public/walkthrough-button.css"
-test -s "$release_tmp/public/brand-assets/walkthrough-lettering.svg"
-test -s "$release_tmp/public/video-preview/driveforma-owner-film-loop.mp4"
+final="$release_tmp/v177"
+python3 apply_website_update.py --source "$release_tmp/public" --output "$final" --release website-updates/v177
+test -s "$final/index.html"
+test -s "$final/navigation-v63.css"
+test -s "$final/navigation-v63.js"
+test -s "$final/walkthrough-button.css"
+test -s "$final/brand-assets/walkthrough-lettering.svg"
+test -s "$final/video-preview/driveforma-owner-film-loop.mp4"
+test -s "$final/luxury-examples-v177/bmw-m5.webp"
 rm -rf -- public
-mv "$release_tmp/public" public
-printf 'DriveForma marketing website v176 ready.\n'
+mv "$final" public
+printf 'DriveForma marketing website v177 ready.\n'
