@@ -1,0 +1,13 @@
+/* Native wide source: show its actual composition without the old 1.65x enlargement. */
+.inner-page .walkthrough-return-photo-v113 img.editorial-photo{object-position:50% 50%;transform:none}
+@media(max-width:700px){
+ .inner-page .walkthrough-return-v113{min-height:clamp(530px,137vw,650px)}
+ .inner-page .walkthrough-return-photo-v113 img.editorial-photo{object-position:57% center;transform:none}
+ .inner-page .walkthrough-return-v113::after{background:linear-gradient(0deg,#101a1fee 0%,#101a1fca 30%,#101a1f6b 53%,transparent 76%)}
+}
+@media (min-width:560px) and (max-width:900px) and (orientation:landscape) and (max-height:550px){
+ .inner-page .walkthrough-return-v113{min-height:380px;align-items:center}
+ .inner-page .walkthrough-return-v113::after{background:linear-gradient(90deg,#101a1fed 0%,#101a1fc9 33%,#101a1f37 57%,transparent 76%)}
+ .inner-page .walkthrough-return-content-v113{padding-block:45px}
+ .inner-page .walkthrough-return-copy-v113{width:54%}
+}

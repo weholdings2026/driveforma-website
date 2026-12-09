@@ -1,0 +1,109 @@
+/* Section 02: a complete frame, followed by three deliberate review beats. */
+#publishing-workflow.review-scroll-ready-v60{
+ --review-pin-top-v60:84px;
+ --review-photo-height-v60:auto;
+ --review-scene-height-v60:0px;
+ --review-travel-v60:0px;
+}
+#publishing-workflow.review-scroll-ready-v60 .review-track-v60{position:relative;width:100%;min-width:0}
+#publishing-workflow.review-scroll-ready-v60 .review-scene-v60{min-width:0}
+#publishing-workflow.review-scroll-pinned-v60 .review-track-v60{height:calc(var(--review-scene-height-v60) + var(--review-travel-v60))}
+#publishing-workflow.review-scroll-pinned-v60 .review-scene-v60{position:sticky;top:var(--review-pin-top-v60)}
+/* Fitting uses contain, never a tighter crop or a changed vehicle image. */
+#publishing-workflow:is(.review-scroll-pinned-v60,.review-scroll-measuring-v60) .workflow-photo-v54{height:var(--review-photo-height-v60);aspect-ratio:auto}
+#publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54,
+#publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54>img{
+ opacity:1!important;
+ transform:none!important;
+ transition:none!important;
+ pointer-events:auto!important;
+}
+#publishing-workflow:is(.review-scroll-pinned-v60,.review-scroll-measuring-v60) .workflow-photo-v54>img{width:100%;height:100%;object-fit:contain;object-position:center}
+/* The earlier page-wide driver may still write its old variables. They do not
+   control this card, its row labels, or its statuses once this controller owns it. */
+#publishing-workflow.review-scroll-ready-v60 .publishing-review-v54,
+#publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li,
+#publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li>span{
+ opacity:1!important;
+ transform:none!important;
+ transition:none!important;
+ pointer-events:auto!important;
+ visibility:visible;
+}
+#publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li>b{
+ display:inline-block;
+ flex-shrink:0;
+ opacity:var(--review-status-opacity-v60,0)!important;
+ transform:translate3d(0,var(--review-status-lift-v60,12px),0)!important;
+ /* Zero opacity removes the visual status without withholding its text from
+    assistive technology or disturbing the reserved row width. */
+ visibility:visible;
+ transition:none!important;
+}
+#publishing-workflow.review-scroll-static-v60 .publishing-review-v54 li>b{
+ opacity:1!important;
+ transform:none!important;
+ visibility:visible!important;
+}
+@media(orientation:landscape) and (max-height:600px){
+ #publishing-workflow.review-scroll-ready-v60 .review-track-v60{height:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .review-scene-v60{position:relative!important;top:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54{height:auto;aspect-ratio:1672/941}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54>img{width:100%;height:auto}
+ #publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li>b{opacity:1!important;transform:none!important;visibility:visible!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #publishing-workflow.review-scroll-ready-v60 .review-track-v60{height:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .review-scene-v60{position:relative!important;top:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54{height:auto;aspect-ratio:1672/941}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54>img{width:100%;height:auto}
+ #publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li>b{opacity:1!important;transform:none!important;visibility:visible!important}
+}
+@media print{
+ #publishing-workflow.review-scroll-ready-v60 .review-track-v60{height:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .review-scene-v60{position:relative!important;top:auto!important}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54{height:auto!important;aspect-ratio:1672/941}
+ #publishing-workflow.review-scroll-ready-v60 .workflow-photo-v54>img{width:100%;height:auto}
+ #publishing-workflow.review-scroll-ready-v60 .publishing-review-v54 li>b{opacity:1!important;transform:none!important;visibility:visible!important}
+}
+
+@media screen and (max-width:760px), screen and (orientation:landscape) and (max-height:600px){
+ #publishing-workflow .publishing-review-v54{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 12px;
+  padding:16px 18px;border:1px solid #ffffff9e;border-radius:8px;
+  background:#f8f7f2f5;box-shadow:0 12px 32px #17120c36
+ }
+ #publishing-workflow .publishing-review-v54>img{width:56px;margin:0}
+ #publishing-workflow .publishing-review-v54>.eyebrow{display:block;justify-self:end;margin:0}
+ #publishing-workflow .publishing-review-v54 h3{grid-column:1/-1;margin:0;font-size:clamp(21px,4.7vw,26px)}
+ #publishing-workflow .publishing-review-v54 h3 br{display:none}
+ #publishing-workflow .publishing-review-v54 ul{grid-area:auto / 1 / auto / -1}
+ #publishing-workflow .publishing-review-v54 li{padding:6px 0;font-size:13px}
+}
+
+@media screen and (max-width:760px) and (orientation:portrait), screen and (max-width:600px){
+ #publishing-workflow .publishing-scene-v54{
+  display:grid;align-items:end;padding:0 5% 20px;overflow:hidden;background:#33231a
+ }
+ #publishing-workflow .publishing-scene-v54>.workflow-photo-v54{
+  position:absolute;inset:0;z-index:-1;width:100%;height:100%;aspect-ratio:auto
+ }
+ /* Reframe the existing photo toward the car and fade its floor behind the review. */
+ #publishing-workflow .publishing-scene-v54>.workflow-photo-v54>img{
+  position:absolute;top:-15vw;left:-58%;width:160%;height:auto;max-width:none;
+  mask-image:linear-gradient(#000 84%,transparent)
+ }
+ #publishing-workflow .publishing-review-v54{
+  position:relative;inset:auto;width:min(100%,360px);max-width:none;
+  margin:clamp(210px,66vw,480px) 0 0
+ }
+}
+
+@media screen and (orientation:landscape) and (max-height:600px) and (min-width:601px){
+ #publishing-workflow .publishing-scene-v54{display:grid;align-items:center}
+ #publishing-workflow .publishing-scene-v54>.workflow-photo-v54,
+ #publishing-workflow .publishing-scene-v54>.publishing-review-v54{grid-area:1/1}
+ #publishing-workflow .publishing-review-v54{
+  position:relative;top:auto;left:5%;width:clamp(216px,29vw,340px);max-width:36%;margin:0
+ }
+}

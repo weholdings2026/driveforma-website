@@ -1,0 +1,138 @@
+.inner-page .followup-opening > .intro {
+  padding-top: 76px;
+}
+
+.followup-opening h1 > span {
+  white-space: nowrap;
+}
+
+#followup-conversation .followup-conversation-description p {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .inner-page .followup-opening > .intro { padding-top: 48px; }
+
+  .inner-page .followup-opening h1 {
+    font-size: clamp(38px, 10.5vw, 66px);
+    text-wrap: balance;
+  }
+
+  .followup-opening h1 br { display: none; }
+
+  .inner-page #followup-conversation {
+    padding: 0 0 40px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  #followup-conversation .duet {
+    display: grid;
+    grid-template: "photo" auto "description" auto / minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    gap: 0;
+  }
+
+  #followup-conversation .duet > figure {
+    position: relative;
+    grid-area: photo;
+    height: min(100vw, 400px);
+    aspect-ratio: auto;
+  }
+
+  #followup-conversation .duet > figure img {
+    width: 100%;
+    object-fit: cover;
+    object-position: 56% 38%;
+  }
+
+  #followup-conversation .duet > figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(16, 26, 31, .69) 71%, rgba(16, 26, 31, .92));
+  }
+
+  #followup-conversation .followup-conversation-copy { display: contents; }
+
+  #followup-conversation .followup-conversation-heading {
+    position: relative;
+    z-index: 1;
+    grid-area: photo;
+    align-self: end;
+    padding: 18px max(20px, 6%) 24px;
+    color: #fff;
+  }
+
+  #followup-conversation .followup-conversation-heading .eyebrow {
+    margin: 0 0 10px;
+    color: #f0f1ec;
+  }
+
+  #followup-conversation .followup-conversation-heading h2 {
+    margin: 0;
+    font-size: clamp(32px, 7.8vw, 48px);
+  }
+
+  #followup-conversation .followup-conversation-description {
+    grid-area: description;
+    padding: 27px max(20px, 6%) 0;
+  }
+
+  #followup-conversation .followup-conversation-description p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  #followup-conversation .followup-conversation-description p + p {
+    margin-top: 16px;
+  }
+
+  .inner-page #followup-conversation .duet > [data-enter-v55] {
+    --enter-y-v55: 0px !important;
+    --enter-opacity-v55: 1 !important;
+  }
+}
+
+@media (min-width: 568px) and (max-width: 900px) and (max-height: 540px) and (orientation: landscape) {
+  .followup-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 42px);
+    padding: 22px 5% 32px;
+  }
+
+  .inner-page .followup-opening .intro { padding: 0; }
+
+  .inner-page .followup-opening h1 {
+    font-size: clamp(32px, 5.2vw, 46px);
+    line-height: 1.05;
+  }
+
+  .followup-opening h1 br { display: none; }
+
+  .followup-opening .intro .eyebrow { margin-bottom: 12px; }
+
+  .inner-page .followup-opening .intro-bottom {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .inner-page .followup-opening .intro-bottom p {
+    font-size: clamp(16px, 2.2vw, 18px);
+    line-height: 1.5;
+  }
+
+  .inner-page .followup-opening > .hero-photo {
+    margin: 0;
+    border-radius: 3px;
+  }
+
+  .inner-page .followup-opening :is(.hero-photo, .intro [data-enter-v55]) {
+    --enter-y-v55: 0px !important;
+    --enter-opacity-v55: 1 !important;
+  }
+}
