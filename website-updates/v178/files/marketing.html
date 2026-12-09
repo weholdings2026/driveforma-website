@@ -33,7 +33,7 @@
 <meta name="twitter:image:alt" content="DriveForma DF monogram">
 <link rel="stylesheet" href="app-showcase-preview-v126.css?v=126"><script defer src="showcase-guide-v126.js?v=126"></script><link rel="stylesheet" href="native-marketing-caption-v141.css?v=142"><link rel="stylesheet" href="caption-window-v149.css?v=149.1">
 <script defer src="native-marketing-caption-v141.js?v=177"></script>
-<link rel="stylesheet" href="native-marketing-workflow-v143.css?v=143"><link rel="stylesheet" href="native-gle-guest-v143.css?v=143"><script defer src="native-marketing-workflow-v143.js?v=168"></script><link rel="stylesheet" href="hero-hd-artwork-v140.css?v=140"><link rel="stylesheet" href="closing-original-gle-v156.css?v=156"><link rel="stylesheet" href="native-marketing-answers-v143.css?v=143"><script defer src="native-marketing-answers-v143.js?v=172"></script><link rel="stylesheet" href="workflow-window-v150.css?v=150"><link rel="stylesheet" href="answer-windows-v151.css?v=151"><link rel="stylesheet" href="workflow-scroll-v152.css?v=152"><link rel="stylesheet" href="answer-scroll-v152.css?v=152"><link rel="stylesheet" href="answer-pinned-v153.css?v=153"><link rel="stylesheet" href="answer-fade-v154.css?v=154"><link rel="stylesheet" href="answer-playground-v155.css?v=155"><script defer src="answer-playground-v155.js?v=168"></script><link rel="stylesheet" href="vehicle-history-native-v165.css?v=165"><style id="navigation-first-paint-v167">
+<link rel="stylesheet" href="native-marketing-workflow-v143.css?v=143"><link rel="stylesheet" href="native-gle-guest-v143.css?v=143"><script defer src="native-marketing-workflow-v143.js?v=168"></script><link rel="stylesheet" href="hero-hd-artwork-v140.css?v=140"><link rel="stylesheet" href="closing-original-gle-v156.css?v=178"><link rel="stylesheet" href="native-marketing-answers-v143.css?v=143"><script defer src="native-marketing-answers-v143.js?v=172"></script><link rel="stylesheet" href="workflow-window-v150.css?v=150"><link rel="stylesheet" href="answer-windows-v151.css?v=151"><link rel="stylesheet" href="workflow-scroll-v152.css?v=152"><link rel="stylesheet" href="answer-scroll-v152.css?v=152"><link rel="stylesheet" href="answer-pinned-v153.css?v=153"><link rel="stylesheet" href="answer-fade-v154.css?v=154"><link rel="stylesheet" href="answer-playground-v155.css?v=155"><script defer src="answer-playground-v155.js?v=168"></script><link rel="stylesheet" href="vehicle-history-native-v165.css?v=165"><style id="navigation-first-paint-v167">
 .site-navigation-v31 .navigation-links-v31,.site-navigation-v31 .navigation-actions-v31>.navigation-signin-v31{display:none}
 .site-navigation-v31 .navigation-actions-v31{margin-left:auto}
 .site-navigation-v31 .navigation-toggle-v31{display:inline-flex}
@@ -43,21 +43,23 @@
 <link rel="stylesheet" href="/walkthrough-button.css">
 <link rel="stylesheet" href="/website-demo-theme.css?v=172">
 <style>
-.inner-page .marketing-hero-photo {
+.inner-page main > .hero-photo.marketing-hero-photo {
   height: auto;
   min-height: 0;
   max-height: none;
   aspect-ratio: 16 / 9;
 }
-.inner-page .marketing-hero-photo > img {
+.inner-page .hero-photo.marketing-hero-photo > img.editorial-photo {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
 }
-@media (max-width: 760px) {
-  .inner-page .marketing-hero-photo { aspect-ratio: 3 / 2; }
+@media (max-width: 900px) {
+  .inner-page main > .hero-photo.marketing-hero-photo { aspect-ratio: 3 / 2; }
 }
 </style>
 </head><body class="inner-page" data-page-v54="marketing" data-native-history-v159>
