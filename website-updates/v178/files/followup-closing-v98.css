@@ -1,0 +1,88 @@
+/* Follow-up closing photo banner, scoped to this section. */
+.inner-page .closing.followup-closing-v98 {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(520px, 44vw, 680px);
+  padding: clamp(72px, 7vw, 112px) 5%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #332c24;
+  color: #fff;
+}
+.followup-closing-v98 > .followup-closing-photo-v98 {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.followup-closing-v98::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(16,26,31,.77) 0%, rgba(16,26,31,.54) 34%, rgba(16,26,31,.07) 67%, transparent 100%);
+}
+.inner-page .followup-closing-v98 .closing-inner {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 34px;
+  margin: auto;
+}
+.inner-page .followup-closing-v98 h2 {
+  font-size: clamp(44px, 5vw, 72px);
+  max-width: 56%;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  margin: 0;
+  text-wrap: balance;
+}
+.followup-closing-v98 .walkthrough-cta { flex: none; max-width: 100%; }
+@media (max-width: 760px) {
+  .inner-page .closing.followup-closing-v98 {
+    align-items: flex-end;
+    min-height: clamp(470px, 118vw, 610px);
+    padding: 0;
+  }
+  .followup-closing-v98 > .followup-closing-photo-v98 {
+    object-position: 90% top;
+  }
+  .followup-closing-v98::before {
+    background: linear-gradient(180deg, transparent 25%, rgba(16,26,31,.16) 42%, rgba(16,26,31,.78) 64%, rgba(16,26,31,.94) 100%);
+  }
+  .inner-page .followup-closing-v98 .closing-inner {
+    margin: 0 auto;
+    padding: 32px max(20px, 6%) 40px;
+    gap: 24px;
+  }
+  .inner-page .followup-closing-v98 .closing-inner > [data-enter-v55] {
+    --enter-y-v55: 0px !important;
+    --enter-opacity-v55: 1 !important;
+    pointer-events: auto;
+  }
+  .inner-page .followup-closing-v98 h2 {
+    font-size: clamp(34px, 8.8vw, 52px);
+    max-width: 16ch;
+    margin: 0;
+  }
+}
+@media (min-width: 560px) and (max-width: 760px) and (orientation: landscape) {
+  .inner-page .closing.followup-closing-v98 {
+    align-items: center;
+    min-height: clamp(320px, 55vw, 420px);
+  }
+  .followup-closing-v98::before {
+    background: linear-gradient(90deg, rgba(16,26,31,.84), rgba(16,26,31,.63) 44%, transparent 78%);
+  }
+  .inner-page .followup-closing-v98 h2 {
+    font-size: clamp(32px, 5.7vw, 44px);
+    max-width: 54%;
+  }
+}

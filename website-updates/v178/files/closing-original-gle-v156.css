@@ -1,0 +1,30 @@
+/* Reuse the original homepage artwork and its accepted phone alignment. */
+#marketing-closing { scroll-margin-top: 96px; }
+#marketing-closing > .closing-original-gle-v156 {
+  --h140-position-x: 50%;
+  z-index: -2;
+}
+@media (max-width: 760px) {
+  .inner-page .closing.marketing-closing-v57 {
+    min-height: clamp(460px, 120vw, 580px);
+    padding: clamp(120px, 43vw, 240px) 6% clamp(32px, 9vw, 56px);
+  }
+  #marketing-closing > .closing-original-gle-v156 {
+    --h140-position-x: 68%;
+  }
+  .inner-page .marketing-closing-v57::before {
+    display: block;
+    background: linear-gradient(0deg, #101a1ff5 0%, #101a1fdb 29%, #101a1f82 57%, transparent 82%);
+  }
+  .inner-page .marketing-closing-v57 .closing-inner {
+    margin: auto 0 0;
+    padding: 0;
+  }
+  /* Keep the mobile copy anchored to the gradient while the banner scrolls. */
+  #marketing-closing .closing-inner,
+  #marketing-closing .closing-inner > * {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}
