@@ -1,0 +1,122 @@
+/* Native excerpts of the app's Marketing board. Website sample only. */
+@font-face{font-family:NWMManrope;src:url('cls-native-preview/native/fonts/manrope-var-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+[data-native-workflow-v143]{--nwm-blue:#4b46c8;--nwm-ink:#172a32;--nwm-line:#dbe2d3;font-family:NWMManrope,Manrope,sans-serif}
+[data-native-workflow-v143] .mwf-appbar{background:#4b46c8;color:#fff}
+[data-native-workflow-v143] .mwf-appbar>img{filter:brightness(0) invert(1)}
+[data-native-workflow-v143] .mwf-draft-state{color:#fff;border-color:#ffffff55}
+[data-native-workflow-v143] .mwf-app:not([data-step="0"]) .mwf-app-main{display:block;min-height:0}
+[data-native-workflow-v143] .mwf-app:not([data-step="0"]) .mwf-vehicle{display:none}
+[data-native-workflow-v143] .mwf-panel.nwm143-panel{padding:20px 24px;display:block;height:auto;min-height:0;overflow:visible}
+[data-native-workflow-v143].is-pinned .mwf-panel.nwm143-panel,[data-native-workflow-v143].is-measuring .mwf-panel.nwm143-panel{height:100%;overflow:auto;overscroll-behavior:contain}
+[data-native-workflow-v143] .nwm143-panel *{font-family:inherit;box-sizing:border-box}
+[data-native-workflow-v143] .nwm143-panel button,.nwm143-dialog-header button{font-size:14px;font-weight:650;line-height:1.3;min-height:44px;min-width:44px;border:1px solid #bdc9c3;border-radius:7px;padding:9px 14px;color:#172a32;background:#fff;cursor:pointer}
+[data-native-workflow-v143] .nwm143-panel button:hover{border-color:#4b46c8;background:#f3f1fc}
+[data-native-workflow-v143] .nwm143-panel button.nwm143-primary{background:#4b46c8;color:#fff;border-color:#4b46c8}
+[data-native-workflow-v143] .nwm143-panel button:disabled{opacity:.5;cursor:default}
+[data-native-workflow-v143] :is(button,input,select):focus-visible,.nwm143-dialog :is(button,summary):focus-visible{outline:2px solid #4b46c8;outline-offset:-3px}
+.nwm143-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 16px}
+[data-native-workflow-v143] .nwm143-heading h3{font-size:18px;line-height:1.4;font-weight:750;letter-spacing:-.025em;margin:0;color:#172a32;position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.nwm143-heading h3>span{font-weight:500;color:#53656d}
+.nwm143-heading p{font-size:12px;color:#61716e;margin:5px 0 0}
+.nwm143-pill{display:inline-flex;gap:4px;background:#efecfa;color:#4b46c8;padding:4px 7px;border-radius:4px;font-size:11px;font-weight:700;margin-left:6px}
+.nwm143-prepared{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px}
+.nwm143-media,.nwm143-copy{min-width:0}
+.nwm143-sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:12px;color:#62716f}
+.nwm143-sectionhead strong{font-size:13px;color:#172a32}.nwm143-sectionhead strong>span{color:#647470;font-weight:500}
+.nwm143-main-photo{display:block;width:100%;height:260px;object-fit:contain;background:#efefe9;border-radius:7px}
+.nwm143-strip{display:grid;grid-template-columns:repeat(var(--nwm-count,5),minmax(0,1fr));gap:7px;margin-top:9px}
+[data-native-workflow-v143] .nwm143-strip .nwm143-thumb{padding:0;min-width:0;height:50px;min-height:44px;overflow:hidden;border:2px solid transparent}
+.nwm143-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+[data-native-workflow-v143] .nwm143-thumb[aria-pressed="true"]{border-color:#4b46c8}
+.nwm143-titleline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid #e4e8df;padding:0 0 8px;font-size:12.5px;min-height:44px}
+.nwm143-titleline>strong{font-size:12.5px;line-height:1.5;font-weight:600}
+.nwm143-clab{text-transform:uppercase;font-size:11px;font-weight:700;color:#617371;line-height:1.5}
+[data-native-workflow-v143] button.nwm143-copybutton,[data-native-workflow-v143] button.nwm143-quiet{border-color:transparent;background:transparent;color:#52676c}
+[data-native-workflow-v143] .nwm143-caption{font-family:NWMManrope,Manrope,sans-serif;white-space:pre-wrap;font-size:13.5px;font-weight:500;line-height:1.6;color:#536b6e;background:#f7f8f1;border:1px solid #dbe2d3;padding:14px;border-radius:7px;margin:0 0 12px;max-height:213px;overflow:auto;overscroll-behavior:contain}
+.nwm143-photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.nwm143-photo{border:1px solid #dbe2d3;border-radius:7px;overflow:hidden;min-width:0;background:#f8f9f5}
+.nwm143-check{display:block;position:relative;cursor:pointer;min-height:44px}
+.nwm143-check input{position:absolute;z-index:1;top:9px;left:9px;width:21px;height:21px;accent-color:#4b46c8;cursor:pointer}
+.nwm143-check:focus-within{outline:2px solid #4b46c8;outline-offset:-3px}
+.nwm143-check img{display:block;width:100%;aspect-ratio:1.47;object-fit:cover}
+.nwm143-photo-label{display:block;padding:7px 9px 7px 37px;min-height:44px;font-size:11px;font-weight:650;line-height:1.3;align-content:center;background:#fff}
+[data-native-workflow-v143] .nwm143-photo button{width:100%;border:0;border-top:1px solid #dbe2d3;border-radius:0;font-size:12px;padding:8px 5px;background:#fff}
+[data-native-workflow-v143] .nwm143-photo button[aria-pressed="true"]{color:#4b46c8;background:#efecfa}
+.nwm143-save{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0 20px}.nwm143-save>span{font-size:12px;color:#60716d}
+.nwm143-caption-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;padding-top:15px;border-top:1px solid #dbe2d3}
+.nwm143-caption-controls label{display:grid;gap:5px;flex:1;min-width:160px;font-size:12.5px;font-weight:700}
+.nwm143-panel select,.nwm143-panel input[type="url"]{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #bdc9c3;border-radius:7px;background:#fff;color:#172a32;font-size:14px;line-height:1.4}
+[data-native-workflow-v143] .nwm143-panel p.nwm143-feedback{font-size:12px;color:#4b46c8;line-height:1.5;min-height:18px;margin:9px 0 0}
+.nwm143-posting{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}
+.nwm143-facebook{background:#f7f8f2;padding:20px;border:1px solid #dbe2d3;border-radius:8px}
+[data-native-workflow-v143] .nwm143-facebook h4{font-size:16px;line-height:1.4;font-weight:750;margin:0 0 16px}
+.nwm143-facebook p{font-size:12.5px;line-height:1.6;color:#5b6f72;margin:14px 0 0}
+.nwm143-facebook p.nwm143-local-note{font-size:11px;color:#687873}
+.nwm143-channels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+[data-native-workflow-v143] .nwm143-channels button{border-radius:999px;font-size:12px;padding:8px 12px}
+[data-native-workflow-v143] .nwm143-channels button[aria-selected="true"]{color:#4b46c8;border-color:#4b46c8;background:#efecfa}
+.nwm143-channel-panel{background:#f8f9fa;border:1px solid #dce1e5;border-radius:10px;padding:12px}
+.nwm143-channel-panel .nwm143-sectionhead{flex-wrap:wrap;gap:5px;align-items:baseline;min-height:32px}
+.nwm143-channel-panel .nwm143-sectionhead>span{font-size:11px}.nwm143-channel-panel [data-nwm-post-status]{margin-left:4px;color:#536c65}
+.nwm143-actions{display:flex;gap:8px;margin:4px 0 10px}
+.nwm143-url-label{display:grid;gap:5px;font-size:11px;font-weight:700;margin:0 0 8px}
+.nwm143-guest-open {
+  overflow: hidden;
+  overflow-anchor: none;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
+.nwm143-dialog{padding:0;border:1px solid #d4dbd7;border-radius:14px;width:min(1220px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);background:#f7f6f1;overflow:hidden;color:#172a32}
+.nwm143-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.nwm143-dialog > .ng143 {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.nwm143-dialog .ng143-description {
+  margin: 0 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ng143-hair);
+}
+.nwm143-dialog .ng143-description h4 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 650;
+}
+.nwm143-dialog .ng143-description p {
+  margin: 0;
+  color: var(--ng143-ink-2);
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nwm143-dialog::backdrop{background:#12252ac4;backdrop-filter:blur(5px)}
+.nwm143-dialog-header{display:flex;flex-shrink:0;justify-content:space-between;align-items:center;gap:15px;padding:16px 20px;background:#fff;border-bottom:1px solid #d9dfd8;font-family:NWMManrope,Manrope,sans-serif}
+.nwm143-dialog-header button{flex-shrink:0}
+.nwm143-dialog-header h2{font-size:20px;line-height:1.4;margin:0;font-weight:750;letter-spacing:-.04em}
+.nwm143-dialog-header p{font-size:11px;line-height:1.5;color:#63716e;margin:3px 0 0}
+.nwm143-dialog .ng143-badge[data-ng143-fact="no-accidents"]::before,.nwm143-dialog .ng143-badge[data-ng143-fact="one-owner"]::before,.nwm143-dialog .ng143-badge[data-ng143-fact="low-km"]::before{content:'';display:inline-block;width:6px;height:10px;border-right:2px solid #24774b;border-bottom:2px solid #24774b;transform:rotate(40deg);margin:0 8px 3px 1px}
+.nwm143-dialog .ng143-badge[data-ng143-fact="local-bc"]::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#315bd6;margin-right:8px}
+@media(max-width:760px){
+ [data-native-workflow-v143] .mwf-panel.nwm143-panel{padding:16px}
+ .nwm143-heading{align-items:flex-start;gap:10px}.nwm143-heading>button{flex-shrink:0}
+ [data-native-workflow-v143] .nwm143-heading h3{font-size:16px}
+ .nwm143-prepared,.nwm143-posting{grid-template-columns:minmax(0,1fr);gap:18px}
+ .nwm143-main-photo{height:auto;aspect-ratio:4/3;object-fit:cover}
+ .nwm143-titleline{grid-template-columns:minmax(0,1fr) auto}.nwm143-titleline>.nwm143-clab{grid-column:1/-1}
+ [data-native-workflow-v143] .nwm143-caption{max-height:none}
+ .nwm143-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nwm143-photo:last-child{grid-column:auto}
+ .nwm143-caption-controls{display:grid;grid-template-columns:minmax(0,1fr) auto}.nwm143-caption-controls label{min-width:0}.nwm143-caption-controls>[data-mwf-next]{grid-column:1/-1}
+ .nwm143-panel select,.nwm143-panel input[type="url"]{font-size:16px}
+ .nwm143-heading:has(h3 span)>button{max-width:100px}
+ .nwm143-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:10px}
+ .nwm143-dialog-header{padding:12px;align-items:flex-start}.nwm143-dialog-header button{font-size:12px;padding:9px;max-width:110px}
+}
+@media(prefers-reduced-motion:reduce){[data-native-workflow-v143] *{scroll-behavior:auto;animation:none!important;transition:none!important}}
+/* Native content can fall back to flow without the legacy gallery clipping it. */
+#marketing-workflow[data-native-workflow-v143]:is(.is-pinned,.is-measuring) #mwf-panel-assets{max-height:none;overflow:auto}
