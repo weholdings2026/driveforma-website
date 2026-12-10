@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121318">
+  <meta name="description" content="Walk through one dealership sale, from finding the vehicle to handing off the follow-up, and see how to run a 30-day DriveForma pilot.">
+  <link rel="canonical" href="https://driveforma.ai/presentation">
+  <link rel="icon" href="/brand-assets/favicon.svg">
+  <meta property="og:title" content="DriveForma | Dealer walkthrough">
+  <meta property="og:description" content="One vehicle. One customer. See how the sale moves forward in DriveForma.">
+  <meta property="og:url" content="https://driveforma.ai/presentation">
+  <meta property="og:image" content="https://driveforma.ai/brand-assets/df-social.png">
+  <title>Dealer walkthrough | DriveForma</title>
+  <link rel="stylesheet" href="/presentation-assets/presentation.css?v=1">
+  <script src="/presentation-assets/presentation.js?v=1" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-exit-full" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-12 4h3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <div id="deck" class="deck">
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-mark" href="/presentation" aria-label="DriveForma presentation home"><img src="/brand-assets/driveforma-wordmark-dark.svg" alt="DriveForma" width="131" height="21"></a>
+        <span class="brand-caption">Dealer walkthrough</span>
+      </div>
+      <div class="tools" aria-label="Presentation tools">
+        <button id="notes-open" class="tool" type="button" title="Open presenter notes in a separate window" aria-label="Presenter notes"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></button>
+        <button id="share-open" class="tool" type="button" title="Copy a link to this slide" aria-label="Copy slide link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Share</span></button>
+        <button id="fullscreen" class="tool" type="button" title="Enter full screen" aria-label="Enter full screen"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span>Full screen</span></button>
+      </div>
+    </header>
+
+    <main id="slides" class="stage" aria-label="Dealer walkthrough slides">
+      <section id="welcome" class="slide hero" data-label="Welcome" aria-labelledby="welcome-title">
+        <div class="hero-image"><img src="/revision-assets-v3/web/walkthrough-hero.webp" alt="" fetchpriority="high"></div>
+        <div class="hero-content">
+          <p class="eyebrow">For dealership managers</p>
+          <h1 id="welcome-title" tabindex="-1">Move the sale<br> <em>forward.</em></h1>
+          <p class="lead">Find the right vehicle, show the buyer the numbers, and give the follow-up an owner.</p>
+          <div class="hero-action">
+            <button class="button primary" type="button" data-go="sales-floor"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Start presentation</button>
+            <span>About 15 minutes</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="sales-floor" class="slide scene" data-label="The sales floor" aria-labelledby="floor-title">
+        <div class="copy">
+          <p class="eyebrow">On the sales floor</p>
+          <h2 id="floor-title" tabindex="-1">A buyer asks to see <em>another car.</em></h2>
+          <p class="lead">They want something with all-wheel drive and have time to look at it today. Walk through what happens from there.</p>
+        </div>
+        <div class="flow-board">
+          <ol class="flow">
+            <li>
+              <div class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+              <div><h3>Find a match</h3><p>Check availability and the right trim.</p></div>
+            </li>
+            <li>
+              <div class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></div>
+              <div><h3>Show the buyer</h3><p>Present the vehicle and its price in Guest View.</p></div>
+            </li>
+            <li>
+              <div class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+              <div><h3>Agree on the next step</h3><p>Assign the follow-up with a due date.</p></div>
+            </li>
+          </ol>
+          <blockquote>Which step takes your team the longest today?</blockquote>
+        </div>
+      </section>
+
+      <section id="inventory" class="slide scene" data-label="Find a vehicle" aria-labelledby="inventory-title">
+        <div class="copy">
+          <p class="eyebrow">Inventory</p>
+          <h2 id="inventory-title" tabindex="-1">Find the right car <em>on your phone.</em></h2>
+          <p class="lead">Search the store’s inventory on a phone, confirm the match, and open the vehicle in Sales View.</p>
+        </div>
+        <div class="workbench inventory">
+          <div class="bench-header"><h3>Vehicle finder</h3><span class="demo-label">Sample inventory</span></div>
+          <div class="segmented" role="group" aria-label="Filter by body style">
+            <button type="button" data-filter="all" aria-pressed="true">All AWD</button>
+            <button type="button" data-filter="sedan" aria-pressed="false">Sedans</button>
+            <button type="button" data-filter="suv" aria-pressed="false">SUVs</button>
+          </div>
+          <p class="filter-count" id="inventory-count" aria-live="polite">3 matches</p>
+          <ul class="vehicle-list">
+            <li data-style="sedan">
+              <img loading="lazy" src="/revision-assets-v25/guest-e450-no-bracket.webp" alt="">
+              <div><strong>Mercedes-Benz E 450</strong><span>4MATIC Sedan · In stock</span></div>
+              <button class="button compact" type="button" data-go="sales-view">Open</button>
+            </li>
+            <li data-style="suv">
+              <img loading="lazy" src="/revision-assets-v60/gallery/gle450-front-corrected.webp" alt="">
+              <div><strong>Mercedes-Benz GLE 450</strong><span>4MATIC SUV · In stock</span></div>
+            </li>
+            <li data-style="suv">
+              <img loading="lazy" src="/luxury-examples-v177/audi-q7.webp" alt="">
+              <div><strong>Audi Q7</strong><span>quattro SUV · In stock</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sales-view" class="slide scene" data-label="Check the price" aria-labelledby="price-title">
+        <div class="copy">
+          <p class="eyebrow">Sales View</p>
+          <h2 id="price-title" tabindex="-1">Know the number <em>before you quote.</em></h2>
+          <p class="lead">Check the advertised price, fees, and total before tax on the same vehicle screen.</p>
+          <button class="button secondary in-slide" type="button" data-native="sales">Open app screen</button>
+        </div>
+        <div class="workbench quote">
+          <div class="bench-header"><h3>Mercedes-Benz E 450</h3><span class="demo-label">Sample · CAD</span></div>
+          <div class="quote-main">
+            <img loading="lazy" src="/revision-assets-v25/guest-e450-no-bracket.webp" alt="Mercedes-Benz E 450 4MATIC Sedan">
+            <dl class="price-pair">
+              <div><dt>Advertised price</dt><dd>$89,900</dd></div>
+              <div><dt>Total before tax</dt><dd>$90,900</dd></div>
+            </dl>
+          </div>
+          <details class="breakdown">
+            <summary>See the fee breakdown</summary>
+            <dl><div><dt>Vehicle price</dt><dd>$89,900</dd></div><div><dt>Documentation fee</dt><dd>$990</dd></div><div><dt>BC VSA fee</dt><dd>$10</dd></div></dl>
+          </details>
+        </div>
+      </section>
+
+      <section id="guest-view" class="slide scene" data-label="Show the buyer" aria-labelledby="guest-title">
+        <div class="copy">
+          <p class="eyebrow">Guest View</p>
+          <h2 id="guest-title" tabindex="-1">Turn the phone <em>toward the buyer.</em></h2>
+          <p class="lead">Switch to a buyer-facing view of the same car. When they’re ready, show them the next step.</p>
+          <button class="button secondary in-slide" type="button" data-native="guest">Open app screen</button>
+        </div>
+        <div class="workbench buyer">
+          <div class="bench-header"><h3>Customer handoff</h3><span class="demo-label">Sample vehicle</span></div>
+          <div class="segmented" role="group" aria-label="Vehicle view" data-view-switch>
+            <button type="button" data-guest-view="rep" aria-pressed="true" aria-controls="rep-panel">Sales View</button>
+            <button type="button" data-guest-view="buyer" aria-pressed="false" aria-controls="buyer-panel">Guest View</button>
+          </div>
+          <div class="buyer-body" id="rep-panel">
+            <img loading="lazy" src="/revision-assets-v25/guest-e450-no-bracket.webp" alt="">
+            <dl class="rep-details"><div><dt>Stock</dt><dd>DF-0450</dd></div><div><dt>Advertised price</dt><dd>$89,900</dd></div><div><dt>Total before tax</dt><dd>$90,900</dd></div></dl>
+          </div>
+          <div class="buyer-body guest-display" id="buyer-panel" hidden>
+            <img loading="lazy" src="/revision-assets-v25/guest-e450-no-bracket.webp" alt="">
+            <div><span class="guest-store">DriveForma Motors</span><h4>Mercedes-Benz E 450</h4><p>4MATIC Sedan</p><strong>$90,900</strong><small>CAD before tax</small></div>
+          </div>
+          <button id="test-drive-open" class="button compact" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Preview test-drive invite</button>
+          <p class="guest-hint" id="guest-hint">Select Guest View to see the buyer’s screen.</p>
+        </div>
+      </section>
+
+      <section id="follow-up" class="slide scene" data-label="Assign the follow-up" aria-labelledby="followup-title">
+        <div class="copy">
+          <p class="eyebrow">For the sales manager</p>
+          <h2 id="followup-title" tabindex="-1">Give every follow-up <em>an owner.</em></h2>
+          <p class="lead">Assign the next conversation to a rep, add a due date, and see who’s responsible.</p>
+        </div>
+        <div class="workbench assignment">
+          <div class="bench-header"><h3>Assign a follow-up</h3><span class="demo-label">Practice task</span></div>
+          <div class="task-summary"><span class="task-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Confirm the E 450 test drive</strong><p>Check with the buyer about their preferred time.</p></div></div>
+          <form id="assign-form">
+            <div class="fields">
+              <div class="field">
+                <label for="assignee">Team member</label>
+                <select id="assignee" name="assignee"><option>Alex</option><option>Sam</option><option>Jordan</option></select>
+              </div>
+              <div class="field">
+                <label for="due">Due</label>
+                <select id="due" name="due"><option>Tomorrow, 10:00 AM</option><option>Tomorrow, 2:00 PM</option><option>In two days, 9:00 AM</option></select>
+              </div>
+            </div>
+            <div class="assign-action"><button class="button compact" type="submit">Assign in demo</button><p id="assignment-status" role="status">Awaiting assignment</p></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="pilot" class="slide scene pilot" data-label="The 30-day pilot" aria-labelledby="pilot-title">
+        <div class="copy">
+          <p class="eyebrow">The dealer pilot</p>
+          <h2 id="pilot-title" tabindex="-1">One store.<br> <em>Thirty days.</em></h2>
+          <p class="lead">Pick a manager and up to five reps. Keep using your existing CRM and test one sales-floor workflow with store-approved inventory.</p>
+        </div>
+        <div class="workbench pilot-board">
+          <div class="bench-header"><h3>Pilot scorecard</h3><span class="demo-label">Proposed plan</span></div>
+          <details name="pilot-plan" class="pilot-phase" open>
+            <summary><span>Before day one</span><strong>Set the baseline</strong></summary>
+            <p>Agree on the workflow, what success looks like, and price if you continue. Time at least ten comparable attempts using your current process.</p>
+          </details>
+          <details name="pilot-plan" class="pilot-phase">
+            <summary><span>Days 1–29</span><strong>Watch repeat use</strong></summary>
+            <p>Check who used it and who came back each week. Time at least ten comparable attempts with DriveForma and track any blocked steps.</p>
+          </details>
+          <details name="pilot-plan" class="pilot-phase">
+            <summary><span>Day 30</span><strong>Make the call</strong></summary>
+            <p>Review median task time and repeat use together. If the workflow earns its place, agree on the paid rollout and discuss the next location.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="next-steps" class="slide scene close-slide" data-label="Next steps" aria-labelledby="next-title">
+        <div class="copy">
+          <p class="eyebrow">Next steps</p>
+          <h2 id="next-title" tabindex="-1">Pick the store.<br> <em>Pick the team.</em></h2>
+          <p class="lead">Give one team a month to see what changes during a real shift.</p>
+          <a class="button primary in-slide" href="/walkthrough.html?priority=teams" target="_blank" rel="noopener">Request a dealer walkthrough</a>
+        </div>
+        <div class="close-board">
+          <h3>What we agree on together</h3>
+          <ul>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Your pilot store</strong><p>One location and a manager who can sponsor the test.</p></div></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Your first reps</strong><p>Up to five people who will try the workflow on the floor.</p></div></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>Your decision date</strong><p>When you’ll review the results and decide whether to continue.</p></div></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls">
+      <div class="controls-start">
+        <button id="chapters-open" class="button secondary" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Slides</span></button>
+        <span class="keyboard-hint">Use the arrow keys</span>
+      </div>
+      <div class="progress">
+        <span id="slide-position" class="position" aria-live="polite" aria-atomic="true"></span>
+        <nav id="slide-rail" class="slide-rail" aria-label="Jump to slide"></nav>
+      </div>
+      <div class="controls-end">
+        <button id="previous" class="button secondary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+        <button id="next" class="button primary" type="button"><span id="next-label">Next</span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+    </footer>
+  </div>
+
+  <main id="presenter" class="presenter" hidden>
+    <p class="eyebrow">Presenter notes</p>
+    <h1 id="presenter-title">Dealer walkthrough</h1>
+    <p id="presenter-text" class="presenter-text" role="status"></p>
+    <div class="presenter-actions"><button class="button secondary" type="button" id="presenter-back">Back</button><button class="button primary" type="button" id="presenter-next">Next</button></div>
+    <p class="presenter-tip">Share the presentation window during your call to keep these notes private.</p>
+  </main>
+
+  <dialog id="chapters" aria-labelledby="chapters-title">
+    <div class="dialog-top"><h2 id="chapters-title">Slides</h2><form method="dialog"><button class="tool" type="submit" aria-label="Close slides"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <ol id="chapter-list" class="chapter-list"></ol>
+  </dialog>
+
+  <dialog id="notes-fallback" aria-labelledby="notes-title">
+    <div class="dialog-top"><h2 id="notes-title">Presenter notes</h2><form method="dialog"><button class="tool" type="submit" aria-label="Close notes"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <p id="notes-text" class="dialog-copy"></p>
+  </dialog>
+
+  <dialog id="native-screen" class="native-screen" aria-labelledby="native-title">
+    <div class="dialog-top"><h2 id="native-title">DriveForma app screens</h2><form method="dialog"><button class="tool" type="submit" aria-label="Close app screens"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <iframe id="native-frame" title="DriveForma Sales and Guest Views with sample data" loading="lazy"></iframe>
+  </dialog>
+
+  <dialog id="test-drive" aria-labelledby="test-drive-title">
+    <div class="dialog-top"><h2 id="test-drive-title">Sample test-drive invite</h2><form method="dialog"><button class="tool" type="submit" aria-label="Close sample invite"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <div class="invite">
+      <span class="task-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+      <div><h3>Come drive the E 450</h3><p>What time works for you to come by?</p></div>
+    </div>
+    <p class="dialog-copy">Example invitation. The rep confirms the appointment with the buyer.</p>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-top"><h2 id="share-title">Share this slide</h2><form method="dialog"><button class="tool" type="submit" aria-label="Close sharing"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <label class="share-field" for="share-url">Slide link</label><input id="share-url" type="url" readonly>
+  </dialog>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+  <noscript><p class="noscript">Turn on JavaScript for slide controls. The full walkthrough appears on this page.</p></noscript>
+</body>
+</html>

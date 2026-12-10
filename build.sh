@@ -49,6 +49,12 @@ test -s "$final/walkthrough-button.css"
 test -s "$final/brand-assets/walkthrough-lettering.svg"
 test -s "$final/video-preview/driveforma-owner-film-loop.mp4"
 test -s "$final/luxury-examples-v177/bmw-m5.webp"
+# Add the dealer walkthrough after validating the existing release overlays.
+test -s "$final/native-e450-preview/phone.html"
+test -s "$final/revision-assets-v3/web/walkthrough-hero.webp"
+install -d "$final/presentation-assets"
+install -m 644 dealer-presentation/index.html "$final/presentation.html"
+install -m 644 dealer-presentation/presentation.css dealer-presentation/presentation.js "$final/presentation-assets/"
 rm -rf -- public
 mv "$final" public
 printf 'DriveForma marketing website v182 ready.\n'
