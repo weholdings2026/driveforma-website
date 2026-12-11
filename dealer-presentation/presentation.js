@@ -2,14 +2,13 @@
   const byId = id => document.getElementById(id);
   const slides = Array.from(document.querySelectorAll("#slides > .slide"));
   const notes = {
-    welcome: "We’ll walk through one sale using sample data. At the end, we can decide whether this is worth a 30-day test at one store.",
-    "sales-floor": "Ask the manager to describe the last time a buyer wanted a different vehicle. Listen for the handoff that took longest. Keep their answer in mind as you show the next steps.",
-    inventory: "Start with All AWD, then choose Sedans. Open the sample E 450. Ask where reps look for a suitable vehicle and how they confirm it is available today.",
-    "sales-view": "Click the fee breakdown, then open the app screen if the manager wants to see the native layout. Explain that these are sample Canadian prices. Ask which number reps are expected to show on the floor.",
-    "guest-view": "Switch to Guest View and preview the sample test-drive invite. Explain where the rep confirms the buyer’s preferred time. Ask the manager what they want a buyer to see when a rep turns the phone around.",
-    "follow-up": "Assign the sample task to a rep and pick a due time. Say who owns the next conversation and when it is due. Ask how their team tracks that handoff today.",
-    pilot: "Agree on a store, a manager and up to five reps. Before kickoff, set the task to time, the target for repeat use, the price if they continue and the day-30 review. Use approved inventory and confirm team access before onboarding.",
-    "next-steps": "Ask which store and manager should own the pilot. If there is a fit, agree on a kickoff and decision date. If they need another stakeholder, ask who should join the next walkthrough."
+    welcome: "Start on the actual DriveForma Dashboard. Ask where a rep looks first when a buyer wants another car. Tell the manager we’ll follow one sample GLE and finish at the test-drive request.",
+    inventory: "Open Inventory from the Dashboard. The phone capture shows sample stock DF1001 in the list. Ask how reps check whether a unit is really available before walking the buyer to it.",
+    "sales-view": "Point out the ad price of $87,900 and the before-tax total of $88,395. Then click the Guest view control at the top of the app capture.",
+    "guest-view": "Show what the buyer sees using the same stock number. Point to the Book a test drive button, then advance to the Dashboard to see what a rep needs to act on.",
+    "follow-up": "Point to the new test-drive requests and the booking-link shortcut on the actual Dashboard. Ask who currently confirms a test drive and where they record the outcome.",
+    pilot: "Agree on one location, a manager and up to five reps. Pick the task to time. Set the baseline, repeat-use target, commercial terms if they continue, and the review date before kickoff.",
+    "next-steps": "Ask which store should go first and who can own the pilot. If they want another person involved, agree on who should join the next walkthrough."
   };
 
   document.documentElement.classList.remove("no-js");
@@ -20,6 +19,12 @@
   }
 
   const stage = byId("slides");
+  const deck = byId("deck");
+  const zoomDialog = byId("zoom");
+  const zoomButton = byId("zoom-open");
+  const devicePicker = document.querySelector(".device-picker");
+  const deviceButtons = [...devicePicker.querySelectorAll("button")];
+  const smallViewport = matchMedia("(max-width: 760px)");
   const previous = byId("previous");
   const next = byId("next");
   const chapterDialog = byId("chapters");
@@ -33,7 +38,7 @@
   let toastTimer;
 
   function slideIndex(id) {
-    return slides.findIndex(slide => slide.id === id);
+    return slides.findIndex(slide => slide.id === (id === "sales-floor" ? "inventory" : id));
   }
 
   function addressIndex() {
@@ -61,12 +66,15 @@
     previous.disabled = index === 0;
     byId("next-label").textContent = index === slides.length - 1 ? "Start over" : index === 0 ? "Start" : "Next";
     byId("slide-position").textContent = (index + 1) + " of " + slides.length;
-    document.title = (index ? slides[index].dataset.label + " | " : "") + "Dealer walkthrough | DriveForma";
+    document.title = (index ? slides[index].dataset.label + " | " : "") + "Dealer presentation | DriveForma";
     if (writeHistory) history.pushState(null, "", slideUrl(index));
     if (focus) {
       slides[index].querySelector("h1, h2").focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
+    const frame = slides[index].querySelector(".app-frame");
+    devicePicker.hidden = !frame || frame.dataset.screen === "guest";
+    zoomButton.hidden = !frame;
     syncNotes();
   }
 
@@ -102,6 +110,7 @@
     const button = event.target.closest("button[data-go]");
     if (!button) return;
     if (chapterDialog.open) chapterDialog.close();
+    if (zoomDialog.open) zoomDialog.close();
     goTo(slideIndex(button.dataset.go));
   });
   byId("chapters-open").addEventListener("click", () => chapterDialog.showModal());
@@ -248,62 +257,124 @@
     if (host) host.postMessage({ type: "df-notes-ready" }, location.origin);
   }
 
-  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-  const vehicleRows = Array.from(document.querySelectorAll(".vehicle-list li"));
-  filterButtons.forEach(button => button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach(control => control.setAttribute("aria-pressed", String(control === button)));
-    let count = 0;
-    vehicleRows.forEach(row => {
-      row.hidden = filter !== "all" && row.dataset.style !== filter;
-      if (!row.hidden) count += 1;
+  const sceneById = {
+    dashboard: {
+      file: "dashboard",
+      alt: "DriveForma Dashboard with navigation, a shift schedule, new arrivals, and quick links",
+      action: { to: "inventory", label: "Open Inventory from the Dashboard", desktop: [12, 188, 207, 44], phone: [76, 788, 79, 53] }
+    },
+    inventory: {
+      file: "inventory",
+      alt: "DriveForma Inventory with search and filters for the store’s vehicles",
+      action: { to: "sales-view", label: "Open the Mercedes-Benz GLE, stock DF1001", phone: [27, 552, 335, 180] }
+    },
+    vehicle: {
+      file: "vehicle",
+      alt: "DriveForma Sales View for stock DF1001, with an advertised price of $87,900 and a total before tax of $88,395",
+      action: { to: "guest-view", label: "Switch to Guest View from the vehicle screen", desktop: [1284, 35, 111, 48], phone: [196, 76, 181, 48] }
+    },
+    guest: {
+      file: "guest",
+      alt: "DriveForma Guest View for the same sample GLE, with a vehicle photo, $87,900 price, and a Book a test drive button",
+      action: { to: "follow-up", label: "Show where a test-drive request appears", phone: [120, 735, 254, 54] }
+    },
+    requests: {
+      file: "dashboard",
+      alt: "DriveForma Dashboard highlighting a new test-drive request to confirm or decline",
+      highlight: { desktop: [275, 292, 758, 44], phone: [13, 454, 365, 58] }
+    }
+  };
+
+  function placeOverlay(element, box, width, height) {
+    const names = ["--x", "--y", "--w", "--h"];
+    box.forEach((coordinate, index) => {
+      const dimension = index % 2 ? height : width;
+      element.style.setProperty(names[index], (coordinate / dimension * 100) + "%");
     });
-    byId("inventory-count").textContent = count + (count === 1 ? " match" : " matches");
-  }));
-
-  const guestButtons = Array.from(document.querySelectorAll("[data-guest-view]"));
-  const testDrive = byId("test-drive-open");
-  guestButtons.forEach(button => button.addEventListener("click", () => {
-    guestButtons.forEach(control => control.setAttribute("aria-pressed", String(control === button)));
-    const guest = button.dataset.guestView === "buyer";
-    byId("rep-panel").hidden = guest;
-    byId("buyer-panel").hidden = !guest;
-    byId("guest-hint").hidden = guest;
-    testDrive.hidden = !guest;
-  }));
-  testDrive.addEventListener("click", () => byId("test-drive").showModal());
-
-  const nativeFrame = byId("native-frame");
-  const nativeDialog = byId("native-screen");
-  let nativeView = "sales";
-  let nativeLoaded = false;
-  function showNativeView() {
-    const view = nativeFrame.contentDocument?.querySelector('[data-native-e450-view="' + nativeView + '"]');
-    if (view) view.click();
   }
-  nativeFrame.addEventListener("load", () => {
-    if (!nativeFrame.hasAttribute("src")) return;
-    nativeLoaded = true;
-    showNativeView();
+
+  function addDemoIdentity(container, box, label, width, height, location = false) {
+    const identity = document.createElement("span");
+    identity.className = location ? "identity identity-location" : "identity";
+    identity.textContent = label;
+    placeOverlay(identity, box, width, height);
+    container.append(identity);
+  }
+
+  function renderCapture(scene, device) {
+    const guest = scene.file === "guest";
+    const phone = device === "phone";
+    const width = phone ? 390 : 1440;
+    const height = guest ? 800 : phone ? 844 : 960;
+    const capture = document.createElement("div");
+    capture.className = "capture capture-" + device;
+    const img = document.createElement("img");
+    img.src = guest ? "/app-screens/hero-gle-mobile.jpg" : "/presentation-assets/screens/" + scene.file + "-" + device + ".png";
+    img.alt = scene.alt;
+    img.width = width;
+    img.height = height;
+    img.decoding = "sync";
+    capture.append(img);
+
+    if (!phone) {
+      addDemoIdentity(capture, [19, 69, 204, 25], "DriveForma Demo Store", width, height);
+      if (scene.file === "dashboard") {
+        addDemoIdentity(capture, [1071, 763, 310, 86], "DriveForma Demo Store", width, height, true);
+      }
+    }
+
+    const action = scene.action;
+    if (action?.[device]) {
+      const hotspot = document.createElement("button");
+      hotspot.type = "button";
+      hotspot.className = "hit";
+      hotspot.dataset.go = action.to;
+      hotspot.setAttribute("aria-label", action.label);
+      hotspot.title = action.label;
+      placeOverlay(hotspot, action[device], width, height);
+      capture.append(hotspot);
+    }
+    if (scene.highlight?.[device]) {
+      const highlight = document.createElement("span");
+      highlight.className = "highlight";
+      highlight.setAttribute("aria-hidden", "true");
+      placeOverlay(highlight, scene.highlight[device], width, height);
+      capture.append(highlight);
+    }
+    return capture;
+  }
+
+  for (const frame of document.querySelectorAll(".app-frame")) {
+    const scene = sceneById[frame.dataset.screen];
+    const view = frame.querySelector(".app-view");
+    if (scene.file !== "guest") view.append(renderCapture(scene, "desktop"));
+    view.append(renderCapture(scene, "phone"));
+  }
+
+  function setDevice(device) {
+    deck.dataset.device = device;
+    deviceButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.deviceChoice === device)));
+  }
+
+  let choseDevice = false;
+  setDevice(smallViewport.matches ? "phone" : "desktop");
+  smallViewport.addEventListener("change", event => {
+    if (!choseDevice) setDevice(event.matches ? "phone" : "desktop");
   });
-  document.querySelectorAll("[data-native]").forEach(button => button.addEventListener("click", () => {
-    nativeView = button.dataset.native;
-    nativeDialog.showModal();
-    if (nativeLoaded) showNativeView();
-    else if (!nativeFrame.hasAttribute("src")) nativeFrame.src = "/native-e450-preview/phone.html";
+  deviceButtons.forEach(button => button.addEventListener("click", () => {
+    choseDevice = true;
+    setDevice(button.dataset.deviceChoice);
   }));
 
-  const assignment = byId("assign-form");
-  const assignmentStatus = byId("assignment-status");
-  assignment.addEventListener("submit", event => {
-    event.preventDefault();
-    assignmentStatus.dataset.assigned = "";
-    assignmentStatus.textContent = "Assigned to " + byId("assignee").value + " · " + byId("due").value;
+  zoomButton.addEventListener("click", () => {
+    const frame = slides[active].querySelector(".app-frame");
+    const device = frame.dataset.screen === "guest" ? "phone" : deck.dataset.device;
+    const enlarged = frame.querySelector(".capture-" + device).cloneNode(true);
+    byId("zoom-title").textContent = frame.querySelector("figcaption strong").textContent;
+    byId("zoom-screen").replaceChildren(enlarged);
+    zoomDialog.showModal();
   });
-  assignment.addEventListener("change", () => {
-    delete assignmentStatus.dataset.assigned;
-    assignmentStatus.textContent = "Awaiting assignment";
-  });
+  zoomDialog.addEventListener("close", () => byId("zoom-screen").replaceChildren());
 
   goTo(addressIndex(), { writeHistory: false, focus: false });
 })();
