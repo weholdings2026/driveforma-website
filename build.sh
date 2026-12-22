@@ -42,6 +42,9 @@ python3 apply_website_update.py --source "$previous" --output "$final" --release
 previous="$final"
 final="$release_tmp/v182"
 python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v182
+previous="$final"
+final="$release_tmp/v183"
+python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v183
 test -s "$final/index.html"
 test -s "$final/navigation-v63.css"
 test -s "$final/navigation-v63.js"
@@ -51,4 +54,4 @@ test -s "$final/video-preview/driveforma-owner-film-loop.mp4"
 test -s "$final/luxury-examples-v177/bmw-m5.webp"
 rm -rf -- public
 mv "$final" public
-printf 'DriveForma marketing website v182 ready.\n'
+printf 'DriveForma marketing website v183 ready.\n'

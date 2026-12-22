@@ -1,0 +1,27 @@
+/* The enquiry stays in the website, with a clear pending or confirmed state. */
+#walkthrough-form.walkthrough-submit-v119[aria-busy="true"] {cursor:wait}
+#walkthrough-form button[type="submit"]:disabled {
+ opacity:1;
+ transform:none;
+ border-color:#b7beb7;
+ background:#e6e8e1;
+ color:#495761;
+ cursor:default;
+}
+#walkthrough-form.walkthrough-submit-v119[data-submit-state="pending"] button[type="submit"] {cursor:wait;background:#4b46c8;color:#fff}
+#walkthrough-form.walkthrough-submit-v119[data-submit-state="sent"] button[type="submit"] {background:#344a39;color:#fff}
+#walkthrough-form.walkthrough-submit-v119 :is(input,select,textarea):disabled {
+ opacity:.85;
+ color:#16232c;
+ -webkit-text-fill-color:#16232c;
+ background:#f8f8f3;
+}
+#walkthrough-form.walkthrough-submit-v119 #form-status {color:#16232c}
+#walkthrough-form.walkthrough-submit-v119 #form-status.is-error {background:#f8eee9;color:#713e2d}
+#walkthrough-form.walkthrough-submit-v119[data-submit-state="sent"] #form-status {background:#edf2dc;color:#344a39}
+#walkthrough-form .walkthrough-field-error {color:#982b31}
+#walkthrough-form .walkthrough-field-error:empty {position:absolute}
+.form-panel > h2 {font-size:30px;font-weight:500;line-height:1.2;letter-spacing:-.035em;margin-bottom:16px}
+@media(max-width:700px){.form-panel > h2 {font-size:28px}}
+
+#walkthrough-form textarea[name="comments"] {min-height:136px;resize:vertical}
