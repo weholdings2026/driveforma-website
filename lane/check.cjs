@@ -22,6 +22,9 @@ async function tests(files,origin="https://preview.example"){
  }
  const home=run("index.html"),h=id=>home.get("ln-"+id);
  ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
+ ok(h("tagline").textContent==="The why behind the wrench.","Lane footer tagline");
+ const links=[...files["index.html"].matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map(m=>m[1]);
+ ok(links.every(body=>!/[→↗]/.test(body)&&!/(?:Browse services<\/span>|driveforma\.ai)<svg/.test(body)),"no decorative link arrows");
  ok(h("demo").href==="#services"&&h("demo-art").innerHTML.includes("Front differential"),"opening example");
  for(let l=0;l<3;l++){
   h("langs").children[l].onclick();

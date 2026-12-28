@@ -112,7 +112,7 @@
   get("browse").hidden=!!selected;
   get("browse").href=libraryLink("",l);
   set("browse",words.try[l]);
-  set("tagline",["Car service, explained.","汽車保養，簡單易明。","汽车保养，简单易懂。"][l]);
+  set("tagline",["The why behind the wrench.","每一項保養，都有它的理由。","每一项保养，都有它的理由。"][l]);
   set("explore",["Explore","探索","探索"][l]);
   set("more",["Also by DriveForma","DriveForma 其他產品","DriveForma 其他产品"][l]);
   set("sales",["The automotive sales workspace.","汽車銷售工作平台。","汽车销售工作平台。"][l]);

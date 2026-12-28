@@ -51,15 +51,14 @@ home = homepage.read_text(encoding="utf-8")
 tagline = '<p class="footer-tagline">The automotive sales workspace.</p>'
 product_link = """<div class="df-family-lane">
 <span>Also by DriveForma</span>
-<a href="/lane"><strong>lane<b>.</b></strong> <span>Car service guides</span> <span aria-hidden="true">→</span></a>
+<a href="/lane"><strong>lane<b>.</b></strong> <span>The why behind the wrench.</span></a>
 </div>"""
 product_style = """<style id="df-family-lane-style">
 #site-footer .footer-brand .df-family-lane{display:grid;gap:5px;justify-items:start;margin:clamp(23px,3vw,42px) 0 0;text-align:left;color:#16232c}
 #site-footer .df-family-lane>span{font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#5b666d;text-transform:uppercase}
-#site-footer .footer-brand .df-family-lane a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;line-height:1.35;color:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em}
+#site-footer .footer-brand .df-family-lane a{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding-block:9px;box-sizing:border-box;text-decoration:none;line-height:1.35;color:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em}
 #site-footer .df-family-lane a strong{font:750 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
-#site-footer .df-family-lane a b,#site-footer .df-family-lane a span:last-child{color:#4b46c8}
-#site-footer .df-family-lane a span:last-child{font-size:19px}
+#site-footer .df-family-lane a b{color:#4b46c8}
 #site-footer .footer-brand .df-family-lane a:is(:hover,:focus-visible){color:#4b46c8;text-decoration:underline;text-underline-offset:4px}
 </style>"""
 if home.count(tagline) != 1 or home.count("</head>") != 1 or 'class="df-family-lane"' in home:

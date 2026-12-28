@@ -190,7 +190,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example #ln-headline{font-size:clamp(42px,5.1vw,67px);line-height:1.03;letter-spacing:-.064em;font-weight:620;padding:0;margin:21px 0 19px;text-wrap:balance}
 #lane-example #ln-title-end{display:block}
 #lane-example #ln-intro{font-size:clamp(17px,1.48vw,20px);line-height:1.52;color:#40515d;max-width:45ch;letter-spacing:-.018em}
-#lane-example .lane-cta{display:inline-flex;gap:18px;align-items:center;justify-content:center;background:var(--violet);color:#fff;text-decoration:none;letter-spacing:-.015em;font-size:16px;font-weight:600;padding:14px 21px;border-radius:11px;min-height:51px;margin-top:26px}
+#lane-example .lane-cta{display:inline-flex;align-items:center;justify-content:center;background:var(--violet);color:#fff;text-decoration:none;letter-spacing:-.015em;font-size:16px;font-weight:600;padding:14px 21px;border-radius:11px;min-height:51px;margin-top:26px}
 #lane-example .lane-cta:hover{background:var(--hover)}
 #lane-example .lane-showcase{border-radius:24px;box-shadow:0 17px 42px #29246219,0 2px 6px #26234116;overflow:hidden;background:#11202c}
 #lane-example .lane-toolbar{padding:18px 20px 0 23px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -256,8 +256,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .reason:has(#ln-wait) h2{color:#7d450c}
 #lane-example .reason:last-of-type{margin-bottom:18px}
 #lane-example .lane-money h3 a{color:inherit;text-decoration:none}
-#lane-example .lane-money h3 a span:last-child{color:var(--violet);white-space:nowrap}
-#lane-example .lane-money h3 a:hover{color:var(--violet)}
+#lane-example .lane-money h3 a:is(:hover,:focus-visible){color:var(--violet);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* Shared product signature and navigation. */
 #lane-example .ln-footer{background:var(--canvas);color:var(--night);font-size:15px;text-align:left;padding:clamp(32px,4vw,64px) 0 max(24px,env(safe-area-inset-bottom))}
