@@ -2055,4 +2055,44 @@
    const booklet="https://viewer.joomag.com/2026-subaru-hybride-livret-de-garantie/0226668001761240872/p";
    return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6]},booklet+"27","specific","Canadian e-Boxer models. For severe use the oil and filter interval drops to 5,000 km or three months. In very humid or mountainous regions, replace brake fluid every 20,000 km or 15 months. See notes 1 and 5 in the French hybrid booklet.|加拿大 e-Boxer 車型在嚴苛條件下，每 5,000 公里或三個月更換機油及濾芯。在高濕度或山區，每 20,000 公里或 15 個月更換煞車油。請參閱法文油電版手冊註 1、5。|加拿大 e-Boxer 车型在严苛条件下，每 5,000 公里或三个月更换机油及滤芯。在高湿度或山区，每 20,000 公里或 15 个月更换制动液。请参阅法文混动版手册注 1、5。",{sources:[booklet+"26",booklet+"27",booklet+"28",guide].filter(Boolean)});
   }
+  // North American handbooks, Mobility > Maintenance system. Use CBS only
+  // for the covered engine years. Do not import US warranty limits to Canada.
+  if(b==="Toyota"&&!kind&&y>=2020&&y<=2026){
+   const six=/^3\.0 L · 6 cyl/.test(engine),four=/^2\.0 L · 4 cyl/.test(engine);
+   const na=ca&&(r.gear==="AS8"||y>=2023&&six&&r.gear==="M6")&&
+     (y===2020&&six&&s==="GR SUPRA"||y>=2021&&six&&s==="GR SUPRA 3.0"||y>=2021&&y<=2024&&four&&s==="GR SUPRA 2.0");
+   const usa=us&&y===2025&&six&&s==="GR SUPRA"&&r.drive==="RWD"&&/^(Automatic \(S8\)|Manual 6-spd)$/.test(r.gear);
+   if(na||usa){
+    const book=[
+     "https://manuals.plus/m/e845db51a268c0ab1faf9115c42196cb0f8c24829c666d563abc9e7d5bfa8693",
+     "https://manuals.plus/m/9967dd4d2d61aaa4df5ca85439d1b05d250d9a027497fc0a2572e40b2e702fbc",
+     "https://manuals.plus/m/3818257136bcaa9c031d06076e4924d0b9c4fc215eb5c5651d4e97536afb4280",
+     "https://manuals.plus/m/b811a61199fe90368a00b1c17739f641c77133601ba8a31d4320351e71bdcf27",
+     "https://manuals.plus/m/8fb592ff49062fabc819cce950c3bdfed183a233814d8c91fc8f46253471723a",
+     "https://manualzz.com/doc/79638231/toyota-supra-2025-owner-manual",
+     "https://manuals.plus/m/48e8e40962bae16ebdfd9558485743725b5ccd62d5bcbc139ad6714b3ceee095"
+][y-2020];
+    return found({},book,"monitor","GR Supra uses Condition Based Service (CBS). Open Vehicle status in Toyota Supra Command and check each service due. CBS accounts for how you drive. Check the maintenance booklet for time limits and other work that the display may omit.|GR Supra 的 CBS 系統會依行車狀況計算保養需求。在 Toyota Supra Command 的「車輛狀態」查看各項保養期限。另請查看保養冊中的時間上限和螢幕未列出的項目。|GR Supra 的 CBS 系统会按行驶状况计算保养需求。在 Toyota Supra Command 的“车辆状态”查看各项保养期限。另请查看保养册中的时间上限和屏幕未列出的项目。",{sources:[book,guide].filter(Boolean)});
+   }
+  }
+  // MMNA Warranty & Maintenance Manuals. Schedule 1 covers severe operation.
+  if(us&&b==="Mitsubishi"){
+   const size=parseFloat(engine);
+   if(kind==="PHEV"&&s==="OUTLANDER PHEV"&&(y===2019&&size===2||y===2022&&size===2.4)&&r.drive==="AWD"){
+    const link=y===2019?"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/road-assistance/2019MY%20Waranty%20Manual%20Complete%20PHEV%20only.pdf#page=38":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2022-Mitsubishi-Warranty-Outlander-PHEV.pdf#page=37";
+    return found({oil:[7500,6],oilSevere:[3750,3],air:[30000,24],cabin:[15000,12],rotate:[7500,0],brakes:[15000,12],brakeLines:[15000,12],brakeFluid:[45000,36],boots:[15000,12],beltCheck:[30000,24],suspension:[30000,24],exhaust:[30000,24],kit:[0,12],plug:[105000,0],cool:[120000,96,90000,72],coolEV:[0,240]},link,"specific","Schedule 2 covers normal use. Use Schedule 1 for frequent driving on salted roads, winter short trips, towing or extended idling. It shortens the oil and filter interval and changes other checks. The electric drive coolant interval applies to the rear motor.|表二適用於一般行駛。經常在撒鹽路面行駛、冬季短途行車、拖車或長時間怠速時請用表一，機油和濾芯的週期較短，其他檢查也有變化。電驅冷卻液週期適用於後馬達。|表二适用于一般行驶。经常在撒盐路面行驶、冬季短途行车、拖车或长时间怠速时请用表一，机油和滤芯的周期较短，其他检查也有变化。电驱冷却液周期适用于后电机。");
+   }
+   if(y===2013&&!kind&&/^LANCER( EVOLUTION)?$/.test(s)&&size===2&&/Turbo/i.test(engine)&&r.drive==="AWD"&&/^(Manual 5-spd|Automatic \(AM6\))$/.test(r.gear)){
+    const sst=r.gear.startsWith("Automatic");
+    return found({oilLimit:[3000,6],oilFilter:[9000,18],rotate:[6000,12],air:[15000,30],cabin:[15000,30],brakes:[15000,30],brakeLines:[15000,30],suspension:[15000,30],boots:[15000,30],transfer:[30000,60],rearDiff:[30000,60],belt:[30000,60],plug:[60000,120],...(sst?{at:[60000,120]}:{mt:[30000,60]})},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2013-Mitsubishi-Warranty-Turbo%20.pdf","specific","The US Evolution and Ralliart booklet lists separate oil and filter intervals. With frequent salted roads, extended idling or short trips in freezing weather, use its severe schedule, starting with oil every 3,000 miles or 3 months. For the twin-clutch gearbox, replace the filter with the fluid.|美規 Evolution 和 Ralliart 手冊列出不同的機油和濾芯週期。常在撒鹽路面行駛、長時間怠速或冰點以下短途行車時，請參閱嚴苛行駛保養表，每 3,000 英里或 3 個月換機油。雙離合器變速箱換油時一併換濾芯。|美规 Evolution 和 Ralliart 手册列出不同的机油和滤芯周期。常在撒盐路面行驶、长时间怠速或冰点以下短途行车时，请参阅严苛行驶保养表，每 3,000 英里或 3 个月换机油。双离合器变速箱换油时一并换滤芯。");
+   }
+   if(y===2024&&!kind&&/^OUTLANDER (2WD|4WD)$/.test(s)&&size===2.5){
+    const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/23_Outlander_English.pdf#page=120";
+    return found({oilLimit:[10000,12]},doc,"monitor","The 2024 US 2.5 L oil change limit is one year or 10,000 miles, whichever comes first. If equipped, the oil monitor may call for service earlier. When the display says service is due, have it done within two weeks and before driving another 500 miles.|美規 2024 年款 2.5 公升引擎最遲每年或每 10,000 英里換機油，以較早者為準。若配備機油監測系統，提示可能提前。顯示到期時請於兩週內及再行駛 500 英里前完成。|美规 2024 年款 2.5 升发动机最迟每年或每 10,000 英里换机油，以较早者为准。若配备机油监测系统，提示可能提前。显示到期时请于两周内及再行驶 500 英里前完成。",{sources:[doc,"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
+   }
+   if(y===2027&&ev&&s==="ECLIPSE SPORTBACK"&&/160 kW/.test(engine)){
+    const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/eclipse-sportback/27-Eclipse-Sportback-EN.pdf#page=514";
+    return found({rotate:[7500,6],brakeFluid:[30000,24],brakeFluidSevere:[15000,12],cabin:[15000,12],coolEV:[125000,180,75000,60],brakes:[15000,12],brakeLines:[15000,12],boots:[15000,12],cooling:[15000,12],steering:[30000,24],suspension:[30000,24]},doc,"specific","For the YM52 electric motor, inspect the charge port and rubber cap at each tire rotation. Under severe use such as frequent short trips, salt or rough roads, follow the shorter brake fluid interval and inspect brakes, suspension, steering and axle boots at each rotation. The key battery is a 24-month recommendation.|YM52 電動車每次輪胎換位時請檢查充電口和橡膠蓋。經常短途行車、在撒鹽或崎嶇路面行駛，應依較短週期換煞車油，每次輪胎換位時檢查煞車、懸掛、轉向及傳動軸防塵套。建議每 24 個月換遙控鑰匙電池。|YM52 电动车每次轮胎换位时请检查充电口和橡胶盖。经常短途行车、在撒盐或崎岖路面行驶，应依较短周期换制动液，每次轮胎换位时检查制动、悬架、转向及传动轴防尘套。建议每 24 个月换遥控钥匙电池。",{sources:[doc,"https://www.mitsubishicars.com/cars-and-suvs/eclipse-sportback-ev/specs",guide].filter(Boolean)});
+   }
+  }
 });

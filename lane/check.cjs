@@ -9,6 +9,18 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"CA","make":"Genesis","model":"Electrified GV70","engine":"BEV · 320 kW","gear":"A1","drive":"","kind":"BEV","year":2027},"rules":{"visit":[12000,12],"rotate":[12000,12],"brakeService":[24000,24],"brakeFluid":[48000,48],"coolEV":[200000,120,40000,24]},"scope":"brand"},
+ {"row":{"market":"CA","make":"Genesis","model":"G80 AWD","engine":"2.5 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2027},"rules":{"oil":[10000,12],"rotate":[10000,12],"air":[40000,48],"brakeService":[40000,48],"plug":[70000,84],"cabin":[10000,12]},"scope":"brand"},
+ {"row":{"market":"CA","make":"Genesis","model":"GV70 AWD","engine":"2.5 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2027},"rules":{"oil":[10000,12],"rotate":[10000,12],"air":[40000,48],"brakeService":[40000,48],"plug":[70000,84]},"scope":"brand"},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander PHEV","engine":"2.0 L · 4 cyl · PHEV","gear":"Automatic (A1)","drive":"AWD","kind":"PHEV","year":2019},"rules":{"oil":[7500,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander PHEV","engine":"2.4 L · 4 cyl · PHEV","gear":"Automatic (A1)","drive":"AWD","kind":"PHEV","year":2022},"rules":{"brakeFluid":[45000,36],"coolEV":[0,240]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Lancer Evolution","engine":"2.0 L · 4 cyl · Turbo","gear":"Manual 5-spd","drive":"AWD","kind":"","year":2013},"rules":{"mt":[30000,60]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Lancer","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (AM6)","drive":"AWD","kind":"","year":2013},"rules":{"at":[60000,120]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander 2WD","engine":"2.5 L · 4 cyl","gear":"Automatic (AV-S8)","drive":"FWD","kind":"","year":2024},"rules":{"oilLimit":[10000,12]},"scope":"monitor"},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Eclipse Sportback","engine":"BEV · 160 kW AC 3-phase","gear":"Automatic (A1)","drive":"FWD","kind":"BEV","year":2027},"rules":{"brakeFluidSevere":[15000,12],"coolEV":[125000,180,75000,60]}},
+ {"row":{"market":"CA","make":"Toyota","model":"GR Supra 3.0","engine":"3.0 L · 6 cyl","gear":"M6","drive":"","kind":"","year":2026},"rules":{}},
+ {"row":{"market":"US","make":"Toyota","model":"GR Supra","engine":"3.0 L · 6 cyl · Turbo","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2025},"rules":{}},
+
  {"row":{"market":"CA","make":"Subaru","model":"Forester Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","gear":"AV6","drive":"AWD","kind":"HEV","year":2026},"rules":{"visit":[10000,6],"oil":[10000,6],"oilSevere":[5000,3],"rotate":[10000,6]}},
 
  {"row":{"market":"CA","make":"Kia","model":"Rio","engine":"1.6 L · 4 cyl","gear":"A4","drive":"","kind":"","year":2007},"rules":{"oil":[6000,6],"at":[32000,16]}},

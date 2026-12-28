@@ -309,18 +309,19 @@
   if(b==="Genesis"&&(ca||us)&&y>=2017&&y<=2027&&kind!=="Diesel"){
    const family=s.replace(/[\s-]/g,"").match(/GV(?:60|70|80)|G(?:70|80|90)/)?.[0],litres=Number(engine.match(/^(\d+(?:\.\d+)?)\s*L/i)?.[1]),coupe=/COUP[EÉ]/.test(s);
    const g70=family==="G70",g80=family==="G80",g90=family==="G90",gv70=family==="GV70",gv80=family==="GV80";
-   if(ca&&!coupe&&y<=2026){
+   const canadian27=y===2027&&(kind==="BEV"&&s==="ELECTRIFIED GV70"&&/320 kW/.test(engine)&&r.gear==="A1"||!kind&&r.gear==="AS8"&&/^(?:G80|GV70|GV80) AWD$/.test(s)&&[2.5,3.5].includes(litres));
+   if(ca&&!coupe&&(y<=2026||canadian27)){
     const sheet="https://www.genesis.com/content/dam/genesis-p2/ca/assets/owners/owners-resources/documents/Genesis-Service-Maintenance-Schedules-EN.pdf#page=";
     const page=ev?(g80?3:family==="GV60"?7:gv70?8:0):g70?(litres===2?1:litres===3.3?2:0):g90&&litres===3.5?6:(g80||gv70||gv80)&&[2.5,3.5].includes(litres)?(g80?4:gv70?9:11)+(litres===3.5?1:0):0;
     if(page){
      const spec=ev?{visit:[12000,12],brakeService:[24000,24],brakeFluid:[48000,48],rotate:g80?[24000,24]:[12000,12]}:{oil:[10000,12],rotate:[10000,12],air:[40000,48],brakeService:[40000,48],plug:[70000,g90?0:84]};
-     if(!ev&&page!==9)spec.cabin=[10000,12];
+     if(!ev&&page!==9&&page!==10)spec.cabin=[10000,12];
      if(g90){spec.cool=[200000,120,40000,24];spec.brakeFluid=[40000,48]}
      if(ev&&!g80)spec.coolEV=[200000,120,40000,24];
      const note=["Genesis Canada's chart groups vehicles by model and engine. Its service package covers the first five years or 100,000 km. Check the manual for your year and driving conditions, especially beyond that period.","Genesis 加拿大的保養表按車型和引擎分類。保養計劃涵蓋首五年或 100,000 公里。請按年份及行車情況查閱車主手冊，尤其在計劃期滿後。","Genesis 加拿大的保养表按车型和发动机分类。保养计划涵盖前五年或 100,000 公里。请按年份和驾驶情况查阅车主手册，尤其在计划期满后。"];
      if(page===3){note[0]+=" Check low-conductivity coolant separately, due every 60,000 km or 36 months.";note[1]+=" 低導電度冷卻液須另計，每 60,000 公里或 36 個月更換。";note[2]+=" 低电导率冷却液需另算，每 60,000 公里或 36 个月更换。"}
      if(g70){note[0]+=" Only cars with the limited-slip differential have the specified 60,000 km or 72-month differential oil change.";note[1]+=" 只有配備限滑差速器的車輛才需每 60,000 公里或 72 個月更換該差速器油。";note[2]+=" 只有配备限滑差速器的车辆才需每 60,000 公里或 72 个月更换该差速器油。"}
-     return found(spec,sheet+page,"brand",note.join("|"));
+     return found(spec,sheet+page,"brand",note.join("|"),{sources:[sheet+page,"https://www.genesis.com/ca/en/owners/owners-resources/vehicle-manuals.html"]});
     }
    }
    if(us&&family){
