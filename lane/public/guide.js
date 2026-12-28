@@ -141,33 +141,136 @@
 
  const switchers=labels.buttons.map((label,i)=>{
    const btn=make("button");btn.type="button";btn.textContent=label;btn.lang=labels.locale[i];
-   btn.onclick=()=>{language=i;selected?render():landing()};get("langs").append(btn);return btn;
+   btn.onclick=()=>{language=i;selected?move(active):landing()};get("langs").append(btn);return btn;
  });
+ // Display names and search aliases are independent of the link encoding order.
+ const directory={
+ "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
+ "fb": ["Brake service (front)","煞車保養（前輪）","刹车保养（前轮）","brakes pads rotors discs frontbrakes 迫力 前迫力 前煞車 前刹车 前制动"],
+ "rb": ["Brake service (rear)","煞車保養（後輪）","刹车保养（后轮）","brakes pads rotors discs rearbrakes 迫力 後迫力 後煞車 后刹车 后制动"],
+ "cf": ["Cabin air filter","冷氣隔塵網","空调滤芯","pollen hvac ac a/c cabinfilter cabinairfilter airfilter 冷氣濾網 空調濾芯 空调滤清器"],
+ "co": ["Coolant flush","冷卻液沖洗","冷却液冲洗","antifreeze radiator cooling 水箱水 防凍液 防冻液"],
+ "fd": ["Differential fluid (front)","差速器油（前）","差速器油（前）","frontdiff gear oil f diff axle 前差 前橋 前桥 齒輪油 齿轮油"],
+ "rd": ["Differential fluid (rear)","差速器油（後）","差速器油（后）","reardiff gear oil r diff axle 後差 后差 後橋 后桥 齒輪油 齿轮油"],
+ "db": ["Drive belt","傳動皮帶","传动皮带","belts serpentine drivebelt accessory only 皮带 皮帶"],
+ "bt": ["Drive belt & tensioner","傳動皮帶及張緊器","传动皮带及张紧器","belts serpentine drivebelt accessory pulley with 皮带 皮帶"],
+ "ef": ["Engine air filter","引擎空氣濾芯","发动机空气滤芯","intake enginefilter engineairfilter airfilter 風隔 空气滤清器"],
+ "lb": ["Light bulbs","車燈燈泡","车灯灯泡","lights lighting headlight taillight lamp signal 頭燈 头灯"],
+ "me": ["Major emissions service","引擎積碳清潔","发动机积碳清洁","mes carbon intake deposits direct injection gdi 清積碳 清积碳"],
+ "ma": ["Mass airflow sensor (MAF)","空氣流量感應器（MAF）","空气流量传感器（MAF）","air flow cleaning clean"],
+ "sp": ["Spark plugs","火花塞","火花塞","plug sparkplug ignition 火咀 火嘴"],
+ "tb": ["Throttle body","節氣門","节气门","throttlebody cleaning clean"],
+ "tr": ["Tire repair","輪胎修補","轮胎修补","tires tyre tyres puncture flat patch fix 補胎 补胎"],
+ "ti": ["Tire replacement","輪胎更換","轮胎更换","tires tyre tyres replace new tread 換胎 换胎"]
+};
+ const alphabetical=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"));
+ const topicRoute=new RegExp("^#services(?:-("+alphabetical.join("|")+"))?(?:-(tc|sc))?$");
+ const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff]+/g)||[];
+ const index=new Map(alphabetical.map(k=>[k,wordsOf([...directory[k],...source.get(k).names].join(" "))]));
+ const input=get("search"),list=get("list"),sidebar=get("directory");
+ const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
+ let matching=[],expanded=false;
+ function idsForGuide(){
+  const ids=[...selected.items.keys()];
+  return library?alphabetical:ids;
+ }
+ function showList(open){
+  expanded=open;
+  sidebar.setAttribute("data-open",String(open));
+  get("show-list").setAttribute("aria-expanded",String(open));
+  set("show-list",open?["Close","收起","收起"][language]:
+   [library?"All services":"Services","全部項目","全部项目"][language]);
+ }
+ function choose(k){
+  if(compact()){input.value="";showList(false)}
+  move(k);
+  get("heading").focus({preventScroll:true});
+  window.scrollTo(0,0);
+ }
+ function search(){
+  if(!selected||sidebar.hidden)return;
+  const l=language,terms=wordsOf(input.value);
+  const items=alphabetical.filter(k=>selected.items.has(k));
+  matching=items.filter(k=>terms.every(t=>index.get(k).some(w=>/[\u3400-\u9fff]/.test(t)?w.includes(t):w.startsWith(t))));
+  const total=matching.length;
+  get("clear").hidden=!input.value;
+  set("total",terms.length?total+" / "+items.length:String(items.length));
+  set("result-summary",[total+(total===1?" service":" services"),total+" 項服務",total+" 项服务"][l]);
+  get("empty").hidden=total>0;
+  set("empty",["No matches. Try a different service name.","找不到相符項目，請試試其他名稱。","找不到匹配项目，请试试其他名称。"][l]);
+  list.replaceChildren(...matching.map((k,i)=>{
+   const button=make("button");button.type="button";button.value=k;button.textContent=directory[k][l];
+   if(active===k)button.setAttribute("aria-current","true");
+   button.onclick=()=>choose(k);
+   button.onkeydown=e=>{
+    if(e.key==="Escape"){e.preventDefault();clearSearch();return}
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==="Home"?0:e.key==="End"?total-1:i+(e.key==="ArrowDown"?1:-1);
+    if(next<0)input.focus();else list.children[Math.min(next,total-1)].focus();
+   };
+   return button;
+  }));
+ }
+ function clearSearch(){input.value="";input.focus();showList(true);search()}
+ function directoryView(l){
+  sidebar.hidden=selected.items.size<2;
+  if(sidebar.hidden){list.replaceChildren();return}
+  set("directory-title",library?["All services","全部保養項目","全部保养项目"][l]:["Your services","你的保養項目","您的保养项目"][l]);
+  input.placeholder=["Search services","搜尋保養項目","搜索保养项目"][l];
+  input.setAttribute("aria-label",input.placeholder);
+  get("clear").setAttribute("aria-label",["Clear search","清除搜尋","清除搜索"][l]);
+  showList(expanded);search();
+  if(!compact()){
+   const row=list.children[matching.indexOf(active)],panel=get("results");
+   if(row&&panel.clientHeight){
+    const y=row.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+    if(y<0||y+row.offsetHeight>panel.clientHeight)panel.scrollTop+=y-(panel.clientHeight-row.offsetHeight)/2;
+   }
+  }
+ }
+ input.oninput=()=>{showList(true);search()};
+ input.onfocus=()=>showList(true);
+ input.onclick=()=>showList(true);
+ input.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==="Escape"){
+   e.preventDefault();
+   if(input.value)clearSearch();else{showList(false);input.blur?.()}
+  }else if(matching.length&&e.key==="Enter"){e.preventDefault();choose(matching[0])}
+  else if(matching.length&&["ArrowDown","ArrowUp"].includes(e.key)){
+   e.preventDefault();showList(true);
+   list.children[e.key==="ArrowDown"?0:matching.length-1].focus();
+  }
+ };
+ get("show-list").onclick=()=>showList(!expanded);
+ get("clear").onclick=clearSearch;
  function move(id,up=false){
   if(!selected||!selected.items.has(id))return;
-  active=id;render();
-  if(up){window.scrollTo(0,0);get("next").focus({preventScroll:true})}
+  active=id;
+  render();
+  if(library&&window.history?.replaceState)window.history.replaceState(null,"",libraryLink(id,language));
+  if(up){window.scrollTo(0,0);get("heading").focus({preventScroll:true})}
  }
  function step(delta,up=false){
-  const ids=[...selected.items.keys()];
+  const ids=idsForGuide();
+  input.value="";showList(false);
   move(ids[(ids.indexOf(active)+delta+ids.length)%ids.length],up);
  }
  function paint(){get("art").innerHTML=draw(source.get(active),language)}
  function render(){
-  const ids=[...selected.items.keys()],i=ids.indexOf(active),item=source.get(active),l=language;
+  const ids=idsForGuide(),i=ids.indexOf(active),item=source.get(active),l=language;
+  directoryView(l);
   mast(l);
   document.title=(library?libraryLabel[l]:labels.guide[l])+" · lane. by DriveForma";
   set("guide",library?libraryLabel[l]:labels.guide[l]);
   const title=vehicleHeading(selected,l);set("person",title);get("person").hidden=!title;
-  set("count",`${i+1} / ${ids.length} ▾`);
+  set("count",`${i+1} / ${ids.length}`);
   get("pager").hidden=ids.length===1;
-  for(const name of ["prev","next","jump","services"])get(name).setAttribute("aria-label",labels[name==="services"?"jump":name][l]);
-  get("jump").replaceChildren(...ids.map(k=>{
-    const n=make("option");n.value=k;n.textContent=source.get(k).names[l];return n;
-  }));get("jump").value=active;
+  for(const name of ["prev","next","services"])get(name).setAttribute("aria-label",labels[name==="services"?"jump":name][l]);
   get("meter").replaceChildren(...ids.map(k=>make("i",active===k?"here":"")));
   get("services").hidden=ids.length<2||ids.length>4;
-  get("services").replaceChildren(...ids.map(k=>{
+  get("services").replaceChildren(...(get("services").hidden?[]:ids).map(k=>{
     const s=source.get(k),button=make("button");button.type="button";button.textContent=short[k]?.[l]||(l?s.names[l]:s.short);
     button.setAttribute("aria-pressed",String(k===active));button.setAttribute("aria-label",s.names[l]);
     button.onclick=()=>{move(k);get("services").children[ids.indexOf(k)].focus({preventScroll:true})};return button;
@@ -189,9 +292,10 @@
  }
  function load(){
   const hash=window.location.hash;
-  const demo=/^#services(?:-(fd|cf|sp|db))?(?:-(tc|sc))?$/.exec(hash) ||
+  const demo=topicRoute.exec(hash) ||
               /^#sample(?:-(cf|sp))?(?:-(tc|sc))?$/.exec(hash);
   const home=!hash;
+  input.value="";expanded=false;matching=[];
   library=!!demo;
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
@@ -210,7 +314,6 @@
   else{document.documentElement.lang="en-CA";document.title="Incomplete service link · lane. by DriveForma"}
   window.scrollTo(0,0);
  }
- get("jump").onchange=()=>move(get("jump").value);
  get("next").onclick=()=>step(1);get("prev").onclick=()=>step(-1);
  get("continue").onclick=()=>step(1,true);
  get("replay").onclick=paint;window.addEventListener("hashchange",load);load();

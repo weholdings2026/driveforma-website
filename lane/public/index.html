@@ -65,21 +65,38 @@
 </ol>
 </section>
 </section>
-<section id="ln-client" hidden><div class="client-body">
+<section id="ln-client" hidden>
+<aside id="ln-directory" aria-labelledby="ln-directory-title" hidden>
+<div class="ln-finder">
+<div class="ln-directory-head"><h2 id="ln-directory-title">All services</h2><span id="ln-total"></span></div>
+<div class="ln-tools">
+<div class="ln-searchbox">
+<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="ln-search" type="search" placeholder="Search services" aria-label="Search services" aria-controls="ln-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+<button type="button" id="ln-clear" aria-label="Clear search" hidden>×</button>
+</div>
+<button type="button" id="ln-show-list" aria-expanded="false" aria-controls="ln-results">All services</button>
+</div>
+<div id="ln-result-summary" class="ln-sr" role="status" aria-live="polite"></div>
+<div id="ln-results">
+<div id="ln-list"></div>
+<p id="ln-empty" hidden></p>
+</div>
+</div>
+</aside>
+<article id="ln-detail" aria-labelledby="ln-heading">
+<div class="client-body">
 <div id="ln-meter" class="meter" aria-hidden="true"></div>
 <div class="spread navline">
 <div class="id-info"><span class="eyebrow" id="ln-guide">Service guide</span><strong id="ln-person" class="id-title" dir="auto" hidden></strong></div>
 <div class="pager" id="ln-pager">
 <button type="button" class="cursor-interaction" id="ln-prev" aria-label="Previous service">←</button>
-<label class="jumpwrap cursor-interaction">
-<span aria-hidden="true" id="ln-count"></span>
-<select id="ln-jump" class="cursor-interaction" aria-label="Choose a service"></select>
-</label>
+<span id="ln-count"></span>
 <button type="button" class="cursor-interaction" id="ln-next" aria-label="Next service">→</button>
 </div>
 </div>
 <div id="ln-services" class="services" aria-label="Services"></div>
-<h1 id="ln-heading" aria-live="polite"></h1>
+<h1 id="ln-heading" aria-live="polite" tabindex="-1"></h1>
 </div>
 <figure>
 <div class="theatre"><div id="ln-art"></div>
@@ -95,6 +112,7 @@
 <p class="foot" id="ln-foot"></p>
 <p id="ln-disclosure" class="ln-brief"></p>
 </div>
+</article>
 </section>
 <div class="track" aria-hidden="true"></div><footer class="ln-footer" id="site-footer">
 <div class="ln-inner">

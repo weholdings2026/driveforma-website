@@ -24,9 +24,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .eyebrow{font-size:11px;line-height:1.4;font-weight:720;letter-spacing:.125em;text-transform:uppercase;color:var(--violet)}
 #lane-example .pager{gap:5px;flex-wrap:nowrap}
 #lane-example .pager button{font-size:20px;line-height:1;padding:6px;width:39px}
-#lane-example .jumpwrap{position:relative;border-radius:9px;display:grid;place-items:center;background:white;border:1px solid var(--edge);font-size:13px;font-weight:650;min-height:40px;padding-inline:11px;font-variant-numeric:tabular-nums}
-#lane-example .jumpwrap select{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;font-size:16px}
-#lane-example .jumpwrap:focus-within{box-shadow:0 0 0 3px #8c85ef}
 #lane-example .navline{padding:14px 0 11px}
 #lane-example .meter{height:3px;background:#e2dfd9;display:flex;gap:3px}
 #lane-example .meter i{display:block;background:#dbd7cf;flex:1}
@@ -138,7 +135,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .id-title{font-size:16px}
  #lane-example .navline{padding-block:12px}
  #lane-example .navline .pager{gap:3px}
- #lane-example .jumpwrap{padding:0 6px;font-size:12px}
 }
 @container lane (max-width:345px){#lane-example .id-info{flex:1 1 100%}#lane-example .navline{gap:6px}}
 
@@ -152,7 +148,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .client h1{padding-bottom:18px}
 #lane-example .langs button{min-height:40px}
 #lane-example .client:lang(zh) .services button{font-size:14px}
-#lane-example .jumpwrap{font-size:14px}
 #lane-example #ln-incomplete{max-width:445px;margin:0 auto;padding:60px 25px}
 #lane-example #ln-incomplete h1{font-size:32px;margin:32px 0 16px}
 #lane-example #ln-incomplete p{margin-bottom:18px}
@@ -230,16 +225,79 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .lane-landing:lang(zh) #ln-headline{font-size:clamp(29px,8.6vw,40px)}
 }
 
-/* Library navigation. A customer link keeps its short list and compact pager. */
-#lane-example .lane-library .navline{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
-#lane-example .lane-library .pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
-#lane-example .lane-library .pager button{width:100%;height:44px}
-#lane-example .lane-library .jumpwrap{display:block;padding:0;background:white}
-#lane-example .lane-library #ln-count{display:none}
-#lane-example .lane-library #ln-jump{position:static;opacity:1;padding:8px 6px;color:var(--night);font-weight:600;letter-spacing:-.025em;font-size:16px;border:none;min-height:42px;text-overflow:ellipsis}
 #lane-example .lane-library .ln-brief{margin-top:16px}
 #lane-example .reason:has(#ln-wait){border:0;background:#fff1da;padding:16px 17px;margin-top:5px;border-radius:13px}
 #lane-example .reason:has(#ln-wait) h2{color:#7d450c}
 #lane-example .reason:last-of-type{margin-bottom:18px}
 #lane-example .lane-money h3 a{color:inherit;text-decoration:none}
 #lane-example .lane-money h3 a:is(:hover,:focus-visible){color:var(--violet);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* The public directory and selected-service guides share the same reader. */
+#lane-example #ln-count{font-size:14px;font-variant-numeric:tabular-nums;min-width:66px;text-align:center;color:#455464;font-weight:650}
+#lane-example #ln-heading:focus{outline:none}
+#lane-example #ln-directory{min-width:0}
+#lane-example .ln-finder{display:flex;flex-direction:column;gap:12px}
+#lane-example .ln-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#lane-example .ln-directory-head h2{font-size:23px;line-height:1.25;letter-spacing:-.045em}
+#lane-example #ln-total{font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums;color:#4946b4;background:#eae8fc;border-radius:30px;padding:4px 10px;font-weight:650}
+#lane-example .ln-tools{display:flex;gap:7px;align-items:stretch;flex:none}
+#lane-example .ln-searchbox{flex:1;display:flex;align-items:center;gap:9px;border:1px solid #d8d7de;border-radius:11px;background:#fff;padding:0 5px 0 13px;min-height:46px;color:#626e7a}
+#lane-example .ln-searchbox:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px #4b46c81f}
+#lane-example .ln-searchbox svg{flex:none}
+#lane-example #ln-search{appearance:none;flex:1;width:100%;border:0;outline:none;padding:0;line-height:44px;font:inherit;font-size:16px;letter-spacing:-.02em;background:transparent;color:var(--night);min-height:42px}
+#lane-example #ln-search::-webkit-search-cancel-button{display:none}
+#lane-example #ln-search::placeholder{color:#64717a;opacity:1}
+#lane-example #ln-clear{background:transparent;border:0;min-height:36px;width:36px;padding:0;color:#526171;font-size:22px;font-weight:400;flex:none}
+#lane-example #ln-show-list{display:none}
+#lane-example #ln-results{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c7c4d6 transparent;min-height:0;scroll-padding-block:5px}
+#lane-example #ln-list{display:grid;gap:2px}
+#lane-example #ln-list button{width:100%;position:relative;display:block;min-height:37px;padding:8px 12px;border:0;background:transparent;line-height:1.4;text-align:left;font-weight:500;font-size:15px;color:#31424e;letter-spacing:-.013em}
+#lane-example #ln-list button:is(:focus-visible,:hover){color:#3c37ad;background:#eeecf8}
+#lane-example #ln-list button:focus-visible{outline-offset:-3px}
+#lane-example #ln-list button[aria-current=true]{color:#3934ae;background:#e8e6fc;font-weight:650}
+#lane-example #ln-list button[aria-current=true]:before{content:"";position:absolute;inset:9px auto 9px 0;width:3px;border-radius:4px;background:#4b46c8}
+#lane-example #ln-empty{margin:8px 6px 12px;color:var(--muted);font-size:15px}
+#lane-example .ln-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:820px){
+ #lane-example:has(.client){padding:0;background:var(--ivory)}
+ #lane-example .client{width:100%;overflow:visible;border:0;box-shadow:none;border-radius:0}
+ #lane-example .client>.client-body,#lane-example #ln-client{width:min(1120px,91%);margin-inline:auto;padding:0}
+ #lane-example .client .mast{padding-block:23px}
+ #lane-example .client .nameplate .ln-logo{width:76px}
+ #lane-example .client .nameplate .word{font-size:17px}
+ #lane-example #ln-client{display:grid;grid-template-columns:clamp(257px,25vw,302px) minmax(0,1fr);gap:clamp(28px,4.5vw,70px);padding-block:34px 50px;align-items:start}
+ #lane-example #ln-directory{position:sticky;top:18px;padding-right:clamp(15px,2vw,30px);border-right:1px solid #dfdeda}
+ #lane-example .ln-finder{max-height:calc(100vh - 38px);max-height:calc(100dvh - 38px);gap:16px}
+ #lane-example #ln-results{padding-right:4px}
+ #lane-example #ln-detail{width:100%;max-width:750px}
+ #lane-example #ln-directory[hidden]+#ln-detail{grid-column:1/-1;margin-inline:auto}
+ #lane-example #ln-detail .client-body{padding:0}
+ #lane-example .client .navline{padding:0 0 12px}
+ #lane-example .client .meter,#lane-example .client .services{display:none}
+ #lane-example .client .pager{gap:7px}
+ #lane-example .client .pager button{border-radius:50%;width:41px;height:41px}
+ #lane-example .client #ln-heading{font-size:clamp(33px,3.5vw,48px);padding:0 0 24px;letter-spacing:-.054em;text-wrap:balance}
+ #lane-example .client:lang(zh) #ln-heading{letter-spacing:-.02em;font-size:clamp(29px,3.1vw,41px)}
+ #lane-example #ln-detail figure{border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #1c253214}
+ #lane-example #ln-detail .ln-mechanism{max-width:560px}
+ #lane-example #ln-detail .legend{padding:14px 24px}
+ #lane-example #ln-detail .sub{padding-top:19px}
+ #lane-example #ln-detail .what{font-size:20px;line-height:1.5;margin:6px 0 24px}
+ #lane-example #ln-detail .reason{padding:21px 0}
+ #lane-example #ln-detail .reason:has(#ln-wait){padding:20px 23px}
+ #lane-example #ln-detail .reason p{font-size:17px;line-height:1.6}
+ #lane-example #ln-detail .reason h2{font-size:23px}
+ #lane-example #ln-detail .ln-brief{max-width:58ch}
+}
+@media(max-width:819px){
+ #lane-example #ln-directory{padding:14px 16px 0}
+ #lane-example #ln-directory .ln-directory-head{display:none}
+ #lane-example #ln-show-list{display:block;color:#433fb5;background:#eceafb;font-weight:600;font-size:13px;padding:8px 11px}
+ #lane-example #ln-results{max-height:42vh;max-height:42dvh}
+ #lane-example #ln-directory[data-open=false] #ln-results{display:none}
+ #lane-example #ln-list button{min-height:44px}
+ #lane-example #ln-directory[data-open=true]{padding-bottom:12px}
+ #lane-example .client .meter{margin-top:13px}
+ #lane-example #ln-heading{scroll-margin-top:20px}
+}
+@media(pointer:coarse){#lane-example #ln-list button{min-height:44px}}
