@@ -17,69 +17,69 @@
   "独立汽车保养指南"
  ],
  "title-start": [
-  "What does your car",
-  "你的車到底需要",
-  "你的车到底需要"
+  "Know what you’re",
+  "保養費，",
+  "保养费，"
  ],
  "title-end": [
-  "actually need?",
-  "做哪些保養？",
-  "做哪些保养？"
+  "paying for.",
+  "花得明明白白。",
+  "花得明明白白。"
  ],
  "intro": [
-  "Lane explains the work on your estimate with short animations. See what each service does, why it came up and what could happen if you wait.",
-  "Lane 用簡短動畫解釋報價單上的保養項目，讓你了解每項服務的作用、顧問提出建議的原因，以及延後處理可能有甚麼影響。",
-  "Lane 用简短动画讲解报价单上的保养项目，帮你了解每项服务的作用、顾问提出建议的原因，以及推迟处理可能有什么影响。"
+  "Lane shows you what each recommended service involves, how it helps and when it’s worth doing. Spend your time and money on the work your car needs.",
+  "Lane 用簡短動畫解說報價單上的每項建議，讓你了解保養的內容、好處和合適時機，把時間和金錢花在愛車真正需要的地方。",
+  "Lane 用简短动画讲解报价单上的每项建议，让你了解保养的内容、好处和合适时机，把时间和钱花在爱车真正需要的地方。"
  ],
  "try": [
-  "Explore a sample guide",
-  "查看指南範例",
-  "查看指南示例"
+  "Browse services",
+  "查看保養項目",
+  "查看保养项目"
  ],
  "money": [
-  "Spend your time and money where it matters.",
-  "把時間和金錢用在真正需要的保養上。",
-  "把时间和钱花在真正需要的保养上。"
+  "The benefits of timely service",
+  "適時保養的好處",
+  "适时保养的好处"
  ],
  "prompt": [
-  "Before you approve the work, ask your advisor three questions.",
-  "確認維修前，先問服務顧問這三個問題。",
-  "确认维修前，先问服务顾问这三个问题。"
+  "Here’s how three common services can protect your car, improve your drive or save you money.",
+  "以下三個例子讓你了解保養如何保護愛車、提升駕駛舒適度，或幫你節省開支。",
+  "下面三个例子让你了解保养如何保护爱车、提升驾驶舒适度，或帮你节省开支。"
  ],
  "q1": [
-  "What did you find?",
-  "檢查時發現了甚麼？",
-  "检查时发现了什么？"
+  "Differential fluid",
+  "差速器油",
+  "差速器油"
  ],
  "a1": [
-  "Ask to see the measurement, photo or maintenance schedule behind the recommendation.",
-  "請顧問提供相關的量度結果、照片或保養時間表，了解建議的依據。",
-  "请顾问提供相关的测量结果、照片或保养周期表，了解建议的依据。"
+  "Fresh oil helps protect gears and bearings from wear. Once the metal is badly damaged, the whole differential may need replacing.",
+  "新油有助減少齒輪和軸承的磨損。金屬表面一旦嚴重受損，就可能需要更換整個差速器。",
+  "新油有助于减少齿轮和轴承的磨损。一旦金属表面严重受损，就可能需要更换整个差速器。"
  ],
  "q2": [
-  "What needs attention today?",
-  "哪些項目今天就要處理？",
-  "哪些项目今天就要处理？"
+  "Cabin air filter",
+  "冷氣隔塵網",
+  "空调滤芯"
  ],
  "a2": [
-  "Ask which items affect safety and when to revisit anything that can wait.",
-  "了解哪些項目會影響行車安全，其他項目又應該何時再檢查。",
-  "了解哪些项目会影响行车安全，其他项目应该什么时候再检查。"
+  "Replacing a clogged filter helps air flow freely through the vents again. That can clear a foggy windshield faster on a wet morning.",
+  "換掉堵塞的隔塵網有助恢復出風量，下雨天早上擋風玻璃起霧時，除霧也可以更快。",
+  "更换堵塞的滤芯有助于恢复出风量，下雨天早上挡风玻璃起雾时，除雾也能更快。"
  ],
  "q3": [
-  "What does the price cover?",
-  "報價包括甚麼？",
-  "报价包含什么？"
+  "Drive belt",
+  "引擎皮帶",
+  "发动机传动皮带"
  ],
  "a3": [
-  "Confirm the total for parts, labour and taxes, and check for overlap with work you already booked.",
-  "確認零件、工時及稅項的總額，再核對有沒有與已預約的服務重複收費。",
-  "确认零件、工时和税费的总额，再核对有没有与已预约的服务重复收费。"
+  "If the tensioner and pulleys are in good shape, replacing just the worn belt restores grip and saves you the cost of extra parts.",
+  "如果張緊器和皮帶輪狀況良好，只需更換磨損的皮帶就能恢復抓力，省下額外的零件費。",
+  "如果张紧器和皮带轮状况良好，只需更换磨损的皮带就能恢复抓力，省下额外的零件费。"
  ],
  "about": [
-  "Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your advisor chooses the services you see. Confirm the diagnosis and price with your shop before authorizing work.",
-  "Lane 是 DriveForma 提供的獨立指南，與你的維修中心或汽車製造商並無隸屬關係。服務顧問選擇項目，Lane 負責解說。診斷、報價及維修授權由你與維修中心確認。",
-  "Lane 是 DriveForma 提供的独立指南，与您的维修店或汽车制造商没有隶属关系。服务顾问选择项目，Lane 负责讲解。诊断、报价和维修授权由您与维修店确认。"
+  "Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.",
+  "Lane 是 DriveForma 提供的獨立指南，與維修中心或汽車製造商並無隸屬關係。維修中心負責診斷和報價，Lane 解說服務顧問所選的項目。",
+  "Lane 是 DriveForma 提供的独立指南，与维修店或汽车制造商没有隶属关系。维修店负责诊断和报价，Lane 讲解服务顾问选择的项目。"
  ],
  "data": [
   "You can read a guide without giving us your name or contact details. Lane doesn’t store a customer profile or service history.",
@@ -94,15 +94,30 @@
 };
  const samples=["fd","cf","sp"];
  const sampleTitles=[["Front differential","前差速器","前差速器"],["Cabin air filter","冷氣隔塵網","空调滤芯"],["Spark plugs","火花塞","火花塞"]];
- const privacy=["Privacy policy","私隱政策（英文）","隐私政策（英文）"];
- const sampleLabel=["Sample guide","指南範例","示例指南"];
- let feature=0,example=false;
+ const privacy=["Privacy Policy","私隱政策（英文）","隐私政策（英文）"];
+ const libraryLabel=["Service library","保養項目一覽","保养项目一览"];
+ let feature=0,library=false;
+ const topicKeys=["fd","cf","db"];
+ function libraryLink(key,l){
+  return "#services"+(key&&key!=="fd"?"-"+key:"")+(l?"-"+labels.langs[l]:"");
+ }
  function mast(l){
   document.documentElement.lang=get("shell").lang=labels.locale[l];
   switchers.forEach((b,x)=>b.setAttribute("aria-pressed",String(l===x)));
   set("powered",labels.powered[l]);set("privacy",privacy[l]);
   get("langs").setAttribute("aria-label",["Language","語言","语言"][l]);
   get("home-link").hidden=!selected;
+  get("note").hidden=!!selected;
+  get("privacy-top").hidden=!!selected;
+  get("browse").hidden=!!selected;
+  get("browse").href=libraryLink("",l);
+  set("browse",words.try[l]);
+  set("tagline",["Car service, explained.","汽車保養，簡單易明。","汽车保养，简单易懂。"][l]);
+  set("explore",["Explore","探索","探索"][l]);
+  set("more",["Also by DriveForma","DriveForma 其他產品","DriveForma 其他产品"][l]);
+  set("sales",["The automotive sales workspace.","汽車銷售工作平台。","汽车销售工作平台。"][l]);
+  set("terms",["Terms of Service","服務條款（英文）","服务条款（英文）"][l]);
+  set("copyright","© "+new Date().getFullYear()+" DriveForma. "+["All rights reserved.","版權所有。","版权所有。"][l]);
   set("home-link",["About Lane","關於 Lane","关于 Lane"][l]);
  }
  function showExample(){
@@ -112,12 +127,13 @@
   set("tag-a",item.tags[0][l]);set("tag-b",item.tags[1][l]);
   get("demo-prev").setAttribute("aria-label",["Previous example","上一個範例","上一个示例"][l]);
   get("demo-next").setAttribute("aria-label",["Next example","下一個範例","下一个示例"][l]);
-  get("demo").href="#sample"+(feature?"-"+samples[feature]:"")+(l?"-"+labels.langs[l]:"");
+  get("demo").href=libraryLink(samples[feature],l);
  }
  function landing(){
   mast(language);
   document.title=["Car service explained","汽車保養指南","汽车保养指南"][language]+" · lane. by DriveForma";
   for(const [id,t] of Object.entries(words))set(id,t[language]);
+  topicKeys.forEach((k,i)=>{get("topic"+(i+1)).href=libraryLink(k,language)});
   showExample();
  }
  get("demo-prev").onclick=()=>{feature=(feature+samples.length-1)%samples.length;showExample()};
@@ -140,8 +156,8 @@
  function render(){
   const ids=[...selected.items.keys()],i=ids.indexOf(active),item=source.get(active),l=language;
   mast(l);
-  document.title=(example?sampleLabel[l]:labels.guide[l])+" · lane. by DriveForma";
-  set("guide",example?sampleLabel[l]:labels.guide[l]);
+  document.title=(library?libraryLabel[l]:labels.guide[l])+" · lane. by DriveForma";
+  set("guide",library?libraryLabel[l]:labels.guide[l]);
   const title=vehicleHeading(selected,l);set("person",title);get("person").hidden=!title;
   set("count",`${i+1} / ${ids.length} ▾`);
   get("pager").hidden=ids.length===1;
@@ -168,22 +184,24 @@
   }
   get("continue").hidden=ids.length===1;
   set("continue-name",i===ids.length-1?labels.first[l]:labels.next[l]+" · "+source.get(ids[i+1]).names[l]);
-  get("foot").hidden=example;set("foot",labels.foot[l]);
-  set("disclosure",example?["This sample illustrates three common services. It doesn’t assess your vehicle.","範例項目只供參考，並非為你的車輛而設。","示例项目仅供参考，并非针对您的车辆。"][l]:["Your advisor selected these services. Lane provides independent explanations and has no affiliation with your repair shop or vehicle manufacturer.","保養項目由你的服務顧問選擇。Lane 提供獨立解說，與維修中心或汽車製造商並無隸屬關係。","保养项目由您的服务顾问选择。Lane 提供独立讲解，与维修店或汽车制造商没有隶属关系。"][l]);
+  get("foot").hidden=library;set("foot",labels.foot[l]);
+  set("disclosure",library?["These guides explain common services. Your shop’s estimate lists the work recommended for your car.","這些指南介紹常見的保養項目。你的車輛獲建議的服務以維修中心的報價單為準。","这些指南介绍常见的保养项目。您车辆的具体保养建议以维修店的报价单为准。"][l]:["Your advisor selected these services. Lane provides independent explanations and has no affiliation with your repair shop or vehicle manufacturer.","保養項目由你的服務顧問選擇。Lane 提供獨立解說，與維修中心或汽車製造商並無隸屬關係。","保养项目由您的服务顾问选择。Lane 提供独立讲解，与维修店或汽车制造商没有隶属关系。"][l]);
  }
  function load(){
   const hash=window.location.hash;
-  const demo=/^#sample(?:-(cf|sp))?(?:-(tc|sc))?$/.exec(hash);
+  const demo=/^#services(?:-(fd|cf|sp|db))?(?:-(tc|sc))?$/.exec(hash) ||
+              /^#sample(?:-(cf|sp))?(?:-(tc|sc))?$/.exec(hash);
   const home=!hash;
-  example=!!demo;
+  library=!!demo;
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
-   feature=samples.indexOf(demo[1]||samples[0]);
-   const ordered=samples.slice(feature).concat(samples.slice(0,feature));
+   const initial=demo[1]||samples[0];
+   feature=Math.max(0,samples.indexOf(initial));
+   const ordered=[initial,...order.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
   }else selected=decodeGuide(hash);
   get("robots").content=home?"index,follow":"noindex,nofollow,noarchive";
-  get("shell").className=home?"lane-landing":"client";
+  get("shell").className=home?"lane-landing":library?"client lane-library":"client";
   get("shell").hidden=!home&&!selected;
   get("home").hidden=!home;get("client").hidden=!selected;get("incomplete").hidden=home||!!selected;
   get("art").replaceChildren();get("demo-art").replaceChildren();

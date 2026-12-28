@@ -10,7 +10,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example button:disabled{opacity:.42}
 #lane-example button.primary,#lane-example .modes button[aria-pressed=true]{border-color:var(--violet);color:white;background:var(--violet)}
 #lane-example button.primary:enabled:hover{background:var(--hover)}
-#lane-example :is(.line,.modes,.langs,.pager,.spread,.actions,.signature,.badge,.idrow){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#lane-example :is(.line,.modes,.langs,.pager,.spread,.actions,.badge,.idrow){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lane-example .spread{justify-content:space-between}
 #lane-example .langs{gap:1px}
 #lane-example .langs button{font-size:13px;min-height:36px;padding:6px 9px;border-radius:7px}
@@ -53,9 +53,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .continue{width:100%;margin:6px 0 15px;display:flex;justify-content:space-between;text-align:left;align-items:center;gap:12px;padding:14px 17px;font-size:15px;border-radius:11px}
 #lane-example .continue span:last-child{font-size:21px}
 #lane-example p.foot{font-size:13px;line-height:1.45;text-align:center;color:var(--muted);padding:3px 0 22px}
-#lane-example .signature{gap:10px;justify-content:center;padding:22px 10px;background:var(--soft);border-top:1px solid var(--edge);font-size:13px}
-#lane-example .signature svg{display:block;width:82px;height:auto}
-#lane-example .signature .word{font-size:17px}
+
 #lane-example textarea{width:100%;resize:vertical;margin-top:10px}
 #lane-example .option{background:white;border:1px solid #e3e1da;border-radius:10px;margin-bottom:5px;padding:0 11px}
 #lane-example .option.chosen{border-color:#b8b3ef;background:var(--soft)}
@@ -107,10 +105,8 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .nameplate{display:flex;align-items:center;gap:12px}
 #lane-example .nameplate .powered{display:grid;line-height:1;gap:2px;font-size:10.5px;letter-spacing:.01em;padding-left:12px;border-left:1px solid #cfcdd7}
 #lane-example .nameplate .word{font-size:17px}
-#lane-example .nameplate .word b,#lane-example .signature .word b{font-weight:inherit}
-#lane-example .signature{background:var(--ivory);padding-block:21px;border:0}
-#lane-example .signature .ln-logo{width:55px}
-#lane-example .signature span{position:relative;top:4px}
+#lane-example .nameplate .word b{font-weight:inherit}
+
 #lane-example .track{position:relative;overflow:hidden;height:22px;background:var(--violet);border-block:4px solid var(--ivory)}
 #lane-example .track:before{content:"";position:absolute;top:6px;left:0;width:100%;height:2px;background:repeating-linear-gradient(to right,transparent 0 14px,#fffdf3 14px 41px,transparent 41px 55px)}
 #lane-example .track:after{content:"";position:absolute;inset:0 10% 0 auto;transform:skewX(-32deg);width:64px;background:linear-gradient(90deg,#4b46c8 0 20%,#f8f7f2 20% 34%,#aea4ff 34% 48%,#f8f7f2 48% 61%,#f0db78 61% 76%,#f8f7f2 76% 89%,#4b46c8 89%)}
@@ -124,8 +120,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .nameplate{gap:9px}
 #lane-example .nameplate .powered{gap:2px;padding-left:9px;font-size:11px}
 #lane-example .nameplate .word{font-size:15px}
-#lane-example .signature .word{font-size:15px}
-#lane-example .signature span{top:2px}
+
 #lane-example .client h1{font-size:clamp(29px,7.5cqi,36px);line-height:1.08;letter-spacing:-.048em;padding:3px 0 16px}
 #lane-example .client:lang(zh) h1{font-size:clamp(26px,6.8cqi,32px);line-height:1.22}
 #lane-example .id-title{font-size:18px;font-weight:630;line-height:1.23;letter-spacing:-.027em;overflow-wrap:anywhere}
@@ -166,7 +161,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 @media (max-width:420px){#lane-example .client-body{padding-inline:15px}#lane-example .services{gap:4px}#lane-example .services button{padding:6px 9px;font-size:13px}}
 @media (min-width:700px){#lane-example .client{box-shadow:0 10px 45px #3025590d;border:1px solid var(--edge);border-radius:16px;overflow:hidden}#lane-example{padding:20px 0}}
 
-#lane-example .signature{padding-bottom:7px}
 .df-links{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1.7vw,12px);padding:0 10px max(20px,env(safe-area-inset-bottom));flex-wrap:wrap}
 .df-links a{box-sizing:border-box;display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 9px;text-decoration:none;color:#16232c;font-size:13px;letter-spacing:-.015em;font-weight:600;border-radius:10px;line-height:1.3}
 .df-links a:first-child{color:#4b46c8;font-size:14px}
@@ -207,7 +201,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .lane-toolbar button:focus-visible{outline-color:#ffbd50}
 #lane-example .lane-showcase .legend{padding:16px 22px;border:0}
 #lane-example .lane-showcase .ln-mechanism{max-width:480px}
-#lane-example .lane-money{border-block:1px solid #d9d9d3;padding:clamp(32px,4vw,55px) 0}
+#lane-example .lane-money{border-top:1px solid #d9d9d3;padding:clamp(32px,4vw,55px) 0}
 #lane-example .lane-money h2{font-size:clamp(27px,3.2vw,40px);font-weight:610;letter-spacing:-.05em;text-wrap:balance}
 #lane-example .lane-money>p{font-size:17px;color:#465662;margin:9px 0 0}
 #lane-example .lane-money ol{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 0;padding:0;list-style:none;counter-reset:q}
@@ -217,7 +211,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .lane-money li:before{content:"0" counter(q);display:block;color:var(--violet);font-weight:700;letter-spacing:.035em;font-variant-numeric:tabular-nums;font-size:13px;margin-bottom:11px}
 #lane-example .lane-money h3{font-size:clamp(19px,1.7vw,22px);font-weight:620;letter-spacing:-.035em;line-height:1.22}
 #lane-example .lane-money li p{margin-top:9px;color:#40505d}
-#lane-example .lane-note{margin:32px auto 28px;max-width:77ch;text-align:center;color:#4f5d6a}
 #lane-example .lane-note p{font-size:14px;line-height:1.55;margin-top:9px;letter-spacing:0}
 #lane-example .lane-landing:lang(zh) #ln-headline{letter-spacing:-.035em;line-height:1.17;font-size:clamp(35px,4.5vw,56px)}
 #lane-example .lane-landing:lang(zh) p{line-height:1.7;text-wrap:pretty}
@@ -241,7 +234,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .lane-money li,#lane-example .lane-money li:first-child{position:relative;padding:0 0 0 36px;border:0}
  #lane-example .lane-money li:before{position:absolute;left:0;top:2px}
  #lane-example .lane-money li p{margin-top:5px}
- #lane-example .lane-note{text-align:left;margin:24px 0 18px}
 }
 @media(max-width:485px){
  #lane-example .lane-landing .mast{justify-content:center;flex-direction:column;gap:7px;padding:15px 0 9px}
@@ -250,4 +242,71 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .lane-landing .langs button{padding-inline:12px}
  #lane-example .lane-hero{padding-top:28px}
  #lane-example .lane-landing:lang(zh) #ln-headline{font-size:clamp(29px,8.6vw,40px)}
+}
+
+/* Library navigation. A customer link keeps its short list and compact pager. */
+#lane-example .lane-library .navline{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#lane-example .lane-library .pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
+#lane-example .lane-library .pager button{width:100%;height:44px}
+#lane-example .lane-library .jumpwrap{display:block;padding:0;background:white}
+#lane-example .lane-library #ln-count{display:none}
+#lane-example .lane-library #ln-jump{position:static;opacity:1;padding:8px 6px;color:var(--night);font-weight:600;letter-spacing:-.025em;font-size:16px;border:none;min-height:42px;text-overflow:ellipsis}
+#lane-example .lane-library .ln-brief{margin-top:16px}
+#lane-example .reason:has(#ln-wait){border:0;background:#fff1da;padding:16px 17px;margin-top:5px;border-radius:13px}
+#lane-example .reason:has(#ln-wait) h2{color:#7d450c}
+#lane-example .reason:last-of-type{margin-bottom:18px}
+#lane-example .lane-money h3 a{color:inherit;text-decoration:none}
+#lane-example .lane-money h3 a span:last-child{color:var(--violet);white-space:nowrap}
+#lane-example .lane-money h3 a:hover{color:var(--violet)}
+
+/* Shared product signature and navigation. */
+#lane-example .ln-footer{background:var(--canvas);color:var(--night);font-size:15px;text-align:left;padding:clamp(32px,4vw,64px) 0 max(24px,env(safe-area-inset-bottom))}
+#lane-example .ln-inner{width:min(1120px,91%);margin-inline:auto}
+#lane-example .ln-fgrid{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:30px}
+#lane-example .ln-footer h2{font:650 12px/1.4 Manrope,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b666d;margin:0 0 18px}
+#lane-example .ln-footer a{text-decoration:none;color:inherit}
+#lane-example .ln-footer a:is(:focus-visible,:hover){color:var(--violet);text-decoration:underline;text-underline-offset:4px}
+#lane-example .ln-brandlink{display:inline-block}
+#lane-example .ln-brandlink .ln-logo{width:92px;height:auto}
+#lane-example .ln-fbrand p{color:#526069;font-size:17px;letter-spacing:-.025em;margin-top:3px}
+#lane-example .ln-fbrand .df-links{padding:0;margin:14px 0 0 -7px;justify-content:start;gap:1px}
+#lane-example .ln-fbrand .df-links a{font-size:13px;padding:0 7px;gap:5px;font-weight:550}
+#lane-example .ln-fbrand .df-links a:first-child{color:var(--violet)}
+#lane-example .ln-explore a{display:block;padding:8px 0;font-size:15px;font-weight:500;line-height:1.4}
+#lane-example .ln-product{display:inline-flex;align-items:flex-start;flex-direction:column;gap:8px;margin-top:6px;line-height:1.4;letter-spacing:-.01em}
+#lane-example .ln-product img{display:block;width:76px;height:auto}
+#lane-example .ln-product span{color:#4f5d6a;font-size:14px}
+#lane-example .lane-note{margin:34px 0 0;max-width:82ch;color:#54626a}
+#lane-example .lane-note p{font-size:13px;margin-top:6px}
+#lane-example .ln-bottom{border-top:1px solid #d6d8d4;margin-top:26px;padding-top:27px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+#lane-example .ln-bottom img{display:block;width:clamp(162px,17vw,223px);height:auto;max-width:100%}
+#lane-example .ln-bottom .lane-legal{justify-content:flex-end;gap:0 24px;padding:0}
+#lane-example .ln-bottom .lane-legal a{font-size:14px;color:#40515d;min-height:36px}
+#lane-example #ln-copyright{font-size:12px;color:#53626c;text-align:right;margin-top:10px}
+#lane-example .client .ln-footer{padding:26px 0 22px}
+#lane-example .client .ln-inner{width:calc(100% - 40px)}
+#lane-example .client .ln-fgrid{grid-template-columns:1fr 1.25fr;gap:23px 16px}
+#lane-example .client .ln-fbrand{grid-column:1/-1}
+#lane-example .client .ln-brandlink .ln-logo{width:68px}
+#lane-example .client .ln-footer h2{margin-bottom:6px;font-size:11px}
+#lane-example .client .ln-bottom{flex-direction:column;align-items:flex-start;gap:8px;padding-top:23px}
+#lane-example .client #ln-copyright{text-align:left;margin:0}
+#lane-example .client .lane-legal{justify-content:flex-start}
+#lane-example .client .ln-product img{width:62px}
+#lane-example .client .ln-fbrand .df-links{margin-top:6px}
+@media(max-width:830px){
+ #lane-example .ln-fgrid{grid-template-columns:1fr 1fr;gap:27px 20px}
+ #lane-example .ln-fbrand{grid-column:1/-1}
+ #lane-example .ln-footer h2{margin-bottom:9px}
+ #lane-example .ln-fbrand .df-links{margin-top:6px}
+ #lane-example .ln-inner{width:min(100% - 40px,530px)}
+ #lane-example .ln-brandlink .ln-logo{width:76px}
+ #lane-example .ln-bottom{flex-direction:column;align-items:flex-start;gap:9px;padding-top:25px}
+ #lane-example .ln-bottom .lane-legal{justify-content:flex-start}
+ #lane-example #ln-copyright{text-align:left;margin:0}
+ #lane-example .lane-note{margin-top:22px}
+}
+@media(max-width:360px){
+ #lane-example .ln-fgrid,#lane-example .client .ln-fgrid{grid-template-columns:1fr;gap:20px}
+ #lane-example .ln-bottom .lane-legal{gap:0 14px}
 }

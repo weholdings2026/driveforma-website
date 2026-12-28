@@ -44,6 +44,35 @@ if page.count('id="lane"') != 1 or page.count('href="#lane"') != 1:
     raise SystemExit("Missing or duplicate Lane privacy anchors")
 policy.write_text(page, encoding="utf-8")
 
+# Reuse the reviewed marketing release. Only the homepage footer gets the
+# secondary Lane link. Keep the product header, sign-in and CTAs unchanged.
+homepage = root / "index.html"
+home = homepage.read_text(encoding="utf-8")
+tagline = '<p class="footer-tagline">The automotive sales workspace.</p>'
+product_link = """<div class="df-family-lane">
+<span>Also by DriveForma</span>
+<a href="/lane"><strong>lane<b>.</b></strong> <span>Car service guides</span> <span aria-hidden="true">→</span></a>
+</div>"""
+product_style = """<style id="df-family-lane-style">
+#site-footer .footer-brand .df-family-lane{display:grid;gap:5px;justify-items:start;margin:clamp(23px,3vw,42px) 0 0;text-align:left;color:#16232c}
+#site-footer .df-family-lane>span{font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#5b666d;text-transform:uppercase}
+#site-footer .footer-brand .df-family-lane a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;line-height:1.35;color:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em}
+#site-footer .df-family-lane a strong{font:750 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
+#site-footer .df-family-lane a b,#site-footer .df-family-lane a span:last-child{color:#4b46c8}
+#site-footer .df-family-lane a span:last-child{font-size:19px}
+#site-footer .footer-brand .df-family-lane a:is(:hover,:focus-visible){color:#4b46c8;text-decoration:underline;text-underline-offset:4px}
+</style>"""
+if home.count(tagline) != 1 or home.count("</head>") != 1 or 'class="df-family-lane"' in home:
+    raise SystemExit("Review homepage product link placement")
+home = home.replace(tagline, tagline + "\n" + product_link, 1)
+home = home.replace("</head>", product_style + "\n</head>", 1)
+if home.count('href="/lane"') != 1 or 'href="/lane"' not in home.partition('<footer ')[2].partition('</footer>')[0]:
+    raise SystemExit("Expected one Lane link in the homepage footer")
+for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wordmark-dark.svg", "terms.html"):
+    if not (root / name).is_file():
+        raise SystemExit("Missing Lane footer asset " + name)
+homepage.write_text(home, encoding="utf-8")
+
 # No directory listing, advisor files or private link in the public guide.
 for name in ("index.html", "catalogue.js", "guide.js", "illustrations.js", "guide.css", "mark.svg"):
     copy(name, guide / name)
