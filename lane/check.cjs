@@ -9,6 +9,30 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"CA","make":"Jaguar","model":"XJ R-Sport 3.0 AWD","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"AWD","kind":"","year":2017},"rules":{"visit":[26000,12]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"XJR LWB","engine":"5.0 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2017},"rules":{"visit":[26000,12]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"XE 35t AWD","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"AWD","kind":"","year":2017},"rules":{"visit":[26000,12]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"XF 35t AWD","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"AWD","kind":"","year":2017},"rules":{"visit":[26000,12,0,0]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"F-TYPE Convertible","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2018},"rules":{"visit":[26000,12]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"XF 30t AWD","engine":"2.0 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2020},"rules":{},"scope":"monitor"},
+ {"row":{"market":"CA","make":"Subaru","model":"Crosstrek AWD","engine":"2.0 L · 4 cyl","gear":"M5","drive":"AWD","kind":"","year":2017},"rules":{"rotate":[12000,0]}},
+ {"row":{"market":"CA","make":"Subaru","model":"Crosstrek AWD","engine":"2.5 L · 4 cyl","gear":"AV8","drive":"AWD","kind":"","year":2023},"rules":{"rotate":[10000,0]}},
+ {"row":{"market":"US","make":"Subaru","model":"Tribeca AWD","engine":"3.6 L · 6 cyl","gear":"Automatic (S5)","drive":"AWD","kind":"","year":2009},"rules":{"rotate":[7500,0]}},
+
+ {"row":{"market":"CA","make":"Kia","model":"Seltos","engine":"2.0 L · 4 cyl","gear":"AV1","drive":"","kind":"","year":2027},"rules":{"plug":[156000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Seltos Hybrid AWD","engine":"1.6 L · 4 cyl · HEV","gear":"AM6","drive":"AWD","kind":"HEV","year":2027},"rules":{"oil":[13000,12]}},
+ {"row":{"market":"CA","make":"Kia","model":"Niro FE","engine":"1.6 L · 4 cyl","gear":"AM6","drive":"","kind":"","year":2026},"rules":{"oil":[13000,12]}},
+ {"row":{"market":"CA","make":"Kia","model":"Soul","engine":"2.0 L · 4 cyl","gear":"AV","drive":"","kind":"","year":2025},"rules":{"oil":[12000,12]}},
+ {"row":{"market":"CA","make":"Kia","model":"Sorento AWD","engine":"2.5 L · 4 cyl","gear":"AM8","drive":"AWD","kind":"","year":2025},"rules":{"oilSevere":[8000,6],"plug":[78000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"PV5","engine":"BEV · 120 kW","gear":"A1","drive":"","kind":"BEV","year":2027},"rules":{"rotate":[10000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"EV4 Light","engine":"BEV · 150 kW","gear":"A1","drive":"","kind":"BEV","year":2026},"rules":{"rotate":[13000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"EV3 Light","engine":"BEV · 150 kW","gear":"A1","drive":"","kind":"BEV","year":2027},"rules":{"rotate":[13000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"EV5 Land AWD","engine":"BEV · 195 kW","gear":"A1","drive":"AWD","kind":"BEV","year":2027},"rules":{"rotate":[13000,0]}},
+ {"row":{"market":"US","make":"Kia","model":"Sorento Plug-in Hybrid","engine":"1.6 L · 4 cyl · Turbo · PHEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"PHEV","year":2024},"rules":{"rotate":[8000,0]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Elantra Hybrid Blue","engine":"1.6 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2022},"rules":{"oil":[8000,6],"cabin":[16000,12],"air":[32000,24],"plug":[160000,84]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Sonata","engine":"2.5 L · 4 cyl","gear":"AM8","drive":"","kind":"","year":2023},"rules":{"oil":[8000,6],"rotate":[16000,12],"cabin":[16000,12],"air":[32000,24],"brakeFluid":[48000,36],"plug":[160000,84],"cool":[192000,120,48000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Genesis Coupe","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic 5-spd","drive":"RWD","kind":"","year":2011},"rules":{"oil":[3000,6,4800,6]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Hybrid","engine":"1.6 L · 4 cyl · Turbo · HEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"HEV","year":2022},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"plug":[96000,0],"rotate":[8000,0],"cabin":[16000,12],"cool":[80000,120,24000,24],"brakeFluid":[48000,48]}},
  {"row":{"market":"US","make":"Jaguar","model":"XJ","engine":"3.0 L · 6 cyl · Supercharged","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2019},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"F-Pace","engine":"2.0 L · 4 cyl · Turbo · Diesel","gear":"Automatic (S8)","drive":"AWD","kind":"Diesel","year":2019},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"XE AWD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2020},"rules":{},"scope":"monitor"},
@@ -2221,6 +2245,14 @@ async function tests(files,origin="https://preview.example"){
  const planner=run("index.html","#maintenance");
  const mw=planner.window,mp=mw.LanePlanner,db=mw.LaneMazda;
  const month0=2020*12;
+ const intro=[26000,12,0,0];
+ const oneTime=mp.calc(intro,6000,month0,month0+12);
+ ok(oneTime.review&&!oneTime.soon&&oneTime.dueKm===null&&oneTime.dueDate===null,"first service reached by time");
+ const fastFirst=mp.calc(intro,26500,month0,month0+1);
+ ok(fastFirst.review&&!fastFirst.soon&&fastFirst.dueDate===null,"first service reached by distance");
+ const firstDone=mp.calc(intro,51000,month0,month0+24,{km:12500,month:month0+10});
+ ok(firstDone.done&&!firstDone.due&&!firstDone.review&&!firstDone.soon&&firstDone.dueKm===null&&firstDone.dueDate===null,"no second first visit");
+ ok(mp.calc(intro,1000,month0,month0+7).soon,"first service approaching");
  ok(mp&&db&&db.rows.length>500&&db.profiles.length>80,"planner data");
  const findRow=(yr,name,predicate=()=>true)=>db.rows.find(v=>v.year===yr&&v.model===name&&v.verified&&predicate(v));
  const spec=(...args)=>db.profiles[findRow(...args).profile];

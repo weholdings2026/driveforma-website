@@ -2152,4 +2152,58 @@
    }
   }
 
+
+  if(b==="Hyundai"){
+    const L=parseFloat(engine);
+    if(ca&&y===2022&&s==="ELANTRA HYBRID BLUE"&&kind==="HEV"&&L===1.6)return found({oil:[8000,6],cabin:[16000,12],air:[32000,24],plug:[160000,84]},"https://www.carmanualsonline.info/hyundai-elantra-hybrid-2022-owners-manual/?srch=oil+additives","specific","Inspect the hybrid starter-generator belt every 8,000 km or 6 months and replace it every 48,000 km or 24 months.|每 8,000 公里或 6 個月檢查混合動力啟動發電機皮帶，每 48,000 公里或 24 個月更換。|每 8,000 公里或 6 个月检查混合动力启动发电机皮带，每 48,000 公里或 24 个月更换。");
+    if(ca&&y===2023&&s==="SONATA"&&!kind&&L===2.5&&["AS8","AM8"].includes(r.gear))return found({oil:[8000,6],rotate:[16000,12],cabin:[16000,12],air:[32000,24],brakeFluid:[48000,36],plug:[160000,84],cool:[192000,120,48000,24],...(r.gear==="AS8"?{at:[96000,0]}:{})},"https://www.carmanualsonline.info/amp/hyundai-sonata-2023-owners-manual/49","specific",r.gear==="AM8"?"Inspect dual-clutch transmission fluid every 60,000 km. The 96,000 km change applies to the conventional automatic.|雙離合變速箱油每 60,000 公里檢查一次。96,000 公里的換油週期適用於傳統自動變速箱。|双离合变速箱油每 60,000 公里检查一次。96,000 公里的换油周期适用于传统自动变速箱。":basic);
+    if(us&&y===2011&&s==="GENESIS COUPE"&&L===2)return found({oil:[3000,6,4800,6]},"https://charm.li/Hyundai/2011/Genesis%20Coupe%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service%20Defined/","specific",basic);
+    if(us&&y===2022&&kind==="HEV"&&/^SANTA FE HYBRID(?: BLUE)?$/.test(s)&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。");
+  }
+
+
+  // Kia North America. Only the named chart or tire chapter applies.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const books={"CASoul2025":["SK3/2025/en_CA/topics/chapter8_4_1.html",1],
+    "CASorento2025":["MQ4A/2025/en_CA/topics/chapter8_4_1.html",2],
+    "CASorentoH2025":["MQ4KH/2025/en_CA/topics/chapter9_4_1.html",3],
+    "CASorentoP2025":["MQ4KH/2025/en_CA/topics/chapter9_4_1.html",3],
+    "CANiroH2026":["SG2/2026/en_CA/topics/chapter9_4_1.html",4],
+    "CANiroP2026":["SG2/2026/en_CA/topics/chapter9_4_1.html",4],
+    "CACarnival2026":["KA4/2026/en_CA/topics/chapter8_4_1.html",4],
+    "CASeltos2027":["SP3K/2027/en_CA/topics/SP3-ICE-HEV-en_CA-2027-t0712.html",5],
+    "CASeltosH2027":["SP3K/2027/en_CA/topics/SP3-ICE-HEV-en_CA-2027-t0712.html",6],
+    "CAEV32027":["SV1M/2027/en_CA/topics/t00805.html",0],
+    "CAEV42026":["CT1/2026/en_CA/topics/t00786.html",0],
+    "CAEV42027":["CT1/2027/en_CA/topics/t00796.html",0],
+    "CAEV52027":["OV1K/2027/en_CA/topics/t00819.html",0],
+    "CAPV52027":["SW1K/2027/en_CA/topics/t00655.html",0],
+    "CACarnival2027":["KA4/2027/en_CA/topics/t00816.html",0],
+    "CASorentoH2027":["MQ4KH/2027/en_CA/topics/t00856.html",0],
+    "CASorentoP2027":["MQ4KH/2027/en_CA/topics/t00856.html",0],
+    "CACarnivalH2027":["KA4KH/2027/en_CA/topics/t00857.html",0],
+    "CASportageH2027":["NQ5KH/2027/en_CA/topics/t00882.html",0],
+    "CASportageP2027":["NQ5KH/2027/en_CA/topics/t00882.html",0],
+    "USSorento2027":["MQ4A/2027/en_US/topics/MQ4a-ICE-en_US-2027-t0835.html",0],
+    "CASorento2024":["MQ4A/2024/en_CA/topics/chapter8_16_2.html",0],
+    "USSorentoH2024":["MQ4KH/2024/en_US/topics/t00821.html",0],
+    "USSorentoP2024":["MQ4KH/2024/en_US/topics/t00821.html",0]};
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":"";
+   const book=books[c+family+type+y];
+   if(book&&ev===/^(?:EV[345]|PV5)$/.test(family)){
+    const [path,id]=book,url="https://ownersmanual.kia.com/full_webhelp/"+path;
+    if(!id){
+     const note="Only tire rotation has been verified here. Check Kia’s full schedule for all other services. Rotate only between compatible wheel positions and check uneven wear sooner.|目前僅核實輪胎換位週期。其他保養請參閱 Kia 完整時間表。只可在相容的車輪位置間換位，如磨損不均應提早檢查。|目前仅核实轮胎换位周期。其他保养请参阅 Kia 完整时间表。只可在相容的车轮位置间换位，如磨损不均应提早检查。";
+     return found({rotate:[us?8000:family==="PV5"?10000:13000,0]},url,"specific",note);
+    }
+    const rules=id===1?{oil:[12000,12],rotate:[12000,12],cabin:[24000,24],air:[48000,48],brakeFluid:[48000,48],plug:[156000,0],cool:[192000,120,36000,24]}:
+     {oil:[13000,12],rotate:[13000,12],cabin:[26000,24],air:[39000,36],brakeFluid:[78000,48],cool:[195000,120,39000,24]};
+    if(id>=2&&id<=4)rules.oilSevere=[8000,6];
+    if(id===3||(id===5&&parseFloat(engine)===1.6)||(id===2&&r.gear==="AM8"))rules.plug=[78000,0];
+    if(id===4||(id===5&&parseFloat(engine)===2)||(id===2&&r.gear==="AS8"))rules.plug=[156000,0];
+    const note="Selected items from Kia Canada’s maintenance chart. Follow earlier oil reminders and check which severe-use conditions apply to each row. Coolant here refers to the engine. Hybrids can have a separate inverter schedule.|以下為 Kia 加拿大保養表中的部分項目。請遵從較早出現的機油提示，並按每項規定核對嚴苛使用條件。所列為引擎冷卻液，混合動力車的逆變器可能另有保養週期。|以下为 Kia 加拿大保养表中的部分项目。请遵从较早出现的机油提示，并按每项规定核对严苛使用条件。所列为发动机冷却液，混合动力车的逆变器可能另有保养周期。";
+    return found(rules,url,"specific",note,id===2?{sources:[url,"https://www.kia.ca/content/dam/marketing/content/vehicles/brochures/2025/sorento/MY25_Sorento_AUG26_ENG.pdf#page=7",guide]}:{});
+   }
+  }
+
 });

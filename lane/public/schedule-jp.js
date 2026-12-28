@@ -2013,4 +2013,11 @@
   if(ca&&b==="Mitsubishi"&&y===2007&&!kind&&/^OUTLANDER( 4X4)?$/.test(s)&&/^3\.0 L/.test(engine)&&r.gear==="AS6"){
    return found({oil:[12000,6],oilSevere:[6000,3],plug:[168000,84]},"https://manualzilla.com/doc/6023788/p.00-15---outlander-forum?page=5","specific","The North American workshop manual lists Canadian 3.0 L models on page 00-20. The shorter oil interval applies to use such as salted roads, towing, prolonged idling or frequent short trips in freezing weather. The plug interval is for iridium plugs. Follow an earlier requirement in your Canadian service booklet.|北美維修手冊第 00-20 頁列出加拿大 3.0 公升車款。經常行駛於撒鹽道路、拖車、長時間怠速或在冰點以下頻繁短途行駛等情況，請採用較短的換油週期。火嘴週期適用於銥金火嘴。若加拿大保養手冊列明更早的期限，請以較早者為準。|北美维修手册第 00-20 页列出加拿大 3.0 升车型。经常在撒盐路面行驶、拖车、长时间怠速或在冰点以下频繁短途行驶等情况，请采用较短的换油周期。火花塞周期适用于铱金火花塞。若加拿大保养手册列明更早的期限，请以较早者为准。");
   }
+
+  if(b==="Subaru"&&!kind){
+   // The tire section specifies the rotation itself. No oil or warranty-book interval is inferred.
+   const usa=us&&y===2009?{"FORESTER":"https://manuals.plus/m/097e705bad1e287a5a312362199a7d5e5d0cff56d30c78f11e1a224984624e81","IMPREZA":"https://www.manualowl.com/am/Subaru/2009-Impreza/Manual/1220?page=352","LEGACY":"https://www.manualowl.com/am/Subaru/2009-Legacy/Manual/1221?page=389","OUTBACK":"https://www.manualowl.com/am/Subaru/2009-Outback/Manual/1222?page=387","TRIBECA":"https://www.manualowl.com/am/Subaru/2009-Tribeca/Manual/1223?page=353"}[s.split(" ")[0]]:null;
+   const can=ca&&/^(XV )?CROSSTREK\b/.test(s)?{"2015":"https://viewer.joomag.com/subaru-crosstrek-manuals-2015-xv-crosstrek-owners-manual/0407216001417557006/p580","2017":"https://viewer.joomag.com/subaru-crosstrek-manuals-2017-crosstrek-owners-manual/0437156001476992594/p548","2023":"https://viewer.joomag.com/subaru-crosstrek-manuals-2023-crosstrek-owners-manual/0780296001658240658/p486"}[y]:null;
+   if(usa||can)return found({rotate:[us?7500:y===2023?10000:12000,0]},usa||can,"specific","Only the tire rotation interval has been verified here. Rotating the tires helps them wear evenly. Check the warranty and maintenance booklet for the other services, including oil changes. Follow the rotation pattern for your tires.|這裡只核實了輪胎換位週期。定期換位有助輪胎均勻磨損。請按輪胎規格選用換位方式，並查閱保固及保養手冊，確認更換機油等其他項目。|这里只核实了轮胎换位周期。定期换位有助轮胎均匀磨损。请按轮胎规格选用换位方式，并查看保修及保养手册，确认更换机油等其他项目。");
+  }
 });

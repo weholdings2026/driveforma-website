@@ -26,7 +26,7 @@ assert.equal(total,14496);
 assert.deepEqual(["CA","US","MX"].map(m=>pool.get(m).size),[6755,6882,859]);
 for(const m of pool.keys())assert(directory[m],"Missing market "+m);
 for(const [market,years] of Object.entries(directory)){
- const pending=new Set(pool.get(market)),outcomes=new Map();
+ const pending=new Set(pool.get(market)),outcomes=new Map(),limited=new Map();
  const progress={specific:0,monitorWithLimit:0,monitorOnly:0,brand:0,manual:0};
  function report(make,model,engine,gear,drive,kind,year,scope,rules){
   // The pre-fix PHEV import placed motor kW and cylinder count in the
@@ -48,6 +48,11 @@ for(const [market,years] of Object.entries(directory)){
   pending.delete(id);
   const type=scope==="monitor"?(Object.values(rules).some(x=>x.some(Boolean))?"monitorWithLimit":"monitorOnly"):scope;
   const rank=["specific","monitorWithLimit","monitorOnly","brand","manual"];
+  if(scope==="specific"){
+   // A normal and severe interval for the same task still count as one service.
+   const items=new Set(Object.keys(rules).filter(k=>Array.isArray(rules[k])&&rules[k].some(Boolean)).map(k=>k.replace(/Severe$/,"")));
+   if(items.size===1)limited.set(id,items.values().next().value);
+  }
   const old=outcomes.get(id);
   if(!old||rank.indexOf(old)<rank.indexOf(type))outcomes.set(id,type);
  }
@@ -117,7 +122,12 @@ for(const [market,years] of Object.entries(directory)){
  const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
  for(const type of outcomes.values())progress[type]++;
  assert.equal(Object.values(progress).reduce((a,b)=>a+b,0)+pending.size,pool.get(market).size);
- console.log("Lane original backlog",market,JSON.stringify({...progress,absent:pending.size,remaining:progress.brand+progress.manual+pending.size}));
+ const single={};
+ for(const [id,item] of limited)if(outcomes.get(id)==="specific")single[item]=(single[item]||0)+1;
+ const oneService=Object.values(single).reduce((total,n)=>total+n,0);
+ assert(oneService<=progress.specific);
+ console.log("Lane single item",market,JSON.stringify(single));
+ console.log("Lane original backlog",market,JSON.stringify({...progress,oneService,rotationOnly:single.rotate||0,absent:pending.size,remaining:progress.brand+progress.manual+pending.size}));
  console.log("Lane outstanding",market,JSON.stringify(sorted));
  for(const [brand,n] of sorted)if(n>=25){
   const row=byBrand.get(brand);
