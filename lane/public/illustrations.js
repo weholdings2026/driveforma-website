@@ -184,6 +184,28 @@ function draw(item,lang){
   arrow(196,48,180,red,1.2)+arrow(215,218,0,ice,1.2)+
   box(43,67,174,135,10,metal,ink,4)+box(55,77,150,114,3,rub)+rep(18,i=>glint(`M${62+i*8} 82v102`,sil,2.4))+box(61,56,30,13,4,metal)+
   fan(130,134,57)+engine(250,92,1.19)+tags([69,29,150,49],[375,215,296,212]);
+ }else if(k==='ac'){
+  // A cutaway of the evaporator housing, condensate drain and blower.
+  art=box(28,74,376,109,22,metal,ink,4)+box(39,85,353,87,15,dark)+
+    fan(85,129,54)+box(146,49,127,158,12,rim,ink,4)+box(155,58,109,140,6,rub)+
+    rep(12,i=>box(161+i*8,62,6,130,3,i%2?ice:metal,ink,1))+
+    rep(4,i=>path('M162 '+(76+i*31)+'h94q12 8 0 15h-94q-10 8 0 16',none,blue,5))+
+    path("M142 194H277L245 217H211V232H192V217H168Z",metal,ink,3)+
+    rep(3,i=>flows("M113 "+(104+i*25)+"H343q22 0 42 "+(i*18-18),ice,3)+arrow(386,86+i*43,(i-1)*24))+
+    rep(6,i=>box(328+i*10,95,5,69,2,sil,ink,1))+
+    rep(4,i=>motion(dot(165+22*i,100+26*(i%3),5,ice,white,1.5),"bob"))+
+    pal(310,54,.76,true,blue)+star(125,57,8)+star(293,187,7,ice)+
+    tags([60,39,178,66],[373,213,355,148]);
+ }else if(k==='of'){
+  art=pal(373,47,.76,true)+box(102,62,236,152,19,metal,ink,4)+
+   box(120,78,200,119,11,rub)+box(60,90,55,95,11,violet)+box(325,102,58,71,10,metal)+
+   box(40,115,360,46,7,dark)+box(129,84,139,108,7,oil)+
+   rep(12,i=>path('M'+(136+11*i)+' 92v91',none,white,4))+
+   box(129,115,171,45,7,metal)+rep(8,i=>dot(142+16*i,137,4,dark,ink,1))+
+   flows("M43 126H108V86H289V108H187V146H403",gold,4)+
+   flows("M43 148H108V187H292V168H187V146",gold,4)+arrow(398,146,0,gold)+
+   box(109,49,221,16,7,rim)+box(109,208,221,16,7,rim)+
+   tags([58,47,165,104],[385,211,310,146]);
  }else if(k==='lb'){
   art=pal(383,42,.79)+
   path("M301 42Q50 38 50 130T301 218L236 168L235 81Z",metal,ink,4)+

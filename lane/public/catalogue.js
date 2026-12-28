@@ -22,7 +22,12 @@ const models = {
  "R8": "RX-8",
  "R7": "RX-7",
  "TT": "Tribute",
- "X5": "MX-5 RF"
+ "X5": "MX-5 RF",
+ "AS": "Mazda3 Sport",
+ "S3": "Mazdaspeed3",
+ "S6": "Mazdaspeed6",
+ "PV": "MPV",
+ "BS": "B-Series"
 };
 const codes = {
  "fd": "F",
@@ -41,7 +46,9 @@ const codes = {
  "co": "C",
  "ef": "E",
  "lb": "L",
- "me": "X"
+ "me": "X",
+ "ac": "Q",
+ "of": "O"
 };
 const order = [
  "fd",
@@ -60,7 +67,9 @@ const order = [
  "tb",
  "co",
  "lb",
- "me"
+ "me",
+ "ac",
+ "of"
 ];
 const labels = {
  "langs": [
@@ -355,9 +364,9 @@ const catalog = [
    "只采用缸内直喷的发动机会把汽油直接喷入气缸。汽油不会流过进气门背面，油气就可能在那里逐渐形成积碳。"
   ],
   "why": [
-   "Buildup can narrow the air passage and disrupt the way air enters a cylinder. A rough cold start or a misfire can be a clue. This cleaning package is a shop recommendation, and its scope depends on the estimate.",
-   "積碳會令進氣通道變窄，影響氣流進入汽缸。冷車啟動時抖動或失火可能是徵兆。這是維修中心建議的清潔項目，實際範圍以報價為準。",
-   "积碳可能使进气通道变窄，影响气流进入气缸。冷启动时抖动或失火可能是信号。这是维修店建议的清洁项目，具体范围以报价为准。"
+   "Deposits can restrict airflow. Severe buildup can interfere with valve sealing, causing a rough cold start, misfires and a check engine light. These symptoms have several possible causes. Diagnosis determines whether cleaning will help.",
+   "積碳會阻礙進氣，嚴重時氣門可能關不緊，令冷車起動時抖動、失火或亮起引擎警示燈。先查明原因，才能判斷清潔是否有幫助。",
+   "积碳会阻碍进气，严重时气门可能关不严，导致冷启动时抖动、失火或发动机故障灯亮起。先查明原因，才能判断清洁是否有帮助。"
   ],
   "benefit": [
    "When deposits are the cause, cleaning the affected surfaces can restore smoother running. Intake valve cleaning must reach the valves directly. A fuel tank additive alone won’t reach them on this design.",
@@ -365,9 +374,9 @@ const catalog = [
    "如果问题源于积碳，清洁受影响的部位有助于恢复发动机平稳运转。这类发动机需要直接清洁进气门背面，单靠油箱添加剂无法清洗这个位置。"
   ],
   "wait": [
-   "Heavy deposits can contribute to hesitation, loss of power or repeated misfires. Hardened buildup may eventually require more labour to remove, including taking off the intake manifold for direct cleaning.",
-   "嚴重積碳可能導致加速遲滯、動力下降或反覆失火。積碳硬化後，清除起來更費工，甚至需要拆下進氣歧管才能徹底處理。",
-   "严重积碳可能导致加速迟滞、动力下降或反复失火。积碳硬化后清除起来更费工，甚至需要拆下进气歧管才能直接清理。"
+   "Light deposits may respond to a suitable intake treatment. Once carbon hardens, the shop may need to remove the intake manifold and clean the valves mechanically. On some engines that means walnut-shell blasting. The extra labour can make the repair much more expensive.",
+   "較輕的積碳有機會用合適的進氣清潔劑清除。積碳變硬後，技師可能要拆下進氣歧管，直接清潔氣門。部分引擎可用核桃砂噴洗，額外工時會令費用大幅增加。",
+   "较轻的积碳可能用合适的进气清洗剂就能清除。积碳变硬后，技师可能要拆下进气歧管，直接清洁气门。部分发动机可用核桃砂喷洗，额外工时会让费用大幅增加。"
   ],
   "short": "Major emissions",
   "tags": [
@@ -759,9 +768,9 @@ const catalog = [
  {
   "key": "co",
   "names": [
-   "Coolant flush",
-   "沖洗冷卻系統及更換冷卻液",
-   "冲洗冷却系统并更换冷却液"
+   "Coolant service",
+   "更換冷卻液",
+   "更换冷却液"
   ],
   "what": [
    "Coolant carries heat from the engine to the radiator. It also contains additives that protect metal passages, the radiator and the water pump from corrosion.",
@@ -774,16 +783,16 @@ const catalog = [
    "添加剂的保护作用会随时间减弱。更换时间取决于车辆保养周期，冷却液受污染时可能需要冲洗系统。液位持续下降则需另行检查是否泄漏。"
   ],
   "benefit": [
-   "A flush removes old coolant and loose debris. Refilling with the correct coolant mixture restores corrosion and freeze protection, helping protect the pump and radiator.",
-   "沖洗可帶走舊冷卻液和鬆散的沉積物。加入規格和濃度合適的冷卻液，有助恢復防鏽和防凍能力，保護水泵及水箱。",
-   "冲洗可以带走旧冷却液和松散的沉积物。加入规格和浓度合适的冷却液，有助于恢复防腐和防冻能力，保护水泵和散热器。"
+   "A technician drains the old coolant. Refilling with the correct coolant mixture restores corrosion and freeze protection, helping protect the pump and radiator.",
+   "技師排走舊冷卻液。加入規格和濃度合適的冷卻液，有助恢復防鏽和防凍能力，保護水泵及水箱。",
+   "技师排出旧冷却液。加入规格和浓度合适的冷却液，有助于恢复防腐和防冻能力，保护水泵和散热器。"
   ],
   "wait": [
    "Corrosion debris can damage a water pump seal or block narrow passages. Loss of cooling can lead to expensive engine damage. If the engine overheats, stop safely and get help. Never open a hot cooling system.",
    "鏽屑可能損壞水泵密封圈或堵塞狹窄的管道。散熱不足可令引擎過熱，帶來高昂的維修費。引擎過熱時請安全停車求助，切勿在高溫下打開冷卻系統的蓋子。",
    "锈屑可能损坏水泵密封圈或堵塞狭窄的管道。散热不足可能导致发动机过热，带来高昂的维修费用。发动机过热时请安全停车求助，切勿在高温下打开冷却系统的盖子。"
   ],
-  "short": "Coolant flush",
+  "short": "Coolant service",
   "tags": [
    [
     "Heat from engine",
@@ -797,7 +806,7 @@ const catalog = [
    ]
   ],
   "cut": [
-   "flush",
+   "service",
    "更換冷卻液",
    "更换冷却液"
   ]
@@ -985,7 +994,99 @@ const catalog = [
    "煞車保養",
    "制动保养"
   ]
- }
+ },
+ {
+  "key": "ac",
+  "names": [
+   "Climate control service",
+   "冷氣系統清潔保養",
+   "空调系统清洁保养"
+  ],
+  "short": "Climate control",
+  "cut": [
+   "control service",
+   "清潔保養",
+   "清洁保养"
+  ],
+  "tags": [
+   [
+    "Evaporator fins",
+    "蒸發器散熱片",
+    "蒸发器翅片"
+   ],
+   [
+    "Air to the vents",
+    "送往風口的空氣",
+    "送往出风口的空气"
+   ]
+  ],
+  "what": [
+   "The evaporator is the cold coil behind your dashboard. Air passes between its fins and cools down. Moisture collects there, much like water on a cold glass.",
+   "儀錶板後面的蒸發器為空氣降溫。空氣經過冰冷的散熱片時，水分會凝結在表面，就像冰飲杯上的水珠。",
+   "仪表台后面的蒸发器为空气降温。空气经过冰冷的翅片时，水分会凝结在表面，就像冰饮杯上的水珠。"
+  ],
+  "why": [
+   "A musty smell when you switch on the fan can come from damp dust and pollen trapped on the coil. Moisture gives mould and bacteria a place to grow. A fresh cabin filter alone won’t clean the coil.",
+   "開風扇時有霉味，可能是蒸發器上積聚了潮濕的灰塵和花粉，讓霉菌和細菌滋生。單換冷氣隔塵網清不到蒸發器。",
+   "打开风扇时有霉味，可能是蒸发器上积聚了潮湿的灰尘和花粉，让霉菌和细菌滋生。只换空调滤芯清洁不到蒸发器。"
+  ],
+  "benefit": [
+   "A technician checks the drain and treats the evaporator with a compatible cleaner. Removing debris at the source can reduce odour and restore airflow. Some packages include a separate disinfectant for the surfaces listed on its label.",
+   "技師檢查排水口，再用合適的清潔劑清洗蒸發器。清走污垢有助減少異味、恢復風量。部分服務另用消毒劑處理標籤指定的表面。",
+   "技师检查排水口，再用合适的清洁剂清洗蒸发器。清除污垢有助于减少异味、恢复风量。部分服务另用消毒剂处理标签指定的表面。"
+  ],
+  "wait": [
+   "More debris can restrict airflow and leave the smell coming back every time you start the car. If the air stays warm or the carpet gets wet, the system needs a separate check for a cooling or drainage fault.",
+   "污垢越積越多，風量可能減弱，每次開車都可能再聞到異味。若冷氣一直吹暖風或地氈濕了，還要檢查製冷或排水系統。",
+   "污垢越积越多，风量可能减弱，每次开车都可能再次闻到异味。如果空调一直吹暖风或地毯潮湿，还要检查制冷或排水系统。"
+  ]
+ },
+ {
+ "key": "of",
+ "names": [
+  "Engine oil flush",
+  "引擎機油系統清洗",
+  "发动机油路清洗"
+ ],
+ "short": "Oil flush",
+ "cut": [
+  "oil flush",
+  "清洗",
+  "清洗"
+ ],
+ "tags": [
+  [
+   "Oil filter",
+   "機油濾芯",
+   "机油滤芯"
+  ],
+  [
+   "Oil flow",
+   "機油流向",
+   "机油流向"
+  ]
+ ],
+ "what": [
+  "Engine oil carries heat and debris away from moving parts. An oil change drains the old oil and replaces the filter. A flush adds a cleaning step to loosen material inside the engine before the oil is replaced.",
+  "機油帶走活動零件的熱量和雜質。換油是排出舊油及更換濾芯。清洗服務還會在換油前嘗試清除引擎內的沉積物。",
+  "机油带走运动部件的热量和杂质。换油是排出旧油并更换滤芯。清洗服务还会在换油前尝试清除发动机内的沉积物。"
+ ],
+ "why": [
+  "Short trips from cold can leave fuel and moisture in the oil because it rarely stays hot long enough for them to evaporate. That’s why the time limit on oil changes still matters when you drive very little.",
+  "經常冷車短途行駛，機油未必有足夠時間升溫，燃油和水分容易留在油中。即使里數低，也要留意換油的時間上限。",
+  "经常冷车短途行驶，机油可能没有足够时间升温，燃油和水分容易留在油中。即使里程低，也要注意换油的时间上限。"
+ ],
+ "benefit": [
+  "Fresh oil of the specified grade and a new filter help protect bearings and other moving parts. If sludge is visible, a technician can check oil flow and find the cause before deciding how to remove it.",
+  "按規格換上新機油和濾芯，有助保護軸承和其他活動零件。若發現油泥，技師可先檢查油路及成因，再決定如何處理。",
+  "按规格换上新机油和滤芯，有助于保护轴承和其他运动部件。若发现油泥，技师可先检查油路及成因，再决定如何处理。"
+ ],
+ "wait": [
+  "Heavy sludge can block the oil pickup and starve bearings of lubrication. Mazda’s U.S. service alert advises against routine oil flushes and warns that contaminated flushing equipment can damage the engine. An oil pressure warning calls for a safe stop and engine shutdown.",
+  "大量油泥可能堵塞吸油口，令軸承缺油。Mazda 美國技術通告不建議定期清洗油路，並提醒清洗設備若受污染可能損壞引擎。油壓警示燈亮起時請安全停車並關掉引擎。",
+  "大量油泥可能堵塞吸油口，导致轴承缺油。马自达美国技术通告不建议定期清洗油路，并提醒清洗设备若受污染可能损坏发动机。油压警示灯亮起时请安全停车并关闭发动机。"
+ ]
+}
 ];
 function encodeGuide(d){
  const lng="ETS"[d.lang],model=d.model||"XX",year=d.year||"";
@@ -998,7 +1099,7 @@ function encodeGuide(d){
 }
 
 function decodeGuide(hash){
- if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,17}(?:[1-9]|1[0-7])$/.test(hash))return null;
+ if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,19}(?:[1-9]|1[0-9])$/.test(hash))return null;
  const lang="ETS".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
  const tokens=hash.slice(7).match(/[A-Z][kti]?/g);
  for(const token of tokens){

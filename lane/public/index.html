@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/lane/guide.css">
 <link rel="stylesheet" href="/lane/footer.css">
 <link rel="stylesheet" href="/lane/care.css">
+<link rel="stylesheet" href="/lane/planner.css">
+<script defer src="/lane/planner.js"></script>
 <script defer src="/lane/catalogue.js"></script>
 <script defer src="/lane/illustrations.js"></script>
 <script defer src="/lane/care.js"></script>
@@ -60,6 +62,11 @@
 <figcaption class="lc-caption"><span id="ln-story-text"></span><span class="lc-dots" id="ln-dots" aria-hidden="true"></span></figcaption>
 </figure>
 </div>
+<section class="mx-promo" aria-labelledby="ln-mx-title">
+<svg width="84" height="68" viewBox="0 0 84 68" aria-hidden="true" fill="none" stroke="#17233b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="60" height="51" rx="9" fill="#d1caff"/><path d="M5 25H65V51Q65 59 56 59H14Q5 59 5 51Z" fill="#fff"/><path d="M19 3V15M50 3V15M16 35H22M30 35H36M44 35H50M16 46H22M30 46H36"/><circle cx="62" cy="47" r="17" fill="#ffbf55"/><path d="M53 47l6 6 12-13" stroke-width="4"/></svg>
+<div><h2 id="ln-mx-title">When’s your next service?</h2><p id="ln-mx-copy"></p></div>
+<a class="lane-cta" id="ln-plan-cta" href="#maintenance">Check my Mazda</a>
+</section>
 <section class="lane-money" aria-labelledby="ln-money">
 <h2 id="ln-money">The benefits of timely service</h2>
 <p id="ln-prompt">An oil change is only part of the job. Your mileage, driving habits and service history help determine what else needs attention and when.</p>
@@ -70,6 +77,7 @@
 </ol>
 </section>
 </section>
+<section id="ln-planner" class="client-body mx" hidden></section>
 <section id="ln-lights" class="client-body" hidden aria-labelledby="ln-wl-title">
 <p id="ln-wl-loading" role="status">Loading dashboard lights…</p>
 <div id="ln-wl-body" hidden>
@@ -161,6 +169,7 @@
 <section class="reason"><h2 id="ln-why-title"></h2><p id="ln-why"></p></section>
 <section class="reason"><h2 id="ln-benefit-title"></h2><p id="ln-benefit"></p></section>
 <section class="reason"><h2 id="ln-wait-title"></h2><p id="ln-wait"></p></section>
+<div id="ln-timing" class="mx-timing"></div>
 <button type="button" class="continue primary cursor-interaction" id="ln-continue"><span id="ln-continue-name"></span></button>
 <p class="foot" id="ln-foot"></p>
 <p id="ln-disclosure" class="ln-brief"></p>
@@ -182,6 +191,7 @@
 <h2 id="ln-explore">Explore</h2>
 <a id="ln-home-link" href="/lane">About Lane</a>
 <a id="ln-browse" href="#services">Browse services</a>
+<a id="ln-plan-link" href="#maintenance">Maintenance planner</a>
 <a id="ln-lights-link" href="#lights">Dashboard lights</a>
 </nav>
 <div class="ln-sibling">

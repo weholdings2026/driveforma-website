@@ -10,7 +10,11 @@
  const source=new Map(catalog.map(c=>[c.key,c]));
  const short={fd:["Front diff","前差速器","前差速器"],rd:["Rear diff","後差速器","后差速器"],cf:["Cabin filter","冷氣隔塵網","空调滤芯"],ef:["Engine filter","引擎濾芯","发动机滤芯"],me:["Emissions","積碳清潔","积碳清洁"],ma:["MAF sensor","空氣流量感應器","空气流量传感器"]};
  let selected=null,active="",language=0;
+ let planning=false,plannerLoading=false;
  const words={
+ "mx-title":["When’s your next service?","愛車下次何時保養？","爱车下次何时保养？"],
+ "mx-copy":["Check Mazda Canada’s schedule by model, mileage and time on the road.","按車型、里數及車齡查看 Mazda 加拿大的保養週期。","按车型、里程和车龄查看马自达加拿大的保养周期。"],
+ "plan-cta":["Check my Mazda","查看我的 Mazda","查看我的马自达"],
  "kicker": [
   "Independent service guide",
   "獨立汽車保養指南",
@@ -95,8 +99,12 @@
   switchers.forEach((b,x)=>b.setAttribute("aria-pressed",String(l===x)));
   set("powered",labels.powered[l]);set("privacy",privacy[l]);
   get("langs").setAttribute("aria-label",["Language","語言","语言"][l]);
-  get("home-link").hidden=!selected&&!lightMode;
-  get("note").hidden=!!selected||lightMode;
+  get("home-link").hidden=!selected&&!lightMode&&!planning;
+  const planURL="#maintenance"+(l?"-"+labels.langs[l]:"");
+  get("plan-link").hidden=planning;
+  get("plan-link").href=get("plan-cta").href=planURL;
+  set("plan-link",["Maintenance planner","保養計劃","保养计划"][l]);
+  get("note").hidden=!!selected||lightMode||planning;
   for(const id of ["lights-link","lights-cta"]){
    set(id,lightsTitle[l]);get(id).href="#lights"+(l?"-"+labels.langs[l]:"");
   }
@@ -121,6 +129,22 @@
   get("demo-prev").setAttribute("aria-label",["Previous story","上一段動畫","上一个动画"][l]);
   get("demo-next").setAttribute("aria-label",["Next story","下一段動畫","下一个动画"][l]);
   get("demo").href=libraryLink("",l);
+ }
+ function plan(){
+  const root=get("planner"),l=language;
+  mast(l);document.title=get("plan-link").textContent+" · lane. by DriveForma";
+  window.history?.replaceState?.(null,"","#maintenance"+(l?"-"+labels.langs[l]:""));
+  if(window.LaneMazda){window.LanePlanner.open(root,l,window.LaneMazda);return}
+  root.textContent=["Loading Mazda schedules…","正在載入 Mazda 保養表…","正在加载马自达保养表…"][l];
+  if(plannerLoading)return;
+  plannerLoading=true;
+  const script=make("script");script.src="/lane/mazda.js";
+  script.onerror=()=>{
+   plannerLoading=false;
+   root.textContent=["Schedules unavailable. Refresh to retry.","未能載入，請重新整理。","无法加载，请刷新重试。"][language];
+  };
+  script.onload=()=>{plannerLoading=false;if(!window.LaneMazda)script.onerror();else if(planning)plan()};
+  document.head.append(script);
  }
  function lights(reset=true){
   const l=language,body=get("wl-body"),status=get("wl-loading");
@@ -162,15 +186,17 @@
 
  const switchers=labels.buttons.map((label,i)=>{
    const btn=make("button");btn.type="button";btn.textContent=label;btn.lang=labels.locale[i];
-   btn.onclick=()=>{language=i;if(lightMode)lights(false);else if(selected)move(active);else landing()};get("langs").append(btn);return btn;
+   btn.onclick=()=>{language=i;if(planning)plan();else if(lightMode)lights(false);else if(selected)move(active);else landing()};get("langs").append(btn);return btn;
  });
  // Display names and search aliases are independent of the link encoding order.
  const directory={
+ "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge oil change lubrication 油泥 潤滑 润滑"],
+ "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
  "fb": ["Brake service (front)","煞車保養（前輪）","刹车保养（前轮）","brakes pads rotors discs frontbrakes 迫力 前迫力 前煞車 前刹车 前制动"],
  "rb": ["Brake service (rear)","煞車保養（後輪）","刹车保养（后轮）","brakes pads rotors discs rearbrakes 迫力 後迫力 後煞車 后刹车 后制动"],
  "cf": ["Cabin air filter","冷氣隔塵網","空调滤芯","pollen hvac ac a/c cabinfilter cabinairfilter airfilter 冷氣濾網 空調濾芯 空调滤清器"],
- "co": ["Coolant flush","冷卻液沖洗","冷却液冲洗","antifreeze radiator cooling 水箱水 防凍液 防冻液"],
+ "co": ["Coolant service","更換冷卻液","更换冷却液","flush antifreeze radiator cooling 水箱水 防凍液 防冻液"],
  "fd": ["Differential fluid (front)","差速器油（前）","差速器油（前）","frontdiff gear oil f diff axle 前差 前橋 前桥 齒輪油 齿轮油"],
  "rd": ["Differential fluid (rear)","差速器油（後）","差速器油（后）","reardiff gear oil r diff axle 後差 后差 後橋 后桥 齒輪油 齿轮油"],
  "db": ["Drive belt","傳動皮帶","传动皮带","belts serpentine drivebelt accessory only 皮带 皮帶"],
@@ -306,6 +332,7 @@
   for(const key of ["why","benefit","wait"]){
    set(key+"-title",labels[key][l]);set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
   }
+  window.LanePlanner.topic(get("timing"),active,l,selected.year,models[selected.model]||"",library);
   get("continue").hidden=ids.length===1;
   set("continue-name",i===ids.length-1?labels.first[l]:labels.next[l]+" · "+source.get(ids[i+1]).names[l]);
   get("foot").hidden=library;set("foot",labels.foot[l]);
@@ -316,6 +343,8 @@
   const demo=topicRoute.exec(hash) ||
               /^#sample(?:-(cf|sp))?(?:-(tc|sc))?$/.exec(hash);
   const home=!hash;
+  const planMatch=/^#maintenance(?:-(tc|sc))?$/.exec(hash);
+  planning=!!planMatch;get("planner").hidden=!planning;
   input.value="";expanded=false;matching=[];
   library=!!demo;
   const lightRoute=hash.match(/^#lights(?:-[a-z]+)*$/);
@@ -331,13 +360,14 @@
    const initial=demo[1]||"fd";
    const ordered=[initial,...order.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
-  }else selected=lightMode?null:decodeGuide(hash);
+  }else selected=lightMode||planning?null:decodeGuide(hash);
   get("robots").content=home?"index,follow":"noindex,nofollow,noarchive";
-  get("shell").className=home||lightMode?"lane-landing":library?"client lane-library":"client";
-  get("shell").hidden=!home&&!selected&&!lightMode;
-  get("home").hidden=!home;get("client").hidden=!selected;get("incomplete").hidden=home||!!selected||lightMode;
+  get("shell").className=home||lightMode||planning?"lane-landing":library?"client lane-library":"client";
+  get("shell").hidden=!home&&!selected&&!lightMode&&!planning;
+  get("home").hidden=!home;get("client").hidden=!selected;get("incomplete").hidden=home||!!selected||lightMode||planning;
   get("art").replaceChildren();get("demo-art").replaceChildren();
   if(home)landing();
+  else if(planning){language=labels.langs.indexOf(planMatch[1]||"en");plan()}
   else if(lightMode){language=Math.max(0,localeIndex);lights()}
   else if(selected){language=selected.lang;active=selected.items.keys().next().value;render()}
   else{document.documentElement.lang="en-CA";document.title="Incomplete service link · lane. by DriveForma"}

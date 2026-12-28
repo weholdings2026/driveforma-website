@@ -1,6 +1,6 @@
 "use strict";
-const groups=[["Filters & engine",["cf","ef","sp","ma","tb","me"]],["Fluids",["bf","co","fd","rd"]],["Brakes & tires",["fb","rb","ti","tr"]],["Belts & lights",["db","bt","lb"]]];
-const display={"fd":"Front differential fluid","rd":"Rear differential fluid","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Belt + tensioner","fb":"Front brakes","rb":"Rear brakes","ti":"Tire replacement","tr":"Tire repair","ma":"MAF sensor","tb":"Throttle body","co":"Coolant flush","lb":"Light bulbs","me":"Major emissions service"};
+const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["fb","rb","ti","tr"]],["Belts & lights",["db","bt","lb"]]];
+const display={"fd":"Front differential fluid","rd":"Rear differential fluid","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Belt + tensioner","fb":"Front brakes","rb":"Rear brakes","ti":"Tire replacement","tr":"Tire repair","ma":"MAF sensor","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
 function clean(value){return String(value??"").normalize("NFC").replace(/[ \u3000]+/g," ").trim()}
 function modelText(value){
  return clean(value).replace(/\b(CX|MX|RX)\s*[-–]?\s*(\d{1,2})(?=\b)/ig,(_,m,n)=>m.toUpperCase()+"-"+n);
@@ -39,7 +39,7 @@ function parseExcerpt(input,catalog){
  const name=clean(fields["FIRST NAME"]);
  const vehicle=fields.VEHICLE?.match(/^((?:19|20)\d\d)\s+(.+)$/);
  if(!vehicle||!seen||(!items.size&&!missed))throw Error("Include a vehicle with its year, then Additional Service Recommendations with one service per line.");
- const year=vehicle[1],model=modelText(vehicle[2].replace(/^mazda\s+(?=cx|mx|rx)/i,"").replace(/^mazda\s+([236])\b/i,"Mazda$1"));
+ const year=vehicle[1],model=modelText(vehicle[2].replace(/^mazda\s+(?=cx|mx|rx|mpv|tribute|b-series)/i,"").replace(/^mazda\s+([2356])\b/i,"Mazda$1"));
  const issue=validatePerson({name,year,model});
  if(issue)throw Error(issue);
  if(items.has("bt")&&items.has("db")){items.delete("bt");items.delete("db");missed+=2}
@@ -63,6 +63,8 @@ function matchItem(line,catalog){
  ["bt",/^(?:drive |serpentine )?belts? (?:w |with |and |\+ |& )?tensioner$/],
  ["db",/^(?:drive|serpentine) belts?(?: only| replacement| without tensioner)?$/],
  ["sp",/^spark ?plugs?(?: replacement)?$/],["co",/^(?:coolant|cooling system) (?:flush|replacement|change|exchange|service)$/],
+ ["of",/^(?:hof|(?:hot |engine )?oil flush|hot oil service)$/],
+ ["ac",/^(?:climate control(?: service)?|(?:a\s?c )?evaporator clean(?:ing)?)$/],
  ["me",/^(?:mes|major emissions service)$/],["tr",/^(?:flat )?tires? (?:puncture )?repair$/],
  ["ti",/^(?:\d+ )?(?:new )?tires?(?: replacement)?$/],
  ["lb",/^(?:light |headlight |headlamp |brake light )?bulbs?(?: replacement)?$/]
@@ -108,7 +110,7 @@ function parsePasted(text){
  return [{name:"",year:"",model:"",items,missed,state:"check",lang:0}];
 }
 function normalizeModel(raw){
- const s=modelText(raw).replace(/^mazda\s+(?=(?:cx|mx|rx))/i,"").replace(/^mazda\s+([2356])\b/i,"Mazda$1").toUpperCase();
+ const s=modelText(raw).replace(/^mazda\s+(?=(?:cx|mx|rx|mpv|tribute|b-series))/i,"").replace(/^mazda\s+([2356])\b/i,"Mazda$1").toUpperCase();
  return Object.keys(models).find(k=>models[k].toUpperCase()===s)||"";
 }
 function draftFrom(data){
