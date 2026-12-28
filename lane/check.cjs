@@ -22,7 +22,7 @@ async function tests(files,origin="https://preview.example"){
  }
  const home=run("index.html"),h=id=>home.get("ln-"+id);
  ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
- ok(h("tagline").textContent==="The why behind the wrench.","Lane footer tagline");
+ ok(h("tagline").textContent==="Car service, explained.","Lane footer tagline");
  const links=[...files["index.html"].matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map(m=>m[1]);
  ok(links.every(body=>!/[→↗]/.test(body)&&!/(?:Browse services<\/span>|driveforma\.ai)<svg/.test(body)),"no decorative link arrows");
  ok(h("demo").href==="#services"&&h("demo-art").innerHTML.includes("Front differential"),"opening example");
@@ -105,11 +105,12 @@ async function tests(files,origin="https://preview.example"){
  }
  for(const i of ["","#2E25M9ZZ1","#2E25M9FF2","#2E25M9FRK4","#2E25M9DT2","#1-en-fd","#2E25M9F~Alan","#2E25M9F1?name=X"])ok(!api.decodeGuide(i),"bad "+i);
  for(const page of ["index.html","advisor.html"]){
-  const social=["https://driveforma.ai/","https://www.instagram.com/drive.bydriveforma/","https://www.facebook.com/1527896543720871/"];
+  const social=["https://www.instagram.com/drive.bydriveforma/","https://www.facebook.com/1527896543720871/"];
   const anchors=[...files[page].split('class="df-links">').pop().split('</nav>')[0].matchAll(/<a href="([^"]+)"([^>]+)>/g)];
-  ok(anchors.length===3 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
+  ok(anchors.length===2 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
+  ok(!files[page].includes('>driveforma.ai<')&&/<a [^>]*href="https:\/\/driveforma\.ai\/"[^>]*><img src="\/brand-assets\/driveforma-wordmark-dark\.svg"/.test(files[page]),"DriveForma wordmark is the home link");
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#services-fd","#services-cf","#services-db","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#services-fd","#services-cf","#services-db","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
  return {checks,roundtrips:n,sample};

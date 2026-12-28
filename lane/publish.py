@@ -49,10 +49,23 @@ policy.write_text(page, encoding="utf-8")
 tagline = '<p class="footer-tagline">The automotive sales workspace.</p>'
 product_link = """<div class="df-family-lane">
 <span>Also by DriveForma</span>
-<a href="/lane"><strong>lane<b>.</b></strong> <span>The why behind the wrench.</span></a>
+<a href="/lane"><strong>lane<b>.</b></strong> <span>Car service, explained.</span></a>
 </div>"""
+# One icon and destination set for the Drive and Lane footers.
+lane_html = (src / "index.html").read_text(encoding="utf-8")
+networks = re.findall(r'<nav [^>]*class="df-links"[^>]*>.*?</nav>', lane_html, re.S)
+if len(networks) != 1:
+    raise SystemExit("Expected one public Lane social navigation")
+social_links = networks[0]
+profiles = ('https://www.instagram.com/drive.bydriveforma/', 'https://www.facebook.com/1527896543720871/')
+if tuple(re.findall(r'href="([^"]+)"', social_links)) != profiles:
+    raise SystemExit("Review the DriveForma social destinations")
 product_style = """<style id="df-family-lane-style">
-#site-footer .footer-brand .df-family-lane{display:grid;gap:5px;justify-items:start;margin:clamp(23px,3vw,42px) 0 0;text-align:left;color:#16232c}
+#site-footer .footer-brand .df-links{display:flex;justify-content:flex-start;align-items:center;gap:4px;flex-wrap:wrap;padding:0;margin:10px 0 0 -7px}
+#site-footer .footer-brand .df-links a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px;color:#16232c;padding:0 7px;font-size:14px;font-weight:550;letter-spacing:-.015em;line-height:1.3;text-decoration:none;border-radius:10px}
+#site-footer .footer-brand .df-links a:is(:hover,:focus-visible){background:#ebe9fa;color:#3c37ad;text-decoration:underline;text-underline-offset:4px}
+#site-footer .footer-brand .df-links svg{display:block;width:20px;height:20px;flex:none}
+#site-footer .footer-brand .df-family-lane{display:grid;gap:5px;justify-items:start;margin:clamp(16px,1.8vw,26px) 0 0;text-align:left;color:#16232c}
 #site-footer .df-family-lane>span{font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#5b666d;text-transform:uppercase}
 #site-footer .footer-brand .df-family-lane a{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding-block:9px;box-sizing:border-box;text-decoration:none;line-height:1.35;color:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em}
 #site-footer .df-family-lane a strong{font:750 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
@@ -75,7 +88,9 @@ for file in sorted(root.rglob("*.html")):
     original = footer.group()
     if original.count(tagline) != 1 or html.count("</head>") != 1 or 'class="df-family-lane"' in html:
         raise SystemExit(f"Review product link placement in {name}")
-    updated = original.replace(tagline, tagline + "\n" + product_link, 1)
+    updated = original.replace(tagline, tagline + "\n" + social_links + "\n" + product_link, 1)
+    if any(updated.count(f'href="{profile}"') != 1 for profile in profiles):
+        raise SystemExit(f"Expected one link per social network in the footer of {name}")
     if updated.count('href="/lane"') != 1:
         raise SystemExit(f"Expected one Lane link in the footer of {name}")
     html = html[:footer.start()] + updated + html[footer.end():]
@@ -84,7 +99,7 @@ for file in sorted(root.rglob("*.html")):
     linked.add(name)
 if expected - linked:
     raise SystemExit("Missing Lane footer links in " + ", ".join(sorted(expected - linked)))
-print(f"Verified Lane links in {len(linked)} DriveForma footers.")
+print(f"Verified social and Lane links in {len(linked)} DriveForma footers.")
 for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wordmark-dark.svg", "terms.html"):
     if not (root / name).is_file():
         raise SystemExit("Missing Lane footer asset " + name)

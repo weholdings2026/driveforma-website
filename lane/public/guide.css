@@ -163,11 +163,9 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 
 .df-links{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1.7vw,12px);padding:0 10px max(20px,env(safe-area-inset-bottom));flex-wrap:wrap}
 .df-links a{box-sizing:border-box;display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 9px;text-decoration:none;color:#16232c;font-size:13px;letter-spacing:-.015em;font-weight:600;border-radius:10px;line-height:1.3}
-.df-links a:first-child{color:#4b46c8;font-size:14px}
 .df-links a:hover,.df-links a:focus-visible{background:#ebe9fa;color:#3c37ad}
 .df-links a:focus-visible{outline:2px solid #4b46c8;outline-offset:2px}
 .df-links a svg{flex:none}
-@media(max-width:390px){.df-links a span{display:none}.df-links a svg[width="20"]{width:22px;height:22px}.df-links{gap:10px}}
 
 .lane-legal{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 14px max(12px,env(safe-area-inset-bottom));justify-content:center}
 .lane-legal a{display:inline-flex;align-items:center;min-height:44px;color:#485466;text-underline-offset:3px;font-size:13px}
@@ -268,9 +266,8 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .ln-brandlink{display:inline-block}
 #lane-example .ln-brandlink .ln-logo{width:92px;height:auto}
 #lane-example .ln-fbrand p{color:#526069;font-size:17px;letter-spacing:-.025em;margin-top:3px}
-#lane-example .ln-fbrand .df-links{padding:0;margin:14px 0 0 -7px;justify-content:start;gap:1px}
-#lane-example .ln-fbrand .df-links a{font-size:13px;padding:0 7px;gap:5px;font-weight:550}
-#lane-example .ln-fbrand .df-links a:first-child{color:var(--violet)}
+#lane-example .ln-fbrand .df-links{padding:0;margin:10px 0 0 -7px;justify-content:flex-start;gap:4px}
+#lane-example .ln-fbrand .df-links a{font-size:14px;padding:0 7px;gap:6px;font-weight:550}
 #lane-example .ln-explore a{display:block;padding:8px 0;font-size:15px;font-weight:500;line-height:1.4}
 #lane-example .ln-product{display:inline-flex;align-items:flex-start;flex-direction:column;gap:8px;margin-top:6px;line-height:1.4;letter-spacing:-.01em}
 #lane-example .ln-product img{display:block;width:76px;height:auto}
