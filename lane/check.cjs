@@ -41,7 +41,7 @@ async function tests(files,origin="https://preview.example"){
  ok(h("demo").href==="#services"&&h("demo-art").innerHTML.includes("lc-lift"),"preventive maintenance first");
  ok(!home.window.LaneLights,"landing avoids loading the warning catalogue");
  ok(!footer.includes("ln-privacy-top")&&footer.split('href="/privacy.html#lane"').length===2,"one legal link");
- ok(h("a2").textContent.includes("caliper slide pin"),"brake servicing benefit");
+ ok(h("e2").textContent.includes("caliper slide pin")&&h("a2").textContent.includes("expensive"),"benefit precedes brake servicing example");
  const motionFiles=["guide.css","care.css"].map(f=>files[f]);
  for(const css of motionFiles){
   const declarations=[...css.matchAll(/\banimation:\s*([^;}]+)/g)];
@@ -64,6 +64,8 @@ async function tests(files,origin="https://preview.example"){
   ok(h("copyright").textContent.includes("2027")||new Date().getFullYear()>2027,"2027 brand year");
   ok(h("q1").textContent===["Help parts last longer","延長零件壽命","延长零件寿命"][l]&&!files["index.html"].includes("ln-topic1"),"benefit headings without unrelated links");
   const suffix=["","-tc","-sc"][l];
+  for(const [id,route] of [["browse","#services"],["lights","#lights"],["plan","#maintenance"]])ok(h("quick-"+id).href===route+suffix,"quick menu "+id);
+  for(const i of [1,2,3])ok(h("a"+i).textContent.length>10&&h("e"+i).textContent.length>25,"benefit and example "+i);
   ok(h("lights-cta").href==="#lights"+suffix&&h("lights-link").href===h("lights-cta").href,"lights CTA and footer");
   for(const [i,name] of stories.entries()){
    ok(h("demo-title").textContent===name[l]&&h("story-text").textContent.length>12,"story translation");

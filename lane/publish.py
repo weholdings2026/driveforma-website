@@ -125,6 +125,9 @@ for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "planner
 for folder in (guide, legacy):
     (folder / "index.html").write_text(lane_html, encoding="utf-8")
 
+from vehicles import build as build_vehicles
+build_vehicles(guide)
+
 slug = os.environ.get("LANE_WORKSPACE_SLUG", "")
 if not slug:
     print("Lane guide only. No workspace configured.")

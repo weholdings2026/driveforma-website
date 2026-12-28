@@ -13,8 +13,8 @@
  let planning=false,plannerLoading=false;
  const words={
  "mx-title":["When’s your next service?","愛車下次何時保養？","爱车下次何时保养？"],
- "mx-copy":["Check Mazda Canada’s schedule by model, mileage and time on the road.","按車型、里數及車齡查看 Mazda 加拿大的保養週期。","按车型、里程和车龄查看马自达加拿大的保养周期。"],
- "plan-cta":["Check my Mazda","查看我的 Mazda","查看我的马自达"],
+ "mx-copy": ["Choose your vehicle to see what’s coming up and which past services to check.","選擇愛車，查看下次保養項目及需要核對的過往紀錄。","选择爱车，查看下次保养项目和需要核对的过往记录。"],
+ "plan-cta": ["Check my vehicle","查看我的車輛","查看我的车辆"],
  "kicker": [
   "Independent service guide",
   "獨立汽車保養指南",
@@ -45,41 +45,28 @@
   "適時保養的好處",
   "适时保养的好处"
  ],
- "prompt": [
-  "An oil change is only part of the job. Your mileage, driving habits and service history help determine what else needs attention and when.",
-  "換機油只是保養的一部分。行車里數、駕駛習慣和保養紀錄，都有助判斷愛車還有哪些地方需要保養，以及何時處理最合適。",
-  "换机油只是保养的一部分。行驶里程、驾驶习惯和保养记录，都有助于判断爱车还有哪些地方需要保养，以及什么时候处理最合适。"
- ],
+ "prompt": ["How you drive, how far you go and how long you’ve had your car all affect what needs attention. Here’s how the right work at the right time can pay off.","駕駛習慣、行車里數和車齡都會影響保養需要。適時保養，對你有甚麼好處？","驾驶习惯、行驶里程和车龄都会影响保养需求。适时保养，对您有哪些好处？"],
  "q1": [
   "Help parts last longer",
   "延長零件壽命",
   "延长零件寿命"
  ],
- "a1": [
-  "Fluids throughout your car protect moving parts and help prevent corrosion. As those fluids age, parts can wear out faster, even when the car still feels fine.",
-  "車內多種油液都能保護活動零件，減少磨損或腐蝕。油液老化後，即使駕駛時感覺一切正常，零件也可能加快磨損。",
-  "车内多种油液都能保护活动部件，减少磨损或腐蚀。油液老化后，即使开起来感觉一切正常，零件也可能加速磨损。"
- ],
+ "a1": ["Regular care reduces wear on parts that rub against each other every time you drive.","日常保養能減少行駛時零件之間的摩擦和磨損。","日常保养能减少行驶时零件之间的摩擦和磨损。"],
+ "e1": ["For example, fresh differential oil keeps a thin film between the gears. As the oil loses its ability to protect them, the teeth can wear down even while the car still feels fine.","例如，差速器油在齒輪之間形成油膜。油液的保護力下降時，即使開車感覺如常，輪齒也可能逐漸磨損。","例如，差速器油在齿轮之间形成油膜。油液的保护能力下降时，即使开车感觉正常，轮齿也可能逐渐磨损。"],
  "q2": [
   "Keep repair costs down",
   "減少日後的維修費",
   "减少日后的维修费用"
  ],
- "a2": [
-  "A stuck caliper slide pin can leave a brake pad rubbing after you lift your foot. Cleaning and lubricating the pins helps prevent uneven wear and may save you the cost of replacing a caliper early.",
-  "清潔及潤滑煞車卡鉗的導銷，有助鬆開煞車時讓煞車皮順利回位。導銷卡住會令煞車皮持續摩擦、過熱和提早磨損。及早保養有機會省下更換卡鉗的費用。",
-  "清洁并润滑刹车卡钳的导向销，有助于松开刹车时让刹车片顺利回位。导向销卡滞可能导致刹车片持续摩擦、过热和过早磨损。及时保养有机会省下更换卡钳的费用。"
- ],
+ "a2": ["A small problem can get expensive when it starts damaging the parts around it.","小問題一旦連累其他零件，維修費就可能大增。","小问题一旦损伤周围的零件，维修费用就可能大幅增加。"],
+ "e2": ["For example, a stuck caliper slide pin can keep a brake pad rubbing against the disc. Cleaning and lubricating the pins can prevent uneven wear and help avoid an early caliper replacement.","例如，煞車卡鉗的導銷卡住，會令煞車皮持續摩擦煞車碟。清潔和潤滑導銷有助減少偏磨，也可能省下提早更換卡鉗的費用。","例如，刹车卡钳的导向销卡住，会让刹车片持续摩擦刹车盘。清洁和润滑导向销有助于减少偏磨，也可能省下提前更换卡钳的费用。"],
  "q3": [
   "Stay on the road",
   "減少中途拋錨的機會",
   "减少半路抛锚的风险"
  ],
- "a3": [
-  "Spotting a worn belt or a slow tire leak early gives you time to plan a repair. Left unchecked, either could leave you waiting for a tow.",
-  "及早發現皮帶磨損或輪胎慢漏氣，就能預先安排維修。一直拖延，可能會令你在路邊等拖車，打亂整天的行程。",
-  "及早发现皮带磨损或轮胎缓慢漏气，就能提前安排维修。一直拖延，可能会让你在路边等拖车，打乱一整天的行程。"
- ],
+ "a3": ["Catching wear early gives you time to book a repair before a breakdown disrupts your day.","及早發現磨損，讓你有時間安排維修，減少中途拋錨打亂行程的機會。","及早发现磨损，让您有时间安排维修，减少半路抛锚打乱行程的风险。"],
+ "e3": ["For example, a drive belt can crack with age, even on a car you rarely use. If it snaps and the alternator stops charging, the car can run out of power and leave you waiting for a tow.","例如，即使很少開車，傳動皮帶也可能老化龜裂。若皮帶斷裂令發電機停止充電，車輛可能因電力耗盡而拋錨，需要拖車。","例如，即使很少开车，传动皮带也可能老化开裂。若皮带断裂导致发电机停止充电，车辆可能因电量耗尽而抛锚，需要拖车。"],
  "about": [
   "Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.",
   "Lane 是 DriveForma 提供的獨立指南，與維修中心或汽車製造商並無隸屬關係。維修中心負責診斷和報價，Lane 解說服務顧問所選的項目。",
@@ -123,7 +110,17 @@
    set(id,lightsTitle[l]);get(id).href="#lights"+(l?"-"+labels.langs[l]:"");
   }
   get("lights-link").hidden=lightMode&&!lightKey;
-  get("browse").hidden=!!selected;
+  get("quick").setAttribute("aria-label",["Lane navigation","Lane 導覽","Lane 导航"][l]);
+   for(const [id,title,href,current] of [
+    ["browse",words.try[l],libraryLink("",l),library],
+    ["lights",lightsTitle[l],get("lights-cta").href,lightMode],
+    ["plan",get("plan-link").textContent,planURL,planning]
+   ]){
+    const item=get("quick-"+id);
+    item.textContent=title;item.href=href;
+    if(current)item.setAttribute("aria-current","page");else item.removeAttribute("aria-current");
+   }
+   get("browse").hidden=!!selected;
   get("browse").href=libraryLink("",l);
   set("browse",words.try[l]);
   set("tagline",["Car service, explained.","汽車保養，簡單易明。","汽车保养，简单易懂。"][l]);

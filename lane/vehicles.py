@@ -1,0 +1,151 @@
+"""Build a static vehicle index, independent of maintenance schedule evidence.
+
+Only official public vehicle tables are fetched at build time. Never submit a VIN,
+customer details, or a planner selection. Keep trim/drive unknown when omitted.
+"""
+import csv
+import io
+import json
+import re
+import unicodedata
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import Request, urlopen
+from urllib.parse import urlparse
+from datetime import date
+
+CA = [
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/026e45b4-eb63-451f-b34f-d9308ea3a3d9/download/my2012-2027-battery-electric-vehicles.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/8812228b-a6aa-4303-b3d0-66489225120d/download/my2012-2027-plug-in-hybrid-electric-vehicles.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/3742215a-704c-4ee5-918a-ab2ca5748d61/download/my2027-fuel-consumption-ratings.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/9df1b18d-d036-4783-a61c-99f1f75b3ac5/download/my2026-fuel-consumption-ratings.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/d589f2bc-9a85-4f65-be2f-20f17debfcb1/download/my2025-fuel-consumption-ratings.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/c98b9dc8-b23f-4cd8-8b19-e892da1e4688/download/my2015-2024-fuel-consumption-ratings.csv",
+    "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/42495676-28b7-40f3-b0e0-3d7fe005ca56/download/my1995-2014-fuel-consumption-ratings-5-cycle.csv"
+]
+US = "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip"
+MX = {2025:"80c8d078-c200-421b-8bcd-9e8c146670df", 2026:"ca469e6a-bd2e-4d6e-ac03-be39d71743e9"}
+LIMIT = 32 * 1024 * 1024
+MAX_YEAR = max(date.today().year + 1, 2027)
+
+def read(url):
+    with urlopen(Request(url, headers={"User-Agent":"DriveForma-Lane/1.0 (public vehicle index)"}), timeout=15) as resp:
+        raw = resp.read(LIMIT + 1)
+    if len(raw)>LIMIT or len(raw)<50:
+        raise ValueError("size")
+    return raw
+
+def reader(raw):
+    try:
+        content = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        content = raw.decode("cp1252", "replace")
+    first = content.splitlines()[0]
+    return csv.reader(io.StringIO(content), delimiter=max((",", ";", "\t"), key=first.count))
+
+def norm(s):
+    return re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKD", s.lower()).encode("ascii","ignore").decode())
+
+def clean(s):
+    return " ".join(str(s or "").split())[:140]
+
+def make_name(s):
+    special = {"bmw":"BMW","ram":"Ram","gmc":"GMC","mercedesbenz":"Mercedes-Benz","mini":"MINI","landrover":"Land Rover","vw":"Volkswagen","fiat":"FIAT","byd":"BYD","smart":"smart","polestar":"Polestar","mg":"MG","jaguar":"Jaguar","alfaromeo":"Alfa Romeo","astonmartin":"Aston Martin","mclaren":"McLaren","rollsroyce":"Rolls-Royce","mazda":"Mazda","genesis":"Genesis","tesla":"Tesla"}
+    return special.get(norm(s),clean(s).title())
+
+def drive(s):
+    if re.search(r"all.wheel|4matic|quattro|(?:^| )AWD\b|xDrive|4motion",s,re.I):return "AWD"
+    if re.search(r"four.wheel|4.wheel|4WD|4x4",s,re.I):return "4WD"
+    if re.search(r"front.wheel|FWD",s,re.I):return "FWD"
+    if re.search(r"rear.wheel|RWD",s,re.I):return "RWD"
+    return ""
+
+def fuel_type(model, fuel):
+    f = (model+" "+fuel).lower()
+    if "hydrogen" in f or "fuel cell" in f:return "FCEV"
+    if re.search("plug.in|phev|prime\\b|enchufable",f):return "PHEV"
+    if "electricity" in f or "eléctrico" in f or fuel=="BEV":return "BEV"
+    if re.search("hybrid|híbrido|hev\\b",f):return "HEV"
+    if "diesel" in f or "diésel" in f:return "Diesel"
+    return ""
+
+def engine(litres, cylinders, kind, boost=""):
+    size = clean(litres)
+    size = size+" L" if re.fullmatch(r"\d+(?:\.\d+)?",size) and float(size)>0 else ""
+    cyl = clean(cylinders)
+    return " · ".join(v for v in [size,cyl+" cyl" if cyl.isdigit() and int(cyl)>0 else "",boost,kind] if v)
+
+def rows_us():
+    with zipfile.ZipFile(io.BytesIO(read(US))) as archive:
+        item = archive.getinfo("vehicles.csv")
+        if item.file_size>96*1024**2:raise ValueError("zip size")
+        table=reader(archive.read(item))
+    keys = next(table)
+    for entry in table:
+        r = dict(zip(keys,entry))
+        m = r.get("model","")
+        fuel = r.get("atvType","")+" "+r.get("fuelType1","")
+        k = fuel_type(m,fuel)
+        boost = "Turbo" if r.get("tCharger","").upper()=="T" else "Supercharged" if r.get("sCharger","").upper()=="S" else ""
+        spec = engine(r.get("displ"),r.get("cylinders"),k,boost)
+        if k=="BEV" and r.get("evMotor"):spec+=" · "+r["evMotor"]
+        yield r.get("year",""),r.get("make",""),m,spec,r.get("trany",""),drive(r.get("drive","")),k
+
+def rows_ca(url):
+    raw=read(url)
+    bev="battery-electric" in url
+    phev="plug-in" in url
+    for c in reader(raw):
+        if len(c)<7 or not c[0].strip().isdigit():continue
+        y,make,m,_,size,cyl,trans=c[:7]
+        k="BEV" if bev else "PHEV" if phev else fuel_type(m, "Diesel" if c[7:8]==["D"] else "")
+        if bev:
+            spec="BEV"+(" · "+size+" kW" if size.strip().isdigit() else "")
+            trans=next((x for x in c[5:8] if re.fullmatch("[A-Z]{1,3}[0-9]{1,2}",x.strip())),"")
+        else:spec=engine(size,cyl,k,"Turbo" if "turbo" in m.lower() else "")
+        yield y,make,m,spec,trans,drive(m),k
+
+def rows_mx(year):
+    rid=MX[year]
+    try:
+        result=json.loads(read("https://www.datos.gob.mx/api/3/action/datastore_search?limit=10000&resource_id="+rid))["result"]
+        records = result["records"]
+    except Exception:
+        records=csv.DictReader(io.StringIO(read("https://www.datos.gob.mx/datastore/dump/"+rid+"?format=csv").decode("utf-8-sig","replace")))
+    for entry in records:
+        r={norm(key):clean(x) for key,x in entry.items() if key}
+        m=r.get("modelo","")
+        k=fuel_type(m,r.get("tipocombustible",""))
+        cc=r.get("desplazamientocm3","").replace(",","")
+        size=f"{int(cc)/1000:.1f}" if cc.isdigit() else ""
+        yield year,r.get("marca",""),m,engine(size,r.get("numerocilindros",""),k),r.get("tipotransmision",""),drive(m),k
+
+def collect(task):
+    market,src=task
+    try:
+        source=rows_us() if market=="US" else rows_ca(src) if market=="CA" else rows_mx(src)
+        found=set()
+        for y,make,m,spec,gear,d,k in source:
+            if not str(y).strip().isdigit() or not 2005<=int(y)<=MAX_YEAR:continue
+            if not clean(make) or not clean(m):continue
+            found.add((market,int(y),make_name(make),clean(m),clean(spec),clean(gear),d,k))
+        if not found:raise ValueError("no matching rows")
+        return found
+    except Exception as err:
+        print("Lane catalogue input unavailable",market,str(src).split("/")[-1],type(err).__name__,getattr(err,"code",""))
+        return set()
+
+def build(directory):
+    tasks=[("US",US)]+[("CA",url) for url in CA]+[("MX",year) for year in MX]
+    records=set()
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for batch in pool.map(collect,tasks):records.update(batch)
+    fleet={}
+    for region,y,brand,name,*spec in sorted(records):
+        fleet.setdefault(region,{}).setdefault(str(y),{}).setdefault(brand,[]).append([name,*spec])
+    for region,years in fleet.items():
+        brands={make for makes in years.values() for make in makes}
+        count=sum(len(models) for makes in years.values() for models in makes.values())
+        print(f"Lane catalogue {region} {min(years)}-{max(years)} {len(years)} years {len(brands)} makes {count} configurations")
+    payload=json.dumps(fleet,separators=(",",":"),ensure_ascii=True).replace("<",r"\u003c")
+    (directory/"vehicles.js").write_text("window.LaneVehicles="+payload+";\n",encoding="utf-8")
