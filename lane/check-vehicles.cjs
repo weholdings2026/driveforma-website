@@ -13,8 +13,22 @@ const {match}=window.LaneMarket;
 for(const [market,years] of Object.entries(directory)){
  const count={specific:0,monitor:0,brand:0,manual:0};
  const seen=new Set(),makes=new Set(),gaps={};
+ const families=new Map(),byBrand=new Map();
+ // Only government catalogue data. Never reads a driver's selections or service history.
+ function missing(make,model,year,kind){
+  gaps[make]=(gaps[make]||0)+1;
+  const name=model.toUpperCase().replace(/\b(?:AWD|4WD|2WD|RWD|FWD|4X4|4X2)\b/g,"").replace(/\s+/g," ").trim();
+  const id=make+" "+name+(kind?" "+kind:"");
+  const item=families.get(id)||{years:new Set(),n:0};
+  item.years.add(+year);item.n++;families.set(id,item);
+  if(!byBrand.has(make))byBrand.set(make,new Map());
+  const byYear=byBrand.get(make);byYear.set(+year,(byYear.get(+year)||0)+1);
+ }
  const curated=market==="CA"?window.LaneMazda.rows:[];
- for(const r of curated)count[r.verified?"specific":"manual"]++;
+ for(const r of curated){
+  count[r.verified?"specific":"manual"]++;
+  if(!r.verified)missing("Mazda",r.model,r.year,"");
+ }
  for(const [year,brands] of Object.entries(years))for(const [make,rows] of Object.entries(brands)){
   for(const [model,engine,gear,drive,kind] of rows){
    const key=JSON.stringify([year,make,model,engine,gear,drive]);
@@ -26,12 +40,21 @@ for(const [market,years] of Object.entries(directory)){
    count[scope]++;
    if(scope!=="manual"){
     makes.add(make);assert(sources.length>0&&(Object.keys(rules).length>0||scope==="monitor"&&result.advice),"Schedule details "+key);
-   }else{assert.equal(Object.keys(rules).length,0);gaps[make]=(gaps[make]||0)+1}
+   }else{assert.equal(Object.keys(rules).length,0);missing(make,model,year,kind)}
    assert(sources.every(url=>url.startsWith("https://")),"Source "+key+JSON.stringify(sources));
    if(kind==="BEV"||kind==="FCEV")assert(!rules.oil&&!rules.oilLimit&&!rules.plug&&!rules.air,"Unexpected engine rule "+key);
    for(const pair of Object.values(rules))assert([2,4].includes(pair.length)&&pair.every(n=>Number.isInteger(n)&&n>=0)&&pair.some(Boolean),"Invalid interval "+key+" "+JSON.stringify(pair));
   }
  }
- console.log("Lane outstanding",market,JSON.stringify(Object.entries(gaps).sort((a,b)=>b[1]-a[1]).slice(0,15)));
+ assert.equal(Object.values(gaps).reduce((a,b)=>a+b,0),count.manual);
+ const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
+ console.log("Lane outstanding",market,JSON.stringify(sorted));
+ for(const [brand,n] of sorted)if(n>=25){
+  const row=byBrand.get(brand);
+  console.log("Lane missing years",market,brand,Array.from(row).sort(([a],[b])=>a-b).map(([y,v])=>y%100+"="+v).join(","));
+ }
+ for(let i=0,top=[...families].sort((a,b)=>b[1].n-a[1].n).slice(0,120);i<top.length;i+=15){
+  console.log("Lane gap groups",market,i,JSON.stringify(top.slice(i,i+15).map(([k,v])=>[k,v.n,[...v.years].sort().map(y=>y%100).join(",")])));
+ }
  console.log("Lane planner coverage",market,JSON.stringify(count),Array.from(makes).sort().join("/"));
 }
