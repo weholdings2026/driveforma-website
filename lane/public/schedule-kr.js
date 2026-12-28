@@ -2018,4 +2018,138 @@
     if(y===2019&&s==="IONIQ ELECTRIC"&&kind==="BEV")return found({rotate:[5000,4],cool:[120000,96,30000,24],cabin:[15000,12]},"https://www.carmanualsonline.info/amp/hyundai-ioniq-electric-2019-owner-s-manual/41","specific",basic);
     if(s==="TUCSON FUEL CELL"&&kind==="FCEV"&&(y===2016||y===2017))return found({visit:[6500,12],cool:[130000,120,26000,24],cabin:[13000,12]},y===2016?"https://zinref.ru/avtomobili/Hyundai/291_Hyundai%20Tucson%20Fuel%20Cell_2016_en_4600_raznie_11/016.htm":"https://www.notice-facile.com/en/manual/2239047/hyundai%2Btucson-2017","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the drive motor. Replace fuel cell stack coolant every 38,000 miles or 36 months and the ion and fuel cell air filters every 6,500 miles.|按保養週期檢查有無氫氣洩漏。冷卻液項目指驅動馬達。燃料電池堆冷卻液每 38,000 英里或 36 個月更換，離子及燃料電池空氣濾芯每 6,500 英里更換。|按保养周期检查有无氢气泄漏。冷却液项目指驱动电机。燃料电池堆冷却液每 38,000 英里或 36 个月更换，离子及燃料电池空气滤芯每 6,500 英里更换。");
   }
+
+  // Kia owner manuals, official Canadian and U.S. editions. Distinguish market, powertrain and model year.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":ev?"E":"";
+   const books={"CAK52021":["https://www.kia.ca/content/dam/marketing/documents/en/owners/2021/21k5.pdf",0],
+    "CAK52024":["https://www.kia.ca/content/dam/marketing/documents/en/owners/2024/24-k5.pdf",1],
+    "CAStinger2021":["https://www.kia.ca/content/dam/marketing/documents/en/owners/2021/21stinger.pdf",2],
+    "CAEV6E2024":["https://www.kia.ca/content/dam/marketing/documents/en/owners/2024/24-ev6.pdf",3],
+    "CACarnival2022":["https://ownersmanual.kia.com/full_webhelp/KA4/2022/en_CA/topics/chapter7_4_1.html",4,5],
+    "CATelluride2027":["https://ownersmanual.kia.com/full_webhelp/LQ2/2027/en_CA/topics/t00754.html",6,5],
+    "CATellurideH2027":["https://ownersmanual.kia.com/full_webhelp/LQ2AH/2027/en_CA/topics/t00774.html",6,5],
+    "USK42027":["https://ownersmanual.kia.com/full_webhelp/CL4/2027/en_US/topics/t00660.html",7,8]};
+   const book=books[c+family+type+y];
+   if(book){
+    const profiles=[{"oil":[10000,12],"air":[40000,48],"cabin":[24000,0],"plug":[70000,0],"rotate":[10000,0],"cool":[192000,120,48000,24]},
+     {"oil":[13000,12],"air":[39000,36],"cabin":[26000,24],"plug":[78000,0],"rotate":[13000,0],"brakeFluid":[78000,48],"cool":[195000,120,39000,24]},
+     {"oil":[10000,12],"air":[40000,48],"cabin":[24000,24],"plug":[70000,0],"rotate":[10000,0],"oilSevere":[5000,6]},
+     {"rotate":[13000,0],"cabin":[26000,24],"brakeFluid":[78000,48],"coolEV":[195000,120,39000,24]},
+     {"oil":[13000,12],"air":[39000,36],"cabin":[26000,24],"plug":[156000,0],"rotate":[13000,0],"brakeFluid":[78000,48],"cool":[195000,120,39000,24]},
+     null,
+     {"oil":[13000,12],"air":[39000,36],"cabin":[26000,24],"plug":[78000,0],"rotate":[13000,12],"brakeFluid":[78000,48],"cool":[195000,120,39000,24],"oilSevere":[8000,6]},
+     {"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"cabin":[16000,24],"plug":[96000,0],"rotate":[8000,12],"brakeFluid":[48000,48],"cool":[120000,120,24000,24]},
+     {"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"cabin":[16000,24],"plug":[48000,0],"rotate":[8000,12],"brakeFluid":[48000,48],"cool":[120000,120,24000,24]}];
+    const alternate=parseFloat(engine)===1.6;
+    const id=book[2]!==undefined&&alternate?book[2]:book[1];
+    const note="Selected services from Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const links=[book[0]];
+    if(family==="Telluride")links.push(book[0].replace(/4\.html$/,"5.html"));
+    links.push(guide);
+    const oilKey=family==="Telluride"||family==="K4";
+    const context=["For the shorter oil interval, check conditions D, H and I in Kia’s severe-use table.","縮短換油週期前，請核對 Kia 嚴苛使用表中的 D、H 和 I 項。","缩短换油周期前，请核对 Kia 严苛使用表中的 D、H 和 I 项。"];
+    return found(profiles[id],book[0],"specific",oilKey?note.split("|").map((v,i)=>v+" "+context[i]).join("|"):note,{sources:links});
+   }
+  }
+
+
+  if(us&&(y===2026||y===2027)){
+   const L=parseFloat(engine);
+   const brakeUS=[48000,48],coolUS=[120000,120,24000,24];
+   if(b==="Genesis"&&[2.5,3.5].includes(L)&&/turbo/i.test(engine)){
+    const commonUS={oil:[8000,12],air:[24000,36],rotate:[8000,12],brakeFluid:brakeUS,cool:coolUS,beltCheck:[48000,72,8000,12]};
+    if(y===2026&&s==="G80 AWD"&&!kind)return found({...commonUS,oilSevere:[5000,6]},"https://www.manuals.ca/genesis/g80-2026/manual?p=482","specific",basic);
+    if(y===2027&&((/^GV80 (AWD|RWD)$/.test(s)&&!kind)||(s==="GV80 MHEV"&&kind==="HEV"&&L===3.5)))return found(commonUS,"https://www.manualpdf.es/genesis/gv80-2027/manual?p=686","specific",kind?"The 3.5L mild hybrid also needs a separate belt inspection every 6,000 miles or 12 months and replacement every 60,000 miles or 48 months. Follow an earlier oil life alert.|3.5 升輕油電車另需每 6,000 英里或 12 個月檢查輕油電皮帶，每 60,000 英里或 48 個月更換。若機油提醒提早出現，請依提醒保養。|3.5 升轻混车型另需每 6,000 英里或 12 个月检查轻混皮带，每 60,000 英里或 48 个月更换。若机油提醒提前出现，请按提醒保养。":basic);
+   }
+   if(b==="Hyundai"){
+    if(y===2026&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:coolUS,cabin:[16000,24],brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/tucson-plug-in-hybrid-2026/manual?p=577","specific","The engine and inverter use separate coolants. Replace the plug-in hybrid’s inverter coolant every 35,000 miles or 36 months. Replace the starter-generator belt every 64,000 miles or 48 months. See the severe-use chart for shorter intervals.|引擎與逆變器使用不同的冷卻液。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換，啟動發電機皮帶每 64,000 英里或 48 個月更換。嚴苛使用狀況請查閱專用保養表。|发动机与逆变器使用不同的冷却液。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换，启动发电机皮带每 64,000 英里或 48 个月更换。严苛工况请查阅专用保养表。");
+    if(y===2027&&kind==="BEV"){
+     if(/^IONIQ 5 (?:AWD|RWD|STANDARD RANGE)\b/.test(s))return found({cool:coolUS,brakeFluid:brakeUS,rotate:[8000,12]},"https://www.manuals.ca/hyundai/ioniq-5-2027/manual?p=746","specific",basic);
+     if(/^IONIQ 9 (?:AWD|RWD)\b/.test(s))return found({visit:[8000,12],brakeFluid:brakeUS,cool:coolUS},"https://www.manuals.ca/hyundai/ioniq-9-2027/manual?p=607","specific","The scheduled visit includes checks of the high-voltage battery and cables. Low mileage does not extend the brake fluid or coolant time limits.|定期保養包括檢查高壓電池和線纜。里程少也要依時更換煞車油和冷卻液。|定期保养包括检查高压电池和线缆。里程少也要按时更换制动液和冷却液。");
+    }
+    if(y===2027&&!kind&&/^PALISADE (AWD|FWD|XRT PRO)$/.test(s)&&L===3.5)return found({brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/palisade-2027/manual?p=582","specific","Inspect brake fluid every 8,000 miles or 12 months. The replacement interval is shown below. On AWD models, replace the rear differential and transfer case oils after submersion.|每 8,000 英里或 12 個月檢查煞車油，下方列出更換週期。四輪驅動車型的後差速器與分動箱如曾浸水，應更換齒輪油。|每 8,000 英里或 12 个月检查制动液，下方列出更换周期。四轮驱动车型的后差速器与分动箱如曾浸水，应更换齿轮油。");
+   }
+  }
+
+   if(us&&b==="Hyundai"){
+    if(y===2026&&kind==="BEV"&&/^IONIQ 5 (?:AWD|RWD|STANDARD RANGE)\b/.test(s))return found({rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manuals.co.uk/hyundai/ioniq-5-2026/manual?p=742","specific",basic);
+    if(y===2027&&kind==="HEV"&&/^SANTA FE HYBRID (?:AWD|FWD)$/.test(s)&&parseFloat(engine)===1.6)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manuals.co.uk/hyundai/santa-fe-hybrid-2027/manual?p=730","specific","The inverter and engine have the same coolant change intervals. Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months.|逆變器與引擎冷卻液的更換週期相同。混合動力啟動發電機皮帶每 8,000 英里或 12 個月檢查，每 64,000 英里或 48 個月更換。|逆变器与发动机冷却液的更换周期相同。混合动力启动发电机皮带每 8,000 英里或 12 个月检查，每 64,000 英里或 48 个月更换。");
+   }
+
+  if(us&&b==="Hyundai"){
+    const L=parseFloat(engine);
+    if(y===2009&&s==="ENTOURAGE"&&L===3.8)return found({oil:[7500,6],oilSevere:[3000,3],cool:[60000,60,30000,24]},"https://www.carmanualsonline.info/hyundai-entourage-2009-owners-manual/33","specific",basic);
+    if(y===2010&&s==="SONATA"&&[2.4,3.3].includes(L))return found({oil:[7500,6],oilSevere:[3000,3]},"https://www.carmanualsonline.info/hyundai-sonata-2010-owner-s-manual/?srch=oil+filter","specific",basic);
+    if(y===2010&&s==="GENESIS COUPE"&&[2,3.8].includes(L))return found({oil:L===2?[3000,6,4800,6]:[7500,12],oilSevere:L===2?[3000,3]:[3750,6],cool:[60000,60,25000,24],plug:[100000,120]},"https://www.manualzz.com/doc/54550693/hyundai-genesis-coupe--genesis-coupe-2010-owner-s-manual","specific",basic);
+    if(y===2011&&s==="ELANTRA TOURING"&&L===2)return found({oil:[7500,12],oilSevere:[3750,6],plug:[100000,120],cool:[120000,120,30000,24]},"https://www.carmanualsonline.info/hyundai-elantra-touring-2011-owner-s-manual/33","specific",basic);
+    if(y===2021&&s==="VELOSTER N"&&L===2)return found({oil:[6000,12],oilSevere:[3000,6],rotate:[6000,0],cabin:[12000,12],plug:[42000,0],beltCheck:[60000,72,15000,24]},"https://www.manualslib.com/manual/2037860/Hyundai-Veloster-N-2021.html?page=360","specific",basic);
+    if((y===2021||y===2022)&&/^NEXO(?: BLUE)?$/.test(s)&&kind==="FCEV")return found({visit:[6000,24],cool:[120000,120,30000,24],cabin:[6000,12]},y===2021?"https://www.carmanualsonline.info/hyundai-nexo-2021-owners-manual/44":"https://www.carmanualsonline.info/hyundai-nexo-2022-owners-manual/44","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the device cooling circuit. The fuel cell stack coolant and ion filter have a shorter interval of 36,000 miles or 36 months. Replace the fuel cell air filter every 12,000 miles.|按保養週期檢查是否洩漏氫氣。冷卻液項目指設備冷卻迴路。燃料電池堆冷卻液和離子濾芯每 36,000 英里或 36 個月更換，燃料電池空氣濾芯每 12,000 英里更換。|按保养周期检查是否泄漏氢气。冷却液项目指设备冷却回路。燃料电池堆冷却液和离子滤芯每 36,000 英里或 36 个月更换，燃料电池空气滤芯每 12,000 英里更换。");
+    if(y===2022&&kind==="PHEV"&&s==="SANTA FE PLUG-IN HYBRID"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。");
+    if(y===2027&&kind==="HEV"&&/^PALISADE HYBRID (?:AWD|FWD)(?: BLUE)?$/.test(s)&&L===2.5)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24]},"https://www.manualpdf.in/hyundai/palisade-hybrid-2027/manual?p=578","specific","The coolant row covers the engine. Replace the inverter coolant first at 120,000 miles or 120 months, then every 20,000 miles or 24 months. The water pump belt needs its first inspection at 48,000 miles or 72 months, then every 8,000 miles or 12 months.|冷卻液項目指引擎。逆變器冷卻液首次在 120,000 英里或 120 個月更換，其後每 20,000 英里或 24 個月更換。水泵皮帶首次在 48,000 英里或 72 個月檢查，其後每 8,000 英里或 12 個月檢查。|冷却液项目指发动机。逆变器冷却液首次在 120,000 英里或 120 个月更换，其后每 20,000 英里或 24 个月更换。水泵皮带首次在 48,000 英里或 72 个月检查，其后每 8,000 英里或 12 个月检查。");
+  }
+  if(us&&b==="Genesis"&&y===2024&&s==="GV80 AWD"&&[2.5,3.5].includes(parseFloat(engine))&&!kind)return found({oil:[8000,12],air:[24000,36],rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48],beltCheck:[48000,72,8000,12]},"https://www.notice-facile.com/en/manual/851538/hyundai%2Bgenesis-gv80-2024","specific",basic);
+
+
+  // Kia owner manuals, Canadian normal and severe-use tables. Distinguish market, powertrain and model year.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":ev?"E":"";
+   const books={"CASeltos2021":["https://ownersmanuals2.com/kia/seltos-2021-owners-manual-86292/page-480",0,1],
+    "CANiroH2021":["https://ownersmanuals2.com/kia/niro-hybrid-plug-in-hybrid-2021-owners-manual-86296/page-536",2],
+    "CANiroP2021":["https://ownersmanuals2.com/kia/niro-hybrid-plug-in-hybrid-2021-owners-manual-86296/page-536",2]};
+   const book=books[c+family+type+y];
+   if(book){
+    const profiles=[{"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,0],"air":[48000,48],"cabin":[12000,12],"plug":[156000,0],"cool":[192000,120,48000,24]},
+     {"oil":[10000,12],"oilSevere":[5000,6],"rotate":[10000,0],"air":[40000,48],"cabin":[10000,12],"plug":[70000,0],"cool":[192000,120,48000,24]},
+     {"oil":[12000,12],"air":[48000,48],"plug":[150000,120],"rotate":[12000,0],"cabin":[24000,24]}];
+    const alternate=family==="Seltos"?parseFloat(engine)===1.6:/Turbo/i.test(engine);
+    const id=book[2]!==undefined&&alternate?book[2]:book[1];
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    if(family==="Seltos"){
+     const page=n=>book[0].replace("page-480","page-"+n);
+     return found(profiles[id],page(alternate?484:480),"specific",note,{sources:[page(alternate?484:480),page(alternate?486:482),guide]});
+    }
+    return found(profiles[id],book[0],"specific",note);
+   }
+  }
+
+  // Kia owner manuals, U.S. Features & Functions guides. Distinguish market, powertrain and model year.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":ev?"E":"";
+   const books={"USForte2018":["https://manualmachine.com/kia/forte2018/2305629-owners-manual/",0,1],
+    "USSoul2021":["https://www.carmanualsonline.info/kia-soul-2021-features-and-functions-guide/4/?srch=check",2,3],
+    "USOptimaH2014":["https://www.carmanualsonline.info/kia-optima-hybrid-2014-features-and-functions-guide/?srch=tires",4],
+    "USCadenza2014":["https://manuals.plus/m/b67b9f8926321241652dfa735f7b862dcfb240a01194ac0b741fa11ed5c5dba9",5],
+    "USOptima2015":["https://www.carmanualsonline.info/kia-optima-2015-features-and-functions-guide/?srch=maintenance+schedule",4,6],
+    "USSoulE2015":["https://www.carmanualsonline.info/kia-soul-ev-2015-features-and-functions-guide/?srch=maintenance",7],
+    "USSoulE2017":["https://www.carmanualsonline.info/kia-soul-ev-2017-features-and-functions-guide/2/?srch=service",8],
+    "USSportage2015":["https://www.carmanualsonline.info/kia-sportage-2015-features-and-functions-guide/?srch=service+schedule",9,10],
+    "USSportage2016":["https://www.carmanualsonline.info/kia-sportage-2016-features-and-functions-guide/?srch=maintenance+schedule",0,11],
+    "USNiroH2020":["https://manuals.plus/m/e7ca8ac8ae6925ad01da0a43bb82d5085c8137282516ec2dd84c23db48252c35",4],
+    "USNiroE2020":["https://www.carmanualsonline.info/kia-niro-ev-2020-features-and-functions-guide/?srch=maintenance",12],
+    "USNiroE2019":["https://www.carmanualsonline.info/kia-niro-ev-2019-features-and-functions-guide/?srch=maintenance+schedule",13],
+    "USNiroE2021":["https://www.carmanualsonline.info/kia-niro-ev-2021-features-and-functions-guide/2/?srch=battery",12]};
+   const book=books[c+family+type+y];
+   if(book){
+    const profiles=[{"oil":[7500,0],"rotate":[7500,0]},
+     {"oil":[6500,0],"rotate":[7500,0]},
+     {"oil":[7500,0],"rotate":[7500,0],"cabin":[7500,0],"air":[30000,0],"brakeFluid":[30000,0]},
+     {"oil":[6000,0],"rotate":[6000,0],"cabin":[6000,0],"air":[24000,0]},
+     {"oil":[7500,0],"rotate":[7500,0],"cabin":[15000,0]},
+     {"oil":[7500,6],"rotate":[7500,6],"cabin":[15000,12],"air":[30000,24]},
+     {"oil":[3000,6,5000,6],"rotate":[7500,0],"cabin":[15000,0]},
+     {"rotate":[3750,6]},
+     {"rotate":[3750,0],"cabin":[7500,0]},
+     {"oil":[7500,12],"rotate":[7500,0],"air":[30000,0],"cabin":[15000,0]},
+     {"oil":[3000,6,5000,6],"rotate":[7500,0],"air":[30000,0],"cabin":[15000,0]},
+     {"oil":[3000,0,5000,0],"rotate":[7500,0]},
+     {"rotate":[7500,0],"cabin":[15000,0]},
+     {"cabin":[30000,0]}];
+    const alternate=family==="Seltos"?parseFloat(engine)===1.6:/Turbo/i.test(engine);
+    const id=book[2]!==undefined&&alternate?book[2]:book[1];
+    const note="Selected milestones from an archived U.S. Kia Features & Functions Guide. Follow the owner’s manual for time limits, later visits and severe use. Only rotate tires between compatible positions.|資料來自第三方存檔的美國 Kia 功能指南，僅列部分項目。請按車主手冊確認時間限制、後續保養及嚴苛使用週期。輪胎只能在相容的位置之間換位。|数据来自第三方存档的美国 Kia 功能指南，仅列部分项目。请按车主手册确认时间限制、后续保养及严苛使用周期。轮胎只能在相容的位置之间换位。";
+    return found(profiles[id],book[0],"specific",note);
+   }
+  }
+
 });

@@ -1231,4 +1231,21 @@
     if(page)return found({visit:[us?10000:16093,12]},page,"specific","Bentley’s international model brochure lists a service every 10,000 miles or 12 months. The kilometre figure is approximate. Check your service book for any local differences and the work due at each visit.|賓利國際版車型資料列明，每 10,000 英里或 12 個月保養一次。公里數為換算約數。請查閱原車保養手冊，核對當地要求及每次保養的項目。|宾利国际版车型资料列明，每 10,000 英里或 12 个月保养一次。公里数为换算约数。请查阅原车保养手册，核对当地要求及每次保养的项目。");
    }
   }
+  // Jaguar USA directs owners to the dashboard and the local Passport to Service.
+  // The year-specific launch materials establish applicability. No coverage term is a service interval.
+  if(us&&b==="Jaguar"&&y>=2019&&y<=2026){
+   const name=s.split(" ")[0],litres=parseFloat(engine);
+   const vehicle=name==="E-PACE"&&y<=2024&&litres===2||
+    name==="F-PACE"&&[2,3,5].includes(litres)||
+    name==="F-TYPE"&&y<=2024&&(litres===5||y<=2021&&[2,3].includes(litres))||
+    name==="XE"&&(y===2019&&[2,3,5].includes(litres)||y===2020&&litres===2)||
+    name==="XF"&&y<=2024&&(litres===2||y<=2020&&litres===3)||
+    (name==="XJ"||name==="XJL")&&y===2019&&[3,5].includes(litres);
+   const electric=name==="I-PACE"&&ev&&[2020,2023,2024].includes(y);
+   if(electric||vehicle&&!ev&&(!kind||kind==="Diesel"&&y===2019&&litres===2&&["F-PACE","XE","XF"].includes(name)||kind==="HEV"&&y>=2021&&(name==="E-PACE"&&y<=2022||name==="F-PACE"&&litres===3))){
+    const service="https://www.jaguar.com/en-us/jdx/ownership/service-warranties/servicing.html";
+    const yearDoc=y===2019&&/^XJ/.test(name)?"https://media.jlr.com/jaguar/en-us/news/2018/10/technical-press-kit-2019-jaguar-xj":y<=2020?"https://media.jlr.com/corporate/en-us/news/2019/10/whats-new-jaguar-2019-2020-model-year-highlights":y===2021?"https://media.jlr.com/archive-jaguar/en-us/news/2020/10/jaguar-updates-2021-model-lineup-meet-evolving-us-market-demands":y===2022?"https://media.jlr.com/corporate/en-us/news/2021/06/2022-jaguar-f-type-lineup-doubles-down-thrill-supercharged-v8":y===2023?"https://media.jlr.com/jaguar/en-us/news/2022/08/whats-new-jaguar-2023-model-year-highlights":y===2024?"https://media.jlr.com/archive-jaguar/en-us/news/2023/06/whats-new-jaguar-2024-model-year-highlights":"https://www.jaguar.com/en-us/jdx/comparison-tool/index.html";
+    return found({},service,"monitor","Jaguar USA uses a service indicator to tell you when to book maintenance. Follow the dashboard message and the mileage or time limits in your U.S. Passport to Service, whichever comes first. The booklet lists the work due at each visit.|美國 Jaguar 的保養提示會告訴您何時預約保養。請依照儀錶提示或美國版《Passport to Service》的里程或時間上限，以先到者為準。手冊列出每次所需的項目。|美国捷豹的保养提示会告诉您何时预约保养。请按照仪表提示或美国版《Passport to Service》的里程或时间上限，以先到者为准。手册列出每次所需的项目。",{sources:[service,yearDoc,y>=2025?"https://www.jaguar.com/en-us/jdx/ownership/your-next-jaguar/index.html":"",guide].filter(Boolean)});
+   }
+  }
 });

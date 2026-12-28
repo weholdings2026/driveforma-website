@@ -8,7 +8,60 @@ async function tests(files,origin="https://preview.example"){
  // Registry fixtures, including variant-specific intervals and exclusions.
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
- for(const {row,rules} of [
+ for(const {row,rules,scope} of [
+ {"row":{"market":"US","make":"Jaguar","model":"XJ","engine":"3.0 L · 6 cyl · Supercharged","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2019},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Pace","engine":"2.0 L · 4 cyl · Turbo · Diesel","gear":"Automatic (S8)","drive":"AWD","kind":"Diesel","year":2019},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"XE AWD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2020},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"I-Pace","engine":"BEV · 147 and 147 kW AC 3-Phase","gear":"Automatic (A1)","drive":"4WD","kind":"BEV","year":2020},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"E-Pace MHEV","engine":"2.0 L · 4 cyl · Turbo · HEV","gear":"Automatic (S9)","drive":"AWD","kind":"HEV","year":2021},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Type R AWD Convertible","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2022},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"XF P250","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2023},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"I-Pace EV400 (20 inch tires)","engine":"BEV · 147 kW PMSM","gear":"Automatic (A1)","drive":"4WD","kind":"BEV","year":2024},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Pace MHEV","engine":"3.0 L · 6 cyl · Turbo · HEV","gear":"Automatic (S8)","drive":"4WD","kind":"HEV","year":2025},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Pace SVR","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2026},"rules":{},"scope":"monitor"},
+ {"row":{"market":"CA","make":"Suzuki","model":"Equator 4X4","engine":"4.0 L · 6 cyl","gear":"A5","drive":"4WD","kind":"","year":2010},"rules":{"oil":[12000,6],"plug":[169000,0]}},
+ {"row":{"market":"US","make":"Suzuki","model":"Equator 2WD","engine":"2.5 L · 4 cyl","gear":"Automatic 5-spd","drive":"RWD","kind":"","year":2010},"rules":{"oil":[7500,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Suzuki","model":"Equator 2WD","engine":"2.5 L · 4 cyl","gear":"Manual 5-spd","drive":"RWD","kind":"","year":2010},"rules":{"oil":[7500,6],"plug":[105000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Seltos","engine":"2.0 L · 4 cyl","gear":"AV8","drive":"","kind":"","year":2021},"rules":{"oil":[12000,12],"plug":[156000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Seltos AWD","engine":"1.6 L · 4 cyl","gear":"AM7","drive":"AWD","kind":"","year":2021},"rules":{"oil":[10000,12],"plug":[70000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Niro Plug-in Hybrid","engine":"1.6 L · 4 cyl · PHEV · 45 kW","gear":"AM6","drive":"","kind":"PHEV","year":2021},"rules":{"oil":[12000,12],"plug":[150000,120]}},
+ {"row":{"market":"US","make":"Kia","model":"Forte","engine":"2.0 L · 4 cyl","gear":"Manual 6-spd","drive":"FWD","kind":"","year":2018},"rules":{"oil":[7500,0]}},
+ {"row":{"market":"US","make":"Kia","model":"Cadenza","engine":"3.3 L · 6 cyl","gear":"Automatic 6-spd","drive":"FWD","kind":"","year":2014},"rules":{"oil":[7500,6]}},
+ {"row":{"market":"US","make":"Kia","model":"Sportage SX AWD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2016},"rules":{"oil":[3000,0,5000,0]}},
+ {"row":{"market":"US","make":"Kia","model":"Niro Electric","engine":"BEV · 150 kW AC PMSM","gear":"Automatic (A1)","drive":"FWD","kind":"BEV","year":2021},"rules":{"cabin":[15000,0]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Entourage","engine":"3.8 L · 6 cyl","gear":"Automatic 5-spd","drive":"FWD","kind":"","year":2009},"rules":{"oil":[7500,6],"oilSevere":[3000,3],"cool":[60000,60,30000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Elantra Touring","engine":"2.0 L · 4 cyl","gear":"Automatic 4-spd","drive":"FWD","kind":"","year":2011},"rules":{"oil":[7500,12],"oilSevere":[3750,6],"plug":[100000,120],"cool":[120000,120,30000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Genesis Coupe","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic 5-spd","drive":"RWD","kind":"","year":2010},"rules":{"oil":[3000,6,4800,6],"oilSevere":[3000,3],"cool":[60000,60,25000,24],"plug":[100000,120]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Sonata","engine":"2.4 L · 4 cyl","gear":"Automatic 5-spd","drive":"FWD","kind":"","year":2010},"rules":{"oil":[7500,6],"oilSevere":[3000,3]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Nexo","engine":"FCEV","gear":"Automatic (A1)","drive":"FWD","kind":"FCEV","year":2021},"rules":{"visit":[6000,24],"cool":[120000,120,30000,24],"cabin":[6000,12]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Nexo","engine":"FCEV","gear":"Automatic (A1)","drive":"FWD","kind":"FCEV","year":2022},"rules":{"visit":[6000,24],"cool":[120000,120,30000,24],"cabin":[6000,12]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Veloster N","engine":"2.0 L · 4 cyl · Turbo","gear":"Manual 6-spd","drive":"FWD","kind":"","year":2021},"rules":{"oil":[6000,12],"oilSevere":[3000,6],"rotate":[6000,0],"cabin":[12000,12],"plug":[42000,0],"beltCheck":[60000,72,15000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Plug-in Hybrid","engine":"1.6 L · 4 cyl · Turbo · PHEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"PHEV","year":2022},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"plug":[96000,0],"rotate":[8000,0],"cabin":[16000,12],"cool":[80000,120,24000,24],"brakeFluid":[48000,48]}},
+ {"row":{"market":"US","make":"Genesis","model":"GV80 AWD","engine":"2.5 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2024},"rules":{"oil":[8000,12],"air":[24000,36],"rotate":[8000,12],"cool":[120000,120,24000,24],"brakeFluid":[48000,48],"beltCheck":[48000,72,8000,12]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Palisade Hybrid AWD","engine":"2.5 L · 4 cyl · Turbo · HEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"HEV","year":2027},"rules":{"oil":[8000,12],"air":[24000,36],"plug":[48000,0],"rotate":[8000,12],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Mitsubishi","model":"Outlander 4X4","engine":"3.0 L · 6 cyl","gear":"AS6","drive":"4WD","kind":"","year":2007},"rules":{"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]}},
+
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander 4WD","engine":"2.5 L · 4 cyl","gear":"Automatic (AV-S8)","drive":"4WD","kind":"","year":2025},"rules":{"oilLimit":[10000,12]}},
+
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander Sport 4WD","engine":"2.0 L · 4 cyl","gear":"Automatic (AV-S6)","drive":"4WD","kind":"","year":2026},"rules":{}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Eclipse Cross 4WD","engine":"1.5 L · 4 cyl · Turbo","gear":"Automatic (AV-S8)","drive":"4WD","kind":"","year":2026},"rules":{}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander Sport 4WD","engine":"2.4 L · 4 cyl","gear":"Automatic (AV-S6)","drive":"4WD","kind":"","year":2026},"rules":{}},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Hybrid AWD","engine":"1.6 L · 4 cyl · Turbo · HEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"HEV","year":2027},"rules":{"oil":[8000,12],"air":[24000,36],"plug":[48000,0],"rotate":[8000,12],"cool":[120000,120,24000,24],"brakeFluid":[48000,48]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Ioniq 5 AWD XRT","engine":"BEV · 74 and 165 kW PMSM","gear":"Automatic (A1)","drive":"AWD","kind":"BEV","year":2026},"rules":{"rotate":[8000,12],"cool":[120000,120,24000,24],"brakeFluid":[48000,48]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Tucson Plug-in Hybrid","engine":"1.6 L · 4 cyl · Turbo · PHEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"PHEV","year":2026},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"rotate":[8000,12],"plug":[48000,0],"cool":[120000,120,24000,24],"cabin":[16000,24],"brakeFluid":[48000,48]}},
+ {"row":{"market":"US","make":"Genesis","model":"GV80 AWD","engine":"2.5 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2027},"rules":{"oil":[8000,12],"air":[24000,36],"rotate":[8000,12],"brakeFluid":[48000,48],"cool":[120000,120,24000,24],"beltCheck":[48000,72,8000,12]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Ioniq 5 AWD XRT","engine":"BEV · 74 and 165 kW PMSM","gear":"Automatic (A1)","drive":"AWD","kind":"BEV","year":2027},"rules":{"cool":[120000,120,24000,24],"brakeFluid":[48000,48],"rotate":[8000,12]}},
+ {"row":{"market":"US","make":"Genesis","model":"G80 AWD","engine":"2.5 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2026},"rules":{"oil":[8000,12],"air":[24000,36],"rotate":[8000,12],"brakeFluid":[48000,48],"cool":[120000,120,24000,24],"beltCheck":[48000,72,8000,12],"oilSevere":[5000,6]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Palisade AWD","engine":"3.5 L · 6 cyl","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2027},"rules":{"brakeFluid":[48000,48]}},
+ {"row":{"market":"CA","make":"Mitsubishi","model":"Eclipse Cross 4WD","engine":"1.5 L · 4 cyl","gear":"AV8","drive":"4WD","kind":"","year":2026},"rules":{}},
+
+ {"row":{"market":"CA","make":"Kia","model":"K5 AWD","engine":"1.6 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2021},"rules":{"oil":[10000,12],"plug":[70000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"K5","engine":"2.5 L · 4 cyl","gear":"AM8","drive":"","kind":"","year":2024},"rules":{"oil":[13000,12],"plug":[78000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Stinger AWD","engine":"3.3 L · 6 cyl","gear":"AS8","drive":"AWD","kind":"","year":2021},"rules":{"cabin":[24000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Carnival","engine":"3.5 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{"plug":[156000,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Telluride Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","gear":"AM6","drive":"AWD","kind":"HEV","year":2027},"rules":{"oilSevere":[8000,6]}},
+ {"row":{"market":"US","make":"Kia","model":"K4 Hatchback","engine":"1.6 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"FWD","kind":"","year":2027},"rules":{"plug":[48000,0]}},
+ {"row":{"market":"US","make":"Kia","model":"K4 without DMS","engine":"2.0 L · 4 cyl","gear":"Automatic (AV-S1)","drive":"FWD","kind":"","year":2027},"rules":{"plug":[96000,0]}},
  {"row":{"market":"CA","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2006},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
  {"row":{"market":"US","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2010},"rules":{"oil":[10000,12],"brakeFluid":[20000,24]}},
  {"row":{"market":"CA","make":"Bentley","model":"Arnage","engine":"6.7 L · 8 cyl","gear":"AS6","drive":"","kind":"","year":2007},"rules":{"visit":[16093,12]}},
@@ -1742,6 +1795,8 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Genesis","year":2022,"model":"G70 AWD","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"plug":[70000,84]}}
  ]){
    const result=probe.LaneMarket.match(row);
+   if(scope||!Object.keys(rules).length)ok(result.scope===(scope||"monitor"),"trigger "+JSON.stringify(row)+" "+result.scope);
+   ok(result.sources.length>0,"no source "+JSON.stringify(row));
    for(const [key,pair] of Object.entries(rules)){
      ok(JSON.stringify(result.rules[key]??null)===JSON.stringify(pair),"schedule "+JSON.stringify(row)+" "+key+" "+JSON.stringify(result.rules[key]));
    }

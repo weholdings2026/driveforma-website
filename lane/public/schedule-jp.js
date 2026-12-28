@@ -1797,6 +1797,12 @@
 
   // US workshop schedule extracts. Bind the archive to the engine, drive layout
   // and aspiration it names, and keep maintenance reminders separate.
+  
+  if((ca||us)&&b==="Suzuki"&&y===2010&&!kind&&/^EQUATOR (2WD|4WD|4X4)$/.test(s)&&[2.5,4].includes(parseFloat(engine))){
+   const book=parseFloat(engine)===4?"https://charm.li/Suzuki/2010/Equator%202WD%20V6-4.0L/Repair%20and%20Diagnosis/Maintenance/Description%20and%20Operation/Periodic%20Maintenance/":"https://charm.li/Suzuki/2010/Equator%202WD%20L4-2.5L/Repair%20and%20Diagnosis/Maintenance/Description%20and%20Operation/Periodic%20Maintenance/";
+   const annual=[us?15000:24000,12],half=[us?7500:12000,6];
+   return found({oil:half,oilSevere:[us?3750:6000,3],plug:[us?105000:169000,0],air:[us?30000:48000,0],cool:[us?60000:96000,48,us?30000:48000,24],beltCheck:[us?60000:96000,48,...annual],cabin:annual,brakes:annual,brakeLines:annual},book,"specific","The North American chart covers both engines and includes 4WD. Use Schedule 1 for frequent short trips, prolonged idling, towing or dusty, muddy or salted roads. Check the severe-use chassis table as well. Service the cabin filter if fitted.|北美保養表涵蓋兩款引擎及四輪驅動。經常短途、長時間怠速、拖車或行駛於多塵、泥濘或撒鹽道路，請按保養表 1 並核對嚴苛環境下的底盤保養項目。冷氣濾芯項目只適用於配備該濾芯的車輛。|北美保养表涵盖两款发动机及四轮驱动。经常短途、长时间怠速、拖车或在多尘、泥泞或撒盐路面行驶，请按保养表 1 并核对严苛环境下的底盘保养项目。空调滤芯项目仅适用于配备该滤芯的车辆。");
+  }
   if(us&&!kind&&y<=2013&&["Mitsubishi","Suzuki","Isuzu","Subaru"].includes(b)){
    const sheet={
     "Mitsubishi|2005|Lancer Evolution|2.0|1|AWD":["Lancer Evolution L4-2.0L DOHC Turbo",{"oil":[5000,0]}],
@@ -1830,8 +1836,6 @@
     "Suzuki|2012|Equator 2WD|2.5|0|RWD":["Equator 2WD L4-2.5L",{"oil":[7500,6],"rotate":[7500,7.5]}],
     "Suzuki|2012|Kizashi AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
     "Suzuki|2012|Kizashi S AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
-    "Suzuki|2010|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
-    "Suzuki|2010|Equator 2WD|4.0|0|RWD":["Equator 2WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
     "Suzuki|2011|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
     "Suzuki|2012|Equator 2WD|4.0|0|RWD":["Equator 2WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
     "Suzuki|2012|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
@@ -1990,5 +1994,23 @@
   }
   if(ca&&b==="Subaru"&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&y===2014){
    return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2014-xv-crosstrek-hybrid-warranty-maintenance-book/0144789001389210518/p26","specific","The Canadian hybrid booklet lists these visits through 100,000 km or 60 months. Check the A, B, C and D service lists and the booklet for later visits.|加拿大混合動力車保養簿列出首 100,000 公里或 60 個月的保養時間。請查看 A、B、C、D 項目及後續保養規定。|加拿大混合动力车保养手册列出前 100,000 公里或 60 个月的保养时间。请查看 A、B、C、D 项目和后续保养规定。");
+  }
+
+  // North American handbook service displays count down to the inspection, not oil life.
+  if((ca||us)&&b==="Mitsubishi"){
+    const path=["eclipse-cross/26_Eclipse_Cross_English_T00UMW758P.pdf","rvr/26_RVR_english_T00UMW781P.pdf","mirage-g4/17_Mirage_G4_English.pdf","mirage-g4/18_Mirage_G4_English.pdf","mirage-g4/19_Mirage_G4_English.pdf","i-miev/16_i-MiEV_English.pdf","i-miev/17_i-MiEV_English.pdf"];
+    const idx=y===2026&&!kind&&/^ECLIPSE CROSS\b/.test(s)&&parseFloat(engine)===1.5?0:
+      y===2026&&!kind&&(ca?/^RVR\b/:/^OUTLANDER SPORT\b/).test(s)&&[2,2.4].includes(parseFloat(engine))?1:
+      ca&&s==="MIRAGE G4"&&!kind&&parseFloat(engine)===1.2&&y>=2017&&y<=2019?y-2015:
+      ca&&s==="I-MIEV"&&ev&&(y===2016||y===2017)?y-2011:-1;
+    if(idx>=0)return found({},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/"+path[idx],"monitor","Look for the wrench in the instrument display. It shows how much distance or time is left until your next inspection. Dashes mean it’s time to arrange service. Check the service booklet for the work due and any shorter intervals for your driving conditions. Reset the reminder only after service.|儀錶板的扳手圖示會顯示距離下次檢查尚餘的里數或時間。若出現橫線，請安排保養。請參閱保養手冊，確認應做的項目及駕駛環境是否需要縮短週期。完成保養後才重設提示。|仪表盘的扳手图标会显示距离下次检查还剩多少里程或时间。出现横线时请安排保养。请查看保养手册，确认应做的项目以及驾驶环境是否需要缩短周期。完成保养后再重置提醒。");
+  }
+
+  if(us&&b==="Mitsubishi"&&y===2025&&!kind&&/^OUTLANDER (2WD|4WD)$/.test(s)&&parseFloat(engine)===2.5){
+   return found({oilLimit:[10000,12]},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/25_Outlander_English.pdf","monitor","The 2.5 L handbook sets an upper limit. If equipped, the Oil Control System can call for an earlier change based on driving conditions. When it says service is due, change the oil within two weeks and before driving another 500 miles. A manually set reminder cannot calculate oil life.|2.5 公升車款手冊列有換油上限。若配備機油監測系統，系統會按行車狀況提早提示。提示到期時，請於兩週內並在再行駛 500 英里前換油。手動設定的提示不能計算機油壽命。|2.5 升车型手册列有换油上限。如配备机油监测系统，系统会根据驾驶情况提前提醒。提示到期时，请在两周内并在再行驶 500 英里前换油。手动设置的提醒不能计算机油寿命。");
+  }
+
+  if(ca&&b==="Mitsubishi"&&y===2007&&!kind&&/^OUTLANDER( 4X4)?$/.test(s)&&/^3\.0 L/.test(engine)&&r.gear==="AS6"){
+   return found({oil:[12000,6],oilSevere:[6000,3],plug:[168000,84]},"https://manualzilla.com/doc/6023788/p.00-15---outlander-forum?page=5","specific","The North American workshop manual lists Canadian 3.0 L models on page 00-20. The shorter oil interval applies to use such as salted roads, towing, prolonged idling or frequent short trips in freezing weather. The plug interval is for iridium plugs. Follow an earlier requirement in your Canadian service booklet.|北美維修手冊第 00-20 頁列出加拿大 3.0 公升車款。經常行駛於撒鹽道路、拖車、長時間怠速或在冰點以下頻繁短途行駛等情況，請採用較短的換油週期。火嘴週期適用於銥金火嘴。若加拿大保養手冊列明更早的期限，請以較早者為準。|北美维修手册第 00-20 页列出加拿大 3.0 升车型。经常在撒盐路面行驶、拖车、长时间怠速或在冰点以下频繁短途行驶等情况，请采用较短的换油周期。火花塞周期适用于铱金火花塞。若加拿大保养手册列明更早的期限，请以较早者为准。");
   }
 });
