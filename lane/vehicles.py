@@ -139,14 +139,19 @@ def rows_mx(year):
         records = result["records"]
     except Exception:
         records=csv.DictReader(io.StringIO(read("https://www.datos.gob.mx/datastore/dump/"+rid+"?format=csv").decode("utf-8-sig","replace")))
-    for idx,entry in enumerate(records):
+    for entry in records:
         r={norm(key):clean(x) for key,x in entry.items() if key}
-        if idx==0:print("Lane MX columns",year,list(r.keys()),str(r.get("desplazamientocm3"))[:24],str(r.get("numerocilindros"))[:12])
         m=r.get("modelo","")
         k=fuel_type(m,r.get("tipocombustible",""))
         cc=r.get("desplazamientocm3","").replace(",","")
-        size=f"{int(cc)/1000:.1f}" if cc.isdigit() else ""
-        yield year,r.get("marca",""),m,engine(size,r.get("numerocilindros",""),k),r.get("tipotransmision",""),drive(m),k
+        # CONUEE also encodes displacement as "1498.0" and cylinders as "4L".
+        size=cyl=""
+        if k not in ("BEV","FCEV"):
+            if re.fullmatch(r"\d{3,5}(?:\.0+)?",cc) and 300<=float(cc)<=10000:
+                size=f"{float(cc)/1000:.1f}"
+            count=re.fullmatch(r"[LVWHI]?\s*(\d{1,2})(?:\.0+)?\s*[LVWHI]?",r.get("numerocilindros","").upper())
+            if count and 1<=int(count[1])<=16:cyl=count[1]
+        yield year,r.get("marca",""),m,engine(size,cyl,k),r.get("tipotransmision",""),drive(m),k
 
 def collect(task):
     market,src=task

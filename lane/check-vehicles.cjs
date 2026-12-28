@@ -26,7 +26,7 @@ assert.equal(total,14496);
 assert.deepEqual(["CA","US","MX"].map(m=>pool.get(m).size),[6755,6882,859]);
 for(const m of pool.keys())assert(directory[m],"Missing market "+m);
 for(const [market,years] of Object.entries(directory)){
- const pending=new Set(pool.get(market));
+ const pending=new Set(pool.get(market)),outcomes=new Map();
  const progress={specific:0,monitorWithLimit:0,monitorOnly:0,brand:0,manual:0};
  function report(make,model,engine,gear,drive,kind,year,scope,rules){
   // The pre-fix PHEV import placed motor kW and cylinder count in the
@@ -35,9 +35,16 @@ for(const [market,years] of Object.entries(directory)){
    gear=engine.match(/(\d+) cyl/)?.[1]||"";
    engine=engine.match(/(\d+) kW$/)[1]+" L · "+(/Turbo/.test(engine)?"Turbo · ":"")+"PHEV";
   }
-  if(!pending.delete([make,model,engine,gear,drive,kind,year].join("|")))return;
+  // Original CONUEE records omitted numeric engine fields. Require every newly
+  // distinguished variant to be covered before retiring the original listing.
+  if(market==="MX")engine=kind;
+  const id=[make,model,engine,gear,drive,kind,year].join("|");
+  if(!pool.get(market).has(id))return;
+  pending.delete(id);
   const type=scope==="monitor"?(Object.values(rules).some(x=>x.some(Boolean))?"monitorWithLimit":"monitorOnly"):scope;
-  progress[type]++;
+  const rank=["specific","monitorWithLimit","monitorOnly","brand","manual"];
+  const old=outcomes.get(id);
+  if(!old||rank.indexOf(old)<rank.indexOf(type))outcomes.set(id,type);
  }
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
@@ -93,11 +100,13 @@ for(const [market,years] of Object.entries(directory)){
    }else{assert.equal(Object.keys(rules).length,0);missing(make,model,year,kind,engine,gear,drive)}
    assert(sources.every(url=>url.startsWith("https://")),"Source "+key+JSON.stringify(sources));
    if(kind==="BEV"||kind==="FCEV")assert(!rules.oil&&!rules.oilLimit&&!rules.plug&&!rules.air,"Unexpected engine rule "+key);
-   for(const pair of Object.values(rules))assert([2,4].includes(pair.length)&&pair.every(n=>Number.isInteger(n)&&n>=0)&&pair.some(Boolean),"Invalid interval "+key+" "+JSON.stringify(pair));
+   for(const pair of Object.values(rules))assert([2,4].includes(pair.length)&&pair.every((n,i)=>Number.isFinite(n)&&n>=0&&Number.isInteger(i%2?n*4:n))&&pair.some(Boolean),"Invalid interval "+key+" "+JSON.stringify(pair));
   }
  }
  assert.equal(Object.values(gaps).reduce((a,b)=>a+b,0),count.manual);
  const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
+ for(const type of outcomes.values())progress[type]++;
+ assert.equal(Object.values(progress).reduce((a,b)=>a+b,0)+pending.size,pool.get(market).size);
  console.log("Lane original backlog",market,JSON.stringify({...progress,absent:pending.size,remaining:progress.brand+progress.manual+pending.size}));
  console.log("Lane outstanding",market,JSON.stringify(sorted));
  for(const [brand,n] of sorted)if(n>=25){

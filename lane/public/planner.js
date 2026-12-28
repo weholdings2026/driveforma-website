@@ -415,7 +415,9 @@ window.LanePlanner=(()=>{
  const fmt=x=>x.toLocaleString("en-CA")+" "+unit();
  const electric=()=>row?.kind==="BEV"||row?.kind==="FCEV"||row?.model==="MX-30";
  const month=x=>{const [y,m]=String(x).split("-").map(Number);return /^\d{4}-(0[1-9]|1[012])$/.test(x)?12*y+m-1:null};
- const date=x=>String(Math.floor(x/12))+"-"+String(x%12+1).padStart(2,"0");
+ const calendar=x=>String(Math.floor(x/12))+"-"+String(x%12+1).padStart(2,"0");
+ // Drivers enter a month, without a day. Show both possible months for a partial interval.
+ const date=x=>Number.isInteger(x)?calendar(x):calendar(Math.floor(x))+" – "+calendar(Math.ceil(x));
  const today=()=>{let d=new Date();return d.getFullYear()*12+d.getMonth()};
  const months=x=>x+t(" months| 個月| 个月");
  const or=()=>t(" or | 或 | 或 ");
@@ -764,7 +766,11 @@ window.LanePlanner=(()=>{
    ("Long idling, low speeds, mostly unpaved "+(profile.brakeFluidSevere?"or dusty ":"")+"roads, or mountain / uphill driving|長時間怠速、低速、主要行駛未鋪裝路面"+(profile.brakeFluidSevere?"或多塵路段":"")+"、山路或上坡|长时间怠速、低速、主要行驶未铺装路面"+(profile.brakeFluidSevere?"或多尘路段":"")+"、山路或上坡") : row.model==="B-Series"?
    "Special use such as frequent cold trips under 16 km below freezing, towing, off-road, heavy dust, hot stop-and-go traffic or long idling. Check Schedule 2 for other items.|特殊用途，例如冰點下經常行駛不足 16 公里、拖車、越野、多塵、炎熱塞車或長時間怠速。其他項目請參閱表二。|特殊用途，例如冰点下经常行驶不足 16 公里、拖车、越野、多尘、炎热拥堵或长时间怠速。其他项目请查表二。":
    "My driving meets the severe oil service conditions in the linked manual.|我的用車情況符合手冊所列的嚴苛換油條件。|我的用车情况符合手册所列的严苛换油条件。");
-  if(profile.brakeFluidSevere){
+  if(profile.brakeFluidSevere&&row.market&&row.make!=="Mazda"){
+   check("brakeFluidSevere",row.brakeHumidity?
+    "High humidity or mountain driving|高濕度或山區行駛|高湿度或山区行驶":
+    "My driving meets the shorter brake fluid interval in the linked manual.|行車情況符合手冊列出的較短煞車油週期。|行车情况符合手册列出的较短制动液周期。");
+  }else if(profile.brakeFluidSevere){
    check("brakeFluidSevere","Heavy brake use or extremely humid climate|頻繁重煞或氣候極潮濕|频繁重刹或气候极潮湿");
    check("beltSevere","Belt inspection under severe driving, including short trips, extreme heat, prolonged cold or heavy rain|嚴苛行車皮帶檢查，包括短途、酷熱、長期寒冷或大雨|严苛驾驶皮带检查，包括短途、酷热、长期寒冷或大雨");
    check("airSevere","Mainly dusty or unpaved roads|主要駛經多塵或未鋪裝路面|主要驶经多尘或未铺装路面");
@@ -791,7 +797,7 @@ window.LanePlanner=(()=>{
    if(!terms[id]||id==="cool"&&(p.coolOther||p.coolGreen)&&!f.cool)continue;
    if(id==="air"&&f.airSevere)continue;
    let interval=val,visits=row.visits?.[id];
-   if(id==="beltCheck"&&p.brakeFluidSevere&&(f.beltSevere||f.oilSevere)){interval=[16000,12];visits=1}
+   if(id==="beltCheck"&&(!row.market||row.make==="Mazda")&&p.brakeFluidSevere&&(f.beltSevere||f.oilSevere)){interval=[16000,12];visits=1}
    if(id==="brakeFluid"&&f.brakeFluidSevere||id==="oil"&&f.oilSevere)visits=0;
    if(id==="cool"&&f.cool==="other")interval=p.coolOther||p.coolGreen;
    if(f[id+"Severe"]&&p[id+"Severe"])interval=p[id+"Severe"];
