@@ -590,4 +590,504 @@
    }
   }
 
+
+  // GM North America. Diesel supplements have their own tables and effective dates.
+  if((us||ca)&&kind==="Diesel"&&["Chevrolet","GMC","Cadillac"].includes(b)){
+   const truck=/^3\.0 L\b/.test(engine),pickup=/^2\.8 L\b/.test(engine),small=/^1\.6 L\b/.test(engine);
+   const family=truck&&((b==="Chevrolet"&&/^(SILVERADO|SUBURBAN|TAHOE)\b/.test(s))||(b==="GMC"&&/^(SIERRA|YUKON)\b/.test(s)))?"full":
+    truck&&b==="Cadillac"&&/^ESCALADE\b/.test(s)?"escalade":
+    pickup&&((b==="Chevrolet"&&/^COLORADO\b/.test(s))||(b==="GMC"&&/^CANYON\b/.test(s)))?"mid":
+    b==="Chevrolet"&&/^CRUZE\b/.test(s)&&(y<=2015?/^2\.0 L\b/.test(engine):small)?"cruze":
+    small&&b==="GMC"&&/^TERRAIN\b/.test(s)?"terrain":
+    small&&b==="Chevrolet"&&/^EQUINOX\b/.test(s)?"equinox":"";
+   const dieselBooks={"full":{"2020":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2020/20_MUL_3.0L_Duramax_Diesel_Engine_SUP_en_US_U_84458629B_2019SEP09_2P.pdf#page=59",
+     "2021":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2021/21_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84557033C_2021FEB09_3P.pdf#page=45",
+     "2022":"https://manuals.plus/m/904c92c6f76c7e292b53639b139385061a671168e3d2d71f5654b27a4c7d6381.pdf#page=43",
+     "2023":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_84883866B_2022OCT10_2P.pdf#page=41",
+     "2024":"https://manuals.plus/m/d6a81b66c541638182c8682e651fdb0e32601d90a2a7e647950ab6cde594a5e0.pdf#page=42",
+     "2025":"https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9245/en_US/2.0/25_MUL_Duramax_Diesel_3.0L_SUP_en_US_U_87855314B_2024OCT31_2P.pdf#page=42",
+     "2026":"https://manuals.plus/m/d520f555e130e8e8934e5ea24ceac6e3dbc34952be4c33f00ed79fa711b1362b.pdf#page=42"},
+    "escalade":{"2021":"https://www.cadillac.com/content/dam/cadillac/na/us/english/index/ownership/technology/supercruise/pdfs/2021-cadillac-escalade-owners-manual.pdf#page=438",
+     "2022":"https://manuals.plus/m/b58eb93b34e089ccbbaecc3834fb30a805fab7f3f088ab79dd1cfd98af024394.pdf#page=45",
+     "2023":"https://manuals.plus/m/4f92a7c0c573c7921f2d180854cb9c9bac34badf8fb44e173aec7965c8d5cbdb_optim.pdf#page=38",
+     "2024":"https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9127/en_US/2.0/24_CAD_Duramax_Diesel_3.0L_SUP_en_US_U_85137421B_2024FEB16_2P.pdf#page=39"},
+    "mid":{"2020":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2020/chevrolet/colorado/2020-2.8l-duramax-diesel-supplement.pdf#page=92",
+     "2021":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2021/chevrolet/multimodel/2021-2.8l-duramax-diesel-supplement.pdf#page=76"},
+    "cruze":{"2014":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2014/chevrolet/cruze/2014_chevrolet_cruze_owners.pdf#page=365",
+     "2015":"https://cdn.dealereprocess.org/cdn/servicemanuals/chevrolet/2015-cruze.pdf#page=362",
+     "2017":"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/chevrolet/cruze/en/2017_chevrolet_cruze_manual_en_ca.pdf#page=356",
+     "2018":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2018/Chevrolet/Cruze/2018-chevrolet-cruze-owners-manual.pdf#page=354",
+     "2019":"https://cdn.dealereprocess.org/cdn/servicemanuals/chevrolet/2019-cruze.pdf#page=328"},
+    "terrain":{"2018":"https://cdn.dealereprocess.org/cdn/servicemanuals/gmc/2018-terrain.pdf#page=354",
+     "2019":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2019/GMC/terrain/2019-gmc-terrain-denali-owners-manual.pdf#page=381"},
+    "equinox":{"2018":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2018/Chevrolet/Equinox/2018-chevrolet-equinox-owners-manual.pdf#page=376",
+     "2019":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2019/Chevrolet/equinox/2019-chevrolet-equinox-owners-manual.pdf#page=372"}};
+   const book=dieselBooks[family]?.[y];
+   if(book){
+    const distance=(mi,km,months=0)=>[us?mi:km,months];
+    const rules={oil:[0,12]};
+    const baseOnly=(family==="escalade"&&y===2021)||(family==="cruze"&&[2015,2019].includes(y))||(family==="terrain"&&y===2018);
+    if(!truck&&!pickup||family==="escalade"&&y===2021)rules.rotate=distance(7500,12000);
+    if(!baseOnly){
+     rules.fuelFilter=pickup?distance(37500,60000,24):distance(30000,48000,24);
+     rules.cool=distance(150000,240000,truck&&y>=2023?72:60);
+     if(!truck||y<2023)rules.beltCheck=distance(150000,240000,120);
+     if(!truck)rules.air=distance(45000,72000,48);
+     if(!truck&&!pickup)rules.cabin=distance(22500,36000,24);
+     if(family==="equinox"||family==="terrain")rules.brakeFluid=[0,60];
+     if(pickup)rules.timingBelt=distance(150000,240000);
+     if(family==="cruze"&&y===2014){
+      rules.timingBelt=distance(97500,156000,120);
+      rules.brakeFluid=distance(150000,240000,120);
+     }
+    }
+    if(family==="terrain"&&y===2018)rules.brakeFluid=[0,60];
+    return found(rules,book,"specific","Selected diesel services for normal use. Change oil and filter when prompted or at least annually. Follow earlier fuel filter warnings. Dust, towing and long idling can shorten intervals. Rotate only if the tire layout allows it. Check the manual and any diesel supplement for the full schedule.|以下是柴油車一般行駛的部分保養項目。機油及濾芯按提示更換，最少每年一次。燃油濾芯提示若提早出現，請按提示處理。多塵、拖車及長時間怠速可縮短週期。輪胎配置許可才可對調。完整內容請查閱手冊及適用的柴油引擎補充說明。|以下是柴油车常规驾驶的部分保养项目。按提示更换机油和滤芯，至少每年一次。燃油滤芯提示若提前出现，请按提示处理。多尘、拖车和长时间怠速可缩短周期。轮胎配置允许时才可换位。完整内容请查阅手册及适用的柴油发动机补充说明。");
+   }
+  }
+
+  // North American Ford-family owner's manuals. Each entry has its own chart.
+  if((us||ca)&&["Ford","Lincoln","Mercury"].includes(b)&&!/(?:POLICE|SPECIAL SERVICE|TAXI|LIVERY|SUPER DUTY|CNG|GTD|DARK HORSE SC)/.test(s)){
+   const name=s.replace(/[^A-Z0-9]/g,"");
+   const key=name.match(/^(?:MUSTANGMACHE|MUSTANG|F150LIGHTNING|F150|TRANSITCONNECT|T150|ESCAPE|EXPEDITION|EXPLORER|RANGER|FUSIONENERGI|FUSIONHYBRID|FUSION|FOCUSELECTRIC|FOCUS|FIESTA|BRONCOSPORT|BRONCO|ECOSPORT|FLEX|TAURUS|EDGE|MAVERICK|CMAX|MKZHYBRID|MKZ|MKT|MKS|MKX|MKC|NAVIGATOR|NAUTILUS|AVIATOR|CORSAIR|MARINER|E[1-3]50|SHELBYGT350|CONTINENTAL|GT)/)?.[0]?.replace(/^E[1-3]50/,"E-SERIES").replace("FUSIONENERGI","FUSIONHYBRID").replace("T150","TRANSIT");
+   const source={
+    "AVIATOR2020":["Ford_Content/Catalog/owner_information/2020-Lincoln-Aviator-Owners-Manual-version-3_om_EN-US_04_2020.pdf","ptbyi"],
+    "AVIATOR2021":["Ford_Content/Catalog/owner_information/2021-Lincoln-Aviator-Gas-PHEV-Owners-Manual-version-1_om_EN-US_08_2020.pdf","ptbyi"],
+    "AVIATOR2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2371897&Uid=G2371900&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=9002","pactbyo"],
+    "AVIATOR2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2371897&Uid=G2371900&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=10080","pactbyo"],
+    "BRONCO2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2144555&Uid=G2115095&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=usa&vFilteringEnabled=False&variantid=9196","pactbyo"],
+    "BRONCO2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426436&Uid=G2426435&buildtype=webhttps%3A%2F%2Fwww.fordservicecontent.com%2FFord_Content%2Fvdirsnet%2FOwnerManual%2FHome%2FContent%3Fvariantid%3D9666&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=9666","pactbyo"],
+    "BRONCOSPORT2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2327279&Uid=G2327278&buildtype=web%2F1000&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=9156","pactby"],
+    "BRONCOSPORT2027":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426682&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=11306","pactbvo"],
+    "CMAX2014":["Ford_Content/Catalog/owner_information/2014-CMAX-Owner-Manual-version-1_OM_EN_11_2013.pdf","pactxoh"],
+    "CMAX2015":["Ford_Content/Catalog/owner_information/2015-C-Max-Hybrid-Energi-Owners-Manual-version-1_om_EN-US_08_2014.pdf","pactxoh"],
+    "CMAX2016":["Ford_Content/Catalog/owner_information/2016-C-Max-Hybrid-Energi-Owners-Manual-version-1_om_EN-US_08_2015.pdf","pactxh"],
+    "CMAX2017":["Ford_Content/Catalog/owner_information/2017-Ford-C-Max-Hybrid-C-Max-Energi-Owners-Manual-version-2_om_EN-US_04_2017.pdf","pactxh"],
+    "CMAX2018":["Ford_Content/Catalog/owner_information/2018-Ford-C-Max-Hybrid-Owners-Manual-version-2_om_EN-US-EN-CA_01_2018.pdf","pactxh"],
+    "CORSAIR2021":["Ford_Content/Catalog/owner_information/2021-Lincoln-Corsair-Owners-Manual-version-1_om_EN-US_08_2020.pdf","pactbvo"],
+    "CORSAIR2022":["Ford_Content/Catalog/owner_information/2022-Lincoln-Corsair-Owners-EnUSA_1.pdf","pactbvo"],
+    "CORSAIR2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2037561&Uid=G1990261&buildtype=web&countryCode=USA&div=l&languageCode=en&userMarket=CAN&vFilteringEnabled=False&variantid=9006","pactbvo"],
+    "CORSAIR2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426957&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=9725","pactbvo"],
+    "CORSAIR2027":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426957&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=11273","pactbvo"],
+    "E-SERIES2011":["Ford_Content/catalog/owner_guides/11ecoog1e.pdf","g"],
+    "E-SERIES2012":["Ford_Content/catalog/owner_guides/12ecoog1e.pdf","g"],
+    "E-SERIES2013":["Ford_Content/catalog/owner_guides/13ecoom3e.pdf","g"],
+    "E-SERIES2014":["ford_content/catalog/owner_information/2014-eseries-owner-manual-version-2_en-us_10_2013.pdf","g"],
+    "ESCAPE2014":["Ford_Content/Catalog/owner_information/2014-Escape-Owner-Manual-version-3_OM_EN-US_11_2013.pdf","pactxo"],
+    "ESCAPE2017":["Ford_Content/Catalog/owner_information/2017-Ford-Escape-Owners-Manual-version-3_om_EN-US_EN-CA_12_2016.pdf","pactxo"],
+    "ESCAPE2019":["Ford_Content/Catalog/owner_information/2019-Ford-Escape-Owners-Manual-version-2_OM_EN-US_03_2019.pdf","pactxo"],
+    "ESCAPE2022":["Ford_Content/Catalog/owner_information/2022-Ford-Escape-Owners-Manual-version-1_om_EN-USA_09.2-2021.pdf","pactbyo"],
+    "ESCAPE2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2037562&Uid=G1995755&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=10278","pactbyo"],
+    "ESCAPE2026":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2037562&Uid=G1995755&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=11123","pactbyo"],
+    "EXPEDITION2015":["Ford_Content/Catalog/owner_information/2015-Expedition-Owners-Manual-version-1_om_EN-US_07_2014.pdf","ptxo"],
+    "EXPEDITION2016":["Ford_Content/Catalog/owner_information/2016-Expedition-Owners-Manual-version-1_om_EN-US_06_2015.pdf","patxo"],
+    "EXPEDITION2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2215957&Uid=G2215956&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=usa&vFilteringEnabled=False&variantid=9222","pactbvo"],
+    "EXPLORER2020":["Ford_Content/Catalog/owner_information/2020-Ford-Explorer-Gas-Hev-Owners-Manual-version-3_om_EN-US_03_2020.pdf","ptbyi"],
+    "EXPLORER2021":["Ford_Content/Catalog/owner_information/2021-Ford-Explorer-Gas-HEV-Owners-Manual-version-2_om_EN-US_01_2021.pdf","pactby"],
+    "EXPLORER2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2425606&Uid=G2425605&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=9454","pactbyo"],
+    "F1502011":["Ford_Content/catalog/owner_guides/11f12og3e.pdf","g"],
+    "F1502012":["Ford_Content/catalog/owner_guides/12f12og2e.pdf","g"],
+    "F1502013":["ford_content/catalog/owner_guides/13f12om3e.pdf","g"],
+    "F1502014":["Ford_Content/catalog/owner_information/2014-Ford-Ford-F-150-Owners-Manual-version-3_om_EN-US_03_2014.pdf","g"],
+    "F1502015":["Ford_Content/Catalog/owner_information/2015-F-150-Owners-Manual-version-1_om_EN-US_09_2014.pdf","pxota"],
+    "F1502017":["Ford_Content/Catalog/owner_information/2017-Ford-F-150-Owners-Manual-version-2_om_EN-US-EN-CA_12_2016.pdf","pacxot"],
+    "F1502018":["Ford_Content/Catalog/owner_information/2018-Ford-F-150-Owners-Manual_version-3_om_EN-US_EN-CA_01_2018_V3.pdf","pat"],
+    "F1502019":["Ford_Content/Catalog/owner_information/2019-Ford-F-150-Owners-Manual-version-1_om-EN-US_09_2018.pdf","pat"],
+    "F1502020":["Ford_Content/Catalog/owner_information/2020-Ford-F-150-Owners-Manual-version-1_om-EN-US_08_2019.pdf","pacyt"],
+    "F1502021":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2066316&Uid=G2066306&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=8579","pactbyo"],
+    "F1502022":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web%2F1000&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=8665","pactbvo"],
+    "F1502023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=9043","pactbvo"],
+    "F1502024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=CAN&vFilteringEnabled=False&variantid=9538","pactbvo"],
+    "F1502025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426200&Uid=G2426199&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=can&vFilteringEnabled=False&variantid=10163","pactbvo"],
+    "F1502026":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426200&Uid=G2426199&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=usa&vFilteringEnabled=False&variantid=10802","pactbvo"],
+    "F150LIGHTNING2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2080363&Uid=G2080358&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=9540","ebc"],
+    "F150LIGHTNING2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2080363&Uid=G2080358&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=10166","ebc"],
+    "FIESTA2014":["Ford_Content/catalog/owner_information/2014-Fiesta-Owners-Manual-Third-Print_om_en-us_10_2013.pdf","pacxo"],
+    "FIESTA2015":["ford_content/catalog/owner_information/2015-fiesta-owners-manual-version-2_om_en-us_09_2014.pdf","pacxo"],
+    "FIESTA2016":["Ford_Content/Catalog/owner_information/2016-Fiesta-Owners-Manual-version-1_om_EN-US_05_2015.pdf","pacxo"],
+    "FIESTA2017":["Ford_Content/Catalog/owner_information/2017-Ford-Fiesta-Owners-Manual-version-1_om_EN-US-EN-CA_10_2016.pdf","pacxo"],
+    "FIESTA2018":["Ford_Content/Catalog/owner_information/2018-Ford-Fiesta-Owners-Manual-version-2_om_EN-US_06_2018.pdf","pacxo"],
+    "FIESTA2019":["Ford_Content/Catalog/owner_information/2019-Ford-Fiesta-Owner-Manual-version-2_om_EN-US_02_2019.pdf","pacxo"],
+    "FLEX2017":["Ford_Content/Catalog/owner_information/2017-Ford-Flex-Owners-Manual-version-1_om_EN-US_EN-CA_09_2016.pdf","pactxo"],
+    "FOCUS2016":["Ford_Content/Catalog/owner_information/2016-Focus-Owners-Manual-version-1_om_EN-US_08_2015.pdf","pactxo"],
+    "FOCUS2017":["Ford_Content/Catalog/owner_information/2017-Ford-Focus-Owners-Manual-version-1_om_EN-US_EN-CA_10_2016.pdf","pactxo"],
+    "FOCUS2018":["Ford_Content/Catalog/owner_information/2018-Ford-Focus-Owner-Manual-version-1_om_EN-US_09_2017.pdf","pactxo"],
+    "FOCUSELECTRIC2012":["Ford_Content/catalog/owner_guides/12fevog1e.pdf","ec"],
+    "FOCUSELECTRIC2014":["Ford_Content/catalog/owner_guides/14fevom1e.pdf","ec"],
+    "FOCUSELECTRIC2015":["Ford_Content/Catalog/owner_information/2015-Focus-Electric-Owners-Manual-version-1_om_EN-US_11_2014.pdf","ec"],
+    "FOCUSELECTRIC2016":["Ford_Content/Catalog/owner_information/2016-Focus-Electric-Owner-Manual-version-1_om_EN-US_08_2015.pdf","ec"],
+    "FOCUSELECTRIC2017":["Ford_Content/Catalog/owner_information/2017-Ford-Focus-Electric-Owners-Manual-version-1_EN-US_10_2016.pdf","ec"],
+    "FUSION2018":["Ford_Content/Catalog/owner_information/2018-Ford-Fusion-Owners-manual-version-2_om_EN-US-EN-CA_01_2018.pdf","pactxo"],
+    "FUSIONHYBRID2013":["Ford_Content/catalog/owner_guides/13fhyom3e.pdf","pactxoh"],
+    "FUSIONHYBRID2015":["Ford_Content/Catalog/owner_information/2015-Fusion-Hybrid-Energi-Owners-Manual-version-1_om_EN-US_05_2014.pdf","pactxoh"],
+    "FUSIONHYBRID2016":["Ford_Content/Catalog/owner_information/2016-Fusion-Hybrid-Energi-Owners-Manual-version-2_om_EN-US_11_2015.pdf","pactxh"],
+    "FUSIONHYBRID2017":["Ford_Content/Catalog/owner_information/2017-Fusion-Hybrid-Owner-Manual-version-3_OM_EN-US_02_2017.pdf","pactxh"],
+    "FUSIONHYBRID2018":["Ford_Content/Catalog/owner_information/2018-Ford-Fusion-Hybrid-Owners-Manual-version-1_om_EN-US_06_2017.pdf","pactxoh"],
+    "FUSIONHYBRID2019":["Ford_Content/Catalog/owner_information/2019-Ford-Fusion-Hybrid-Energi-Owners-Manual-version-1_om-EN-US_06_2018.pdf","pactxoh"],
+    "GT2017":["Ford_Content/Catalog/owner_information/2017-Ford-GT-Owners-Manual-version-1_om_EN-US_10_2016.pdf","z"],
+    "GT2019":["Ford_Content/Catalog/owner_information/2019-Ford-GT-Owners-Manual-version-1_om_EN-US_11_2018.pdf","z"],
+    "GT2020":["Ford_Content/Catalog/owner_information/2020-Ford-GT-Owners-Manual-version-1_om_EN-US_08_2019.pdf","z"],
+    "GT2021":["Ford_Content/Catalog/owner_information/2021-Ford-GT-Owners-Manual-version-1_om_EN-US_11_2020.pdf","z"],
+    "GT2022":["Ford_Content/Catalog/owner_information/2022-Ford-GT-Owners-Manual-version-1_om_EN-US_12_2021.pdf","z"],
+    "MARINER2011":["Ford_Content/catalog/owner_guides/11mhyog2e.pdf","pacxo"],
+    "MAVERICK2022":["Ford_Content/Catalog/owner_information/2022-Ford-Maverick-P758-Owners-Manual-version-1_om_EN-US_07_2021.pdf","pactbyo"],
+    "MAVERICK2023":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2327279&Uid=G2329664&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=True&variantid=9218","pactby"],
+    "MAVERICK2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426958&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=9734","pactbvo"],
+    "MAVERICK2026":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426958&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=10811","pactbvo"],
+    "MKC2016":["Ford_Content/Catalog/owner_information/2016-MKC-Owners-Manual-version-1_om_EN-US_05_2015.pdf","pactxo"],
+    "MKS2015":["Ford_Content/catalog/owner_information/2015-MKS-Owners-Manual-version-1_om_EN-US_09_2014.pdf","pactxo"],
+    "MKS2016":["Ford_Content/Catalog/owner_information/2016-Lincoln-MKS-Owner-Manual-version-1_om_EN-US_11_2015.pdf","pactxo"],
+    "MKT2016":["Ford_Content/Catalog/owner_information/2016-Lincoln-MKT-Owners-Manual-version-1_om_EN-US_10_2015.pdf","pactxo"],
+    "MKT2017":["Ford_Content/Catalog/owner_information/2017-Lincoln-MKT-Owners-Manual-version-1_om_EN-US_EN-CA_09_2016.pdf","pactxo"],
+    "MKT2018":["Ford_Content/Catalog/owner_information/2018-Lincoln-MKT-Owner-Manual-version-1_om_EN-US_05_2017.pdf","pacto"],
+    "MKT2019":["Ford_Content/Catalog/owner_information/2019-Lincoln-MKT-Owners-Manual-version-2_om_EN-US-EN-CA_07_2018.pdf","pactxo"],
+    "MKX2015":["Ford_Content/Catalog/owner_information/2015-Lincoln-MKX-Owners-Manual-version-1_om_EN-US_06_2014.pdf","actxo"],
+    "MKZ2016":["Ford_Content/Catalog/owner_information/2016-MKZ-Owners-Manual-version-2_om_EN-US_10_2015.pdf","pactxo"],
+    "MKZ2017":["Ford_Content/Catalog/owner_information/2017-Lincoln-MKZ-Owners-Manual-version-3_om_EN-US_12_2016.pdf","pacto"],
+    "MKZ2018":["Ford_Content/Catalog/owner_information/2018-Lincoln-MKZ-Owners-Manual-version-2_om_EN-US_03_2018.pdf","pactxo"],
+    "MKZ2019":["Ford_Content/Catalog/owner_information/2019-Lincoln-MKZ-Owners-Manual-version-1_om_EN-US_06_2018.pdf","pactxo"],
+    "MKZ2020":["Ford_Content/Catalog/owner_information/2020_Lincoln_MKZ_Owners_Manual_version_2_om_EN-US_11_2019.pdf","pacty"],
+    "MKZHYBRID2013":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1548310&Uid=G1547078&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=2696","pactxo"],
+    "MKZHYBRID2014":["Ford_Content/Catalog/owner_information/2014-MKZHybr-Owner-Manual-version-2_OM_EN_.pdf","pactxo"],
+    "MKZHYBRID2015":["Ford_Content/Catalog/owner_information/2015-MKZ-Hybrid-Owners-Manual-version-1_om_EN-US_05_2014.pdf","pactxo"],
+    "MKZHYBRID2016":["Ford_Content/Catalog/owner_information/2016-Lincoln-MKZ-Hybrid-Owners-Manual-version-2_om_EN-US_11_2015.pdf","pactxo"],
+    "MKZHYBRID2017":["Ford_Content/Catalog/owner_information/2017-MKZ-Hybrid-Owners-Manual-version-1_om_EN-US_03_2016.pdf","pactxo"],
+    "MKZHYBRID2018":["Ford_Content/Catalog/owner_information/2018-Lincoln-MKZ-Hybrid-Owner-Manual-version-1_om_EN_07_2017.pdf","pacto"],
+    "MKZHYBRID2019":["Ford_Content/Catalog/owner_information/2019-Lincoln-MKZ-Hybrid-Owners-Manual-version-1_om-EN-US_06_2018.pdf","pacto"],
+    "MKZHYBRID2020":["Ford_Content/Catalog/owner_information/2020-Lincoln-MKZ-Hybrid-Owners-Manual-version-2_om_EN-US_11_2019.pdf","pactbyo"],
+    "MUSTANG2022":["Ford_Content/Catalog/owner_information/2022-Ford-Mustang-Mach-1-Supplement-version-1_su_EN-US_11_2021.pdf","pacbvo"],
+    "MUSTANG2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2176004&Uid=G2271691&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=9122","pactbvo"],
+    "MUSTANG2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426962&Uid=G2426961&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=usa&vFilteringEnabled=False&variantid=10112","pactbvo"],
+    "MUSTANG2026":["Ford_Content/Catalog/owner_information/2026-Mustang-OM-enUSA-V2.pdf","pac"],
+    "MUSTANGMACHE2024":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2080363&Uid=G2080358&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=9547","ebc"],
+    "MUSTANGMACHE2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2427264&Uid=G2427263&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=10234","ebc"],
+    "MUSTANGMACHE2026":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2427264&Uid=G2427263&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=10824","ebc"],
+    "NAUTILUS2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426439&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=10313","pactbvo"],
+    "NAUTILUS2027":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426439&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=11272","pactbvo"],
+    "NAVIGATOR2016":["Ford_Content/Catalog/owner_information/2016-Navigator-Owners-Manual-version-1_om_EN-US_06_2015.pdf","patxo"],
+    "RANGER2011":["Ford_Content/catalog/owner_guides/11ranog2e.pdf","g"],
+    "RANGER2019":["Ford_Content/Catalog/owner_information/2019-Ford-Ranger-Owners-Manual-version-1_om_EN-US_10_2018.pdf","pacxo"],
+    "RANGER2021":["Ford_Content/Catalog/owner_information/2021-Ford-Ranger-Owners-Manual-version-1_om_EN-US_10_2020.pdf","pacvo"],
+    "RANGER2025":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426964&Uid=G2426963&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=usa&vFilteringEnabled=False&variantid=10332","pactbvo"],
+    "SHELBYGT3502017":["Ford_Content/Catalog/owner_information/2017-Ford-Mustang-GT350-Supplement-version-3_su_EN-US_03_2017.pdf","pacxo"],
+    "TAURUS2018":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1847434&Uid=G1862783&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=CAN&vFilteringEnabled=False&variantid=4769","paco"],
+    "TRANSIT2015":["Ford_Content/Catalog/owner_information/2015-Transit-Owners-Manual-version-3_om_EN-US_10_2014.pdf","px"],
+    "TRANSIT2016":["Ford_Content/Catalog/owner_information/2016-Transit-Owners-Manual-version-2_om_EN-US_12_2015.pdf","px"],
+    "TRANSIT2018":["Ford_Content/Catalog/owner_information/2018-Ford-Transit-Owners-Manual-verison-3_om_EN-US-EN-CA_05_2018.pdf","pxo"],
+    "TRANSIT2019":["Ford_Content/Catalog/owner_information/2019-Ford-Transit-Owners-Manual-version-2_om_EN-US_01_2019.pdf","pxo"],
+    "TRANSIT2020":["Ford_Content/Catalog/owner_information/2020-Ford-Transit-Owners-Manual-version-1_om_EN-US_09_2019.pdf","pcbo"],
+    "TRANSIT2021":["Ford_Content/Catalog/owner_information/2021-Ford-Transit-Owners-Manual-version-1_om_EN_12_2020.pdf","pacbo"],
+    "TRANSITCONNECT2014":["Ford_Content/Catalog/owner_information/2014-Transit-Connect-Owners-Manual-version-2_om_EN-US_03_2014.pdf","pactxo"],
+    "TRANSITCONNECT2015":["Ford_Content/Catalog/owner_information/2015-Transit-Connect-Owners-Manual-version-1_om_EN-US_08_2014.pdf","pactxo"],
+    "TRANSITCONNECT2016":["Ford_Content/Catalog/owner_information/2016-Transit-Connect-Owners-Manual-version-1_om_EN-US_06_2015.pdf","pactxo"]
+   }[key+y];
+   if(source&&kind!=="FCEV"&&(!ev||source[1].includes("e"))&&(kind!=="Diesel"||key==="F150"&&y>=2018&&y<=2021)){
+    const [file,flags]=source,has=x=>flags.includes(x),mi=(a,z,m=0)=>[us?a:z,m],q={};
+    const phev=kind==="PHEV"||/ENERGI/.test(s),hybrid=phev||kind==="HEV"||/HYBRID|HEV/.test(s);
+    const sport=/RAPTOR|DARK HORSE|FOCUS (?:ST|RS)|FIESTA ST/.test(s);
+    if(has("g")&&(key!=="F150"||/^6\.2 L/.test(engine))){
+     q.oil=mi(7500,12000,6);
+     q.plug=y===2011?mi(105000,168000):mi(97500,156000);
+     q.air=mi(30000,48000);
+     if(key!=="E-SERIES"||y!==2011)q.cool=[us?105000:168000,72,us?45000:72000,36];
+     if(key==="E-SERIES"&&/^A/.test(r.gear)){
+      if(/4/.test(r.gear))q.at=mi(150000,240000);
+      if(/5/.test(r.gear))q.at=mi(60000,96000);
+     }
+    }else if(has("z")){
+     q.cabin=mi(10000,16000,24);
+     q.air=y===2017?mi(15000,24000,36):mi(10000,16000,36);
+     q.plug=mi(45000,72000);
+     q.brakeFluid=y>=2020?[0,36]:mi(10000,16000,24);
+    }else if(has("e")&&ev){
+     q.cabin=mi(20000,32000);
+     q.visit=q.rotate=mi(10000,16000,12);
+     if(has("b"))q.brakeFluid=[0,36];
+    }else if(!has("g")&&!has("e")){
+     if(has("c"))q.cabin=mi(20000,32000);
+     if(has("a"))q.air=mi(30000,48000);
+     if(has("b"))q.brakeFluid=[0,36];
+     if(has("i")){q.cabin=mi(20000,32186);q.air=mi(30000,48280)}
+     if(!sport&&kind!=="Diesel"){
+      if(has("o")&&!phev)q.oil=hybrid&&y>=2020?[0,12]:mi(10000,16000,12);
+      if(has("h")&&phev)q.oil=mi(20000,32000,24);
+      if(has("p"))q.plug=mi(100000,160000);
+      if(has("x"))q.cool=[us?100000:160000,72,us?50000:80000,36];
+      if(has("v")||has("y"))q.cool=[us?200000:has("v")?320000:322000,120,us?100000:160000,60];
+     }
+     if(has("t")&&!sport&&/^A(?:[SM]?\d|utomatic)/i.test(r.gear))q.at=mi(150000,240000);
+    }
+    if(Object.keys(q).length)return found(q,"https://www.fordservicecontent.com/"+file,q.oil&&!has("g")?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。");
+   }
+  }
+  // Chrysler Group 2005–10. Key the owner's book to the body and powertrain.
+  // Oil change limits are distinct from the more frequent schedule for severe duty.
+  if((ca||us)&&y>=2005&&y<=2010&&["Chrysler","Dodge","Jeep"].includes(b)){
+    const cc=parseFloat(engine),conv=s.includes("CONVERTIBLE");
+    let key="";
+    if(b==="Chrysler"){
+      if(s.startsWith("300"))key=cc===6.1?"300_SRT":"300";
+      else if(s.startsWith("PT "))key=conv?"PT_Cruiser_Convertible":"PT_Cruiser";
+      else if(s.startsWith("SEBRING")&&!(us&&y===2005&&s==="SEBRING")&&cc!==3)key=conv?"Sebring_Convertible":"Sebring_Sedan";
+      else if(s.startsWith("CROSSFIRE")&&!/SRT|SUPERCHARG/.test(s+" "+engine.toUpperCase()))key="Crossfire";
+      else if(/^(TOWN|VOYAGER\/TOWN)/.test(s))key="Town_Country";
+      else if(s.startsWith("ASPEN"))key=kind==="HEV"?"Aspen_Hybrid":"Aspen";
+      else if(s.startsWith("PACIFICA"))key="Pacifica";
+    }else if(b==="Dodge"){
+      if(/^(GRAND )?CARAVAN/.test(s))key=y>=2008?"Grand_Caravan":"Caravan";
+      else if(s.startsWith("RAM "))key=cc===8.3?"Ram_SRT10":s.startsWith("RAM 1500")?"1500":"";
+      else if(s.startsWith("STRATUS")&&!(y===2005&&s==="STRATUS")&&cc!==3)key="Stratus_Sedan";
+      else if(/^(NEON|SX 2\.0)/.test(s)&&cc===2)key="Neon";
+      else if(/^(DAKOTA|DURANGO|MAGNUM|CHARGER|CHALLENGER|CALIBER|NITRO|AVENGER|JOURNEY|VIPER)\b/.test(s)){
+        key=s[0]+s.split(" ")[0].slice(1).toLowerCase();
+        if(cc===6.1||key==="Caliber"&&/SRT|TURBO/.test(s+" "+engine.toUpperCase()))key+="_SRT";
+      }
+    }else{
+      if(/^GRAND CHEROKEE\b/.test(s))key=cc===6.1?"Grand_Cherokee_SRT":"Grand_Cherokee";
+      else if(s.startsWith("LIBERTY"))key="Liberty";
+      else if(/^(TJ|WRANGLER)\b/.test(s))key="Wrangler";
+      else if(/^(COMPASS|PATRIOT|COMMANDER)\b/.test(s))key=s[0]+s.split(" ")[0].slice(1).toLowerCase();
+      if(kind==="Diesel")key+="_Diesel";
+    }
+    if(kind&&!key.endsWith("_Diesel")&&key!=="Aspen_Hybrid")return;
+    const book=({
+ "300": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2005/300/1753.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2006/300/848.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2007/300/817.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2008/300/776.pdf",
+  "2009": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2009/300/747.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2010/300/896.pdf"
+ },
+ "1500": {
+  "2005": "https://www.manualowl.com/am/Dodge/2005-Ram%201500%20Pickup/Manual/4892?page=409",
+  "2006": "https://www.carmanualsonline.info/dodge-ram-1500-gas-2006-3-g-owners-manual/49/",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2007/1500/838.pdf",
+  "2008": "https://manuals.plus/m/883a100f2825a59ec1dec3c60f5492e891dea90124edc12381a2e178da2bf0ff"
+ },
+ "PT_Cruiser_Convertible": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2005/PT_Cruiser_Convertible/1604.pdf",
+  "2006": "https://manualzz.com/doc/3080202/chrysler-pt-cruiser-convertible-vehicle-manuel-d-utilisation",
+  "2007": "https://www.notice-facile.com/en/manual/921972/chrysler%2Bpt-cruiser-convertible-2007",
+  "2008": "https://manuals.plus/m/7edf861dbd143e3aebb99cab400bfb4ba0d16fd476324ca88c9f174af8c14063"
+ },
+ "PT_Cruiser": {
+  "2005": "https://www.carmanualsonline.info/chrysler-pt-cruiser-2005-1-g-owners-manual/26",
+  "2006": "https://manualzz.com/doc/22927832/chrysler-pt-cruiser-2006-owner-s-manual",
+  "2007": "https://www.notice-facile.com/en/manual/2753819/chrysler%2Bpt-cruiser-2007",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2008/PT_Cruiser/781.pdf",
+  "2009": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2009/PT_Cruiser/750.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2010/PT_Cruiser/720.pdf"
+ },
+ "Pacifica": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2005/Pacifica/1606.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2006/Pacifica/845.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2007/Pacifica/1577.pdf",
+  "2008": "https://www.notice-facile.com/en/manual/843510/chrysler%2Bpacifica-2008"
+ },
+ "Sebring_Sedan": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2005/Sebring_Sedan/1601.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2006/Sebring_Sedan/847.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2007/Sebring_Sedan/816.pdf",
+  "2008": "https://www.notice-facile.com/en/manual/2754834/chrysler%2Bsebring-2008",
+  "2009": "https://manuals.plus/m/228d8a42c40990982dd26c7b839035a9a7c6eabe4f2ea8a4e5587f9d4b3e36e9",
+  "2010": "https://www.notice-facile.com/en/manual/2201489/chrysler%2Bsebring-sedan-2010"
+ },
+ "Sebring_Convertible": {
+  "2005": "https://www.notice-facile.com/en/manual/1987666/chrysler%2Bsebring-convertible-2005",
+  "2006": "https://www.notice-facile.com/en/manual/846329/chrysler%2Bsebring-convertible-2006",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2008/Sebring_Convertible/782.pdf",
+  "2009": "https://www.carmanualsonline.info/chrysler-sebring-convertible-2009-3-g-owners-manual/38",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2010/Sebring_Convertible/899.pdf"
+ },
+ "Town_Country": {
+  "2005": "https://manuals.plus/m/4e62e854e54bfad11dfdf25f79ee6aee8a1f8a6fb51ed3b2cdab632ab66e6e7d",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2006/Town_Country/852.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2007/Town_Country/1751.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2010/Town_Country/723.pdf"
+ },
+ "Aspen": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Chrysler/2007/Aspen/815.pdf",
+  "2008": "https://www.autoguidegalaxy.com/2008-chrysler-aspen-owners-manual/?srch=check+oil",
+  "2009": "https://manuals.plus/m/d42a138518ee80a8e867adaa70b0290ef9cc65b21c5633c24f4bb15cdddf7472"
+ },
+ "Caravan": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2005/Caravan/1752.pdf",
+  "2006": "https://www.manualslib.com/manual/40551/dodge-2006-caravan.html"
+ },
+ "Grand_Caravan": {
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2008/Grand_Caravan/1743.pdf",
+  "2009": "https://www.carmanualsonline.info/dodge-grand-caravan-2009-5-g-owners-manual/45",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Grand_Caravan/731.pdf"
+ },
+ "Dakota": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2005/Dakota/1588.pdf",
+  "2006": "https://www.notice-facile.com/en/manual/2230251/dodge%2Bdakota-2006",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Dakota/827.pdf",
+  "2008": "https://manualsfile.com/product/qry1dyujf.html",
+  "2009": "https://media.manuals.plus/m/bac6f504907962d48f231fd6eee54dba751fe3d1487e1987eaf057ef4471f4b8",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2010/Dakota/908.pdf"
+ },
+ "Durango": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2005/Durango/1599.pdf",
+  "2006": "https://www.notice-facile.com/en/manual/2230157/dodge%2Bdurango-2006",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Durango/822.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2008/Durango/792.pdf"
+ },
+ "Magnum": {
+  "2005": "https://manuals.plus/m/c1b7fe7c8c53e9c1e2544e84b3c223963f8077877b3090c1c039bb77a0af4c6e",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2006/Magnum/856.pdf",
+  "2007": "https://www.notice-facile.com/en/manual/2230201/dodge%2Bmagnum-2007",
+  "2008": "https://www.notice-facile.com/en/manual/2230299/dodge%2Bmagnum-2008"
+ },
+ "Charger": {
+  "2006": "https://www.notice-facile.com/en/manual/3161466/dodge%2B2006-dodge-charger",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Charger/824.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2008/Charger/789.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Charger/906.pdf"
+ },
+ "Caliber": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Caliber/1575.pdf",
+  "2008": "https://manuals.plus/m/416ced0f5ba5410ad029c662d19145aacba2fa99e8ec60e3f2fe55d277f5951c",
+  "2009": "https://www.notice-facile.com/en/manual/1324120/dodge%2Bcaliber-2009",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Caliber/725.pdf"
+ },
+ "Nitro": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Nitro/823.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2008/Nitro/796.pdf",
+  "2009": "https://media.manuals.plus/m/598b14c32f9f70018f2f37106780324d7381c9de94e1a8704fd80b1b453e3314",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Nitro/733.pdf"
+ },
+ "Grand_Cherokee": {
+  "2005": "https://www.notice-facile.com/en/manual/2759823/jeep%2Bgrand-cherokee-2005",
+  "2006": "https://www.notice-facile.com/en/manual/2416483/jeep%2Bgrand-cherokee-2006",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Grand_Cherokee/1018.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2008/Grand_Cherokee/800.pdf",
+  "2009": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2009/Grand_Cherokee/767.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2010/Grand_Cherokee/738.pdf"
+ },
+ "Liberty": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2005/Liberty/1591.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2006/Liberty/861.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Liberty/1019.pdf",
+  "2008": "https://manualzilla.com/doc/6038047/2008-jeep-liberty-owners-manual---dealer-e?page=245",
+  "2009": "https://manuals.plus/m/43609739fde59b97bdcaeaf40cf60960f35e61366a5c164d9497b72bb8250ed7",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2010/Liberty/739.pdf"
+ },
+ "Wrangler": {
+  "2005": "https://www.notice-facile.com/en/manual/874322/jeep%2Bwrangler-tj-2005",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2006/Wrangler/862.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Wrangler/837.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2008/Wrangler/628.pdf",
+  "2009": "https://www.notice-facile.com/en/manual/1283114/jeep%2Bwrangler-2009",
+  "2010": "https://www.notice-facile.com/en/manual/1254028/jeep%2Bwrangler-2010"
+ },
+ "Compass": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Compass/832.pdf",
+  "2008": "https://www.notice-facile.com/en/manual/2759055/jeep%2Bcompass-2008",
+  "2009": "https://manuals.plus/m/45f5d19c27899868ee78ea7f03ba81477d675002bb8488d9195cd7ffc4461918",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2010/Compass/736.pdf"
+ },
+ "Patriot": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Patriot/836.pdf",
+  "2008": "https://www.notice-facile.com/en/manual/2760361/jeep%2Bpatriot-2008",
+  "2009": "https://www.notice-facile.com/en/manual/1639976/jeep%2Bpatriot-2009",
+  "2010": "https://www.manualslib.com/manual/763486/Jeep-Patriot-2010.html"
+ },
+ "Commander": {
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2006/Commander/865.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Commander/835.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2008/Commander/798.pdf",
+  "2009": "https://www.notice-facile.com/en/manual/2759008/jeep%2Bcommander-2009",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2010/Commander/735.pdf"
+ },
+ "Avenger": {
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2008/Avenger/785.pdf",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Avenger/724.pdf"
+ },
+ "Journey": {
+  "2009": "https://www.notice-facile.com/en/manual/2757318/dodge%2Bjourney-2009"
+ },
+ "Stratus_Sedan": {
+  "2005": "https://manualzz.com/doc/3120031/dodge-2005-stratus-stratus-sedan-user-manual",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2006/Stratus_Sedan/1578.pdf"
+ },
+ "Challenger": {
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Challenger/727.pdf"
+ },
+ "Neon": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2005/Neon/1596.pdf"
+ },
+ "Crossfire": {
+  "2005": "https://manuals.plus/m/9ab916b0328d7500115d84e50367ba489ecd87ca312b2effe3c250fc739b4117",
+  "2006": "https://manuals.plus/m/1d929e2733e0b103712007ea2756cf695a9b3f2db45e3605432bbbc522719068",
+  "2007": "https://manuals.plus/m/6bb73ccc525a4f3d0c6bd5ff8a20572413a0f851c688c117d821bcdb9c28b02e",
+  "2008": "https://manuals.plus/m/04667a07558343a0b67b81e3a64fd7154fa540dfed8fc7dcc280a790f6ce6f3c"
+ },
+ "300_SRT": {
+  "2005": "https://www.carmanualsonline.info/chrysler-300-srt-2005-1-g-owners-manual/28",
+  "2006": "https://www.manualowl.com/am/Chrysler/2006-300/Manual/4740?page=282",
+  "2007": "https://www.carmanualsonline.info/chrysler-300-srt-2007-1-g-owners-manual/?srch=service+schedule",
+  "2008": "https://manuals.plus/m/7d24cd95b3b2868103b6fb724d96b12dad6fb90ab15407a0354c0c60b07dddf3",
+  "2009": "https://manuals.plus/m/f5e4c23d926685640104786f791ba441a7aee5148704b334e4fc2ade0064ef39",
+  "2010": "https://manuals.plus/m/97a78dfd675060c0b25699ddb9a3b2fb0433be273e521432c1b3e251cbcd8034.pdf"
+ },
+ "Charger_SRT": {
+  "2006": "https://manuals.plus/m/30dafb3d0f2325bb5d6bf4fa61be0c5e362b8c6cf817316ccfde93ddf1411dea",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Charger_SRT/825.pdf",
+  "2008": "https://www.notice-facile.com/en/manual/777455/dodge%2Bcharger-srt8-2008"
+ },
+ "Magnum_SRT": {
+  "2006": "https://www.manualowl.com/am/Dodge/2006-Magnum/Manual/4812?page=307",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2007/Magnum_SRT/829.pdf",
+  "2008": "https://media.manuals.plus/m/5e38497de4052e6f414f4137f2a8aa8e522b2e863671a08ff934791a5e4cc50e"
+ },
+ "Grand_Cherokee_SRT": {
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2006/Grand_Cherokee_SRT/864.pdf",
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Grand_Cherokee_SRT/834.pdf",
+  "2008": "https://manuals.plus/m/4d2a247b8474116ddffdb824dad913b8006151a9d57fd7e35068de0e20151cf3",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2010/Grand_Cherokee_SRT/737.pdf"
+ },
+ "Caliber_SRT": {
+  "2008": "https://www.carmanualsonline.info/dodge-caliber-srt-2008-1-g-owners-manual/34",
+  "2009": "https://www.notice-facile.com/en/manual/1324119/dodge%2Bcaliber-srt4-2009"
+ },
+ "Aspen_Hybrid": {
+  "2009": "https://www.manualowl.com/am/Chrysler/2009-Aspen/Manual/4770?page=116"
+ },
+ "Viper": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2005/Viper/1592.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2006/Viper/860.pdf",
+  "2008": "https://www.carmanualsonline.info/dodge-viper-2008-zb-ii-2-g-owners-manual/21",
+  "2009": "https://www.carmanualsonline.info/amp/dodge-viper-2009-zb-ii-2-g-owners-manual/26",
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Viper/734.pdf"
+ },
+ "Challenger_SRT": {
+  "2010": "https://vehicleinfo.mopar.com/assets/publications/en-us/Dodge/2010/Challenger_SRT/904.pdf"
+ },
+ "Liberty_Diesel": {
+  "2005": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2005/Liberty/1591.pdf",
+  "2006": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2006/Liberty/861.pdf"
+ },
+ "Grand_Cherokee_Diesel": {
+  "2007": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2007/Grand_Cherokee/1018.pdf",
+  "2008": "https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2008/Grand_Cherokee/800.pdf"
+ },
+ "Ram_SRT10": {
+  "2005": "https://www.fichier-pdf.fr/2016/10/17/2005-ram-srt-10-service-manual/",
+  "2006": "https://manualzz.com/doc/60026556/dodge-2006-dr-ram-srt-10--2006-ram-srt-10-owner-s-manual"
+ }
+})[key]?.[y];
+    if(book){
+      if(key==="Crossfire")return found({oilLimit:[0,12],air:[us?60000:96000,48],fuelFilter:[us?60000:96000,48]},book,"monitor","The Flexible Service System adjusts the oil reminder as you drive. Change oil and filter when it calls for service or within a year, whichever comes first. Fuel and air filter dates are approximate.|車輛會依行車情況調整換油提示。請按提示更換機油與濾芯，最遲一年一次。燃油和空氣濾芯週期為約數。|车辆会按行驶情况调整换油提示。请按提示更换机油和滤芯，最迟一年一次。燃油和空气滤芯周期为近似值。");
+      if(key.endsWith("_Diesel")){
+        const months=y===2008?12:0;
+        return found({oil:[us?12500:20000,months],oilSevere:[us?6250:10000,months]},book,"specific","These are the diesel tables. Use Schedule B for the driving conditions listed in your manual, including frequent short trips or towing. The gasoline table is different.|這是柴油車的週期。經常短途行車、拖曳或符合手冊其他條件，請按 B 表保養。汽油車另有週期。|这是柴油车的周期。经常短途行驶、拖曳或符合手册其他条件，请按 B 表保养。汽油车另有周期。");
+      }
+      const oil=[us?6000:10000,6],fixed=y<2008||key.startsWith("PT_")||key==="Viper"||(y===2008&&key.endsWith("_SRT")&&key!=="Caliber_SRT");
+      if(key==="Caravan")return found({oil},book,"specific","This is the upper oil change limit. Check Schedule B before using it. Short trips, cold weather or frequent stops may require earlier changes.|這是最長換油週期。請先查閱手冊 B 表。短途、寒冷天氣或頻繁停車都可能需要提早換油。|这是最长换油周期。请先查阅手册 B 表。短途、寒冷天气或频繁停车都可能需要提前换油。");
+      if(fixed||key==="Dakota"&&y===2008)return found({oil,oilSevere:[us?3000:key==="Town_Country"?4800:5000,3]},book,"specific","Use the shorter oil schedule if any severe-use condition in your engine’s table applies. Examples include frequent short trips or stop-and-go driving. Follow an earlier oil reminder. Check the booklet for E85 and special use.|符合引擎保養表任何嚴苛條件，如常行短途或經常走走停停，請用較短換油週期。提示較早出現就按提示保養。使用 E85 或特殊用途請查閱手冊。|符合发动机保养表任何严苛条件，如常跑短途或经常走走停停，请用较短换油周期。提示提前出现就按提示保养。使用 E85 或特殊用途请查阅手册。");
+      return found({oilLimit:oil},book,"monitor","The oil change indicator can come on early. Change oil and filter when it appears or at the listed limit, whichever comes first. Check the manual for demanding use, including extended off-road driving.|換油提示可能提早亮起。請按提示或列出的上限更換機油與濾芯，以先到者為準。長時間越野等嚴苛用途請查閱手冊。|换油提示可能提前亮起。请按提示或列出的上限更换机油和滤芯，以先到者为准。长时间越野等严苛用途请查阅手册。");
+    }
+  }
 });
