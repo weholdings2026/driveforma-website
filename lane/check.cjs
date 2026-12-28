@@ -9,6 +9,14 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"US","make":"Mclaren Automotive","model":"765LT Spider","engine":"4.0 L · 8 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"RWD","kind":"","year":2022},"rules":{"oil":[9000,12],"cabin":[18000,24],"air":[18000,24],"fuelFilter":[54000,72],"brakeFluid":[0,24],"cool":[0,60],"at":[36000,0],"plug":[36000,0]}},
+ {"row":{"market":"US","make":"Mclaren Automotive","model":"Artura","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (AM-S8)","drive":"RWD","kind":"PHEV","year":2023},"rules":{"oil":[9000,12],"cabin":[0,12,18000,24],"air":[18000,24],"brakeFluid":[18000,24],"at":[36000,0],"plug":[54000,0],"fuelFilter":[72000,96],"cool":[0,60]}},
+
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"CL 65 AMG","engine":"6.0 L · 12 cyl","gear":"A5","drive":"","kind":"","year":2005},"rules":{"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Bugatti","model":"Veyron","engine":"8.0 L · 16 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"AWD","kind":"","year":2006},"rules":{"visit":[0,12]}},
+ {"row":{"market":"CA","make":"Bugatti","model":"Chiron","engine":"8.0 L · 16 cyl","gear":"AM7","drive":"","kind":"","year":2023},"rules":{"visit":[0,12]}},
+ {"row":{"market":"US","make":"Bugatti","model":"Chiron","engine":"8.0 L · 16 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"AWD","kind":"","year":2023},"rules":{"visit":[0,12]}},
+
  {"row":{"market":"CA","make":"Mercedes-Benz","model":"S 65 AMG Turbo","engine":"6.0 L · 12 cyl · Turbo","gear":"AS5","drive":"","kind":"","year":2006},"rules":{"brakeFluid":[0,24]}},
  {"row":{"market":"CA","make":"Mercedes-Benz","model":"CL 65 AMG Turbo","engine":"6.0 L · 12 cyl · Turbo","gear":"AS5","drive":"","kind":"","year":2006},"rules":{}},
  {"row":{"market":"US","make":"Mercedes-Benz","model":"S350","engine":"3.7 L · 6 cyl","gear":"Automatic 5-spd","drive":"RWD","kind":"","year":2006},"rules":{"visit":[13000,12],"oil":[13000,12],"brakeFluid":[0,24],"cool":[143000,180],"air":[52000,48],"fuelFilter":[65000,60],"plug":[91000,60]}},

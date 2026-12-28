@@ -29,6 +29,15 @@ for(const [market,years] of Object.entries(directory)){
  const pending=new Set(pool.get(market)),outcomes=new Map(),limited=new Map();
  const progress={specific:0,monitorWithLimit:0,monitorOnly:0,brand:0,manual:0};
  function report(make,model,engine,gear,drive,kind,year,scope,rules){
+  // Match corrected catalogue fields to the original identifiers for counting only.
+  if(market==="CA"&&make==="Mercedes-Benz"&&model==="CL 65 AMG"&&+year===2005&&gear==="A5"){
+   assert.equal(engine,"6.0 L · 12 cyl");
+   engine="5.5 L · 12 cyl";
+  }
+  if(market==="US"&&make==="Bugatti"&&model==="Veyron"&&[2006,2008].includes(+year)){
+   assert(/7/.test(gear),"Veyron requires a seven-speed transmission");
+   gear="Automatic (S6)";
+  }
   // The pre-fix PHEV import placed motor kW and cylinder count in the
   // displacement and gearbox columns. Compare using the old identity only here.
   if(market==="CA"&&kind==="PHEV"&&engine.endsWith(" kW")){

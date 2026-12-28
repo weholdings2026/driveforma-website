@@ -108,7 +108,13 @@ def rows_us():
         boost = "Turbo" if r.get("tCharger","").upper()=="T" else "Supercharged" if r.get("sCharger","").upper()=="S" else ""
         spec = engine(r.get("displ"),r.get("cylinders"),k,boost)
         if k=="BEV" and r.get("evMotor"):spec+=" · "+r["evMotor"]
-        yield r.get("year",""),r.get("make",""),m,spec,r.get("trany",""),drive(r.get("drive","")),k
+        gear=r.get("trany","")
+        # Bugatti's Veyron production gearbox was a seven-speed dual clutch.
+        # https://newsroom.bugatti.com/en/press-releases/the-engineering-genius-behind-the-bugatti-veyron
+        if (r.get("make")=="Bugatti" and m=="Veyron" and r.get("year") in ("2006","2008")
+                and gear=="Automatic (S6)" and spec=="8.0 L · 16 cyl · Turbo"):
+            gear="Automatic (AM-S7)"
+        yield r.get("year",""),r.get("make",""),m,spec,gear,drive(r.get("drive","")),k
 
 def rows_ca(url):
     raw=read(url)
@@ -130,6 +136,12 @@ def rows_ca(url):
             spec=engine(size,cyl,k,"Turbo" if "turbo" in m.lower() else "")
             if motor.strip().isdigit():spec+=" · "+motor.strip()+" kW"
         else:spec=engine(size,cyl,k,"Turbo" if "turbo" in m.lower() else "")
+        # MY05 North American CL operator's manual, Engine table. CL 65 AMG
+        # is 5,980 cc. The 5,513 cc figure belongs to the adjacent CL 600.
+        # https://cdn.dealereprocess.org/cdn/servicemanuals/mercedesbenz/2005-clclass.pdf
+        if (clean(y)=="2005" and make_name(make)=="Mercedes-Benz"
+                and clean(m).upper()=="CL 65 AMG" and spec=="5.5 L · 12 cyl" and clean(trans)=="A5"):
+            spec="6.0 L · 12 cyl"
         yield y,make,m,spec,trans,drive(m),k
 
 def rows_mx(year):

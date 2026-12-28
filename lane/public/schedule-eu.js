@@ -1462,4 +1462,30 @@
       return found({brakeFluid:[0,24]},operator,"specific",note);
     }
   }
+  if((us||ca)&&b==="Bugatti"&&!kind&&parseFloat(engine)===8&&/16 cyl/.test(engine)&&(ca?/^A[SM]7$/.test(r.gear):r.drive==="AWD"&&/^Automatic \((?:AM-)?S7\)$/.test(r.gear))){
+    const veyron=s==="VEYRON"&&y>=(us?2006:2010)&&y<=(us?2015:2012);
+    const chiron=s==="CHIRON"&&y>=2018&&y<=2023;
+    if(veyron||chiron){
+      const service="https://newsroom.bugatti.com/press-releases/passeport-tranquillite-for-the-bugatti-ownership-journey-that-offers-total-peace-of-mind";
+      const note=veyron?"Bugatti describes an annual visit with alternating service scopes, even for a rarely driven Veyron. The Collector plan covers up to 200 km per year. Check the service record for the next scope and any mileage limits.|Bugatti 說明 Veyron 即使很少行駛也需每年保養，兩種保養內容交替進行。Collector 計劃限每年行駛 200 公里以內。請查閱保養紀錄確認下次項目及里程限制。|Bugatti 说明 Veyron 即使很少行驶也需每年保养，两种保养内容交替进行。Collector 计划限每年行驶 200 公里以内。请查阅保养记录确认下次项目及里程限制。":"Bugatti specifies annual service with a major service every four years for the Chiron. This is the visit schedule. Check the vehicle’s own records for individual parts and earlier mileage limits.|Bugatti 列明 Chiron 每年保養一次，每四年進行一次大保養。個別零件的週期及提早到期的里程限制請查閱車輛保養紀錄。|Bugatti 列明 Chiron 每年保养一次，每四年进行一次大保养。个别零件的周期及提前到期的里程限制请查阅车辆保养记录。";
+      return found({visit:[0,12]},service,"specific",note,{sources:[service,veyron?"https://newsroom.bugatti.com/en/press-releases/the-engineering-genius-behind-the-bugatti-veyron":"https://newsroom.bugatti.com/press-releases/record-breaking-demand-sees-chiron-production-enter-its-final-era"]});
+    }
+  }
+  // McLaren USA. The service sheet separates combined milestones from age-only and mileage-only work.
+  if(us&&b==="Mclaren Automotive"&&r.drive==="RWD"){
+    if(y===2023&&s==="ARTURA"&&engine==="3.0 L · 6 cyl · Turbo · PHEV"&&kind==="PHEV"&&r.gear==="Automatic (AM-S8)"){
+      const book="https://manuals.plus/m/b89ab6e511f93cd978f57df8147992f62bcb7ac08bb164e2a4a58d619dbcf026.pdf#page=83";
+      return found({oil:[9000,12],cabin:[0,12,18000,24],air:[18000,24],brakeFluid:[18000,24],at:[36000,0],plug:[54000,0],fuelFilter:[72000,96],cool:[0,60]},book,"specific",
+        "Artura US guide, pp. 80–86. Replace the motor fan filter with the engine air filters. In dusty climates, change those filters and the cabin filter every 9,000 mi or year. Salt, sand or extreme temperatures may call for earlier service. Clean the transmission filter with the oil change and replace the charcoal filter with the fuel filter. Replace key batteries every 2 years, tires 5 years from manufacture, and seat belts, buckles and airbags every 15 years.|美規 Artura 手冊第 80–86 頁。電動馬達風扇濾芯與引擎空氣濾芯一同更換。多塵地區每 9,000 英里或每年更換上述濾芯及冷氣濾芯。路鹽、沙塵或極端氣溫下可能須提早保養。更換變速箱油時清潔濾芯，更換燃油濾芯時一併更換碳罐濾芯。鑰匙電池每 2 年更換，輪胎自製造起 5 年更換，安全帶、帶扣及氣囊每 15 年更換。|美规 Artura 手册第 80–86 页。电机风扇滤芯与发动机空气滤芯一同更换。多尘地区每 9,000 英里或每年更换上述滤芯及空调滤芯。路盐、沙尘或极端气温下可能须提早保养。更换变速箱油时清洁滤芯，更换燃油滤芯时一并更换碳罐滤芯。钥匙电池每 2 年更换，轮胎自制造起 5 年更换，安全带、带扣及气囊每 15 年更换。",
+        {sources:[book,"https://cms-assets-production.mclaren.com/1209/Global_Artura_Product_Brochure.pdf#page=15"]});
+    }
+    const series=(s==="720S COUPE"&&y>=2018&&y<=2022)||(s==="720S SPIDER"&&y>=2019&&y<=2022)||(y===2021&&s==="765LT COUPE")||(y===2022&&s==="765LT SPIDER");
+    if(series&&engine==="4.0 L · 8 cyl · Turbo"&&!kind&&["Automatic 7-spd","Automatic (AM-S7)"].includes(r.gear)){
+      const sheet="https://720smanual.com/pdf/3176.pdf#page=5";
+      const timeline=step=>Array.from({length:Math.floor(15/step)},(_,i)=>[(i+1)*step*9000,(i+1)*step*12]);
+      return found({oil:[9000,12],cabin:[18000,24],air:[18000,24],fuelFilter:[54000,72],brakeFluid:[0,24],cool:[0,60],at:[36000,0],plug:[36000,0]},sheet,"specific",
+        "McLaren service form v3.5, p. 5. Replace clutch oil and filter every 18,000 mi. The gearbox uses separate oil. Clean its filter at each gearbox oil change. Replace the charcoal filter with the fuel filter. Change key batteries every 2 years, check tire age every 5 years and replace airbags and seat belts at 15 years. Check the service book for track use and milestones beyond this table.|McLaren 保養表第 3.5 版第 5 頁。每 18,000 英里更換離合器油及濾芯。變速箱另用獨立油液，換油時清潔濾芯。更換燃油濾芯時一併更換碳罐濾芯。每 2 年更換鑰匙電池，每 5 年檢查輪胎年齡，第 15 年更換氣囊及安全帶。賽道用途及超出表列期限的保養請查閱手冊。|McLaren 保养表第 3.5 版第 5 页。每 18,000 英里更换离合器油及滤芯。变速箱另用独立油液，换油时清洁滤芯。更换燃油滤芯时一并更换碳罐滤芯。每 2 年更换钥匙电池，每 5 年检查轮胎年龄，第 15 年更换气囊及安全带。赛道用途及超出表列期限的保养请查阅手册。",
+        {marks:{oil:timeline(1),cabin:timeline(2),air:timeline(2),fuelFilter:timeline(6)}});
+    }
+  }
 });
