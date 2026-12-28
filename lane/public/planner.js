@@ -7,7 +7,7 @@ window.LanePlanner=(()=>{
  "oil": [
   "Change engine oil and filter",
   "更換引擎機油及濾芯",
-  "更换机油和机滤"
+  "更换机油和机滤","oc"
  ],
  "plug": [
   "Replace spark plugs",
@@ -47,12 +47,12 @@ window.LanePlanner=(()=>{
  "mt": [
   "Change manual transmission oil",
   "更換手排變速箱油",
-  "更换手动变速箱油"
+  "更换手动变速箱油","mt"
  ],
  "at": [
   "Change automatic transmission fluid",
   "更換自動變速箱油",
-  "更换自动变速箱油"
+  "更换自动变速箱油","at"
  ],
  "rearDiff": [
   "Change rear differential oil",
@@ -84,7 +84,7 @@ window.LanePlanner=(()=>{
  "rotate": [
   "Rotate tires",
   "輪胎換位",
-  "轮胎换位"
+  "轮胎换位","ro"
  ],
  "brakes": [
   "Inspect disc brakes",
@@ -394,7 +394,7 @@ window.LanePlanner=(()=>{
   oilLimit:["Engine oil change","更換機油","更换机油"],
   oilFilter:["Replace oil filter","更換機油濾芯","更换机油滤芯"],
   testBrake:["Test brake fluid condition","測試煞車油狀況","检测制动液状况","bf"],
-  wipers:["Replace wiper blades","更換雨刷","更换雨刷"],
+  wipers:["Replace wiper blades","更換雨刷","更换雨刷","wi"],
   hepa:["Replace HEPA filter, if equipped","更換 HEPA 濾芯（如有）","更换 HEPA 滤芯（如有）"],
   inverter:["Replace inverter coolant","更換逆變器冷卻液","更换逆变器冷却液"]
  });

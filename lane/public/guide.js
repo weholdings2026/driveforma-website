@@ -202,8 +202,19 @@
  });
  // Display names and search aliases are independent of the link encoding order.
  const directory={
+ al:["Alternator replacement","更換發電機","更换发电机","charging generator voltage battery warning"],
+ st:["Starter motor replacement","更換起動馬達","更换起动机","starting crank solenoid clicking no start"],
+ kf:["Key fob battery","更換遙控車匙電池","更换遥控钥匙电池","remote keyless coin cell transmitter 遙控 遥控"],
+ bc:["Battery terminal service","電池接線柱保養","蓄电池接线柱保养","corrosion corroded clean clamps cables acid 腐蝕 腐蚀"],
+ oc:["Engine oil & filter","更換機油及濾芯","更换机油和机滤","oil change lube lof oil filter 機油 机油"],
+ wb:["Wheel balancing","車輪平衡","车轮平衡","vibration wheel weights imbalance shake 輪胎平衡 轮胎平衡"],
+ wa:["Wheel alignment","四輪定位","四轮定位","toe camber steering pull tracking 四輪定位 四轮定位"],
+ ro:["Tire rotation","輪胎換位","轮胎换位","tyre tire swap rotate 換位 换位"],
+ wi:["Wiper blades","更換雨刷膠條","更换雨刮片","windshield windscreen streaks 雨刷 水撥"],
+ at:["Transmission fluid (automatic)","更換自動波箱油","更换自动变速箱油","at atf a/t automatic transmission fluid oil gearbox 自動波 波箱油 自動變速箱 自动挡 变速箱油"],
+ mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手动挡 变速箱油"],
  "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
- "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge oil change lubrication 油泥 潤滑 润滑"],
+ "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge lubrication 油泥 潤滑 润滑"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
  "fm": [brakeChoices.fm,"前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],

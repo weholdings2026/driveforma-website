@@ -30,6 +30,17 @@ const models = {
  "BS": "B-Series"
 };
 const codes = {
+ al:"zA",
+ st:"zS",
+ kf:"zK",
+ bc:"zC",
+ oc:"zO",
+ wb:"zB",
+ wa:"zW",
+ ro:"zR",
+ wi:"zV",
+ at:"zT",
+ mt:"zM",
  "fd": "F",
  "rd": "R",
  "cf": "K",
@@ -81,9 +92,10 @@ const order = [
  "rm",
  "fr",
  "rr",
- "bs"
+ "bs",
+ "al", "st", "kf", "bc", "oc", "wb", "wa", "ro", "wi", "at", "mt"
 ];
-const serviceAlternatives=[["db","bt"],["fb","fm","fr"],["rb","rm","rr"],["bs","fb"],["bs","rb"]];
+const serviceAlternatives=[["at","mt"],["db","bt"],["fb","fm","fr"],["rb","rm","rr"],["bs","fb"],["bs","rb"]];
 const labels = {
  "langs": [
   "en",
@@ -745,19 +757,19 @@ const catalog = [
    "节气门内的阀片通过转动控制发动机的进气量。发动机怠速时阀片几乎关闭，只留一道窄缝让空气通过。"
   ],
   "why": [
-   "If the engine shakes at a red light but smooths out when you accelerate, a technician can check the narrow gap around the plate. Cleaning makes sense when deposits block that gap and tests link the restriction to the uneven idle.",
-   "等紅燈時引擎抖動，踩油門後卻回復平穩？技師可以檢查節氣門閥片四周的窄縫。如果積垢阻礙進氣，測試也證實這是怠速不穩的原因，就值得清潔。",
-   "等红灯时发动机抖动，踩油门后却恢复平稳？技师可以检查节气门阀片四周的窄缝。如果积垢阻碍进气，检测也证实这是怠速不稳的原因，就值得清洁。"
+   "A ring of oily dirt can build up where the plate meets the wall. At a red light, even a thin layer can block much of the tiny air gap. When you accelerate, the gap opens wide and the engine may feel fine. The technician checks for buildup and rules out other causes such as an air leak or a faulty sensor.",
+   "油污可以積聚在閥片邊緣及內壁。等紅燈時，薄薄一層積垢也能堵住大半道進氣縫。加速時閥片開得較大，引擎又可能回復正常。技師會檢查積垢，並排除進氣漏氣或感應器故障等其他原因。",
+   "油污会积聚在阀片边缘和内壁上。等红灯时，薄薄一层积垢也能堵住大半条进气缝。加速时阀片开得较大，发动机又可能恢复正常。技师会检查积垢，并排除进气漏气或传感器故障等其他原因。"
   ],
   "benefit": [
-   "Cleaning the edge of the plate and the surface it closes against lets air pass through the gap again. If the parts still work properly, that can steady the idle and save the cost of a new throttle body.",
-   "清潔閥片邊緣及旁邊的內壁，空氣便能再次順暢通過窄縫。若各個部件仍運作正常，清潔後怠速有機會回復平穩，省下更換整個節氣門的費用。",
-   "清洁阀片边缘和旁边的内壁，空气就能重新顺畅通过窄缝。如果各部件仍能正常工作，清洁后怠速有望恢复平稳，省下更换整个节气门的费用。"
+   "If deposits are restricting airflow, cleaning the rim and inside wall can steady the idle and smooth out the first touch of the accelerator. The technician follows the factory procedure, resets the learned idle setting if required and checks how the engine runs afterwards. That can spare you the cost of replacing a working throttle body.",
+   "若積垢妨礙進氣，清潔閥片邊緣和內壁可令怠速較平穩，輕踩油門時反應更順暢。技師會按原廠程序操作，需要時讓電腦重新學習怠速設定，再確認引擎運作。這樣有機會省下更換正常節氣門的費用。",
+   "若积垢妨碍进气，清洁阀片边缘和内壁能让怠速更平稳，轻踩油门时反应更顺畅。技师会按厂家程序操作，必要时让电脑重新学习怠速设定，再确认发动机运转情况。这样有机会省下更换正常节气门的费用。"
   ],
   "wait": [
-   "With too little air at idle, the engine may keep stumbling as you slow to a stop. If it stalls, have it checked promptly. Cleaning won’t repair a faulty motor or sensor.",
-   "怠速時進氣不足，每次減速停車時引擎都可能抖動。若引擎自行熄火，請盡快安排檢查。若是節氣門馬達或感應器故障，單靠清潔無法修復。",
-   "怠速时进气不足，每次减速停车时发动机都可能抖动。如果发动机自行熄火，请尽快安排检查。如果是节气门电机或传感器故障，单靠清洁无法修复。"
+   "A restricted opening can leave the engine struggling to stay running as you slow down, especially with the air conditioning on. A stall in traffic can leave you needing a tow. If it stalls or the accelerator stops responding normally, pull over safely and call for help. Cleaning won’t repair a failed motor or sensor.",
+   "進氣不足時，引擎在減速停車時可能難以維持運轉，開冷氣時尤其明顯。在車流中熄火可能需要拖車。若引擎自行熄火或油門反應異常，請安全靠邊停車求助。清潔無法修復故障的馬達或感應器。",
+   "进气不足时，发动机在减速停车时可能难以维持运转，开空调时尤其明显。在车流中熄火可能需要拖车。若发动机自行熄火或油门反应异常，请安全靠边停车求助。清洁无法修复损坏的电机或传感器。"
   ],
   "short": "Throttle body",
   "tags": [
@@ -1147,9 +1159,33 @@ const catalog = [
   ]
  }
 ];
+catalog.push(
+{"key":"al","names":["Alternator replacement","更換發電機","更换发电机"],"cut":["replacement","發電機","发电机"],"short":"Alternator","tags":[["Drive pulley","皮帶輪","带轮"],["Charging current","充電電流","充电电流"]],"what":["On cars with an alternator, the engine turns a pulley to generate electricity. This powers equipment like headlights and puts energy back into the battery while you drive.","配備發電機的汽車靠引擎帶動皮帶輪發電，供車燈等設備使用，並在行車時為電池充電。","配备发电机的汽车靠发动机带动带轮发电，供车灯等设备使用，并在行驶时为蓄电池充电。"],"why":["The warning is about charging. A technician tests the battery, belt and cables, then checks alternator output with equipment switched on. A slipping belt or poor connection can look like alternator failure.","充電警示有多種成因。技師會檢查電池、皮帶及接線，開啟用電設備測試發電量。皮帶打滑或接觸不良也會有類似徵兆。","充电警告有多种原因。技师会检查蓄电池、皮带和接线，打开用电设备测试发电量。皮带打滑或接触不良也会出现类似症状。"],"benefit":["Replacing a failed alternator restores charging. A second test under load confirms the car can run its equipment without steadily draining the battery.","更換故障發電機可恢復充電。再做負荷測試，可確認用電設備運作時電池不會持續放電。","更换故障发电机可恢复充电。再做负载测试，可以确认用电设备运转时蓄电池不会持续放电。"],"wait":["Even a new battery will run down if the car can’t recharge it. The engine can stall, leaving you with a tow bill. Repeated deep discharges can also shorten battery life.","車輛無法充電，即使新電池也會耗盡。引擎可能熄火，要付拖車費。反覆深度放電也會縮短電池壽命。","车辆无法充电时，即使新蓄电池也会耗尽。发动机可能熄火，需要支付拖车费。反复深度放电也会缩短蓄电池寿命。"]},
+{"key":"st","names":["Starter motor replacement","更換起動馬達","更换起动机"],"cut":["replacement","起動馬達","起动机"],"short":"Starter motor","tags":[["Starter gear","起動齒輪","起动齿轮"],["Engine ring gear","引擎齒圈","发动机齿圈"]],"what":["A small gear slides out of the starter and meshes with a larger ring of teeth. The motor turns the engine until it can run on its own, then the small gear pulls back.","起動時，小齒輪伸出，與大齒圈咬合，馬達便會帶動引擎。引擎自行運轉後，小齒輪退回。","启动时，小齿轮伸出，与大齿圈啮合，电机就会带动发动机。发动机自行运转后，小齿轮退回。"],"why":["A weak battery or corroded cable can cause the same click. The technician checks battery power, the start signal and how much voltage reaches the motor during a start attempt.","電池乏力或電纜腐蝕也會有相同聲響。技師會測試電池、起動訊號及起動時到達馬達的實際電壓。","蓄电池电力不足或电缆腐蚀也会有相同声音。技师会测试蓄电池、启动信号和启动时到达电机的实际电压。"],"benefit":["If the starter gets power but can’t turn a free-moving engine, replacing it can restore reliable starts. Checking the larger gear for damage helps protect the new starter.","若供電正常、引擎也沒卡死，馬達卻帶不動引擎，更換故障馬達可恢復正常起動。檢查齒圈也有助保護新馬達。","若供电正常、发动机也没卡死，起动机却带不动发动机，更换故障起动机可恢复正常启动。检查齿圈也有助于保护新起动机。"],"wait":["An intermittent fault can leave you stuck after your next stop. If you hear grinding, stop trying to start the car. Repeated attempts can damage the ring gear and turn one repair into two.","馬達時好時壞，下次停車後可能無法起動。若聽到磨齒聲，請停止嘗試。反覆起動可能損壞齒圈，增加維修費。","起动机时好时坏，下次停车后可能无法启动。若听到齿轮摩擦声，请停止尝试。反复启动可能损坏齿圈，增加维修费。"]},
+{"key":"kf","names":["Key fob battery replacement","更換遙控車匙電池","更换遥控钥匙电池"],"cut":["battery replacement","車匙電池","钥匙电池"],"short":"Key battery","tags":[["Remote key","遙控車匙","遥控钥匙"],["Coin cell","鈕扣電池","纽扣电池"]],"what":["A small coin battery powers the radio signal from your key to your car. It is separate from the large 12 V battery that powers the car’s electronics.","車匙內的鈕扣電池負責發射無線訊號，與供電給車內電子設備的 12 V 大電池分開。","钥匙内的纽扣电池负责发射无线信号，与为车内电子设备供电的 12 V 蓄电池分开。"],"why":["If the spare works in the same spot, the technician can check the first remote’s battery and contacts. If both keys struggle, interference or the car’s receiver could be involved.","若後備車匙在同一位置運作正常，可先檢查原車匙的電池及接點。兩把都有問題，可能涉及訊號干擾或車上接收器。","如果备用钥匙在同一位置使用正常，可先检查原钥匙的电池和触点。两把都有问题，可能涉及信号干扰或车上接收器。"],"benefit":["A fresh cell of the right type can restore range without replacing the whole remote. The technician tests lock, unlock and key detection and checks the cover closes securely.","合適的新電池可恢復遙控距離，省下更換整把車匙的費用。技師會測試上鎖、解鎖和感應，並確認電池蓋扣好。","合适的新电池可恢复遥控距离，省下更换整把钥匙的费用。技师会测试上锁、解锁和感应，并确认电池盖扣紧。"],"wait":["A dead remote can leave you relying on the backup entry and starting steps in your manual. Keep new and used coin cells away from children. Get emergency medical help immediately if swallowing is suspected.","遙控失效時，可能要按手冊的後備方法開門和起動。新舊鈕扣電池都要遠離兒童。如懷疑吞下電池，請立即求醫。","遥控失效时，可能要按手册的备用方法开门和启动。新旧纽扣电池都要远离儿童。如怀疑误吞，请立即就医。"]},
+{"key":"bc","names":["Battery terminal service","電池接線柱保養","蓄电池接线柱保养"],"cut":["terminal service","接線柱保養","接线柱保养"],"short":"Battery terminals","tags":[["Battery post","電池接線柱","电池接线柱"],["Cable clamp","電纜夾","电缆夹"]],"what":["Two clamps connect the battery to the car. Starting the engine takes a lot of current, so even a small patch of corrosion between the metal surfaces can get in the way.","電纜夾把電池接駁到車上。起動引擎需要很大電流，金屬接觸面之間即使只有少量腐蝕，也可能影響供電。","电缆夹把蓄电池连接到车上。启动发动机需要很大的电流，金属接触面之间即使只有少量腐蚀，也可能影响供电。"],"why":["Acid vapour and moisture can react with the metal. The technician checks for wetness, cracks and cable damage, then tests for voltage lost at the connection. Dry crust alone doesn’t prove the case is leaking.","酸霧和水氣可與金屬產生反應。技師會檢查滲液、裂痕及電纜損壞，再測試接點電壓降。乾燥結晶本身不能證明外殼漏液。","酸雾和水汽可与金属发生反应。技师会检查渗液、裂纹和电缆损坏，再测试接点电压降。干燥结晶本身无法证明外壳漏液。"],"benefit":["On an intact battery, cleaning and securing sound clamps can restore a reliable connection. A repeat test can show whether that fixed the starting problem and saved the cost of a battery or cable.","若電池完好，清潔並鎖緊狀況良好的電纜夾可恢復供電。複測可確認問題有否解決，或可省下更換電池或電纜的費用。","如果蓄电池完好，清洁并紧固状态良好的电缆夹可恢复供电。复测能确认问题是否解决，可能省下更换蓄电池或电缆的费用。"],"wait":["Corrosion can spread into the cable and prevent starting. If the case is cracked, swollen or leaking, keep away and call for help. Don’t touch the liquid, charge the battery or jump-start it. Cleaning can’t seal a leak.","腐蝕可蔓延至電纜，令車輛無法起動。若外殼破裂、膨脹或漏液，請遠離並求助。切勿接觸液體、充電或借電起動。清潔無法修補滲漏。","腐蚀可蔓延到电缆，导致车辆无法启动。如果外壳破裂、鼓包或漏液，请远离并求助。不要接触液体、充电或搭电启动。清洁无法修补泄漏。"]},
+{"key":"oc","names":["Engine oil and filter change","更換機油及濾芯","更换机油和机滤"],"cut":["filter change","機油及濾芯","机油和机滤"],"short":"Oil & filter","tags":[["Oil filter","機油濾芯","机油滤芯"],["Oil flow","機油流向","机油流向"]],"what":["A thin layer of oil separates moving metal parts. The pump circulates oil through the engine and the filter traps small particles that would otherwise circulate with it.","一層薄薄的機油把活動金屬零件隔開。油泵推動機油在引擎內循環，濾芯則隔走細小雜質。","一层薄薄的机油把活动的金属零件隔开。油泵推动机油在发动机内循环，滤芯则过滤细小杂质。"],"why":["Short trips can leave moisture and fuel in the oil because the engine may not stay warm long enough to drive them off. Follow the oil monitor and the time or distance limits in your manual.","短途行車時，引擎可能未能維持足夠溫度讓水分和燃油蒸發，令它們留在機油內。請按機油提示及手冊的時間或里數上限保養。","短途行驶时，发动机可能无法保持足够的温度让水分和燃油蒸发，导致它们留在机油里。请按机油提示和手册的时间或里程上限保养。"],"benefit":["Fresh oil of the specified grade restores protection. A new filter traps debris without carrying over the dirt in the old one. The technician also verifies the level and checks for leaks.","換上合規機油可恢復保護，新濾芯能繼續過濾雜質。技師也會確認油量是否合適，並檢查有否漏油。","换上符合规格的机油可以恢复保护，新滤芯能继续过滤杂质。技师也会确认油量是否合适，并检查有无漏油。"],"wait":["Oil that no longer protects properly can accelerate bearing and timing component wear. Once metal surfaces are damaged, changing the oil can’t restore them and internal repairs can be costly.","機油保護力下降會加快軸承及正時部件磨損。金屬表面一旦受損，換油也無法復原，維修引擎內部的費用可能很高。","机油保护能力下降会加快轴承和正时部件磨损。金属表面一旦受损，换油也无法复原，发动机内部维修费用可能很高。"]},
+{"key":"wb","names":["Wheel balancing","車輪平衡","车轮平衡"],"cut":["balancing","平衡","平衡"],"short":"Wheel balance","tags":[["Heavy spot","偏重位置","偏重位置"],["Balance weight","平衡鉛塊","平衡块"]],"what":["One part of a wheel and tire can weigh a little more than the rest. As the wheel spins faster, that heavy spot pulls harder with each turn.","輪圈與輪胎組合的一側可能稍重。車輪轉得越快，偏重位置每轉一圈產生的拉力便越大。","轮圈和轮胎组合的一侧可能稍重。车轮转得越快，偏重位置每转一圈产生的拉力就越大。"],"why":["A weight may have fallen off or the tire may have worn unevenly. The technician checks for damage first, then spins the wheel on a machine that measures the imbalance.","平衡塊可能脫落，輪胎也可能磨損不均。技師會先檢查有否損壞，再把車輪放上平衡機旋轉量度。","平衡块可能脱落，轮胎也可能磨损不均。技师会先检查是否损坏，再把车轮放在平衡机上旋转测量。"],"benefit":["Small weights placed at measured points can cancel the imbalance. A second spin confirms the correction. This can smooth out the ride and reduce uneven tread wear.","技師按量度結果在指定位置加上小平衡塊，再次旋轉確認平衡。這有助減少震動及胎面不均勻磨損。","技师按测量结果在指定位置加装小平衡块，再次旋转确认平衡。这有助于减少振动和胎面不均匀磨损。"],"wait":["Persistent vibration can contribute to patchy wear and shorten tire life. A bent rim or damaged tire needs separate attention. Adding weights cannot straighten a wheel or make a damaged tire safe.","持續震動可令輪胎局部磨損，縮短使用壽命。輪圈變形或輪胎損壞須另行處理，加平衡塊無法修復。","持续振动可能造成轮胎局部磨损，缩短使用寿命。轮圈变形或轮胎损坏需要另行处理，加装平衡块无法修复。"]},
+{"key":"wa","names":["Wheel alignment","四輪定位","四轮定位"],"cut":["alignment","定位","定位"],"short":"Alignment","tags":[["Wheel angle","車輪角度","车轮角度"],["Target angle","標準角度","标准角度"]],"what":["The wheels need to point and tilt at carefully set angles. If one points too far inward or outward, part of the tire scrubs sideways as the car rolls forward.","車輪的方向和傾斜度都有指定角度。若太向內或向外，車輛向前行時，胎面便會同時向側面磨擦。","车轮的方向和倾斜度都有指定角度。若过于向内或向外，车辆向前行驶时，胎面会同时向侧面摩擦。"],"why":["A hard pothole hit can shift an angle. The technician checks tire pressure, steering and suspension parts first, then compares measured angles with the vehicle’s specifications.","撞到坑洞可能改變車輪角度。技師會先檢查胎壓、轉向及懸掛零件，再把實測角度與原廠規格比較。","撞到坑洞可能改变车轮角度。技师会先检查胎压、转向和悬架零件，再把实测角度与原厂规格比较。"],"benefit":["Adjusting the angles that are out of range helps the car track straight and protects the remaining tread. The before and after readings show exactly what changed.","調整超出規格的角度，有助車輛保持直行，保護剩餘胎紋。比較調整前後的數據便知道改變了甚麼。","调整超出规格的角度，有助于车辆保持直行，保护剩余胎纹。比较调整前后的数据就能知道有哪些变化。"],"wait":["A tire can wear through on its inner edge while the outside still looks fine. Alignment can protect a new set, but it can’t put back rubber you’ve already paid for.","胎外側看來正常時，內側可能已磨光。定位可保護新輪胎，但不能補回已磨掉的橡膠，可能要提早換胎。","轮胎外侧看似正常时，内侧可能已磨光。定位可以保护新轮胎，但不能补回已经磨掉的橡胶，可能需要提前换胎。"]},
+{"key":"ro","names":["Tire rotation","輪胎換位","轮胎换位"],"cut":["rotation","換位","换位"],"short":"Tire rotation","tags":[["Front position","前輪位置","前轮位置"],["Rear position","後輪位置","后轮位置"]],"what":["The front tires steer and often carry more braking load. Moving compatible tires between approved positions lets them share the wear more evenly over time.","前輪負責轉向，通常也承受較多煞車負荷。按指定方式調換合適的輪胎位置，可令各輪胎磨損較平均。","前轮负责转向，通常也承受更多制动负荷。按规定方式调换合适的轮胎位置，可让各轮胎磨损更均匀。"],"why":["The technician checks the manual, tread depths, tire sizes and direction markings. Some vehicles use different sizes front and rear, so a front-to-back swap may be unsuitable.","技師會核對手冊、胎紋、輪胎尺寸和轉向標記。有些車的前後輪尺寸不同，未必適合前後換位。","技师会核对手册、胎纹、轮胎尺寸和旋转方向标记。有些车的前后轮尺寸不同，可能不适合前后换位。"],"benefit":["Where permitted, rotating on schedule or as wear indicates can help you use more of the tread you paid for. The technician sets each tire to the pressure for its new position.","若車款容許，按保養表或磨損情況換位，有助充分使用胎紋。技師會按各輪胎的新位置調整胎壓。","若车型允许，按保养表或磨损情况换位，有助于充分利用胎纹。技师会按照各轮胎的新位置调整胎压。"],"wait":["One pair may need replacing while the other still has plenty of tread. Wear on just one edge calls for an inspection too. Moving that tire won’t correct an alignment problem.","其中一對可能已要更換，另一對卻仍有很多胎紋。若只有一邊磨損，還要檢查原因，換位不能修正定位問題。","其中一对可能已经需要更换，另一对却仍有很多胎纹。如果仅一侧磨损，还要检查原因，换位不能修正定位问题。"]},
+{"key":"wi","names":["Wiper blade replacement","更換雨刷膠條","更换雨刮片"],"cut":["replacement","雨刷膠條","雨刮片"],"short":"Wipers","tags":[["Rubber edge","橡膠邊緣","橡胶边缘"],["Cleared glass","刮淨的玻璃","刮净的玻璃"]],"what":["A narrow rubber edge presses against the windshield and pushes water out of your view. It needs to flex and follow the curve of the glass as the arm moves.","雨刷靠一條橡膠邊緣貼着擋風玻璃，把雨水推開。膠條要有彈性才能隨雨刷臂移動，緊貼玻璃弧面。","雨刮片靠一条橡胶边缘贴着挡风玻璃，把雨水推开。胶条需要有弹性才能随雨刮臂移动，紧贴玻璃弧面。"],"why":["Tree sap or road film can smear even with a good blade. After cleaning the glass and rubber, the technician checks for splits, hardened edges and gaps where the blade no longer touches.","樹液或路面油膜可令完好的雨刷也刮不乾淨。清潔玻璃和膠條後，技師會檢查裂口、硬化及沒有貼緊的位置。","树液或路面油膜可能让完好的雨刮片也刮不干净。清洁玻璃和胶条后，技师会检查裂口、硬化和未贴紧的位置。"],"benefit":["A correctly fitted blade restores even contact. Testing it on wet glass shows whether it clears your line of sight or whether the arm itself needs attention.","換上合適雨刷可恢復均勻接觸。在濕玻璃上試刮，可確認視野是否清晰，以及雨刷臂是否需要維修。","换上合适的雨刮片可恢复均匀接触。在湿玻璃上试刮，可确认视野是否清晰，以及雨刮臂是否需要维修。"],"wait":["A torn blade can expose a hard edge that scratches the glass. Streaks can hide a pedestrian in heavy rain. If you can’t see clearly, stop somewhere safe until visibility is restored.","膠條破裂後露出的硬邊可能刮花玻璃。大雨時水痕會遮擋行人。若看不清前路，請安全停車，視野恢復才繼續。","胶条破裂后露出的硬边可能划伤玻璃。大雨时水痕会挡住行人。如果看不清前路，请安全停车，视野恢复后再继续。"]},
+{"key":"at","names":["Automatic transmission fluid change","更換自動波箱油","更换自动变速箱油"],"cut":["fluid change","自動波箱油","自动变速箱油"],"short":"Automatic transmission fluid","tags":[["Clutch plates","離合器片","离合器片"],["Fluid pressure","油壓","油压"]],"what":["Inside a conventional automatic, fluid pressure squeezes a stack of clutch plates together to engage a gear. The same fluid carries away heat and helps the plates grip smoothly as you shift.","傳統自動波箱靠油壓把一組離合器片壓在一起，接合所需的檔位。波箱油同時帶走熱力，讓離合器片在換檔時平順接合。","传统自动变速箱靠油压把一组离合器片压紧，接合所需的挡位。变速箱油同时带走热量，让离合器片在换挡时平顺接合。"],"why":["Heat and repeated shifts gradually change how the fluid protects parts and controls friction. Check your vehicle’s schedule, including any shorter interval for towing. A low level calls for a leak check. Colour alone can’t tell you when to change it.","高溫及反覆換檔會逐漸改變油液的保護及摩擦特性。按車輛保養表決定換油時間，並留意拖車用途有否較短週期。油量偏低須查漏，單靠顏色不能判斷是否要換油。","高温和反复换挡会逐渐改变油液的保护和摩擦特性。按车辆保养表确定换油时间，并注意牵引时是否有更短的周期。液位偏低要查漏，单凭颜色不能判断是否需要换油。"],"benefit":["The technician uses the fluid specified for your exact transmission and sets the level using the factory procedure. That helps protect the clutches and keep shifts smooth. CVTs and dual-clutch units can need different fluids and procedures.","技師會選用這款波箱指定的油液，並按原廠程序校準油量，有助保護離合器和保持換檔順暢。無段變速及雙離合器波箱的用油和工序可能不同。","技师会选用这款变速箱指定的油液，并按厂家程序校准液位，有助于保护离合器，让换挡更平顺。无级和双离合变速箱的用油和操作流程可能不同。"],"wait":["If the clutches slip, extra heat can damage their friction surfaces. Replacing worn internal parts can mean taking the transmission apart. Fresh fluid can’t rebuild them. If the engine races but the car loses drive, stop safely and call for help.","離合器打滑會產生額外熱力，可能損壞摩擦面。更換內部零件可能要拆解波箱，換油無法修復磨損。若引擎轉速突然上升但車輛失去動力，請安全停車求助。","离合器打滑会产生额外热量，可能损伤摩擦面。更换内部零件可能要拆解变速箱，换油无法修复磨损。若发动机转速突然升高但车辆失去动力，请安全停车求助。"]},
+{"key":"mt","names":["Manual transmission fluid change","更換手動波箱油","更换手动变速箱油"],"cut":["fluid change","手動波箱油","手动变速箱油"],"short":"Manual transmission fluid","tags":[["Gear teeth","齒輪齒面","齿轮齿面"],["Synchronizer ring","同步環","同步环"]],"what":["As you move the gear lever, a small ring uses friction to match the speed of two spinning parts before they lock together. The fluid must protect the gears and bearings while still letting that ring grip.","你推動波棍時，同步環會利用摩擦力，讓兩個零件的轉速一致才接合。波箱油既要保護齒輪和軸承，也要讓同步環有足夠摩擦力。","你推动挡杆时，同步环会利用摩擦力，让两个零件的转速一致再接合。变速箱油既要保护齿轮和轴承，也要让同步环有足够的摩擦力。"],"why":["Heat and wear can leave the oil less able to protect loaded gear teeth. Use the interval for your gearbox and driving conditions. If the level is low or shifting has changed, check for leaks and clutch problems first.","高溫和磨損會令油液逐漸失去保護受力齒面的能力。要按波箱型號及用車情況決定換油週期。若油量偏低或轉檔感覺有變，先檢查有否漏油及離合器問題。","高温和磨损会让油液逐渐失去保护受力齿面的能力。应按变速箱型号和用车情况确定换油周期。若液位偏低或换挡感觉有变，先检查有无漏油及离合器问题。"],"benefit":["Draining the old oil removes suspended wear particles. Refilling to the correct level with the specified fluid helps protect bearings and can make shifts easier if the old fluid was the cause.","放走舊油能帶走懸浮的磨損微粒。加注指定油液至正確油位有助保護軸承。若換檔不順是舊油引起，換油後有機會改善。","放掉旧油能带走悬浮的磨损颗粒。加注指定油液至正确液位有助于保护轴承。若换挡不顺是旧油引起，换油后有可能改善。"],"wait":["With too little lubrication, gear teeth and bearings can wear and start to whine. Forcing a grinding shift can damage more parts. Once the ring or teeth are worn, fixing the problem may require opening the gearbox.","潤滑不足會令齒輪和軸承磨損及發出嗡鳴。磨齒時強行入檔可能損壞更多零件。一旦同步環或齒面受損，可能要拆開波箱維修。","润滑不足会导致齿轮和轴承磨损并发出嗡鸣。打齿时强行挂挡可能损坏更多零件。一旦同步环或齿面受损，可能需要拆开变速箱维修。"]}
+);
 // Routine service covers four wheels. Keep the old axle-specific service
 // entries for previously sent customer links only.
 const serviceSymptoms={
+ al:["The battery light may come on, lights may dim or several warnings may appear at once. If the charging warning stays on while driving, pull over safely, switch off and call for help.","電池燈亮起、車燈變暗，或同時出現多個警示。若行車時充電警示持續亮起，請安全靠邊停車、熄匙求助。","电池灯亮起、车灯变暗，或同时出现多个警告。如果行驶时充电警告持续亮起，请安全靠边停车、熄火求助。"],
+ st:["You may hear a click, grinding or nothing at all. If the engine turns at its usual speed but doesn’t start, the starter is already doing its main job.","可能只聽到咔嗒聲、磨齒聲或完全沒反應。若引擎以正常速度轉動卻不能着車，起動馬達已完成主要工作。","可能只听到咔嗒声、齿轮摩擦声或完全没反应。若发动机以正常速度转动却无法启动，起动机已完成主要工作。"],
+ kf:["You may need to stand closer or press twice to unlock the doors. A low key battery message can appear, or the car may fail to detect a key in your pocket.","你可能要走近或按兩次才開到車門。儀錶也可能提示車匙電量低，或偵測不到口袋裏的車匙。","你可能要走近或按两次才能解锁。仪表也可能提示钥匙电量低，或检测不到口袋里的钥匙。"],
+ bc:["White or blue-green crust may appear around a clamp. The car may click or start slowly. Lights can still work because they draw much less current than the starter.","電纜夾可能有白色或藍綠色結晶，起動慢或只有咔嗒聲。車燈所需電流較小，所以仍可能亮起。","电缆夹可能有白色或蓝绿色结晶，启动缓慢或只有咔嗒声。车灯需要的电流较小，所以仍可能亮起。"],
+ oc:["Many cars still sound normal when an oil change is due. A service reminder is different from an oil pressure warning. For low oil pressure, pull over safely, shut off immediately and call for help.","換油到期時引擎可以聽來如常。保養提示和油壓警示不同。若機油壓力不足，請安全停車、立即熄匙並求助。","换油到期时发动机可能听起来正常。保养提示和油压警告不同。若机油压力不足，请安全停车、立即熄火并求助。"],
+ wb:["You may feel a buzz in the seat or steering wheel at highway speed even when you aren’t braking. For sudden or severe shaking, stop safely and get help before continuing.","高速行駛時即使沒有煞車，座椅或方向盤也可能震動。若突然出現震動或震動劇烈，請安全停車求助。","高速行驶时即使没有刹车，座椅或方向盘也可能振动。若突然出现振动或振动剧烈，请安全停车求助。"],
+ wa:["The steering wheel may sit crooked when you drive straight, the car may drift on level roads or one tire edge may wear quickly. A sudden change after an impact deserves a prompt safety check.","直行時方向盤可能歪斜，車輛在平路偏行，或胎邊特別快磨損。撞擊後若突然出現變化，請盡快安排安全檢查。","直行时方向盘可能歪斜，车辆在平路跑偏，或轮胎一侧磨损特别快。撞击后如果突然出现变化，请尽快安排安全检查。"],
+ ro:["Often you feel nothing. Tread measurements at all four wheels can show that one pair is wearing faster long before it looks bald.","通常駕駛時沒有甚麼感覺。量度四條輪胎的胎紋深度，可在磨光之前發現其中一對磨損較快。","通常开车时没有什么感觉。测量四条轮胎的胎纹深度，可以在磨光之前发现其中一对磨损较快。"],
+ wi:["A streak keeps coming back in the same place. The blade may skip, chatter or leave a hazy patch that catches headlight glare at night.","同一位置反覆出現水痕，雨刷可能跳動、有異響或留下水霧，令夜間迎面車燈更刺眼。","同一位置反复出现水痕，雨刮片可能跳动、有异响或留下水雾，让夜间迎面车灯更刺眼。"],
+ at:["You might feel a jolt as the car changes gears, a shudder at steady speed or a pause after selecting Drive. Those symptoms need diagnosis. A scheduled fluid change can come due before you feel anything.","換檔時可能有衝擊感，定速行車時車身發抖，或掛入 D 檔後要等一會才起步。這些情況需要檢查。即使沒有異常，也可能已到換油期。","换挡时可能有顿挫感，匀速时车身发抖，或挂入 D 挡后要等一会儿才起步。这些现象需要检查。即使没有异常，也可能已到换油时间。"],
+ mt:["The lever may feel stiff when cold or catch as you shift into a particular gear. Grinding can also mean the clutch isn’t releasing fully or a part is worn. Avoid forcing the lever.","冷車時可能較難入檔，或每次轉到某一檔都會卡住。出現磨齒聲也可能是離合器未完全分離或零件磨損，切勿強行入檔。","冷车时换挡可能发涩，或每次挂入某一挡都有卡顿。打齿声也可能是离合器没有完全分离或零件磨损，请勿强行挂挡。"],
  ba:["The starter may turn slowly or click, especially after a cold night. The lights can still come on even if the battery lacks the power to start the car.","停了一晚後，尤其天冷時，起動摩打可能轉得很慢，或只聽到咔嗒聲。即使車燈能亮，電池也未必夠力起動引擎。","停了一晚后，尤其天冷时，起动机可能转得很慢，或只能听见咔嗒声。即使车灯能亮，蓄电池也未必有足够的电力启动发动机。"],
  bf:["Old fluid can feel normal until the brakes get hot. If the pedal goes soft or sinks, pull over safely and call for help. Vibration during a stop can come from the discs or other parts and needs a separate check.","舊煞車油在煞車升溫前可能感覺正常。若腳踏變軟或持續下沉，請立即安全停車求助。煞車時的震動可能來自煞車碟或其他部件，需要另行檢查。","旧刹车油在刹车升温前可能感觉正常。如果踏板变软或不断下沉，请立即安全停车求助。刹车时的振动可能来自刹车盘或其他部件，需另行检查。"],
  bs:["The car may pull to one side, vibrate as you slow down or smell hot after a short drive. A sticking brake can also wear out the hidden inner pad without making any noise.","減速時車輛可能偏向一邊或震動，開了不遠便有焦味。煞車卡滯也可能無聲無息地磨薄看不見的內側煞車皮。","减速时车辆可能跑偏或振动，开了不远就有焦味。刹车卡滞也可能在没有异响的情况下磨薄看不见的内侧刹车片。"],
@@ -1182,6 +1218,17 @@ const damperText=[
  "有些张紧器内有一个小型液压减振器。弹簧负责拉紧皮带，减振器则控制皮带弹跳。高温和重负荷下，油液可能从活动杆的油封渗出。油液流失后，皮带可能抖动、打滑，加快磨损。技师会检查油封是否有新油渗出，排除上方零件滴油，再检查张紧臂的活动情况。仅凭油迹无法确认故障。"
 ];
 const serviceQuestions={
+ al:["Is it the alternator or the battery?","是發電機還是電池有問題？","是发电机还是蓄电池出了问题？"],
+ st:["How do you know it’s the starter?","怎樣確定是起動馬達故障？","怎么确认是起动机故障？"],
+ kf:["Which battery is weak?","哪一枚電池電力不足？","哪块电池电量不足？"],
+ bc:["Is the battery leaking or are the terminals corroded?","是電池漏液，還是接線柱腐蝕？","是蓄电池漏液，还是接线柱腐蚀？"],
+ oc:["Why change the oil if I hardly drive?","里數不多，為甚麼也要換油？","开得很少，为什么也要换油？"],
+ wb:["Why does it shake only at certain speeds?","為何只在某些車速下震動？","为什么只在某些车速下振动？"],
+ wa:["Do the wheels need adjusting?","車輪角度需要調整嗎？","车轮角度需要调整吗？"],
+ ro:["Why move tires that still have tread?","還有胎紋，為何需要換位？","还有胎纹，为什么需要换位？"],
+ wi:["Do the blades need replacing or just cleaning?","雨刷需要更換還是清潔就可以？","雨刮片需要更换还是清洁就可以？"],
+ at:["Why change the fluid if it still shifts smoothly?","換檔仍然順暢，為何要換波箱油？","换挡还很平顺，为什么要换变速箱油？"],
+ mt:["Why does a manual gearbox need the right fluid?","手波車為何要用指定波箱油？","手动挡车为什么要用指定的变速箱油？"],
  cf:["Why replace the filter if the fan still works?","風扇還在轉，為何要換冷氣濾芯？","风扇还在转，为什么要换空调滤芯？"],
  fd:["Why change the oil if the gears sound fine?","齒輪沒有異響，為何仍要換油？","齿轮没有异响，为什么还要换油？"],
  rd:["Why does the rear differential need its own oil change?","後差速器為何要另外換油？","后差速器为什么要单独换油？"],
@@ -1399,13 +1446,13 @@ function encodeGuide(d){
 function decodeGuide(hash){
  const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
  if(readings)hash=hash.slice(0,-9);
- if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,20}(?:[1-9]|1[0-9]|20)$/.test(hash))return null;
+ if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:z?[A-Z][kti]?){1,36}(?:[1-9]|[12][0-9]|3[0-6])$/.test(hash))return null;
  const lang="ETS".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
- const tokens=hash.slice(7).match(/[A-Z][kti]?/g);
+ const tokens=hash.slice(7).match(/z?[A-Z][kti]?/g);
  for(const token of tokens){
-   const id=order.find(k=>codes[k]===token[0]);
+   const key=token.replace(/[kti]$/,""),id=order.find(k=>codes[k]===key);
    if(!id||items.has(id))return null;
-   items.set(id,token.slice(1));
+   items.set(id,token.slice(key.length));
  }
  const d={lang,year:year==="XX"?"":"20"+year,model:model==="XX"?"":model,items};
  if(readings)d.cca=[+readings[1],+readings[2]];

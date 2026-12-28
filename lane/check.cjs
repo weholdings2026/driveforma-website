@@ -75,7 +75,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 23"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 34"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -145,7 +145,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===23,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===34,"compatible "+hash);
   const names=new Set();
   for(const option of h("list").children){
    option.onclick();
@@ -153,7 +153,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===23,"unique library items");
+  ok(names.size===34,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===h("list").children[0].value,"plain service URL starts at first menu item");
@@ -162,19 +162,19 @@ async function tests(files,origin="https://preview.example"){
  ok(home.window.location.hash==="#services-fd","front differential has an explicit URL");
  home.window.hashchange();ok(active()==="fd","front differential survives reload");
  go("#services");
- ok(filter("")==="ba,bf,fm,rm,fr,rr,bs,cf,ac,co,fd,rd,db,bt,ef,of,lb,me,ma,sp,tb,tr,ti","component order");
+ ok(filter("")==="al,ba,bc,bf,fm,rm,fr,rr,bs,cf,ac,co,fd,rd,db,bt,ef,oc,of,kf,lb,me,ma,sp,st,tb,tr,ti,ro,at,mt,wa,wb,wi","component order");
  for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(h("list").children.length===23&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(h("list").children.length===34&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
- ok(h("art").innerHTML.includes("12 V battery replacement"),"ignore IME composition");
+ ok(h("art").innerHTML.includes("Alternator replacement"),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  h("langs").children[1].onclick();ok(active()==="sp"&&h("list").children[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(h("list").children.length===23,"escape clears search");
+ ok(h("list").children.length===34,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
@@ -309,8 +309,14 @@ async function tests(files,origin="https://preview.example"){
    const titles=group.children[1].children.map(label=>label.children[1]);
    ok(titles.every((t,i)=>!i||titles[i-1].localeCompare(t,"en")<=0),"alphabetical services in "+group.children[0].textContent);
  }
- const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes & tires");
- ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="fm,rm,fr,rr,bs,tr,ti","one combined service, four repairs and two tires");
+ const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
+ ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
+ const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
+ for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Tires & wheels",["ti","tr","ro","wb","wa"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
+ click("new");check("at");check("mt");ok(g("preview").href.endsWith("#2EXXXXzM1"),"one transmission type per guide");
+ g("paste").value="ATF, MTF, cabin air filter";click("import");
+ ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"conflicting transmissions require review");
+ ok(!api.decodeGuide("#2EXXXXzTzM2")&&!api.decodeGuide("#2EXXXXzZ1"),"reject conflicts and undefined codes");
  click("new");check("bs");
  ok(g("preview").href.endsWith("#2EXXXXU1")&&api.decodeGuide("#2EXXXXU1").items.has("bs"),"combined service");
  const both=run("index.html","#2EXXXXU1");
@@ -330,15 +336,15 @@ async function tests(files,origin="https://preview.example"){
  ok(g("preview").href.endsWith("#2E23M5JN2"),"batch matches axle and repair");
  g("paste").value="Vehicle: 2023 CX-5\nAdditional Service Recommendations\nFront pads + machine rotors\nFront brake pads and new rotors\nBrake service";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2E23M5U1"),"pasted conflicting repairs skipped for review");
- for(const [label,key] of [["f brake pads replacement with machine rotors","G"],["r brake pads replacement with machine rotors","J"],["f brake pads and rotors replacement","N"],["r brake pads and rotors replacement","Y"],["4 wheel brake service","U"],["Brake service","U"],["front brake service, rear brake service","U"],["brake fluid","B"]]){
+ for(const [label,key] of [["f brake pads replacement with machine rotors","G"],["r brake pads replacement with machine rotors","J"],["f brake pads and rotors replacement","N"],["r brake pads and rotors replacement","Y"],["4 wheel brake service","U"],["Brake service","U"],["front brake service, rear brake service","U"],["brake fluid","B"],["starter","zS"],["alternator","zA"],["key fob battery","zK"],["battery terminal service","zC"],["engine oil change","zO"],["ATF","zT"],["automatic transmission fluid","zT"],["M/T fluid","zM"],["MTF","zM"],["wipers","zV"],["wheel balance","zB"],["alignment","zW"],["rotate tires","zR"]]){
   g("paste").value=label;click("import");ok(g("preview").href.endsWith("#2EXXXX"+key+"1"),"paste variant "+label);
  }
  g("paste").value="Brake service, rear pads and rotors replacement, replace front pads and machine rotors";click("import");
  ok(g("preview").href.endsWith("#2EXXXXGYU3"),"four wheel service can accompany a repair on each axle");
  g("paste").value="Rear brake service, Cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"single-axle text is not silently expanded");
- const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm"].includes(c.key)).map(c=>[c.key,"i"]))};
- ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===20,"full guide including extra brake service");
+ const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
+ ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===30,"full guide including extra brake service");
  let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);

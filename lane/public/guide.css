@@ -89,6 +89,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 }
 @keyframes lns-inject{0%,100%{opacity:.45}24%,68%{opacity:1}}
 @keyframes lns-mist{to{stroke-dashoffset:-40}}
+@keyframes lns-wipe{0%,100%{transform:rotate(-29deg)}50%{transform:rotate(129deg)}}
 @keyframes lns-spin{to{transform:rotate(360deg)}}
 @keyframes lns-flow{to{stroke-dashoffset:-120}}
 @keyframes lns-bob{50%{transform:translateY(-6px) rotate(-4deg)}}
@@ -106,6 +107,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .ln-jet{animation:lns-inject 1.75s ease-in-out infinite}
  #lane-example .ln-mist{animation:lns-mist .8s linear infinite}
  #lane-example .ln-teeth{animation:lns-gears .72s linear infinite}
+ #lane-example .ln-wipe{animation:lns-wipe 2.6s ease-in-out infinite}
  #lane-example .ln-turn{animation:lns-spin var(--period,8s) linear infinite}
  #lane-example .ln-flow{animation:lns-flow 2.1s linear infinite}
  #lane-example .ln-bob{animation:lns-bob 2.25s ease-in-out infinite}

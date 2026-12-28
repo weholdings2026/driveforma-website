@@ -1,6 +1,24 @@
 "use strict";
-const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["bs","fm","rm","fr","rr","ti","tr"]],["Battery, belts & lights",["ba","db","bt","lb"]]];
-const display={"ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Drive belt + tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
+const groups=[
+ ["Brakes",["bs","fm","rm","fr","rr","bf"]],
+ ["Driveline",["fd","rd","at","mt"]],
+ ["Electrical & visibility",["kf","lb","wi"]],
+ ["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],
+ ["Filters & climate",["cf","ac","ef"]],
+ ["Tires & wheels",["ti","tr","ro","wb","wa"]]
+];
+const display={
+ al:"Alternator replacement",
+ st:"Starter motor replacement",
+ kf:"Key fob battery",
+ bc:"Battery terminal service",
+ oc:"Engine oil & filter",
+ wb:"Wheel balancing",
+ wa:"Wheel alignment",
+ ro:"Tire rotation",
+ wi:"Wiper blades",
+ at:"Transmission fluid (automatic)",
+ mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Drive belt + tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 
@@ -87,6 +105,17 @@ function matchItem(line,catalog){
  const repair=brakeRepair(q);
  if(repair)return repair;
  const aliases=[
+ ["al",/^(?:replace )?alternator(?: assembly)?(?: replacement)?$/],
+ ["st",/^(?:replace )?starter(?: motor)?(?: replacement)?$/],
+ ["kf",/^(?:replace )?(?:key ?fob|fob|remote|smart key|keyless remote|key) battery(?: replacement)?$/],
+ ["bc",/^(?:clean )?(?:12 ?v )?battery (?:terminals?|posts?)(?: service| cleaning| clean| corrosion)?$/],
+ ["oc",/^(?:engine )?oil(?:(?: and| &| \+)? filter)?(?: change| service| replacement)$|^lof$|^(?:engine )?oil (?:and |& |\+ )?filter$/],
+ ["wb",/^(?:wheel|tire|tyre) balanc(?:e|ing)$|^balance (?:wheels|tires)$/],
+ ["wa",/^(?:(?:4|four) )?(?:wheel )?alignment$/],
+ ["ro",/^(?:rotate tires|tire rotation|tyre rotation|rotate tyres)$/],
+ ["wi",/^(?:replace )?(?:windshield )?wiper(?:s| blades?)?(?: replacement)?$/],
+ ["at",/^(?:atf|(?:a ?t|auto|automatic)(?: trans(?:mission)?| gearbox)? (?:oil|fluid))(?: change| service| replacement| exchange| drain and fill)?$/],
+ ["mt",/^(?:mtf|(?:m ?t|manual|standard)(?: trans(?:mission)?| gearbox)? (?:oil|fluid))(?: change| service| replacement| exchange| drain and fill)?$/],
  ["ba",/^(?:(?:12 ?v|starter|starting|car) )?battery(?: replacement| replace| test and replace)?$/],
  ["fd",/^(?:f|front) (?:diff|differential)(?: (?:fluid|oil|gear oil))?(?: (?:service|replacement|change|flush))?$/],
  ["rd",/^(?:r|rear) (?:diff|differential)(?: (?:fluid|oil|gear oil))?(?: (?:service|replacement|change|flush))?$/],
