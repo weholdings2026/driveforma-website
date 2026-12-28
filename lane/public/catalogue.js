@@ -116,13 +116,13 @@ const labels = {
   ],
   "k": [
    "Shop mileage interval",
-   "本店建議里數",
-   "本店建议里程"
+   "維修中心建議里數",
+   "维修店建议里程"
   ],
   "t": [
    "Shop time interval",
-   "本店建議週期",
-   "本店建议周期"
+   "維修中心建議週期",
+   "维修店建议周期"
   ],
   "i": [
    "Inspection",
@@ -137,19 +137,19 @@ const labels = {
    ""
   ],
   "k": [
-   "Your vehicle has reached our shop’s suggested mileage for this service. ",
-   "您的車輛已達到本店建議進行這項保養的行車里數。",
-   "您的车辆已达到本店建议进行这项保养的行驶里程。"
+   "Your advisor based this recommendation on the shop’s mileage interval. ",
+   "顧問是根據維修中心建議的行車里數提出這項保養建議。",
+   "顾问根据维修店建议的行驶里程提出这项保养建议。"
   ],
   "t": [
-   "Our shop recommends this service based on the time since it was last performed. ",
-   "按上次進行這項保養至今的時間，本店建議現在安排這項服務。",
-   "根据距离上次保养的时间，本店建议现在进行这项服务。"
+   "Your advisor based this recommendation on the time since the last service. ",
+   "顧問是根據距離上次保養的時間提出這項建議。",
+   "顾问根据距离上次保养的时间提出了这项建议。"
   ],
   "i": [
-   "Our technician recommended this during today’s inspection. ",
-   "技師在今天檢查車輛時建議進行這項保養。",
-   "技师在今天检查车辆时建议进行这项保养。"
+   "Your advisor flagged this item based on an inspection. ",
+   "顧問根據檢查結果提出這項建議。",
+   "顾问根据检查结果提出了这项建议。"
   ]
  },
  "powered": [
@@ -351,8 +351,8 @@ const catalog = [
   ],
   "what": [
    "This is a shop-recommended cleaning service. The estimate identifies which parts of the engine the service covers.",
-   "這是本店建議的引擎清潔保養，具體清潔部位以報價單為準。",
-   "这是本店建议的发动机清洁保养，具体清洁部位以报价单为准。"
+   "這是維修中心建議的引擎清潔保養，具體清潔部位以報價單為準。",
+   "这是维修店建议的发动机清洁保养，具体清洁部位以报价单为准。"
   ],
   "why": [
    "On engines that use direct injection alone, fuel goes straight into the cylinder. It skips the backs of the intake valves, where deposits can build up over time.",

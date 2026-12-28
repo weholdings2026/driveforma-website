@@ -20,6 +20,26 @@ async function tests(files,origin="https://preview.example"){
   new Function('window','document','navigator',js)(window,doc,nav);
   return {get,window,nav,click:id=>{ok(!get(id).disabled,id+" disabled");return get(id).onclick()},sel:(id,v)=>{get(id).value=v;get(id).onchange()}};
  }
+ const home=run("index.html"),h=id=>home.get("ln-"+id);
+ ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
+ ok(h("demo").href==="#sample"&&h("demo-art").innerHTML.includes("Front differential"),"opening example");
+ for(let l=0;l<3;l++){
+  h("langs").children[l].onclick();
+  const cn=["What does","你的車","你的车"][l];
+  ok(h("title-start").textContent.includes(cn),"localised headline");
+  for(const name of [["Front differential","前差速器","前差速器"],["Cabin air filter","冷氣隔塵網","空调滤芯"],["Spark plug","火花塞","火花塞"]]){
+   const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
+   ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
+   ok(h("art").innerHTML.includes(name[l])&&h("services").children.length===3,"sample matches selected item");
+   ok(h("guide").textContent===["Sample guide","指南範例","示例指南"][l],"example labelled");
+   home.window.location.hash="";home.window.hashchange();
+   ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
+   home.click("ln-demo-next");
+  }
+ }
+ home.click("ln-demo-prev");ok(h("demo-title").textContent==="火花塞","carousel wraps");
+ home.window.location.hash="#sample-alan";home.window.hashchange();ok(h("shell").hidden&&!h("incomplete").hidden,"invalid sample");
+ home.window.location.hash="#2E25M9FRK3";home.window.hashchange();ok(!h("client").hidden&&!h("foot").hidden&&h("home").hidden&&h("person").textContent==="Your 2025 CX-90","customer link takes priority");
  const {get:g,nav,click,sel,window:win}=run("advisor.html");
  ok(g("copy").disabled,"empty");
  click("example");await click("copy");
@@ -61,9 +81,10 @@ async function tests(files,origin="https://preview.example"){
  for(const i of ["","#2E25M9ZZ1","#2E25M9FF2","#2E25M9FRK4","#2E25M9DT2","#1-en-fd","#2E25M9F~Alan","#2E25M9F1?name=X"])ok(!api.decodeGuide(i),"bad "+i);
  for(const page of ["index.html","advisor.html"]){
   const social=["https://driveforma.ai/","https://www.instagram.com/drive.bydriveforma/","https://www.facebook.com/1527896543720871/"];
-  const anchors=[...files[page].matchAll(/<a href="([^"]+)"([^>]+)>/g)];
+  const anchors=[...files[page].split('class="df-links">').pop().split('</nav>')[0].matchAll(/<a href="([^"]+)"([^>]+)>/g)];
   ok(anchors.length===3 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["/lane","/privacy.html#lane","https://driveforma.ai/lane","#sample"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
  return {checks,roundtrips:n,sample};
