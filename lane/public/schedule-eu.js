@@ -314,6 +314,11 @@
    if(n)return general({visit:[us?20000:30000,24]},"https://www.polestar.com/"+(us?"us":"en-ca")+"/polestar-"+(n==="4"?"4-models/polestar-4-coupe":n)+"/specifications"+(n==="3"?"":"/"),"Polestar gives this as a general service limit for the model. Follow an earlier in-car alert or the schedule in your vehicle’s booklet.|這是 Polestar 公布的車款一般保養上限。請按車內較早的提示或隨車手冊安排保養。|这是极星公布的车型一般保养上限。请按车内较早的提示或随车手册安排保养。");
   }
   if((us||ca)&&b==="Porsche"){
+   if(ca&&y===2026&&!kind&&/^MACAN(?: T| S| GTS)?(?: AWD)?$/.test(s)){
+    const trim=s.replace(/ AWD$/,"").toLowerCase().replace(" ","-");
+    if((trim==="macan"||trim==="macan-t")?/^2(?:\.0)? L\b/.test(engine):/^2\.9 L\b/.test(engine))
+     return found({visit:[15000,12]},"https://www.porsche.com/canada/en/models/macan/macan-models/"+trim+"/","specific","Porsche Canada lists this main service interval under Service and Warranty. Check the service display and maintenance booklet for the work due at each visit.|保時捷加拿大在保養及保用資料列明此主要保養週期。每次應做的項目以車內提示和保養手冊為準。|保时捷加拿大在保养及保修资料中列明此主要保养周期。每次应做的项目以车内提示和保养手册为准。");
+   }
    const mac=/^MACAN\b/.test(s),cay=/^CAYENNE\b/.test(s),diesel=kind==="Diesel"||/DIESEL/.test(s);
    if(!ev&&y>=2015&&y<=2018&&(mac&&!diesel||cay&&(!diesel||us))){
     const q={oil:[diesel?5000:us?10000:15000,12],brakeFluid:[0,24],air:diesel?[60000,72]:[us?80000:120000,48],rearDiff:[us?160000:240000,192]};

@@ -9,6 +9,9 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of [...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules} of [
+ {"row":{"market":"CA","make":"Nissan","model":"Frontier 4WD","year":2016,"engine":"4.0 L · 6 cyl","gear":"M6","drive":"4WD","kind":""},"rules":{"mt":[64000,48],"cool":[168000,84,120000,60],"brakeFluid":[16000,12]}},
+ {"row":{"market":"CA","make":"Nissan","model":"Sentra","year":2016,"engine":"1.8 L · 4 cyl","gear":"AV","drive":"FWD","kind":""},"rules":{"oil":[8000,6],"air":[48000,36],"cabin":[24000,18],"plug":[168000,126]}},
+ {"row":{"market":"CA","make":"Porsche","model":"Macan S","year":2026,"engine":"2.9 L · 6 cyl","gear":"AM7","drive":"AWD","kind":""},"rules":{"visit":[15000,12]}},
  {"row":{"market":"CA","make":"Lexus","year":2025,"model":"UX 300h AWD","engine":"2.0 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,0],"brakeFluid":[48000,0]}},
  {"row":{"market":"CA","make":"Toyota","year":2026,"model":"Sienna Limited AWD 7-Pass","engine":"2.5 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[0,12],"rotate":[0,6]}},
  {"row":{"market":"US","make":"Lexus","year":2006,"model":"ES 330","engine":"3.3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"timingBelt":[90000,108]}},
