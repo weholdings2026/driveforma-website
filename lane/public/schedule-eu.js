@@ -1257,7 +1257,7 @@
    const litres=parseFloat(engine);
    if(s==="CONTINENTAL GT"&&y>=2005&&y<=2010&&litres===6&&/12 cyl/i.test(engine)&&/^(AS6|Automatic \(S6\))$/.test(r.gear)){
     const book="https://www.slideshare.net/slideshow/bentley-continental-gt-2004-fuse-manualpdf/267403700",workshop="https://www.scribd.com/document/561917345/D3E8034EED3-Maintenance",index="https://bentleymotors-us.erwin-store.com/erwin/showArticleProperties.do?articleId=165857";
-    return found({oil:[us?10000:16000,12],brakeFluid:[us?20000:32000,24]} ,book,"specific","Bentley’s first-generation Continental GT handbook lists an oil and filter change at every A service and a brake fluid change at each B service. Check the original service book for the first running-in visit and the other checks on each visit.|賓利第一代 Continental GT 手冊列明，每次 A 保養更換機油和機油濾芯，每次 B 保養更換煞車油。磨合期首次保養及其他檢查項目請查閱原車保養手冊。|宾利第一代 Continental GT 手册列明，每次 A 保养更换机油和机油滤芯，每次 B 保养更换刹车油。磨合期首次保养及其他检查项目请查阅原车保养手册。",{sources:[book,workshop,index,guide].filter(Boolean)});
+    return found({oil:[us?10000:16000,12],cabin:[us?10000:16000,12],brakeFluid:[us?20000:32000,24],air:[us?40000:64000,48],plug:[us?40000:64000,48]},book,"specific","Bentley’s first-generation Continental GT handbook lists an oil and filter change at every A service and a brake fluid change at each B service. Check the original service book for the first running-in visit and the other checks on each visit.|賓利第一代 Continental GT 手冊列明，每次 A 保養更換機油和機油濾芯，每次 B 保養更換煞車油。磨合期首次保養及其他檢查項目請查閱原車保養手冊。|宾利第一代 Continental GT 手册列明，每次 A 保养更换机油和机油滤芯，每次 B 保养更换刹车油。磨合期首次保养及其他检查项目请查阅原车保养手册。",{sources:[book,workshop,index,guide].filter(Boolean)});
    }
    if((litres===6.7||litres===6.8)&&/8 cyl/i.test(engine)){
     const page=y>=2007&&y<=2009&&/^ARNAGE(?: RL| LWB)?$/.test(s)?"https://www.auto-brochures.com/makes/Bentley/arnage/Bentley_int%20Arnage_2007.pdf":y>=2007&&y<=2009&&s==="AZURE"?"https://www.auto-brochures.com/makes/Bentley/azure/Bentley_int%20Azure_2007.pdf":y>=2009&&y<=2010&&s==="BROOKLANDS"?"https://www.auto-brochures.com/makes/Bentley/brookland/Bentley_int%20Brookland_2007.pdf":"";
@@ -1487,5 +1487,76 @@
         "McLaren service form v3.5, p. 5. Replace clutch oil and filter every 18,000 mi. The gearbox uses separate oil. Clean its filter at each gearbox oil change. Replace the charcoal filter with the fuel filter. Change key batteries every 2 years, check tire age every 5 years and replace airbags and seat belts at 15 years. Check the service book for track use and milestones beyond this table.|McLaren 保養表第 3.5 版第 5 頁。每 18,000 英里更換離合器油及濾芯。變速箱另用獨立油液，換油時清潔濾芯。更換燃油濾芯時一併更換碳罐濾芯。每 2 年更換鑰匙電池，每 5 年檢查輪胎年齡，第 15 年更換氣囊及安全帶。賽道用途及超出表列期限的保養請查閱手冊。|McLaren 保养表第 3.5 版第 5 页。每 18,000 英里更换离合器油及滤芯。变速箱另用独立油液，换油时清洁滤芯。更换燃油滤芯时一并更换碳罐滤芯。每 2 年更换钥匙电池，每 5 年检查轮胎年龄，第 15 年更换气囊及安全带。赛道用途及超出表列期限的保养请查阅手册。",
         {marks:{oil:timeline(1),cabin:timeline(2),air:timeline(2),fuelFilter:timeline(6)}});
     }
+  }
+  // Bentley workshop schedules D3E8034EED3 §13 and D3E804320C4 pp. 59–60.
+  if(b==="Bentley"&&(ca||us)&&!kind){
+    const six=/^(AS6|Automatic \(S6\))$/.test(r.gear),eight=/^(AS8|Automatic \(S8\))$/.test(r.gear);
+    const w12=/^6\.0 L · 12 cyl/.test(engine),v8=/^4\.0 L · 8 cyl/.test(engine),d=us?10000:16000;
+    const first=(s==="CONTINENTAL GTC"&&y>=2007&&y<=2011)||(s==="CONTINENTAL FLYING SPUR"&&y>=2006&&y<=2013);
+    if(first&&w12&&six){
+      const sheet="https://www.scribd.com/document/561917345/D3E8034EED3-Maintenance";
+      return found({oil:[d,12],cabin:[d,12],brakeFluid:[2*d,24],air:[4*d,48],plug:[4*d,48]},sheet,"specific",
+        "Bentley’s W12 checklist lists oil and cabin filters at each regular service. Check the service book for the initial inspection, extra work by year and service after year 20.|賓利 W12 每次定期保養均列有機油及車廂濾芯項目。首次檢查、各年度附加項目及第 20 年後的保養請查閱保養手冊。|宾利 W12 每次定期保养均列有机油及空调滤芯项目。首次检查、各年度附加项目及第 20 年后的保养请查阅保养手册。",
+        {sources:[sheet,"https://bentleymotors-us.erwin-store.com/erwin/showArticleProperties.do?articleId=165857"]});
+    }
+    const second=(s==="CONTINENTAL GT"&&y>=2012&&y<=2017)||(["CONTINENTAL GTC","CONTINENTAL GT CONVERTIBLE","CONTINENTAL GT SPEED CONVERTIBLE"].includes(s)&&y>=2012&&y<=2018)||(s==="FLYING SPUR"&&y>=2014&&y<=2018);
+    if(second&&(w12||v8)&&(eight||(six&&w12&&y<=2013)))return found({visit:[d,12]},"https://www.scribd.com/document/992184512/D3E804320C4-Maintenance","specific",
+      "This is the regular Bentley service visit. The table on pages 59–60 lists additional work at two, three and five years or the corresponding mileage, whichever comes first.|這是賓利定期保養週期。手冊第 59–60 頁另列每兩年、三年及五年或相應里程的附加項目，以先到者為準。|这是宾利定期保养周期。手册第 59–60 页另列每两年、三年及五年或相应里程的附加项目，以先到者为准。");
+  }
+  if((ca||us)&&b==="Lamborghini"&&!kind){
+    // Dated North American STO handbook, pp. 306 and 317.
+    if(ca&&y===2021&&s==="HURACAN STO"&&engine==="5.2 L · 10 cyl"&&r.gear==="AM7"){
+      const handbook="https://www.scribd.com/document/716919085/STO-Owners-Manual";
+      return found({visit:[Math.round(9320*1.609344),12],brakeFluid:[0,24]},handbook,"specific",
+        "The North American STO handbook lists service every 9,320 mi (about 15,000 km) or one year, whichever comes first. Change brake fluid at least every two years.|北美版 STO 手冊列明每 9,320 英里（約 15,000 公里）或一年保養一次，以先到者為準。煞車油至少每兩年更換一次。|北美版 STO 手册列明每 9,320 英里（约 15,000 公里）或一年保养一次，以先到者为准。制动液至少每两年更换一次。",
+        {sources:[handbook,"https://www.manualslib.com/manual/3723878/Lamborghini-Huracan-Sto-2021.html"]});
+    }
+    // The L147/148 schedule from MY06 includes a separate running-in visit before the regular grid.
+    const murci=/^(?:L-147\/148 )?MURCIELAR?GO(?: ROADSTER)?$/.test(s);
+    const six=ca?/^(AS6|M6)$/.test(r.gear):r.drive==="AWD"&&/^(Automatic \(S6\)|Manual 6-spd)$/.test(r.gear);
+    if(murci&&six&&y>=2006&&y<=2010&&parseFloat(engine)===(y===2006?6.2:6.5)&&/12 cyl/.test(engine)){
+      const d=us?7500:12000,manual=/^M/.test(r.gear);
+      const sheet="https://manuals.plus/m/25495922c0a4e7d6ff71a6623e2f2f9bdae58b42c7e75cb5bbff9d5d9d2de3df";
+      const spec={oil:[d,12],brakeFluid:[0,12],cabin:[2*d,24],frontDiff:[2*d,24],rearDiff:[2*d,24],air:[4*d,48],fuelFilter:[4*d,48],plug:[4*d,48]};
+      if(manual)spec.mt=[2*d,24];
+      // Only the brake fluid instruction is an uncapped age-only rule. Keep the ten-year table anchored to delivery.
+      const marks={};
+      for(const [key,[distance,months]] of Object.entries(spec))if(distance){
+        marks[key]=Array.from({length:Math.floor(120/months)},(_,i)=>[(i+1)*distance,(i+1)*months]);
+      }
+      return found(spec,sheet,"specific",
+        "Check for a separate first oil and filter change at 1,500 mi (2,500 km) or 0.2 years, about 10 weeks. From new, change oil at least annually and the cabin filter at least every two years. Change gearbox oil with the differential oils, including on e-gear cars. On dusty roads or in difficult traffic, check the earlier two-year air filter and spark plug recommendations. Consult the service booklet after year 10.|先核對磨合期首次更換機油及濾芯的紀錄，期限為 2,500 公里（1,500 英里）或約 10 星期。從新車起計，機油至少每年更換，車廂濾芯至少每兩年更換。變速箱油與差速器油一同更換，亦適用於 e-gear 車型。多塵或交通環境惡劣時，請查閱每兩年提早更換空氣濾芯和火星塞的建議。第 10 年後請核對保養手冊。|先核对磨合期首次更换机油及滤芯的记录，期限为 2,500 公里（1,500 英里）或约 10 周。从新车起算，机油至少每年更换，空调滤芯至少每两年更换。变速箱油与差速器油一同更换，也适用于 e-gear 车型。多尘或交通环境恶劣时，请查阅每两年提早更换空气滤芯和火花塞的建议。第 10 年后请核对保养手册。",
+        {marks,sources:[sheet,"https://www.carmanualsonline.info/lamborghini-murci%C3%A9lago-2009-service-repair-manual/16"]});
+    }
+  }
+
+  // Aston Martin After Sales, Issue 3 (July 2012) and Standard Service Check Sheet, Issue 3 (August 2016).
+  if((ca||us)&&b==="Aston Martin"&&!kind){
+    const step=(n,m=0)=>[n*(us?10000:16000),m];
+    const eight=/^4\.7 L · 8 cyl$/.test(engine),twelve=/^(5\.9|6\.0) L · 12 cyl$/.test(engine);
+    const earlier=(y===2005&&/^DB9(?: COUPE MANUAL| VOLANTE(?: MANUAL)?)?$/.test(s)||y===2012&&/^(DB9|RAPIDE)$/.test(s)||[2009,2010,2012].includes(y)&&/^DBS(?: #| COUPE)?$/.test(s)||[2011,2012].includes(y)&&s==="V12 VANTAGE")&&twelve||eight&&(y===2010&&s==="V8 VANTAGE"||[2011,2012].includes(y)&&/^V8 VANTAGE(?: S)?$/.test(s));
+    const later=y>=2014&&y<=2016&&(eight&&/^(V8 VANTAGE(?: S)?|VANTAGE GT)$/.test(s)||twelve&&/^(DB9(?: GT)?|V12 VANTAGE S|RAPIDE(?: S)?|VANQUISH)$/.test(s));
+    if(earlier||later){
+      const sheet=earlier?"https://aston1936.com/wp-content/uploads/2016/01/aston-martin-vehicle-maintenance-checklist.pdf#page=1":"https://www.m-auto.co.jp/blog/astonmartin/wp-content/uploads/sites/2/2017/03/aml-vehicle-maintenance-check-sheet-iss-3-08-2016.pdf#page=1";
+      const book=y===2009?"https://manuals.plus/m/6abab7f0e88319e57ce04dd04a17aa19eeffcc97795fce4afcddcbb7d8536550":y===2012&&eight?"https://www.astonmartin.com/guides/CG33-19A321-HA.pdf":y===2015&&s==="VANQUISH"?"https://www.manualslib.com/manual/3562705/Aston-Martin-Vanquish-2015.html":"";
+      const spec={oil:step(1,12),plug:step(7),brakeFluid:earlier?[0,twelve?12:24]:step(2,24)};
+      if(earlier)Object.assign(spec,{cool:step(5,60),cabin:step(2,24),air:eight?step(3,36):step(2,24)});
+      else spec.cool=[0,60];
+      if(/^M/.test(r.gear))spec.mt=step(4,earlier?48:0);
+      if(/^AS?\d|^Automatic \(S/.test(r.gear))spec.rearDiff=step(4,earlier?48:0);
+      return found(spec,sheet,"specific","These recurring services come from an archived Aston Martin checklist. Check your handbook for a separate first inspection, earlier limits and any extra work for your gearbox.|定期保養項目來自 Aston Martin 原廠保養表存檔。請查閱車主手冊，確認首次檢查、較早的期限及變速箱的額外保養項目。|定期保养项目来自 Aston Martin 原厂保养表存档。请查阅车主手册，确认首次检查、较早的期限及变速箱的额外保养项目。",book?{sources:[sheet,book]}:{});
+    }
+    const dbs=/^DBS(?: SUPERLEGGERA)?$/.test(s)&&/^5\.2 L · 12 cyl/.test(engine);
+    if(y===2019&&(dbs||ca&&s==="RAPIDE AMR"&&twelve)&&/^(A8|Automatic \(S8\))$/.test(r.gear)){
+      const book=dbs?"https://manuals.plus/m/a5361c1b21cc0cc8106b9736116e994170e2afb0b42631655dce94770730ecf5":"https://manuals.plus/m/67bc5f0f72f1defa55d8b5a3dfbf6f302fbcb6711dad40d13a17003df727bb66";
+      return found({oil:step(1,12),brakeFluid:step(2,24),rearDiff:step(6),plug:step(dbs?8:7),cool:[0,60]},book,"specific","See the Service tables in the archived North American owner’s guide. The differential oil has its own schedule, separate from the gearbox fluid.|請參閱北美版車主手冊存檔的保養表。差速器油與變速箱油有各自的保養周期。|请参阅北美版车主手册存档的保养表。差速器油与变速箱油有各自的保养周期。");
+    }
+  }
+
+  // US Sports Series handbook §3.9. The alert lead time is not a service interval.
+  if(us&&b==="Mclaren Automotive"&&r.drive==="RWD"&&!kind&&engine==="3.8 L · 8 cyl · Turbo"&&["Automatic 7-spd","Automatic (AM-S7)"].includes(r.gear)){
+    const sports=(s==="570S COUPE"&&y>=2016&&y<=2020)||(s==="570GT"&&y>=2017&&y<=2019)||(s==="570S SPIDER"&&y>=2018&&y<=2020)||(s==="540C COUPE"&&y===2018);
+    if(sports)return found({},"https://mclaren-web.s3.eu-west-2.amazonaws.com/files/Owner%20Manual%20-%20Sports%20Series%20-%20US%20-%20English.pdf#page=188","monitor",
+      "Open Vehicle Info and select Service Interval. Use the earlier of the time and distance shown. The display starts reminding you about 30 days or 625 miles before service. This is advance notice. Your Service and Warranty Guide lists the work for that visit.|開啟 Vehicle Info，選擇 Service Interval，按畫面上的剩餘時間或里程，以先到者為準。系統會提前約 30 天或 625 英里提示。這是預告時間。該次保養項目請查閱保養及保固手冊。|打开 Vehicle Info，选择 Service Interval，按画面上的剩余时间或里程，以先到者为准。系统会提前约 30 天或 625 英里提示。这是预告时间。该次保养项目请查阅保养及保修手册。");
   }
 });

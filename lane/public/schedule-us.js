@@ -1787,4 +1787,14 @@
     if(y===2021){ rules.at=[40000,0];rules.fuelFilter=[50000,0]; }
     return found(rules,book,"monitor",y===2021?"Use the oil life display. The dual-clutch gearbox needs its side filter serviced every 20,000 miles and fluid and filter every 40,000 miles. Track use has separate limits.|按機油壽命提示換油。雙離合器變速箱每 20,000 英里保養側濾芯，每 40,000 英里更換油液和濾芯。賽道使用另有規定。|按机油寿命提示换油。双离合变速箱每 20,000 英里保养侧滤芯，每 40,000 英里更换油液和滤芯。赛道使用另有规定。":"Follow the oil life display if it calls for service earlier. These limits are for normal road use. See the Shelby supplement for track use and special conditions.|如機油壽命提示較早出現，請提前保養。這些週期適用於一般道路行駛，賽道及特殊使用請查閱 Shelby 補充手冊。|如机油寿命提示较早出现，请提前保养。这些周期适用于一般道路行驶，赛道及特殊使用请查阅 Shelby 补充手册。");
   }
+  // ROUSH supplements take precedence over the standard Mustang and F-150 schedules.
+  if(us&&b==="Roush Performance"&&!kind&&engine==="5.0 L · 8 cyl · Supercharged"){
+    const mustang=s==="STAGE 3 MUSTANG"&&r.drive==="RWD"&&["Automatic (S6)","Manual 6-spd"].includes(r.gear);
+    const truck=(s==="F150 PICKUP 2WD"&&r.drive==="RWD"||s==="F150 PICKUP 4WD"&&r.drive==="4WD")&&r.gear==="Automatic (S6)";
+    const book=mustang&&y===2015?"https://manualzz.com/doc/9617523/roush-mustang-user-manual":
+      mustang&&y===2017?"https://manuals.plus/m/759f2f9bee4e113ac2449c8b383b3c323fe91744a85a14aa48ac983cb6732c24.pdf#page=15":
+      truck&&y===2017?"https://manuals.plus/m/39f1594af76256beb4bc6e8014d39e99735a94464d5c943e31c9ce5dbe3ae298":"";
+    if(book)return found({oil:[3000,6]},book,"specific",
+      "The ROUSH supplement sets the oil and filter interval for this supercharged V8. Sustained hard driving or high operating temperatures call for earlier changes. See the Ford manual for work that the supplement does not change.|此機械增壓 V8 引擎的機油及濾芯週期依據 ROUSH 補充手冊。持續高負荷駕駛或引擎工作溫度高時須提早更換。其他未變更的保養項目請查閱 Ford 手冊。|此机械增压 V8 发动机的机油及滤芯周期依据 ROUSH 补充手册。持续高负荷驾驶或发动机工作温度高时须提早更换。其他未变更的保养项目请查阅 Ford 手册。");
+  }
 });

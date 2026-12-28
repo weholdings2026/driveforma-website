@@ -8,7 +8,51 @@ async function tests(files,origin="https://preview.example"){
  // Registry fixtures, including variant-specific intervals and exclusions.
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
+ // A mismatched gearbox, an unrelated trim or a different market must not inherit a schedule.
+ for (const [source,change] of [
+   [{market:"CA",make:"Bentley",model:"Continental GT",year:2006,engine:"6.0 L · 12 cyl",gear:"AS6"},{gear:"AS5"}],
+   [{market:"US",make:"Lamborghini",model:"Murcielago",year:2009,engine:"6.5 L · 12 cyl",drive:"AWD",gear:"Manual 6-spd"},{gear:"Manual 7-spd"}],
+   [{market:"US",make:"Mclaren Automotive",model:"720S Coupe",year:2021,engine:"4.0 L · 8 cyl · Turbo",drive:"RWD",gear:"Automatic (AM-S7)"},{model:"720S Coupe LM"}],
+   [{market:"US",make:"Roush Performance",model:"Stage 3 Mustang",year:2017,engine:"5.0 L · 8 cyl · Supercharged",drive:"RWD",gear:"Manual 6-spd"},{market:"CA"}]
+ ]){
+   const original=probe.LaneMarket.match({...source,kind:""}),other=probe.LaneMarket.match({...source,...change,kind:""});
+   ok(original.scope==="specific"&&original.sources.length>0,"configured schedule "+source.model);
+   ok(!other.sources.includes(original.sources[0]),"cross-configuration source "+source.model);
+ }
  for(const {row,rules,scope} of [
+ {"row":{"market":"US","make":"Mclaren Automotive","model":"570S Spider","engine":"3.8 L · 8 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"RWD","kind":"","year":2020},"rules":{}},
+
+ {"row":{"market":"CA","make":"Aston Martin","model":"Rapide","engine":"5.9 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2012},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[0,12],"cool":[80000,60],"cabin":[32000,24],"air":[32000,24],"rearDiff":[64000,48]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"V12 Vantage","engine":"5.9 L · 12 cyl","gear":"M6","drive":"","kind":"","year":2012},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[0,12],"cool":[80000,60],"cabin":[32000,24],"air":[32000,24],"mt":[64000,48]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"V8 Vantage S","engine":"4.7 L · 8 cyl","gear":"AM7","drive":"","kind":"","year":2012},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[0,24],"cool":[80000,60],"cabin":[32000,24],"air":[48000,36]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"V8 Vantage","engine":"4.7 L · 8 cyl","gear":"M6","drive":"","kind":"","year":2012},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[0,24],"cool":[80000,60],"cabin":[32000,24],"air":[48000,36],"mt":[64000,48]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"Vantage GT","engine":"4.7 L · 8 cyl","gear":"M6","drive":"","kind":"","year":2016},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[32000,24],"cool":[0,60],"mt":[64000,0]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"Vantage GT","engine":"4.7 L · 8 cyl","gear":"AM7","drive":"","kind":"","year":2016},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[32000,24],"cool":[0,60]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"DB9 GT","engine":"5.9 L · 12 cyl","gear":"A6","drive":"","kind":"","year":2016},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[32000,24],"cool":[0,60],"rearDiff":[64000,0]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"DBS Superleggera","engine":"5.2 L · 12 cyl","gear":"A8","drive":"","kind":"","year":2019},"rules":{"oil":[16000,12],"brakeFluid":[32000,24],"rearDiff":[96000,0],"plug":[128000,0],"cool":[0,60]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"Rapide AMR","engine":"6.0 L · 12 cyl","gear":"A8","drive":"","kind":"","year":2019},"rules":{"oil":[16000,12],"brakeFluid":[32000,24],"rearDiff":[96000,0],"plug":[112000,0],"cool":[0,60]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"Rapide","engine":"5.9 L · 12 cyl","gear":"Automatic (S6)","drive":"RWD","kind":"","year":2012},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[0,12],"cool":[50000,60],"cabin":[20000,24],"air":[20000,24],"rearDiff":[40000,48]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"Vanquish","engine":"6.0 L · 12 cyl","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2016},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[20000,24],"cool":[0,60],"rearDiff":[40000,0]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"V12 Vantage","engine":"5.9 L · 12 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2012},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[0,12],"cool":[50000,60],"cabin":[20000,24],"air":[20000,24],"mt":[40000,48]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"V8 Vantage","engine":"4.7 L · 8 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2012},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[0,24],"cool":[50000,60],"cabin":[20000,24],"air":[30000,36],"mt":[40000,48]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"Vantage GT","engine":"4.7 L · 8 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2016},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[20000,24],"cool":[0,60],"mt":[40000,0]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"V8 Vantage","engine":"4.7 L · 8 cyl","gear":"Automatic (AM7)","drive":"RWD","kind":"","year":2012},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[0,24],"cool":[50000,60],"cabin":[20000,24],"air":[30000,36]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"Vantage GT","engine":"4.7 L · 8 cyl","gear":"Automatic (AM7)","drive":"RWD","kind":"","year":2016},"rules":{"oil":[10000,12],"plug":[70000,0],"brakeFluid":[20000,24],"cool":[0,60]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"DBS","engine":"5.2 L · 12 cyl · Turbo","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2019},"rules":{"oil":[10000,12],"brakeFluid":[20000,24],"rearDiff":[60000,0],"plug":[80000,0],"cool":[0,60]}},
+
+ {"row":{"market":"US","make":"Roush Performance","model":"Stage 3 Mustang","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S6)","drive":"RWD","kind":"","year":2017},"rules":{"oil":[3000,6]}},
+
+ {"row":{"market":"CA","make":"Lamborghini","model":"Murcielago Roadster","engine":"6.5 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2010},"rules":{"oil":[12000,12],"brakeFluid":[0,12],"cabin":[24000,24],"frontDiff":[24000,24],"rearDiff":[24000,24],"air":[48000,48],"fuelFilter":[48000,48],"plug":[48000,48]}},
+ {"row":{"market":"CA","make":"Lamborghini","model":"Murcielago Roadster","engine":"6.5 L · 12 cyl","gear":"M6","drive":"","kind":"","year":2010},"rules":{"oil":[12000,12],"brakeFluid":[0,12],"cabin":[24000,24],"frontDiff":[24000,24],"rearDiff":[24000,24],"air":[48000,48],"fuelFilter":[48000,48],"plug":[48000,48],"mt":[24000,24]}},
+ {"row":{"market":"CA","make":"Lamborghini","model":"Huracan STO","engine":"5.2 L · 10 cyl","gear":"AM7","drive":"","kind":"","year":2021},"rules":{"visit":[14999,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Lamborghini","model":"Murcielago Roadster","engine":"6.5 L · 12 cyl","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2009},"rules":{"oil":[7500,12],"brakeFluid":[0,12],"cabin":[15000,24],"frontDiff":[15000,24],"rearDiff":[15000,24],"air":[30000,48],"fuelFilter":[30000,48],"plug":[30000,48]}},
+ {"row":{"market":"US","make":"Lamborghini","model":"Murcielago Roadster","engine":"6.5 L · 12 cyl","gear":"Manual 6-spd","drive":"AWD","kind":"","year":2009},"rules":{"oil":[7500,12],"brakeFluid":[0,12],"cabin":[15000,24],"frontDiff":[15000,24],"rearDiff":[15000,24],"air":[30000,48],"fuelFilter":[30000,48],"plug":[30000,48],"mt":[15000,24]}},
+
+ {"row":{"market":"CA","make":"Bentley","model":"Continental GTC","engine":"6.0 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2011},"rules":{"oil":[16000,12],"cabin":[16000,12],"brakeFluid":[32000,24],"air":[64000,48],"plug":[64000,48]}},
+ {"row":{"market":"CA","make":"Bentley","model":"Flying Spur","engine":"4.0 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2018},"rules":{"visit":[16000,12]}},
+ {"row":{"market":"US","make":"Bentley","model":"Flying Spur","engine":"4.0 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2018},"rules":{"visit":[10000,12]}},
+ {"row":{"market":"US","make":"Bentley","model":"Continental GTC","engine":"6.0 L · 12 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2011},"rules":{"oil":[10000,12],"cabin":[10000,12],"brakeFluid":[20000,24],"air":[40000,48],"plug":[40000,48]}},
+
  {"row":{"market":"US","make":"Mclaren Automotive","model":"765LT Spider","engine":"4.0 L · 8 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"RWD","kind":"","year":2022},"rules":{"oil":[9000,12],"cabin":[18000,24],"air":[18000,24],"fuelFilter":[54000,72],"brakeFluid":[0,24],"cool":[0,60],"at":[36000,0],"plug":[36000,0]}},
  {"row":{"market":"US","make":"Mclaren Automotive","model":"Artura","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (AM-S8)","drive":"RWD","kind":"PHEV","year":2023},"rules":{"oil":[9000,12],"cabin":[0,12,18000,24],"air":[18000,24],"brakeFluid":[18000,24],"at":[36000,0],"plug":[54000,0],"fuelFilter":[72000,96],"cool":[0,60]}},
 
@@ -311,8 +355,8 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Kia","model":"Telluride Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","gear":"AM6","drive":"AWD","kind":"HEV","year":2027},"rules":{"oilSevere":[8000,6]}},
  {"row":{"market":"US","make":"Kia","model":"K4 Hatchback","engine":"1.6 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"FWD","kind":"","year":2027},"rules":{"plug":[48000,0]}},
  {"row":{"market":"US","make":"Kia","model":"K4 without DMS","engine":"2.0 L · 4 cyl","gear":"Automatic (AV-S1)","drive":"FWD","kind":"","year":2027},"rules":{"plug":[96000,0]}},
- {"row":{"market":"CA","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2006},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
- {"row":{"market":"US","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2010},"rules":{"oil":[10000,12],"brakeFluid":[20000,24]}},
+ {"row":{"market":"CA","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2006},"rules":{"oil":[16000,12],"brakeFluid":[32000,24],"cabin":[16000,12],"air":[64000,48],"plug":[64000,48]}},
+ {"row":{"market":"US","make":"Bentley","model":"Continental GT","engine":"6.0 L · 12 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2010},"rules":{"oil":[10000,12],"brakeFluid":[20000,24],"cabin":[10000,12],"air":[40000,48],"plug":[40000,48]}},
  {"row":{"market":"CA","make":"Bentley","model":"Arnage","engine":"6.7 L · 8 cyl","gear":"AS6","drive":"","kind":"","year":2007},"rules":{"visit":[16093,12]}},
  {"row":{"market":"US","make":"Bentley","model":"Arnage RL","engine":"6.7 L · 8 cyl · Turbo","gear":"Automatic (S6)","drive":"RWD","kind":"","year":2009},"rules":{"visit":[10000,12]}},
  {"row":{"market":"CA","make":"Bentley","model":"Azure","engine":"6.8 L · 8 cyl","gear":"AS6","drive":"","kind":"","year":2009},"rules":{"visit":[16093,12]}},
