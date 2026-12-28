@@ -423,7 +423,7 @@ window.LanePlanner=(()=>{
  const or=()=>t(" or | 或 | 或 ");
  const pair=(k,m,u=unit())=>[k?k.toLocaleString("en-CA")+" "+u:"",m?months(m):""].filter(Boolean).join(or());
  const firstVisitOnly=rule=>rule[2]===0&&rule[3]===0;
- const interval=([k,m,x,y],u=unit())=>firstVisitOnly([k,m,x,y])?t("First visit only · |僅限首次保養 · |仅限首次保养 · ")+pair(k,m,u):(x==null?t("Every |每 |每 "):t("First |首次 |首次 "))+pair(k,m,u)+(x==null?"":t(", then every |，之後每 |，之后每 ")+pair(x,y,u));
+ const interval=([k,m,x,y],u=unit())=>firstVisitOnly([k,m,x,y])?t("First milestone shown · |僅列首次里程碑 · |仅列首次里程碑 · ")+pair(k,m,u):(x==null?t("Every |每 |每 "):t("First |首次 |首次 "))+pair(k,m,u)+(x==null?"":t(", then every |，之後每 |，之后每 ")+pair(x,y,u));
  function axis(value,first,repeat){
   if(!first)return {};
   if(value==null||value<first)return {next:first};
@@ -431,7 +431,17 @@ window.LanePlanner=(()=>{
   return {last,next:repeat?last+repeat:null};
  }
  // Independent reference grids are never combined into a guessed service record.
- function calc(rule,odo,start,now,rec){
+ function calc(rule,odo,start,now,rec,marks){
+  // Finite factory tables are anchored to the vehicle, never extrapolated or shifted.
+  if(marks){
+   const age=start==null?null:now-start;
+   const i=marks.findIndex(([km,mo])=>(!km||odo<km)&&(!mo||age==null||age<mo));
+   const [lastKm,lastMo]=marks[(i<0?marks.length:i)-1]||[];
+   const [km,mo]=marks[i]||[],dueKm=km||null,dueDate=mo&&start!=null?start+mo:null;
+   const kmLeft=dueKm==null?Infinity:dueKm-odo,moLeft=dueDate==null?Infinity:dueDate-now;
+   return {due:false,done:false,review:i!==0,soon:kmLeft<=horizon()||moLeft<=6,kmLeft,moLeft,dueKm,dueDate,
+    lastKm:lastKm||null,lastMonth:lastMo&&start!=null?start+lastMo:null,tableEnd:i===-1};
+  }
   const [k,m,x=k,y=m]=rule;
   const age=start==null?null:now-start;
   const known=rec!=null;
@@ -814,7 +824,7 @@ window.LanePlanner=(()=>{
    if(id==="cool"&&f.cool==="other")interval=p.coolOther||p.coolGreen;
    if(f[id+"Severe"]&&p[id+"Severe"])interval=p[id+"Severe"];
    if(id==="oil"&&f.oilE85)interval=p.oilE85;
-   all.push({id,rule:interval,visits});
+   all.push({id,rule:interval,visits,marks:interval===val?row.marks?.[id]:undefined});
   }
   if(f.load)for(const id of ["at","frontDiff","rearDiff"])if(p[id+"Load"])all.push({id,rule:p[id+"Load"]});
   if(p.brakeFluidElectric&&f.brakeFluidElectric)all.push({id:"brakeFluid",rule:p.brakeFluidElectric});
@@ -839,14 +849,19 @@ window.LanePlanner=(()=>{
   const other=comparison(x);if(!other)return;
   const wrap=el("div","","mx-regional");
   const title=regionLabel(other.market,other.flex);
-  const alt=interval(other.rule,other.market==="US"?"mi":"km");
+  const u=other.market==="US"?"mi":"km";
+  const alt=other.marks?tableLabel(other.marks,u):interval(other.rule,u);
   wrap.append(link(title,other.source,true),el("span",alt));
   if(x.id==="oil"&&(other.flex||row.flexible)){
    wrap.append(el("small",t("Mazda lists Canada under Schedule 2. In the US, frequent short trips or prolonged cold can also call for Schedule 2. Follow an earlier oil reminder.|Mazda 指定加拿大車輛使用表二。在美國，經常短途行駛或長期處於低溫亦可能需要按表二保養。如換油提示較早出現，請提早換油。|马自达指定加拿大车辆使用表二。在美国，经常短途行驶或长期处于低温也可能需要按表二保养。如果换油提示提前出现，请提前换油。")));
   }
   parent.append(wrap);
  }
+ function tableLabel(marks,u=unit()){
+  return t("From new · |新車起計 · |从新车起算 · ")+marks.map(([km,mo])=>pair(km,mo,u)).join(" · ");
+ }
  function cadence(x){
+  if(x.marks)return (comparison(x)?regionLabel(state.market,row.flexible)+" · ":"")+tableLabel(x.marks);
   const count=x.visits;
   const info=count?(lang?t("Every |每 |每 ")+count+t(" visits| 次定期保養| 次定期保养"):count===1?"Each scheduled visit":"Every "+(count===2?"second":count===3?"third":"fourth")+" scheduled visit"):"";
   let schedule=interval(x.rule);
@@ -924,7 +939,7 @@ window.LanePlanner=(()=>{
  }
  function paint(host){
   const list=rules(),now=today(),start=month(state.start),km=+state.km;
-  const all=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id])}));
+  const all=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id],x.marks)}));
   const core=all.find(x=>!x.manual&&["visit","oil","oilLimit"].includes(x.id))||all.find(x=>x.id==="brakes");
   const plugs=all.find(x=>x.id==="plug");
   if(plugs&&row.plugReview&&start!=null&&!state.records.plug&&!plugs.review&&
@@ -936,7 +951,8 @@ window.LanePlanner=(()=>{
   top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,row.gear,row.drive,state.trim||row.trim].filter(Boolean).join(" · ")));
   if(row.market)sourceInfo(top);
   cite(top,refs(row));
-  if(list.length)top.append(note(t("Use the earlier limit and follow an earlier service reminder. Compare past milestones with receipts. Add a completed service below to calculate from that visit.|以先到的期限為準，若車輛提早提示請遵照提示。請用單據核對過往里程碑，填入已完成的保養以重新計算。|以先到的期限为准，若车辆提前提示请遵照提示。请用单据核对以往的保养节点，填入已完成的保养重新计算。")));
+  if(list.some(x=>x.marks))top.append(note(t("These milestones are measured from new. Check your records at each distance or date, whichever comes first. Follow an earlier service reminder.|以下里程碑從新車起計。里數或日期以先到者為準，請核對紀錄。如車輛提早提示保養，請依提示處理。|以下里程碑从新车起算。里程或日期以先到者为准，请核对记录。如车辆提前提示保养，请按提示处理。")));
+  else if(list.length)top.append(note(t("Use the earlier limit and follow an earlier service reminder. Compare past milestones with receipts. Add a completed service below to calculate from that visit.|以先到的期限為準，若車輛提早提示請遵照提示。請用單據核對過往里程碑，填入已完成的保養以重新計算。|以先到的期限为准，若车辆提前提示请遵照提示。请用单据核对以往的保养节点，填入已完成的保养重新计算。")));
   if(!start&&list.some(x=>x.rule[1]))top.append(el("strong",t("Distance only until you enter the first month on the road.|未填首次上路年月，只按里數計算。|未填首次上路年月，仅按里程计算。"),"mx-alert"));
   if(row.note)top.append(note(localNote(row.note)));
   if(row.visits)top.append(note(t("Count scheduled visits on your service records. The distance and date limits are the latest points. The visit may come sooner.|請按保養紀錄核對次數。里數和時間是上限，指定保養次數可能更早到達。|请按保养记录核对次数。里程和时间是上限，指定保养次数可能更早到达。")));
@@ -952,7 +968,7 @@ window.LanePlanner=(()=>{
   host.replaceChildren(top);
   if(row.market)custom(host);
   const priority=x=>state.focus&&terms[x.id][3]?.split(",").includes(state.focus);
-  const groups=[["recorded","First visit recorded|已記錄首次保養|已记录首次保养",x=>x.done],
+  const groups=[["recorded","Service recorded|已記錄保養|已记录保养",x=>x.done],
     ["scheduled","Scheduled maintenance|定期保養|定期保养",x=>x===core],
     ["focus","From your guide|剛才查看的項目|刚才查看的项目",priority],
     ["due","At the recorded service limit|已達保養期限|已达保养期限",x=>x.due],
@@ -997,8 +1013,9 @@ window.LanePlanner=(()=>{
     if(next)right.append(el("div",marker,"mx-tag"),el("b",next));
     if(x.review)right.append(el("div",t("Check history|核對紀錄|核对记录"),"mx-flag"));
     if(x.done)right.append(note(t("Recorded · |已記錄 · |已记录 · ")+fmt(rec.km)+" · "+date(rec.month)));
-    if(!next&&!x.due&&!firstVisitOnly(x.rule))right.append(note(t("Check visit count or enter service dates.|請核對保養次數或填寫日期。|请核对保养次数或填写日期。")));
-    if(x.rule[0]||x.rule[1])left.append(history(x,host));
+    if(x.tableEnd)right.append(note(t("See your service booklet for later visits.|後續保養請查閱保養手冊。|后续保养请查阅保养手册。")));
+    else if(!next&&!x.due&&!firstVisitOnly(x.rule))right.append(note(t("Check visit count or enter service dates.|請核對保養次數或填寫日期。|请核对保养次数或填写日期。")));
+    if(!x.marks&&(x.rule[0]||x.rule[1]))left.append(history(x,host));
     const code=label[3]?.split(",")[0];
     if(code)right.append(link(t("How it works|服務解說|服务说明"),"#services-"+code+suffix(lang)));
     c.append(left,right);

@@ -9,18 +9,46 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"MX","make":"Baic","model":"EU5","engine":"BEV","gear":"At","drive":"","kind":"BEV","year":2026},"rules":{}},
+ {"row":{"market":"MX","make":"Baic","model":"X55","engine":"1.5 L","gear":"Dct","drive":"","kind":"","year":2025},"rules":{"visit":[5000,0,10000,0]}},
+
+ {"row":{"market":"MX","make":"Volvo","model":"EX90","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{"visit":[30000,0]}},
+ {"row":{"market":"MX","make":"Volvo","model":"EX30","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{"visit":[30000,0]}},
+ {"row":{"market":"MX","make":"Volvo","model":"XC60","engine":"2.0 L · 4 cyl · HEV","gear":"Automática","drive":"","kind":"HEV","year":2025},"rules":{"visit":[15000,0]}},
+ {"row":{"market":"MX","make":"Volvo","model":"XC90","engine":"2.0 L · 4 cyl · HEV","gear":"Automática","drive":"","kind":"HEV","year":2026},"rules":{"visit":[15000,0]}},
+ {"row":{"market":"CA","make":"Genesis","model":"GV60 Performance AWD","engine":"BEV · 320 kW","gear":"A1","drive":"AWD","kind":"BEV","year":2027},"rules":{"visit":[12000,12],"rotate":[12000,12],"brakeFluid":[48000,48],"cabin":[24000,24],"cool":[200000,120,40000,24]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover","engine":"4.4 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2022},"rules":{"oil":[16000,12],"transfer":[144000,108,0,0]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover","engine":"4.4 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2023},"rules":{"plug":[32000,24]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover P360 LWB MHEV","engine":"3.0 L · 6 cyl · Turbo · HEV","gear":"Automatic (S8)","drive":"4WD","kind":"HEV","year":2022},"rules":{"oil":[21000,24],"air":[21000,24]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover P360 LWB MHEV","engine":"3.0 L · 6 cyl · Turbo · HEV","gear":"Automatic (S8)","drive":"4WD","kind":"HEV","year":2023},"rules":{"oil":[21000,24,0,0],"air":[42000,48,0,0]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover Sport","engine":"4.4 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2023},"rules":{"oil":[16000,12],"air":[80000,60],"cabin":[32000,24]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover Sport P360 MHEV","engine":"3.0 L · 6 cyl · Turbo · HEV","gear":"Automatic (S8)","drive":"4WD","kind":"HEV","year":2023},"rules":{"transfer":[63000,72,0,0],"at":[105000,120,0,0]}},
+ {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P400","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{"oil":[34000,24],"cool":[170000,120,0,0]}},
+ {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P530","engine":"4.4 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{"oil":[26000,12],"plug":[52000,24]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{"oil":[21000,24,0,0],"at":[84000,96,0,0]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover Sport P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{"at":[84000,96,0,0],"transfer":[63000,72,0,0]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"F-TYPE R Convertible AWD","engine":"5.0 L · 8 cyl","gear":"AS8","drive":"AWD","kind":"","year":2022},"rules":{"oil":[26000,12,0,0],"at":[232000,108,0,0],"transfer":[77000,36,0,0]}},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Type R AWD Coupe","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2022},"rules":{"oil":[16000,12],"air":[64000,48]}},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Type P450 RWD Coupe","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2023},"rules":{"brakeFluid":[32000,24],"cool":[160000,120,0,0]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"F-TYPE P450 Coupe AWD","engine":"5.0 L · 8 cyl","gear":"AS8","drive":"AWD","kind":"","year":2023},"rules":{"oil":[26000,12],"at":[234000,108,0,0],"plug":[156000,72,0,0],"frontDiff":[234000,108,0,0]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"XF P300 AWD","engine":"2.0 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2022},"rules":{"oil":[34000,24],"cabin":[34000,24],"at":[170000,120,0,0]}},
+ {"row":{"market":"US","make":"Jaguar","model":"XF P250","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2022},"rules":{"oil":[21000,24],"plug":[63000,72,0,0]}},
+ {"row":{"market":"CA","make":"Kia","model":"Magentis","engine":"2.4 L · 4 cyl","gear":"A5","drive":"","kind":"","year":2008},"rules":{"oil":[8000,4],"at":[32000,16]}},
+ {"row":{"market":"CA","make":"Kia","model":"Spectra","engine":"2.0 L · 4 cyl","gear":"A4","drive":"","kind":"","year":2008},"rules":{"oil":[6000,6]}},
+ {"row":{"market":"US","make":"Kia","model":"Niro","engine":"1.6 L · 4 cyl · HEV","gear":"Automatic (AM-S6)","drive":"FWD","kind":"HEV","year":2022},"rules":{"plug":[96000,0]}},
+ {"row":{"market":"US","make":"Kia","model":"Niro Plug-in Hybrid","engine":"1.6 L · 4 cyl · PHEV","gear":"Automatic (AM-S6)","drive":"FWD","kind":"PHEV","year":2022},"rules":{"oil":[8000,12]}},
  {"row":{"market":"CA","make":"Ineos","model":"Grenadier Quartermaster Black","engine":"3.0 L · 6 cyl","gear":"A8","drive":"","kind":"","year":2026},"rules":{"visit":[19312,12]}},
  {"row":{"market":"US","make":"Ineos Automotive","model":"Grenadier Trialmaster Edition","engine":"3.0 L · 6 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2026},"rules":{"visit":[12000,12]}},
 
  {"row":{"market":"CA","make":"Jaguar","model":"F-PACE 35t","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2018},"rules":{"visit":[26000,12]},"scope":"specific"},
  {"row":{"market":"CA","make":"Jaguar","model":"F-PACE 25t","engine":"2.0 L · 4 cyl","gear":"AS8","drive":"","kind":"","year":2018},"rules":{"visit":[26000,12]},"scope":"specific"},
- {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P400","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{},"scope":"monitor"},
- {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P530","engine":"4.4 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{},"scope":"monitor"},
+ {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P400","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{"oil":[34000,24],"air":[34000,24],"cabin":[34000,24],"plug":[102000,72,0,0],"at":[170000,120,0,0],"transfer":[170000,120,0,0],"frontDiff":[170000,120,0,0],"cool":[170000,120,0,0]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Land Rover","model":"New Range Rover P530","engine":"4.4 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2022},"rules":{"oil":[26000,12],"air":[52000,24],"cabin":[26000,12],"plug":[52000,24],"at":[234000,108,0,0],"transfer":[234000,108,0,0],"frontDiff":[234000,108,0,0],"cool":[260000,120,0,0]},"scope":"specific"},
  {"row":{"market":"US","make":"Land Rover","model":"Evoque","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S9)","drive":"AWD","kind":"","year":2020},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Land Rover","model":"Evoque","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S9)","drive":"AWD","kind":"","year":2021},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Land Rover","model":"Evoque MHEV","engine":"2.0 L · 4 cyl · Turbo · HEV","gear":"Automatic (S9)","drive":"AWD","kind":"HEV","year":2020},"rules":{},"scope":"monitor"},
- {"row":{"market":"US","make":"Land Rover","model":"New Range Rover P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{},"scope":"monitor"},
- {"row":{"market":"US","make":"Land Rover","model":"New Range Rover Sport P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{"oil":[21000,24,0,0],"cabin":[21000,24,0,0],"air":[84000,96,0,0],"plug":[63000,72,0,0],"at":[84000,96,0,0],"transfer":[63000,72,0,0]},"scope":"specific"},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover Sport P440 PHEV","engine":"3.0 L · 6 cyl · Turbo · PHEV","gear":"Automatic (S8)","drive":"4WD","kind":"PHEV","year":2023},"rules":{"oil":[21000,24],"air":[84000,96,0,0],"cabin":[21000,24],"plug":[63000,72,0,0],"at":[84000,96,0,0],"transfer":[63000,72,0,0],"frontDiff":[105000,120,0,0],"cool":[105000,120,0,0]},"scope":"specific"},
  {"row":{"market":"CA","make":"Hyundai","model":"Kona Electric","engine":"BEV · 150 kW","gear":"A1","drive":"","kind":"BEV","year":2026},"rules":{"visit":[12000,12],"rotate":[12000,12],"cabin":[24000,24],"brakeFluid":[48000,48],"cool":[200000,120,40000,24]}},
  {"row":{"market":"CA","make":"Hyundai","model":"IONIQ 9","engine":"BEV · 160 kW","gear":"A1","drive":"","kind":"BEV","year":2026},"rules":{"visit":[12000,12],"rotate":[12000,12],"cabin":[24000,24],"brakeFluid":[48000,48],"cool":[192000,120,36000,24]}},
  {"row":{"market":"US","make":"Hyundai","model":"Elantra","engine":"1.6 L · 4 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"FWD","kind":"","year":2026},"rules":{"oil":[8000,12],"rotate":[8000,12],"cabin":[16000,24],"air":[24000,36],"plug":[48000,0],"brakeFluid":[48000,48],"cool":[120000,120,24000,24],"beltCheck":[48000,72,8000,12]}},
@@ -69,7 +97,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"US","make":"Jaguar","model":"XE AWD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2020},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"I-Pace","engine":"BEV · 147 and 147 kW AC 3-Phase","gear":"Automatic (A1)","drive":"4WD","kind":"BEV","year":2020},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"E-Pace MHEV","engine":"2.0 L · 4 cyl · Turbo · HEV","gear":"Automatic (S9)","drive":"AWD","kind":"HEV","year":2021},"rules":{},"scope":"monitor"},
- {"row":{"market":"US","make":"Jaguar","model":"F-Type R AWD Convertible","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2022},"rules":{},"scope":"monitor"},
+ {"row":{"market":"US","make":"Jaguar","model":"F-Type R AWD Convertible","engine":"5.0 L · 8 cyl · Supercharged","gear":"Automatic (S8)","drive":"AWD","kind":"","year":2022},"rules":{"oil":[16000,12],"air":[64000,48],"cabin":[32000,24],"plug":[96000,72,0,0],"at":[144000,108,0,0],"cool":[160000,120,0,0],"brakeFluid":[32000,24],"transfer":[48000,36],"frontDiff":[144000,108,0,0]},"scope":"specific"},
  {"row":{"market":"US","make":"Jaguar","model":"XF P250","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2023},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"I-Pace EV400 (20 inch tires)","engine":"BEV · 147 kW PMSM","gear":"Automatic (A1)","drive":"4WD","kind":"BEV","year":2024},"rules":{},"scope":"monitor"},
  {"row":{"market":"US","make":"Jaguar","model":"F-Pace MHEV","engine":"3.0 L · 6 cyl · Turbo · HEV","gear":"Automatic (S8)","drive":"4WD","kind":"HEV","year":2025},"rules":{},"scope":"monitor"},
@@ -241,12 +269,12 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"US","make":"Saab","model":"9-3 SportCombi","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S6)","drive":"FWD","kind":"","year":2012},"rules":{"oil":[0,12],"cabin":[20000,24],"brakeFluid":[0,48],"at":[60000,72]}},
  {"row":{"market":"US","make":"Saab","model":"9-5 Sedan","engine":"2.0 L · 4 cyl · Turbo","gear":"Manual 6-spd","drive":"FWD","kind":"","year":2011},"rules":{"oil":[10000,12]}},
 
- {"row":{"market":"MX","make":"Volvo","model":"EC40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{}},
- {"row":{"market":"MX","make":"Volvo","model":"EC40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{}},
- {"row":{"market":"MX","make":"Volvo","model":"EX30","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{}},
- {"row":{"market":"MX","make":"Volvo","model":"EX40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{}},
- {"row":{"market":"MX","make":"Volvo","model":"EX40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{}},
- {"row":{"market":"MX","make":"Volvo","model":"EX90","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{}},
+ {"row":{"market":"MX","make":"Volvo","model":"EC40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{"visit":[30000,0]},"scope":"specific"},
+ {"row":{"market":"MX","make":"Volvo","model":"EC40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{"visit":[30000,0]},"scope":"specific"},
+ {"row":{"market":"MX","make":"Volvo","model":"EX30","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{"visit":[30000,0]},"scope":"specific"},
+ {"row":{"market":"MX","make":"Volvo","model":"EX40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2025},"rules":{"visit":[30000,0]},"scope":"specific"},
+ {"row":{"market":"MX","make":"Volvo","model":"EX40","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{"visit":[30000,0]},"scope":"specific"},
+ {"row":{"market":"MX","make":"Volvo","model":"EX90","engine":"BEV","gear":"Automática","drive":"","kind":"BEV","year":2026},"rules":{"visit":[30000,0]},"scope":"specific"},
  {"row":{"market":"MX","make":"Chevrolet","model":"SILVERADO A","engine":"2.7 L · 4 cyl","gear":"Automática","drive":"","kind":"","year":2025},"rules":{"plug":[96000,0],"oil":[12000,12]}},
  {"row":{"market":"MX","make":"Chevrolet","model":"SILVERADO K","engine":"5.3 L · 8 cyl","gear":"Automática","drive":"","kind":"","year":2025},"rules":{"plug":[156000,0]}},
  {"row":{"market":"MX","make":"Cadillac","model":"ESCALADE ESV L","engine":"6.2 L · 8 cyl","gear":"Automática","drive":"","kind":"","year":2026},"rules":{"at":[72000,0],"brakeFluid":[0,60]}},
@@ -897,7 +925,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"US","make":"Volvo","model":"S80 AWD","engine":"3.0 L · 6 cyl · Turbo","gear":"Automatic (S6)","drive":"AWD","kind":"","year":2012},"rules":{"brakeFluid":[37500,24]}},
  {"row":{"market":"CA","make":"Land Rover","model":"LR3 4X4","engine":"4.0 L · 6 cyl","gear":"AS6","drive":"4WD","kind":"","year":2006},"rules":{"oil":[12000,6]}},
  {"row":{"market":"US","make":"Land Rover","model":"Range Rover","engine":"5.0 L · 8 cyl","gear":"Automatic (S6)","drive":"4WD","kind":"","year":2010},"rules":{"oil":[15000,12],"cool":[0,120]}},
- {"row":{"market":"US","make":"Land Rover","model":"New Range Rover","engine":"4.4 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2023},"rules":{"visit":[16000,12]}},
+ {"row":{"market":"US","make":"Land Rover","model":"New Range Rover","engine":"4.4 L · 8 cyl · Turbo","gear":"Automatic (S8)","drive":"4WD","kind":"","year":2023},"rules":{"oil":[16000,12],"air":[32000,24],"at":[144000,108,0,0]}},
  {"row":{"market":"CA","make":"Audi","model":"A4","engine":"1.8 L · 4 cyl","gear":"AV","drive":"","kind":"","year":2005},"rules":{"brakeFluid":[0,24],"cabin":[25000,0,30000,0]}},
  {"row":{"market":"CA","make":"Audi","model":"A4 Avant quattro","engine":"3.1 L · 6 cyl","gear":"AS6","drive":"AWD","kind":"","year":2006},"rules":{"brakeFluid":[0,24],"cabin":[25000,0,30000,0],"plug":[85000,72,90000,72]}},
  {"row":{"market":"CA","make":"Audi","model":"A4 Avant quattro","engine":"3.1 L · 6 cyl","gear":"AS6","drive":"AWD","kind":"","year":2007},"rules":{"brakeFluid":[0,24],"cabin":[25000,0,30000,0],"plug":[85000,72,90000,72]}},
@@ -2281,6 +2309,10 @@ async function tests(files,origin="https://preview.example"){
  ok(oneTime.review&&!oneTime.soon&&oneTime.dueKm===null&&oneTime.dueDate===null,"first service reached by time");
  const fastFirst=mp.calc(intro,26500,month0,month0+1);
  ok(fastFirst.review&&!fastFirst.soon&&fastFirst.dueDate===null,"first service reached by distance");
+ const atTable=(km,mo)=>mp.calc([26000,12,0,0],km,month0,month0+mo,null,[[26000,12],[51000,24],[77000,36]]);
+ ok(atTable(26000,6).dueKm===51000&&atTable(26000,6).lastKm===26000,"fixed factory distances");
+ ok(atTable(50,24).dueKm===77000&&atTable(50,24).dueDate===month0+36,"calendar can reach an earlier table entry");
+ ok(atTable(77000,10).tableEnd&&atTable(77000,10).dueKm===null&&atTable(77000,10).dueDate===null,"no extrapolation beyond the final mark");
  const firstDone=mp.calc(intro,51000,month0,month0+24,{km:12500,month:month0+10});
  ok(firstDone.done&&!firstDone.due&&!firstDone.review&&!firstDone.soon&&firstDone.dueKm===null&&firstDone.dueDate===null,"no second first visit");
  ok(mp.calc(intro,1000,month0,month0+7).soon,"first service approaching");

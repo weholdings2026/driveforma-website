@@ -100,6 +100,10 @@ for(const [market,years] of Object.entries(directory)){
    if(make==="Mazda"&&curated.some(r=>r.year===+year&&byModel(model.replace(/ (?:4WD|AWD|2WD|FWD|RWD|GT|Turbo|4-Door|5-Door|4DR|5DR|Sport)\b.*$/i,"").replace(/^Mazda(?=\d)/i,""))===byModel(r.model.replace(/^Mazda(?=\d)/i,""))))continue;
    const result=match({market,year:+year,make,model,engine,gear,drive,kind});
    const {rules,sources,scope}=result;
+   for(const [id,marks] of Object.entries(result.marks||{})){
+    assert(marks.length&&rules[id]&&marks[0].every((v,i)=>v===rules[id][i]),"First mark "+key+" "+id);
+    assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
+   }
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));
    report(make,model,engine,gear,drive,kind,year,scope,rules);

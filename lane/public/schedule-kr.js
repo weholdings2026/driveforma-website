@@ -2245,4 +2245,21 @@
     if(us&&!kind&&(dn8||cn7))return found({oil:[8000,12],rotate:[8000,12],cabin:[16000,24],air:[24000,36],plug:[/turbo/i.test(engine)?48000:96000,0],brakeFluid:[48000,48],cool:[120000,120,24000,24],beltCheck:[48000,72,8000,12]},dn8?"https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/en_US/topic_ybb_1yh_lwb.html":"https://ownersmanual.hyundai.com/full_webhelp/CN7/2026/en_US/id65c760da87c.html","specific","These limits assume the specified full synthetic oil. Use the severe schedule for a lower oil grade or severe driving.|以上週期以指定的全合成機油為準。使用較低等級機油或用車環境嚴苛時，請參照嚴苛保養表。|以上周期以指定的全合成机油为准。使用较低等级机油或用车环境严苛时，请参照严苛保养表。");
   }
 
+
+  // Exact Canadian 2008 and U.S. 2022 owner manual editions, archived by Notice Facile.
+  if(b==="Kia"){
+   if(ca&&y===2008&&!kind&&(s==="MAGENTIS"||s==="SPECTRA")){
+    const magentis=s==="MAGENTIS";
+    const rules={oil:magentis?[8000,4]:[6000,6],cool:[48000,24],air:[48000,24],brakeFluid:[64000,32],rotate:[12000,0],[r.gear.startsWith("M")?"mt":"at"]:[32000,16]};
+    if(magentis)rules.plug=[160000,0];
+    return found(rules,magentis?"https://www.notice-facile.com/en/manual/1683955/kia%2Bmagentis-2008":"https://www.notice-facile.com/en/manual/2309423/kia%2Bspectra-2008","specific","Selected Canadian maintenance items from an archived Kia owner’s manual. Check the original manual for your spark plug type, timing belt and any severe-use limits.|節錄自第三方存檔的加拿大 Kia 車主手冊。請核對原廠手冊中的火咀種類、正時皮帶及嚴苛使用規定。|节录自第三方存档的加拿大 Kia 车主手册。请核对原厂手册中的火花塞种类、正时皮带及严苛使用规定。");
+   }
+   if(us&&y===2022&&/^NIRO(?: FE| TOURING| PLUG-IN HYBRID)?$/.test(s)&&["HEV","PHEV"].includes(kind)&&engine.startsWith("1.6 ")){
+    return found({oil:[8000,12],oilSevere:[5000,6],rotate:[8000,0],plug:[96000,0],brakeFluid:[48000,48],air:[24000,36],cool:[120000,120,24000,24]},"https://www.notice-facile.com/en/manual/1652282/kia%2Bniro-2022","specific","Selected services from an archived U.S. Kia Niro hybrid and plug-in hybrid manual. Use the shorter oil interval for severe driving or oil that does not meet Kia’s specification.|節錄自第三方存檔的美國 Kia Niro 混能及插電式混能車手冊。嚴苛行車或機油不符合原廠規格時，請按較短週期換油。|节录自第三方存档的美国 Kia Niro 混动及插电式混动车手册。严苛驾驶或机油不符合原厂规格时，请按较短周期换油。");
+   }
+  }
+
+
+  if(ca&&b==="Genesis"&&s==="GV60 PERFORMANCE AWD"&&y===2027&&kind==="BEV")return found({visit:[12000,12],rotate:[12000,12],brakeFluid:[48000,48],cabin:[24000,24],cool:[200000,120,40000,24]},"https://ownersmanual.genesis.com/full_webhelp/JW/2027/en_CA/idf65ecf8f9d3.html","specific",basic);
+
 });

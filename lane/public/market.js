@@ -269,7 +269,7 @@ window.LaneMarket=(()=>{
    const {peer}=candidates[0],alt=peer.rules[id];
    if(!alt||!Array.isArray(rule)||r.visits?.[id]||/Severe$|Load$|Other$|Green$|E85$/.test(id))continue;
    if(id==="cool"&&(profile.coolGreen||profile.coolOther))continue;
-   if(candidates.some(({peer:p,f})=>p.visits?.[id]||JSON.stringify(alt)!==JSON.stringify(p.rules[id])||
+   if(candidates.some(({peer:p,f})=>p.visits?.[id]||JSON.stringify(peer.marks?.[id])!==JSON.stringify(p.marks?.[id])||JSON.stringify(alt)!==JSON.stringify(p.rules[id])||
      id==="cool"&&(p.rules.coolGreen||p.rules.coolOther)||
      /^(at|mt|cvt|dct|trans)/i.test(id)&&(!f.speeds||!base.speeds)||
      /diff|transfer/i.test(id)&&(!f.drive||!base.drive)))continue;
@@ -277,8 +277,11 @@ window.LaneMarket=(()=>{
    // Printed metric/imperial equivalents are rounded by manufacturers.
    const same=(k,m)=>k===m*1.6||Math.abs(k-m*1.609344)<=Math.min(500,k*.02);
    const repeat=v=>v.length===2?[...v,...v]:v;
-   if(repeat(km).every((n,i)=>i%2?n===repeat(mi)[i]:same(n,repeat(mi)[i])))continue;
-   result[id]={market:there,rule:alt,source:peer.sources[0],flex:peer.flexible,scope:peer.scope};
+   const caTable=(here==="CA"?r:peer).marks?.[id],usTable=(here==="CA"?peer:r).marks?.[id];
+   if(caTable||usTable){
+    if(caTable&&caTable.length===usTable?.length&&caTable.every(([d,m],i)=>m===usTable[i][1]&&same(d,usTable[i][0])))continue;
+   }else if(repeat(km).every((n,i)=>i%2?n===repeat(mi)[i]:same(n,repeat(mi)[i])))continue;
+   result[id]={market:there,rule:alt,marks:peer.marks?.[id],source:peer.sources[0],flex:peer.flexible,scope:peer.scope};
   }
   return result;
  }

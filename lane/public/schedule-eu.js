@@ -1,6 +1,31 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+    // North American New Range Rover Passport to Service tables, separate from the outgoing models.
+  if((us||ca)&&b==="Land Rover"&&[2022,2023].includes(y)&&/^NEW RANGE ROVER\b/.test(s)){
+   const sport=s.startsWith("NEW RANGE ROVER SPORT");
+   const v8=!kind&&/^4\.4 L.*8 cyl/.test(engine)&&(us?/^NEW RANGE ROVER( LWB| SPORT)?$/.test(s):y===2022&&/^NEW RANGE ROVER P530( LWB)?$/.test(s));
+   const six=/^3\.0 L.*6 cyl/.test(engine);
+   const mild=six&&(us?kind==="HEV"&&/^NEW RANGE ROVER( SPORT)? P(360|400)( LWB)? MHEV$/.test(s):y===2022&&!kind&&/^NEW RANGE ROVER P400( LWB)?$/.test(s));
+   const plug=six&&us&&y===2023&&kind==="PHEV"&&/^NEW RANGE ROVER( SPORT)? P440 PHEV$/.test(s);
+   if((v8||mild||plug)&&(!sport||y===2023)){
+    const doc=y===2022?"https://manual.dot.report/land-rover/new-range-rover/2022-land-rover-new-range-rover-passport-to-service-owners-manual/":sport?"https://manual.dot.report/land-rover/new-range-rover-sport/2023-land-rover-new-range-rover-sport-passport-to-service-owner-manual/":"https://manual.dot.report/land-rover/new-range-rover/2023-land-rover-new-range-rover-passport-to-service-owner-manual/";
+    const source=us?"https://www.landroverusa.com/ownership/servicing/index.html":"https://www.landrover.ca/en/ownership/servicing/index.html";
+    const d=ca?(v8?26000:34000):(v8?16000:21000),months=v8?12:24;
+    const every=n=>[n*d,n*months],once=n=>[...every(n),0,0];
+    // The archive repeats 84,000 miles at years 8 and 10 on the 2023 non-Sport I6.
+    // Do not derive the final distance or a repeating rule from this transcription.
+    const uncertain=us&&y===2023&&!sport&&!v8;
+    let rules;
+    if(v8)rules={oil:every(1),air:every(sport?5:2),cabin:every(sport?2:1),plug:every(2),at:once(9),transfer:sport?every(5):once(9),frontDiff:once(9),cool:once(10)};
+    else if(uncertain)rules={oil:once(1),cabin:once(1),air:once(plug?4:2),plug:once(3),...(plug?{at:once(4),transfer:once(3)}:{})};
+    else rules={oil:every(1),air:sport?once(4):every(1),cabin:every(1),plug:once(3),at:once(plug?4:5),transfer:once(sport?3:5),frontDiff:once(5),cool:once(5)};
+    const note=uncertain?"The 2023 six-cylinder checklist lists oil and cabin filters at 21,000, 42,000, 63,000 and 84,000 miles or years 2, 4, 6 and 8. The archived final distance is inconsistent, so use your original booklet for later visits. Severe use requires earlier service.|2023 年款六缸車型在 21,000、42,000、63,000、84,000 英里或第 2、4、6、8 年更換機油和冷氣濾芯。存檔末次里程有矛盾，後續請查閱原車手冊。嚴苛使用需提早保養。|2023 年款六缸车型在 21,000、42,000、63,000、84,000 英里或第 2、4、6、8 年更换机油和空调滤芯。存档末次里程有矛盾，后续请查阅原车手册。严苛使用需提早保养。":
+     "For the "+y+" New Range Rover"+(sport?" Sport":"")+", use the earlier time or distance shown. The dashboard may miss extra work for short trips, towing and off-road driving. Check the Passport to Service for brake fluid and the type of rear differential fitted.|"+y+" 年款新一代 Range Rover"+(sport?" Sport":"")+" 以時間或里程先到者為準。短途、拖車或越野所需的額外保養未必顯示於儀錶。煞車油和後差速器類型請查閱《Passport to Service》。|"+y+" 年款新一代揽胜"+(sport?"运动版":"")+" 以时间或里程先到者为准。短途、拖车或越野所需的额外保养未必显示在仪表上。制动液和后差速器类型请查阅《Passport to Service》。";
+    const marks=uncertain?{oil:[1,2,3,4].map(every),cabin:[1,2,3,4].map(every)}:{};
+    return found(rules,doc,"specific",note,{marks,sources:[doc,source,guide].filter(Boolean)});
+   }
+  }
   if(b==="Volkswagen"||b==="Audi"){
    const vw=b==="Volkswagen";
    const mi=(miles,km,months=0)=>[us?miles:km,months];
@@ -927,10 +952,7 @@
      return found(spec,ref,"specific","Land Rover shortens the service intervals by half for frequent short trips or severe use. Check the maintenance sheet for off-road care and additional equipment.|經常短途行駛或嚴苛使用時，Land Rover 要求將保養週期縮短一半。越野及其他配備請查看原廠表。|经常短途行驶或严苛使用时，路虎要求将保养周期缩短一半。越野及其他配置请查看原厂表。");
     }
    }
-   if(us&&/^NEW RANGE ROVER\b/.test(s)&&(y===2022||y===2023)&&(!kind||kind==="HEV")&&/^([34]\.[04]) L/.test(engine)){
-    const v8=/^4\.4 L/.test(engine);
-    if(v8&&!kind||/^3\.0 L/.test(engine)&&kind==="HEV")return general({visit:v8?[16000,12]:[21000,24]},"https://www.landroverusa.com/content/dam/lrdx/pdfs/us/22_01_387_LR_Maint_Plan_Bro_v8.pdf#page=5","Land Rover’s U.S. guide groups the new Range Rover and Sport by engine. Follow the flexible service indicator if it calls for maintenance sooner.|美國 Land Rover 指南按引擎列出新款 Range Rover 及 Sport 週期。若車輛提早提示，請提早保養。|美国路虎指南按发动机列出新款 Range Rover 及 Sport 周期。若车辆提前提示，请提前保养。");
-   }
+
   }
 
   // Separately indexed owner books. Follow an earlier message before the fixed ceiling.
@@ -1082,10 +1104,21 @@
    }[y][series];
    if(chart)return found({visit:[12000,12]},chart,"specific","The reminder also comes on at 750 hours of driving. Book service at the first limit reached. The warranty booklet lists what each visit includes.|行車達 750 小時亦會觸發保養提示。任一上限先到即要安排保養。每次保養的項目請查閱保固手冊。|行车达 750 小时也会触发保养提示。任一上限先到就要安排保养。每次保养的项目请查阅保修手册。");
   }
-  if(c==="MX"&&b==="Volvo"&&kind==="BEV"){
+  // Volvo Mexico lists the service visits only up through 60,000 km, no implied repeat.
+  if(c==="MX"&&b==="Volvo"&&[2025,2026].includes(y)){
+   const electric=kind==="BEV"&&["EC40","EX40","EX90","EX30"].includes(s);
+   const mild=kind==="HEV"&&/^2\.0 L/.test(engine)&&["XC60","XC90"].includes(s);
+   if(electric||mild){
+    const table="https://www.volvocars.com/mx/l/mantenimiento/precios-de-servicio/";
+    const kms=electric?[30000,60000]:[15000,30000,45000,60000];
+    const extra=s==="XC90"?"https://www.volvocars.com/mx/support/car/xc90/23w46/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/":"https://www.volvocars.com/mx/support/car/"+s.toLowerCase()+"/";
     const version=({EX302025:"24w17",EC402025:"24w46",EX402025:"2025",EC402026:"25w46",EX402026:"25w17",EX902026:"25w46"})[s+y];
-    if(version)return found({},"https://www.volvocars.com/mx/support/car/"+s.toLowerCase()+"/"+version+"/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-78dc049ace167626c0a8b04a76a3614f-8664b2fa77a7e089c0a8296870d1a409/","monitor","Your Volvo tracks the last service and alerts you when the next one is due. Check the vehicle status screen for messages and use the service booklet for the work required.|車輛會記錄上次保養時間並提醒下次保養。請查看車況畫面的訊息，依保養手冊確認所需項目。|车辆会记录上次保养时间并提醒下次保养。请查看车况画面的信息，依保养手册确认所需项目。");
+    const source=version?"https://www.volvocars.com/mx/support/car/"+s.toLowerCase()+"/"+version+"/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-78dc049ace167626c0a8b04a76a3614f-8664b2fa77a7e089c0a8296870d1a409/":extra;
+    const note=s==="XC90"?"Volvo Mexico lists these distances for the XC90 B6 mild hybrid. Check the B6 designation and follow any earlier time limit or dashboard message. See the service booklet for later visits.|Volvo 墨西哥列明這些里數適用於 XC90 B6 輕混能版。請確認 B6 型號，並遵循較早的時間期限或儀錶提示。後續保養請查閱手冊。|沃尔沃墨西哥列明这些里程适用于 XC90 B6 轻混版。请确认 B6 型号，并遵循较早的时间期限或仪表提示。后续保养请查阅手册。":
+      "Volvo Mexico lists scheduled visits through 60,000 km. Follow an earlier reminder on the vehicle status screen. See your service booklet for time limits, individual items and later visits.|Volvo 墨西哥列出首 60,000 公里的保養里數。如車況畫面提早提示，請按提示保養。時間限制、具體項目及後續保養請查閱手冊。|沃尔沃墨西哥列出前 60,000 公里的保养里程。如车况界面提前提示，请按提示保养。时间限制、具体项目及后续保养请查阅手册。";
+    return found({visit:[kms[0],0]},table,"specific",note,{marks:{visit:kms.map(k=>[k,0])},sources:[table,source]});
    }
+  }
 
   if(us&&b==="Saab"&&!kind){
     if((y===2011||y===2012)&&/^9-3X?\b/.test(s)&&engine.startsWith("2.0 L")){
@@ -1229,6 +1262,37 @@
    if((litres===6.7||litres===6.8)&&/8 cyl/i.test(engine)){
     const page=y>=2007&&y<=2009&&/^ARNAGE(?: RL| LWB)?$/.test(s)?"https://www.auto-brochures.com/makes/Bentley/arnage/Bentley_int%20Arnage_2007.pdf":y>=2007&&y<=2009&&s==="AZURE"?"https://www.auto-brochures.com/makes/Bentley/azure/Bentley_int%20Azure_2007.pdf":y>=2009&&y<=2010&&s==="BROOKLANDS"?"https://www.auto-brochures.com/makes/Bentley/brookland/Bentley_int%20Brookland_2007.pdf":"";
     if(page)return found({visit:[us?10000:16093,12]},page,"specific","Bentley’s international model brochure lists a service every 10,000 miles or 12 months. The kilometre figure is approximate. Check your service book for any local differences and the work due at each visit.|賓利國際版車型資料列明，每 10,000 英里或 12 個月保養一次。公里數為換算約數。請查閱原車保養手冊，核對當地要求及每次保養的項目。|宾利国际版车型资料列明，每 10,000 英里或 12 个月保养一次。公里数为换算约数。请查阅原车保养手册，核对当地要求及每次保养的项目。");
+   }
+  }
+    // North American Passport to Service, maintenance checklist. Run before general USA instrument advice.
+  if((ca||us)&&b==="Jaguar"&&!kind&&(y===2022||y===2023)){
+   const ft=/^F-TYPE\b/.test(s)&&/^5\.0 L.*8 cyl/.test(engine),xf=y===2022&&/^XF P(250|300)\b/.test(s)&&/^2\.0 L.*4 cyl/.test(engine);
+   if(ft||xf){
+    const doc=xf?"https://manual.dot.report/jaguar/xf/2022-jaguar-xf-passport-to-service-owners-manual/":y===2023?"https://manual.dot.report/?p=39844":"https://manual.dot.report/jaguar/f-type/2022-jaguar-f-type-passport-to-service-owners-manual/";
+    const awd=r.drive==="AWD"||/\bAWD\b/.test(s);
+    const uneven=ft&&ca&&y===2022;
+    const d=xf?(ca?34000:21000):(ca?26000:16000);
+    const m=xf?24:12;
+    const clock=n=>[uneven?[0,26000,51000,77000,103000,129000,154000,180000,206000,232000,257000][n]:d*n,m*n];
+    const first=n=>[...clock(n),0,0];
+    const rules={oil:uneven?first(1):clock(1),air:clock(xf?2:4),cabin:uneven?first(2):clock(xf?1:2),plug:first(xf?3:6),at:first(xf?5:9),cool:first(xf?5:10)};
+    if(!xf)rules.brakeFluid=uneven?first(2):clock(2);
+    if(awd){
+     rules.transfer=xf?first(5):uneven?first(3):clock(3);
+     rules.frontDiff=first(xf?5:9);
+    }
+    const note=uneven?"For the 2022 F-TYPE, change oil every year or at 26, 51, 77, 103, 129, 154, 180, 206, 232 and 257 thousand km. Replace the cabin filter and brake fluid every second visit, and AWD transfer oil every third. For severe use, Jaguar says to halve the intervals.|2022 年款 F-TYPE 每年或在 2.6、5.1、7.7、10.3、12.9、15.4、18、20.6、23.2 及 25.7 萬公里換機油。每兩次保養換冷氣濾芯及煞車油，四輪驅動車每三次換分動箱油。嚴苛使用時，Jaguar 指示將週期減半。|2022 年款 F-TYPE 每年或在 2.6、5.1、7.7、10.3、12.9、15.4、18、20.6、23.2 及 25.7 万公里换机油。每两次保养换空调滤芯及制动液，四轮驱动车每三次换分动箱油。严苛使用时，捷豹指示将周期减半。":
+     xf?"The 2022 XF checklist also lists brake fluid at visits 1, 2, 4 and 5. Transmission service includes the filter. For severe use such as frequent short trips, Jaguar says to halve the intervals. Follow an earlier dashboard reminder.|2022 年款 XF 另列第 1、2、4、5 次保養更換煞車油，變速箱保養包括濾芯。嚴苛使用（例如經常短途駕駛）時，Jaguar 指示將週期減半。若儀錶較早提示，請依照提示。|2022 年款 XF 另列第 1、2、4、5 次保养更换制动液，变速箱保养包括滤芯。严苛使用（例如经常短途驾驶）时，捷豹指示将周期减半。若仪表较早提示，请按照提示。":
+     y===2022?"The 2022 F-TYPE checklist includes a filter with transmission fluid. For severe use such as frequent short trips, Jaguar says to halve the intervals. Follow an earlier service reminder.|2022 年款 F-TYPE 更換變速箱油時也需更換濾芯。嚴苛使用（例如經常短途駕駛）時，Jaguar 指示將週期減半。若儀錶較早提示，請依照提示。|2022 年款 F-TYPE 更换变速箱油时也需更换滤芯。严苛使用（例如经常短途驾驶）时，捷豹指示将周期减半。若仪表较早提示，请按照提示。":
+     "The 2023 F-TYPE checklist includes the transmission filter with the fluid. Follow any earlier reminder. Heavy use may call for earlier work that the dashboard does not show.|2023 年款 F-TYPE 更換變速箱油時也需更換濾芯。若儀錶較早提示，請依照提示。嚴苛使用時可能需要提早保養，儀錶未必顯示。|2023 年款 F-TYPE 更换变速箱油时也需更换滤芯。若仪表较早提示，请按照提示。严苛使用时可能需要提早保养，仪表未必显示。";
+    const marks={};
+    // The Canadian F-Type's rounded distances differ from visit to visit.
+    if(uneven){
+     const atVisits=(...positions)=>positions.map(clock);
+     Object.assign(marks,{oil:atVisits(1,2,3,4,5,6,7,8,9,10),air:atVisits(4,8),cabin:atVisits(2,4,6,8,10),brakeFluid:atVisits(2,4,6,8,10)});
+     if(awd)marks.transfer=atVisits(3,6,9);
+    }
+    return found(rules,doc,"specific",note,{marks});
    }
   }
   // Jaguar USA directs owners to the dashboard and the local Passport to Service.

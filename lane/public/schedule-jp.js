@@ -2039,4 +2039,16 @@
     if(y===2014&&s==="RLX HYBRID"&&kind==="HEV"&&parseFloat(engine)===3.5)
       return found({},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2014%2FRLX%2F2014_RLX_Hybrid_AcuraLink.pdf","monitor","The U.S. RLX Hybrid guide lists Maintenance Minder messages. Check the service codes in the car and use your hybrid owner’s manual for the work and time limits that apply.|美國版 RLX Hybrid 指南列有 Maintenance Minder 提示。請查看車內保養代碼，按混能版車主手冊確認所需項目及時間上限。|美国版 RLX Hybrid 指南列有 Maintenance Minder 提示。请查看车内保养代码，按混动版车主手册确认所需项目和时间上限。");
   }
+  // The Mexican distributor publishes one manual per model. EU5 display resets are configurable.
+  if(c==="MX"&&b==="Baic"&&[2025,2026].includes(y)){
+   const hub="https://motornation.com.mx/manuales-de-propietario";
+   if(s==="EU5"&&kind==="BEV"){
+    const book="https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manual_del_propietario_BAIC_EU5_compressed.pdf";
+    return found({},book,"monitor","On the EU5, select vehicle maintenance on the driver display to see the distance to the next visit. The counter can be set by the workshop. Check the service booklet for time limits and the work due.|在 EU5 儀錶選擇車輛保養，查看距下次保養的里程。維修廠可設定倒數里程，請查閱手冊確認時間期限和保養項目。|在 EU5 仪表选择车辆保养，查看距下次保养的里程。维修厂可设置倒数里程，请查阅手册确认时间期限和保养项目。",{sources:[book,hub]});
+   }
+   if(s==="X55"&&engine==="1.5 L"&&r.gear==="Dct"&&!kind&&y===2025){
+    const book="https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manuel_propietario_X55.pdf";
+    return found({visit:[5000,0,10000,0]},book,"specific","For the X55 with the A156T2H engine, the dashboard counts down to 5,000 km for the first visit, then 10,000 km between visits. Check the Mexican service booklet for earlier dates or severe use.|搭載 A156T2H 引擎的 X55 首次保養提示為 5,000 公里，之後每隔 10,000 公里保養。請查閱墨西哥保養手冊確認較早的日期或嚴苛使用要求。|搭载 A156T2H 发动机的 X55 首次保养提示为 5,000 公里，之后每隔 10,000 公里保养。请查阅墨西哥保养手册确认较早的日期或严苛使用要求。",{sources:[book,"https://www.baicmexico.com/static/agency-go-virtual/Motornation/Baic/X55/2025/Ficha_Tecnica_X55_2025.pdf",hub]});
+   }
+  }
 });
