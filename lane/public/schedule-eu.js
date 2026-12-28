@@ -1408,4 +1408,58 @@
    const service="https://www.jaguar.com/en-ca/jdx/ownership/servicing/index.html";
    return found({},service,"monitor","On the 2016 F-TYPE Project 7, look for the service countdown when you start the car. Arrange service when prompted or at an earlier limit in your Canadian Passport to Service.|2016 年款 F-TYPE Project 7 啟動時可查看保養倒數提示。請依提示或加拿大版《Passport to Service》列出的期限安排保養，以較早者為準。|2016 年款 F-TYPE Project 7 启动时可查看保养倒数提示。请依提示或加拿大版《Passport to Service》列出的期限安排保养，以较早者为准。",{sources:[service,"https://lemon-manuals.la/Jaguar/2021/E-Pace%20300%20Sport/Repair%20and%20Diagnosis/External%20Pages/Different%20car/Section%2096%20%28Information%20%26%20Message%20Center%20--%20F-Type%2FX152%29/Information%20And%20Message%20Center/Description%20And%20Operation/Description/Service%20Interval%20Indicator/","https://lemon-manuals.la/Jaguar/2016/F-Type%20Project%207/Repair%20and%20Diagnosis%20%28Single%20Page%29/Electrical/Component%20Locations%20-%20F-Type/",guide].filter(Boolean)});
   }
+  if((us||ca)&&b==="Ferrari"&&s==="DAYTONA SP3"&&!kind&&parseFloat(engine)===6.5&&/AM7/.test(r.gear)&&y>=(ca?2024:2023)&&y<=2025){
+    const d=i=>us?Math.round(i*20000/1.609344):i*20000;
+    const doc="https://iacpfa.org/wp-content/uploads/2023/01/Ferrari-Daytona-SP3-Product-Communication.pdf#page=72";
+    return found({visit:[d(1),12]},doc,"specific","Ferrari’s seven-year programme calls for a visit every 20,000 km (about 12,427 miles) or once a year, whichever comes first. These are planning milestones from new. Check your service record for the next visit.|Ferrari 首七年的保養計劃為每 20,000 公里（約 12,427 英里）或一年一次，以先到者為準。下列里程與日期從新車起計，請依保養紀錄確認下次日期。|Ferrari 前七年的保养计划为每 20,000 公里（约 12,427 英里）或一年一次，以先到者为准。下列里程与日期从新车起算，请根据保养记录确认下次日期。",{marks:{visit:Array.from({length:7},(_,i)=>[d(i+1),12*(i+1)])}});
+  }
+  // Use the SLS handbook only when the year-specific service booklet was not matched above.
+  if((ca||us)&&b==="Mercedes-Benz"&&y>=2011&&y<=2015&&!kind&&parseFloat(engine)===6.2&&/^(?:AS7|Automatic \(AM7\))$/.test(r.gear)&&/^SLS AMG(?: (?:GT |BLACK SERIES )?(?:COUPE|ROADSTER))?$/.test(s)){
+    const black=s.includes("BLACK");
+    if(black&&y!==2014)return;
+    const ref=y===2011?"https://static.oneweb.mercedes-benz.com/css-oom-assets/en-ca/pdf/mercedes-amg-sls-coupe-2011-c197-operators-manual-1.pdf":black?"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2014/operators/MY14_SLS_Black_Series_Operator.pdf":"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/"+y+"/operators/MY"+(y-2000)+"_SLS_Operator.pdf";
+    const page=black?206:y===2013?218:222;
+    return found({},ref,"monitor","Open Service on the steering-wheel menu and select ASSYST PLUS to see the due date. A means a minor service and B a major one. Use the Maintenance Booklet for extra work and time limits. See the service display on page "+page+".|在方向盤選單開啟 Service，選擇 ASSYST PLUS 查看到期日。A 代表小保養，B 代表大保養。額外項目及期限請查保養手冊。顯示方式見第 "+page+" 頁。|在方向盘菜单中打开 Service，选择 ASSYST PLUS 查看到期日。A 表示小保养，B 表示大保养。额外项目与期限请查保养手册。显示方式见第 "+page+" 页。");
+  }
+  if((ca||us)&&b==="Mercedes-Benz"&&y>=2005&&y<=2009&&!kind&&parseFloat(engine)===5.4&&/^SLR(?: MCLAREN)?(?: #)?$/.test(s)&&/^(?:AS?5|Automatic \(S5\))$/.test(r.gear)){
+    const doc={
+      2005:"https://manualzz.com/doc/60198590/mercedes-benz-slr-class-2005-operators-manual",
+      2006:"https://manualzz.com/doc/1887690/mercedes-benz-2006-slr-class-automobile-operator-s-manual",
+      2007:"https://manualzz.com/doc/932207/mercedes-benz-slr-class-2007-operator-s-manual",
+      2009:"https://manualzz.com/doc/2004672/mercedes-benz-2009-slr-class-automobile-operator-s-manual"
+    }[y];
+    if(us&&y>=2008){
+      const book=y===2008?"https://cdn.dealereprocess.org/cdn/servicemanuals/mercedesbenz/2008-slrclass.pdf":"https://manualzz.com/doc/62044638/mercedes-benz-2009-slr-mclaren-roadster-maintenance-booklet";
+      const spec={visit:[10000,12],oil:[10000,12],rearDiff:[10000,12,0,0],at:[40000,0,0,0],cabin:[20000,24],air:[20000,24],plug:[60000,48],fuelFilter:[60000,48],cool:[0,48],brakeFluid:[0,24]};
+      return found(spec,book,"specific","The US booklet lists rear differential oil at the first service and transmission oil and filter once at 40,000 miles. Both coolant circuits need attention every four years. See the booklet for belts, wheel bolts and further checks.|美規手冊列明首次保養更換後差速器油，40,000 英里時更換一次變速箱油及濾芯。兩組冷卻迴路每四年更換冷卻液。皮帶、輪圈螺栓及其他檢查請查閱手冊。|美规手册列明首次保养更换后差速器油，40,000 英里时更换一次变速箱油及滤芯。两组冷却回路每四年更换冷却液。皮带、车轮螺栓及其他检查请查阅手册。",{sources:[book,doc,guide].filter(Boolean)});
+    }
+    if(doc)return found({visit:[us?10000:15000,12],...(y===2005?{brakeFluid:[0,24]}:{})},doc,"specific","The SLR service reminder uses a one-year limit even for a car kept in storage. Check the Maintenance Booklet for the work due at that visit.|即使長期停放，SLR 的保養提醒也以一年為限。每次的保養項目請查閱保養手冊。|即使长期停放，SLR 的保养提醒也以一年为限。每次的保养项目请查阅保养手册。");
+  }
+  // W220 and C215. The Canadian Flexible Service System uses the local service booklet.
+  if((ca||us)&&b==="Mercedes-Benz"&&(y===2005||y===2006)&&!kind){
+    const id=s.replace(/ #$/,"").replace(/ /g,"").replace(/TURBO$/,"");
+    const badge=id.match(/^(?:CL|S|G)(350|430|500|55|600|65)(?:V|W|K)?(?:4MATIC|AMG)?$/)?.[1];
+    const sizes={350:3.7,430:4.3,500:5,55:5.4,600:5.5,65:6};
+    if(badge&&parseFloat(engine)===sizes[badge]&&/^(?:AS?[57]|Automatic (?:[57]-spd|\(S5\)))$/.test(r.gear)){
+      const g=id.startsWith("G"),cl=id.startsWith("CL"),v12=badge==="600"||badge==="65",special=v12||badge==="55";
+      const operator=g?(y===2005?"https://fourbyfourclub.com/Manuals/g500_g55amg.pdf":"https://www.manualslib.com/manual/895416/Mercedes-Benz-G-55-Amg.html"):cl?(y===2005?"https://cdn.dealereprocess.org/cdn/servicemanuals/mercedesbenz/2005-clclass.pdf":"https://www.manualslib.com/manual/102099/Mercedes-Benz-2006-Cl-500.html"):(y===2005?"https://www.notice-facile.com/en/manual/1312357/mercedes-benz%2Bs-class-2005":"https://manualzz.com/doc/60198539/mercedes-benz-s-class-2006-operator-s-manual");
+      if(us&&!g&&!special){
+        const book=y===2005?"https://benzbits.com/manuals/MM/2004_2005_cclass_clkclass_sclass_clclass_slclass.pdf":"https://manuals.plus/m/581f9d4f505c1d5e47aa86bf8eec9ce0be4489795096df357818a7bd91541d38";
+        return found({visit:[13000,12],oil:[13000,12],brakeFluid:[0,24],cool:[143000,180],air:[52000,48],fuelFilter:[65000,60],plug:[91000,60]},book,"specific","Alternate Service A and B, starting with A. The activated charcoal filter, if fitted, has a separate 52,000 mile or five-year limit. For other work see the CL or S table on pages 54–57.|先做 A 級保養，再交替進行 B 級及 A 級保養。如配有活性碳濾芯，請每 52,000 英里或五年更換。其他項目見第 54 至 57 頁的 CL 或 S 級表格。|先做 A 级保养，再交替进行 B 级及 A 级保养。如配有活性炭滤芯，请每 52,000 英里或五年更换。其他项目见第 54 至 57 页的 CL 或 S 级表格。",{sources:[book,operator]});
+      }
+      if(us&&!g&&y===2006&&special){
+        const book="https://manuals.plus/m/0f74ddd2300866b9f259beca1a439f72c79aa15fbe3216f2297cfafe52d43926";
+        const spec={visit:[10000,12],oil:[10000,12],brakeFluid:[0,24],fuelFilter:[60000,60],air:v12?[60000,48]:[40000,48],cool:v12?[0,36]:[150000,180]};
+        const note=v12?"The main coolant circuit has a three-year limit. The separate low-temperature circuit is due at 150,000 miles or 15 years. The engine 275 belt tensioner is listed at 40,000 miles or four years.|主冷卻迴路每三年換冷卻液。獨立低溫迴路為 150,000 英里或 15 年。275 型引擎皮帶張緊器的週期為 40,000 英里或四年。|主冷却回路每三年换冷却液。独立低温回路为 150,000 英里或 15 年。275 型发动机皮带张紧器的周期为 40,000 英里或四年。":"The supercharger drive belt has a separate replacement interval of 40,000 miles or four years. Check the AMG booklet for the full A and B service lists.|機械增壓器皮帶另有更換週期，每 40,000 英里或四年一次。A 級及 B 級保養的完整清單請參閱 AMG 手冊。|机械增压器皮带另有更换周期，每 40,000 英里或四年一次。A 级及 B 级保养的完整清单请参阅 AMG 手册。";
+        return found(spec,book,"specific",note,{sources:[book,operator]});
+      }
+      if(us&&y===2005){
+        const doc=g?"https://www.auto-brochures.com/makes/Mercedes_Benz/G-Class/Mercedes%20Benz_US%20G-Class_2005.pdf":cl?"https://www.auto-brochures.com/makes/Mercedes_Benz/CL-Class/Mercedes%20Benz_US%20CL-Class_2005.pdf":"https://benzbits.com/manuals/PG/2005/05_Tech_SPG.pdf";
+        return found({visit:[special?10000:13000,12],brakeFluid:[0,24]},doc,"specific","Use the US Maintenance System for the visit. Brake fluid has its own two-year interval in the operator’s manual. Check the service booklet for additional items.|請依美規保養系統的提示安排保養。車主手冊另列煞車油每兩年更換。其他項目請查保養手冊。|请依美规保养系统的提示安排保养。车主手册另列制动液每两年更换。其他项目请查保养手册。",{sources:[doc,operator]});
+      }
+      const note="Use the maintenance indicator for the next service. Confirm additional time limits and the work due in the service booklet for the original market.|下次保養請依儀表板提示。其他時限及保養項目請查閱原銷售市場的保養手冊。|下次保养请依仪表盘提示。其他时限及保养项目请查阅原销售市场的保养手册。";
+      if(cl&&y===2006)return found({},operator,"monitor",note);
+      return found({brakeFluid:[0,24]},operator,"specific",note);
+    }
+  }
 });

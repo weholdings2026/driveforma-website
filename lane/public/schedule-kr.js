@@ -2347,4 +2347,20 @@
 
   if(us&&b==="Hyundai"&&y===2024&&s==="VENUE"&&parseFloat(engine)===1.6&&!kind)return found({oil:[8000,12],oilSevere:[5000,6],air:[32000,48],beltCheck:[48000,72,8000,12],plug:[96000,0],cool:[120000,120,24000,24],rotate:[8000,12],brakeFluid:[60000,48]},"https://ownersmanual.hyundai.com/full_pdf/QX/2024/en_US#page=332","specific","Replace IVT fluid at 60,000-mile intervals under the listed severe conditions, including towing. See the severe-use table in the manual.|在指定的嚴苛條件下（包括拖曳），每 60,000 英里更換一次 IVT 變速箱油。請參閱車主手冊的嚴苛使用表。|在指定的严苛条件下（包括拖曳），每 60,000 英里更换一次 IVT 变速箱油。请参阅车主手册的严苛使用表。");
 
+  if(us&&b==="Hyundai"&&!kind&&(y===2013&&s==="GENESIS COUPE"&&[2,3.8].includes(parseFloat(engine))||y===2014&&s==="EQUUS"&&parseFloat(engine)===5)){
+    const coupe=y===2013,turbo=coupe&&parseFloat(engine)===2;
+    const schedule={oil:turbo?[3000,6,5000,6]:[7500,12],oilSevere:turbo?[3000,3]:[3750,6],air:[30000,0],cabin:[15000,0],rotate:[7500,0],beltCheck:[60000,48,15000,12],plug:turbo?[45000,36]:[105000,coupe?84:0]};
+    if(coupe)schedule.cool=[120000,120,30000,24];
+    const note=/^Manual/.test(r.gear)?"For severe use, Hyundai lists manual transmission and rear differential fluid every 80,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油與後差速器油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油与后差速器油。详情请参阅车主手册。":"For severe use, Hyundai lists automatic transmission fluid every 60,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 60,000 英里更換自排變速箱油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 60,000 英里更换自动变速箱油。详情请参阅车主手册。";
+    return found(schedule,coupe?"https://manualzz.com/doc/23684040/hyundai-genesis-coupe-quick-reference-manual":"https://www.manualslib.com/manual/779784/Hyundai-Equus.html","specific",note);
+  }
+
+  if(us&&b==="Hyundai"&&y===2011&&s==="GENESIS COUPE"&&parseFloat(engine)===3.8&&!kind){
+    const manualGear=/^Manual/.test(r.gear);
+    return found({oil:[7500,12],oilSevere:[3750,6],air:[30000,0],cabin:[15000,0],beltCheck:[60000,48,15000,12],cool:[120000,120,30000,24]},"https://www.manualslib.com/manual/1252459/Hyundai-Genesis-Coupe-2011.html","specific",manualGear?"For severe use, Hyundai lists manual transmission fluid every 80,000 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。":"For severe use, Hyundai lists automatic transmission fluid every 62,500 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 62,500 英里更換自排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 62,500 英里更换自动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。");
+  }
+
+  if(us&&b==="Hyundai"&&s==="GENESIS"&&y===2009&&!kind&&[3.8,4.6].includes(parseFloat(engine)))return found({oil:[7500,12],oilSevere:[3000,3],air:[30000,0],cabin:[10000,12],cool:[60000,60,30000,24],plug:[100000,120],beltCheck:[30000,0]},"https://www.manualslib.com/manual/1035167/Hyundai-Genesis-2009.html","specific",basic);
+  if(us&&b==="Genesis"&&s==="ELECTRIFIED GV70"&&y===2024&&kind==="BEV"&&r.drive==="AWD"&&engine==="BEV · 160 kW PMSM")return found({rotate:[8000,12],cabin:[16000,24],coolEV:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manualslib.com/manual/3499187/Genesis-Electrified-Gv70-2024.html?page=40","specific","For the all-wheel-drive electric model with a 160 kW motor at each axle. The severe-use table lists reduction gear fluid at 80,000 miles.|適用於前後軸各配一台 160 kW 馬達的四輪驅動純電車型。嚴苛使用表列明每 80,000 英里更換減速齒輪油。|适用于前后轴各配一台 160 kW 电机的四轮驱动纯电车型。严苛使用表列明每 80,000 英里更换减速齿轮油。");
+
 });

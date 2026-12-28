@@ -1753,7 +1753,21 @@
       }
       return found(spec,ref,"specific","For mountain driving or high humidity, change brake fluid every 20,000 km or 15 months, whichever comes first. See the booklet for other severe conditions.|在山區或高濕度地區行駛，每 20,000 公里或 15 個月更換煞車油，以先到者為準。其他嚴苛條件請參閱手冊。|在山区或高湿度地区行驶，每 20,000 公里或 15 个月更换制动液，以先到者为准。其他严苛条件请参阅手册。",{sources});
      }
-     return found({visit:[10000,6]},ref,"specific",note);
+
+     if(y===2022){
+      const sources=[ref,ref.replace(/p25$/,"p26"),ref.replace(/p25$/,"p27"),ref.replace(/p25$/,"p28"),guide];
+      return found({visit:[10000,6],oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]},ref,"specific","Subaru Canada includes injector service at visit C and transmission and differential fluids at visit D. Check the vehicle guide for severe conditions, drivetrain details and visits after 100,000 km or 60 months.|加拿大 Subaru 的 C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。嚴苛使用、傳動系統差異及 100,000 公里或 60 個月後的保養請查閱車型手冊。|加拿大 Subaru 的 C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。严苛使用、传动系统差异及 100,000 公里或 60 个月后的保养请查阅车型手册。",{sources});
+     }
+     if(y===2024){
+      const table=ref.replace(/p24$/,"p25");
+      return found({visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0],coolEV:[192000,0,80000,0]},table,"specific","The Solterra EV table calls for tire rotation and a visual brake check at 8,000 km or 6 months, ahead of the general 10,000 km visit. Measure disc thickness and runout every 48,000 km.|Solterra 電動車保養表列明每 8,000 公里或 6 個月輪換輪胎並目視檢查煞車，早於一般的 10,000 公里保養。每 48,000 公里量度煞車碟厚度及偏擺。|Solterra 电动车保养表列明每 8,000 公里或 6 个月轮换轮胎并目视检查制动系统，早于一般的 10,000 公里保养。每 48,000 公里测量制动盘厚度及跳动。",{sources:[table,ref,guide]});
+     }
+     if(y===2025){
+      const sources=[ref,ref.replace(/p26$/,"p27"),ref.replace(/p26$/,"p28"),ref.replace(/p26$/,"p29"),guide];
+      return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6],brakes:[20000,12],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72]},ref,"specific","The Forester hybrid guide shortens oil changes for frequent short trips, extreme cold or repeated towing. Check its notes for other severe conditions.|Forester 混能版手冊列明經常短途、嚴寒行車或經常拖曳時應提早換機油。其他嚴苛情況請查閱手冊註解。|Forester 混动版手册列明经常短途、严寒行驶或经常拖曳时应提前换机油。其他严苛情况请查阅手册注释。",{sources});
+     }
+
+       return found({visit:[10000,6]},ref,"specific",note);
     }
    }
    if(us&&/^SOLTERRA\b/.test(s)&&kind==="BEV"&&(y===2023||y===2024)){
@@ -2088,7 +2102,7 @@
    }
    if(y===2024&&!kind&&/^OUTLANDER (2WD|4WD)$/.test(s)&&size===2.5){
     const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/23_Outlander_English.pdf#page=120";
-    return found({oilLimit:[10000,12]},doc,"monitor","The 2024 US 2.5 L oil change limit is one year or 10,000 miles, whichever comes first. If equipped, the oil monitor may call for service earlier. When the display says service is due, have it done within two weeks and before driving another 500 miles.|美規 2024 年款 2.5 公升引擎最遲每年或每 10,000 英里換機油，以較早者為準。若配備機油監測系統，提示可能提前。顯示到期時請於兩週內及再行駛 500 英里前完成。|美规 2024 年款 2.5 升发动机最迟每年或每 10,000 英里换机油，以较早者为准。若配备机油监测系统，提示可能提前。显示到期时请于两周内及再行驶 500 英里前完成。",{sources:[doc,"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
+    return found({oilLimit:[10000,12],rotate:[7500,0]},doc,"specific","The 2024 US 2.5 L oil change limit is one year or 10,000 miles, whichever comes first. If equipped, the oil monitor may call for service earlier. When the display says service is due, have it done within two weeks and before driving another 500 miles.|美規 2024 年款 2.5 公升引擎最遲每年或每 10,000 英里換機油，以較早者為準。若配備機油監測系統，提示可能提前。顯示到期時請於兩週內及再行駛 500 英里前完成。|美规 2024 年款 2.5 升发动机最迟每年或每 10,000 英里换机油，以较早者为准。若配备机油监测系统，提示可能提前。显示到期时请于两周内及再行驶 500 英里前完成。",{sources:[doc,doc.replace("#page=120","#page=507"),"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
    }
    if(y===2027&&ev&&s==="ECLIPSE SPORTBACK"&&/160 kW/.test(engine)){
     const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/eclipse-sportback/27-Eclipse-Sportback-EN.pdf#page=514";
@@ -2152,5 +2166,90 @@
    const book="https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/"+y+"_owners_supplement_en.pdf#page="+(y===2020?11:26);
    const modelInfo={2017:"https://media.toyota.ca/content/dam/media-toyota/general/specifications/17-toyota-86-brochure_EN.pdf",2018:"https://media.toyota.ca/en/releases/2018/the-true-sports-car-the-2018-toyota-86.html",2020:"https://media.toyota.ca/content/dam/media-toyota/general/unassigned/20145/20-toyota-86-brochure-en.pdf"};
    return found({visit:[8000,6]},book,"specific","Toyota Canada’s supplement for this model year sets the service visit interval. The work varies by visit. Use the maintenance menu for your 86 to check oil, filters and transmission service. Severe use may call for extra work.|加拿大 Toyota 本年款手冊附錄列明回廠保養週期。每次項目不同，請依 86 的保養表核對機油、濾芯和變速箱保養。嚴苛使用時可能需要額外項目。|加拿大 Toyota 本年款手册附录列明到店保养周期。每次项目不同，请按 86 的保养表核对机油、滤芯和变速箱保养。严苛使用时可能需要额外项目。",{sources:[book,modelInfo[y],guide].filter(Boolean)});
+  }
+
+  if(ca&&b==="Subaru"){
+   if(!kind&&(y===2024||y===2025)&&((s==="BRZ"&&/^2\.4 L/.test(engine)&&/^(AS6|M6)$/.test(r.gear))||(s==="ASCENT AWD"&&/^2\.4 L/.test(engine)&&r.gear==="AV8")||(/^CROSSTREK(?: WILDERNESS)? AWD$/.test(s)&&/^2\.[05] L/.test(engine)&&r.gear==="AV8"))){
+    const ref=y===2024?"https://viewer.joomag.com/2024-warranty-maintenance-roadside-assistance/0552868001697835497/p25":"https://viewer.joomag.com/2025-subaru-warranty-maintenance-roadside-assistance/0870173001761231050/p26";
+    const sources=Array.from({length:4},(_,i)=>ref.replace(/\d+$/,String((y===2024?25:26)+i)));
+    sources.push(guide);
+    const spec={visit:[10000,6],oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]};
+    return found(spec,ref,"specific","Subaru Canada’s chart covers the first 100,000 km or 60 months. Service C includes injector service. Service D includes transmission and differential fluids. Check the model-specific guide for fluid exceptions, severe use and later visits.|加拿大 Subaru 保養表涵蓋首 100,000 公里或 60 個月。C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。請按車款核對油液例外、嚴苛使用及其後的週期。|加拿大 Subaru 保养表涵盖首 100,000 公里或 60 个月。C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。请按车型核对油液例外、严苛使用及其后的周期。",{sources});
+   }
+   if(y===2016&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&/^2\.0 L/.test(engine)&&r.gear==="AV6")
+    return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2016-crosstrek-hybrid-warranty-maintenance-booklet/0427655001444139037/p25","specific","Subaru Canada’s 2016 Crosstrek Hybrid booklet confirms the visit interval. Check the booklet for the work at each visit.|加拿大 Subaru 2016 Crosstrek Hybrid 手冊確認保養週期。每次工作請參閱手冊。|加拿大 Subaru 2016 Crosstrek Hybrid 手册确认保养周期。每次工作请参阅手册。");
+   if(kind==="BEV"&&r.gear==="A1"&&(y===2023&&s==="SOLTERRA AWD"||y===2026&&/^(SOLTERRA AWD|TRAILSEEKER AWD|UNCHARTED(?: AWD| LONG RANGE)?)$/.test(s))){
+    const ref=y===2023?"https://viewer.joomag.com/livret-garantie-et-entretien-solterra-2023/0551210001668795671/p25":"https://viewer.joomag.com/2026-subaru-ev-warranty-maintenance-warranty-maintenance-roadside-assistance/0221677001765289388/p26";
+    const spec={visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0]};
+    if(y===2026)spec.coolEV=[192000,0,80000,0];
+    return found(spec,ref,"specific","The booklet lists a general visit at 10,000 km or 6 months. Its EV table calls for earlier tire rotation and a visual brake check at 8,000 km or 6 months. Measure disc thickness and runout every 48,000 km.|手冊列出一般保養週期為 10,000 公里或 6 個月。電動車表格要求較早在 8,000 公里或 6 個月輪換輪胎及目視檢查煞車。每 48,000 公里量度煞車碟厚度及偏擺。|手册列出一般保养周期为 10,000 公里或 6 个月。电动车表格要求较早在 8,000 公里或 6 个月轮换轮胎及目视检查制动系统。每 48,000 公里测量制动盘厚度及偏摆。",{sources:[ref,ref.replace(/\d+$/,y===2023?"24":"25"),guide]});
+   }
+  }
+
+  if ((us || ca) && b==="Mitsubishi" && y===2026) {
+    const plug=kind==="PHEV" && parseFloat(engine)===2.4 && (us ? s==="OUTLANDER PHEV" : s==="OUTLANDER PHEV AWD");
+    if (plug || (us && /^OUTLANDER [24]WD$/.test(s) && kind==="HEV" && parseFloat(engine)===1.5 && /turbo/i.test(engine))) {
+      const doc=plug ? "https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander-phev/26_Outlander_PHEV_T00UMW793P-A_English.pdf#page=517" : "https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/26_Outlander_Owner_Manual.pdf#page=451";
+      return found({rotate:[us?7500:12000,0]},doc,"specific","The 2026 owner’s manual lists this tire rotation under General maintenance. Use the Warranty and Maintenance Manual for the other service intervals. The distance you can set on the dash is a reminder you choose.|2026 年款車主手冊在一般保養中列出此輪胎換位週期。其他項目請依保固及保養手冊。儀表板上可自行設定的里程只是個人提醒。|2026 年款车主手册在一般保养中列出此轮胎换位周期。其他项目请依保修及保养手册。仪表板上可自行设置的里程只是个人提醒。",{sources:[doc,"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
+    }
+  }
+  if (us && b==="Mitsubishi" && parseFloat(engine)===2 && /Turbo/i.test(engine)) {
+    const spec={
+      "2008 LANCER EVOLUTION":"https://charm.li/Mitsubishi/2008/Lancer%20Evolution%20L4-2.0L%20Turbo%20%284B11T%2FC%29/Repair%20and%20Diagnosis/",
+      "2010 LANCER EVOLUTION":"https://charm.li/Mitsubishi/2010/Lancer%20Evolution%20L4-2.0L%20Turbo%20%284B11T%2FC%29/Repair%20and%20Diagnosis/",
+      "2010 LANCER":"https://charm.li/Mitsubishi/2010/Lancer%20Ralliart%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/",
+      "2010 LANCER SPORTBACK":"https://charm.li/Mitsubishi/2010/Lancer%20Sportback%20Ralliart%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/",
+      "2011 LANCER":"https://charm.li/Mitsubishi/2011/Lancer%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/",
+      "2011 LANCER SPORTBACK":"https://charm.li/Mitsubishi/2011/Lancer%20Sportback%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/"
+    }[y+" "+s];
+    if(spec)return found({visit:[5000,0]},spec,"specific","The US turbo service schedule lists normal visits every 5,000 miles. Under severe use the visits come every 3,000 miles instead. Check the Warranty and Maintenance Manual for time limits and the work at each visit. Use an earlier deadline if one applies.|美規渦輪車款一般每 5,000 英里保養一次。嚴苛用車時改為每 3,000 英里一次。請查閱保固及保養手冊，核對時間限制及每次保養項目，以較早到期者為準。|美规涡轮车型一般每 5,000 英里保养一次。严苛用车时改为每 3,000 英里一次。请查阅保修及保养手册，核对时间限制及每次保养项目，以较早到期者为准。",{sources:[spec,guide].filter(Boolean)});
+  }
+
+  // U.S. Scion schedule booklets. Archive hosts carry the original Scion editions.
+  if(us&&b==="Scion"&&!kind&&({XB:"2.4",XD:"1.8","FR-S":"2.0",TC:"2.5",IA:"1.5"})[s]===engine.split(" ")[0]){
+   const source={
+    "2008XB": "https://www.carmanualsonline.info/toyota-xb-2008-warranties-maintenance-guides-in-english",
+    "2009XD": "https://manuals.plus/m/fa3a4ff83b9fd81a0a4919af2bc82e102e80498951c53fad1f7854f58cd56e0e.pdf#page=6",
+    "2012XD": "https://www.carmanualsonline.info/toyota-xd-2012-warranties-maintenance-guides-in-english/4",
+    "2013FR-S": "https://manuals.plus/m/23e699a0d5616e1ee3c759f3838f9de744360c2b1681118f2446946048195442.pdf#page=37",
+    "2014TC": "https://www.carmanualsonline.info/toyota-tc-2014-warranties-maintenance-guides-in-english-2/4",
+    "2015TC": "https://www.carmanualsonline.info/toyota-tc-2015-warranties-maintenance-guides-in-english/4",
+    "2016IA": "https://manuals.plus/m/3d0abccbcb37ebe4cc731037d43338508518cc3fb3cb6385e6a3c8fd34bd0342.pdf#page=36"
+   }[y+s];
+   if(source){
+    const copy={sources:[source,"https://www.toyota.com/owners/warranty-owners-manuals"]};
+    if(s==="FR-S"){
+     const spec={oil:[7500,7.5],oilSevere:[3750,3.75],rotate:[7500,7.5],air:[30000,30],cabin:[15000,15],plug:[60000,60],brakeFluid:[30000,30],brakeFluidSevere:[15000,15],fuelFilter:[75000,75],cool:[137500,132,75000,72]};
+     if(/^Automatic/.test(r.gear))spec.at=[60000,60];
+     return found(spec,source,"specific","Scion’s US guide lists shorter oil intervals for repeated short trips or extreme cold. Use the shorter brake fluid interval in high humidity or mountainous areas. See pages 36–40.|Scion 美國版手冊列明，經常短途行駛或在嚴寒下用車應提早換機油。潮濕或山區行駛應縮短煞車油更換週期。詳見第 36 至 40 頁。|Scion 美国版手册说明，经常短途行驶或在严寒下用车应提前换机油。在高湿度或山区行驶应缩短制动液更换周期。详见第 36 至 40 页。",copy);
+    }
+    if(s==="IA"){
+     // The flexible oil monitor has a separate ceiling. The tire log uses uneven month steps.
+     return found({oilLimit:[10000,12],rotate:[7500,0],air:[30000,36],cabin:[30000,36],plug:[75000,90],cool:[120000,120,60000,72]},source,"specific","Follow the flexible oil monitor if it calls for service sooner. With monitoring off, change oil and filter every 7,500 miles or 6 months. The first tire rotation is at 7,500 miles or 6 months. Check the log for later dates. Coolant timing uses the earlier limit in footnote 3 on page 51.|若機油監測系統提早提示，請按提示保養。關閉監測時，每 7,500 英里或 6 個月更換機油和濾芯。首次輪胎換位為 7,500 英里或 6 個月，之後的日期請查保養表。冷卻液按第 51 頁註 3 的較早期限。|若机油监测系统提前提示，请按提示保养。关闭监测时，每 7,500 英里或 6 个月更换机油和滤芯。首次轮胎换位为 7,500 英里或 6 个月，之后的日期请查保养表。冷却液按第 51 页注 3 的较早期限。",copy);
+    }
+    const spec={oil:y<2010?[5000,6]:[10000,12],rotate:[5000,6],air:[30000,36],plug:[120000,144],cool:[100000,120,50000,60]};
+    if(s==="XB")spec.cabin=[30000,36];
+    if(y>=2010)spec.oilSevere=[5000,6];
+    const note=y<2010?"Use the Scion US maintenance log for inspections and extra service in dusty conditions.|在多塵環境行駛，請按 Scion 美國版保養表檢查和進行額外保養。|在多尘环境行驶，请按 Scion 美国版保养表检查和进行额外保养。":"The longer oil interval requires 0W-20. Use 5,000 miles or 6 months if another oil was used or the driving conditions listed in the US guide apply.|較長的機油週期須使用 0W-20。若上次使用其他機油，或符合美國版手冊所列的特殊行車條件，請每 5,000 英里或 6 個月更換。|较长的机油周期须使用 0W-20。若上次使用其他机油，或符合美国版手册所列的特殊行驶条件，请每 5,000 英里或 6 个月更换。";
+    return found(spec,source,"specific",note,copy);
+   }
+  }
+
+  if (us && b==="Suzuki") {
+    const doc={
+      "2005 AERIO 2.3":"https://alloemmanuals.com/manual/Suzuki/2005/Aerio%20L4-2.3L/Repair%20and%20Diagnosis",
+      "2005 AERIO SX 2.3":"https://alloemmanuals.com/manual/Suzuki/2005/Aerio%20L4-2.3L/Repair%20and%20Diagnosis",
+      "2005 GRAND VITARA XL7 2.7":"https://charm.li/Suzuki/2005/XL-7%202WD%20V6-2.7L/Repair%20and%20Diagnosis/",
+      "2005 GRAND VITARA XL7 4WD 2.7":"https://charm.li/Suzuki/2005/XL-7%204WD%20V6-2.7L/Repair%20and%20Diagnosis/",
+      "2006 GRAND VITARA XL7 2.7":"https://charm.li/Suzuki/2006/XL-7%202WD%20V6-2.7L/Repair%20and%20Diagnosis/",
+      "2006 GRAND VITARA XL7 4WD 2.7":"https://lemon.dogeware.me/Suzuki/2006/XL-7%204WD%20V6-2.7L/Repair%20and%20Diagnosis/",
+      "2007 SX4 2":"https://charm.li/Suzuki/2007/SX4%202WD%20L4-2.0L/Repair%20and%20Diagnosis/",
+      "2007 SX4 AWD 2":"https://charm.li/Suzuki/2007/SX4%204WD%20L4-2.0L/Repair%20and%20Diagnosis/",
+      "2009 XL7 FWD 3.6":"https://charm.li/Suzuki/2009/XL-7%202WD%20V6-3.6L/Repair%20and%20Diagnosis/",
+      "2009 XL7 AWD 3.6":"https://charm.li/Suzuki/2009/XL-7%204WD%20V6-3.6L/Repair%20and%20Diagnosis/",
+      "2010 GRAND VITARA 2.4":"https://charm.li/Suzuki/2010/Grand%20Vitara%202WD%20L4-2.4L/Repair%20and%20Diagnosis/",
+      "2010 GRAND VITARA 4WD 2.4":"https://charm.li/Suzuki/2010/Grand%20Vitara%204WD%20L4-2.4L/Repair%20and%20Diagnosis/"
+    }[y+" "+s+" "+parseFloat(engine)];
+    if (doc) return found({visit:[7500,0]},doc,"specific","The US normal service table lists a visit every 7,500 miles. Items vary from visit to visit. Severe use can bring work forward. Check the maintenance booklet for calendar limits and the tasks at each visit.|美規一般保養表列出每 7,500 英里保養一次。每次項目不同，嚴苛用車時可能要提早保養。請查閱保養手冊，核對時間限制及各次保養項目。|美规常规保养表列出每 7,500 英里保养一次。每次项目不同，严苛用车时可能要提前保养。请查阅保养手册，核对时间限制及各次保养项目。",{sources:[doc,guide].filter(Boolean)});
   }
 });
