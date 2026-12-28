@@ -2262,4 +2262,72 @@
 
   if(ca&&b==="Genesis"&&s==="GV60 PERFORMANCE AWD"&&y===2027&&kind==="BEV")return found({visit:[12000,12],rotate:[12000,12],brakeFluid:[48000,48],cabin:[24000,24],cool:[200000,120,40000,24]},"https://ownersmanual.genesis.com/full_webhelp/JW/2027/en_CA/idf65ecf8f9d3.html","specific",basic);
 
+
+  // Selected items from exact Kia owner manuals and abbreviated U.S. Features & Functions Guides.
+  if(b==="Kia"&&(ca||us)){
+   function manualItems(rules,...urls){
+    return found(rules,urls[0],"specific","Selected services from an archived copy of the Kia owner’s manual. Check the severe-use schedule, fluid grades and equipment for your vehicle before planning a visit.|節錄自第三方存檔的 Kia 車主手冊。請按車輛配備核對嚴苛使用週期和油液規格。|节录自第三方存档的 Kia 车主手册。请按车辆配置核对严苛使用周期和油液规格。",{sources:[...urls,guide]});
+   }
+   function mileageItems(rules,url){
+    return found(rules,url,"specific","Selected early mileage intervals from an archived U.S. Kia Features & Functions Guide. The owner’s manual sets calendar limits, shorter severe-use intervals and later visits.|里程節錄自第三方存檔的美國 Kia 功能指南，僅涵蓋初期保養。請查閱車主手冊的時間限制、嚴苛使用週期及後續保養。|里程节录自第三方存档的美国 Kia 功能指南，仅涵盖初期保养。请查阅车主手册的时间限制、严苛使用周期及后续保养。");
+   }
+   if(us&&y===2007&&s==="OPTIMA"&&!kind&&engine.startsWith("2.4 ")){
+    const root="https://charm.li/Kia/2007/Optima%20L4-2.4L%20VIN%203/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
+    const sources=[root+"15000%20MI%20or%2024000%20KM/",root+"22500%20MI%20or%2036000%20KM/",root+"37500%20MI%20or%2060000%20KM/",guide];
+    return found({oil:[7500,6],rotate:[7500,6]},sources[0],"specific","U.S. 2.4 L VIN 3 normal-use items from the Operation CHARM workshop manual archive. Check the owner’s manual for severe driving.|節錄自 Operation CHARM 存檔的美國 2.4 公升 VIN 3 維修手冊。嚴苛行車請核對原廠手冊。|节录自 Operation CHARM 存档的美国 2.4 升 VIN 3 维修手册。严苛驾驶请核对原厂手册。",{sources});
+   }
+   if(ca&&y===2011&&/^BORREGO(?: 4WD)?$/.test(s)&&!kind)return manualItems({oil:[8000,4],air:[48000,24],cool:[48000,24],plug:[160000,0]},"https://www.carmanualsonline.info/kia-borrego-2011-1-g-owner-s-manual/?srch=fuel+filter","https://www.carmanualsonline.info/amp/kia-borrego-2011-1-g-owner-s-manual/");
+   if(ca&&y===2012&&s==="OPTIMA HYBRID"&&kind==="HEV")return manualItems({oil:[12000,12],air:[48000,24],cabin:[24000,12]},"https://www.carmanualsonline.info/kia-optima-hybrid-2012-3-g-owner-s-manual/31","https://www.carmanualsonline.info/kia-optima-hybrid-2012-3-g-owner-s-manual/?srch=fuel+pump","https://www.carmanualsonline.info/amp/kia-optima-hybrid-2012-3-g-owner-s-manual/");
+   if(ca&&y===2014&&s==="RONDO"&&engine.startsWith("2.0 ")&&!kind)return manualItems({oil:[12000,12],rotate:[12000,12],cabin:[24000,12],cool:[192000,120,48000,24]},"https://www.carmanualsonline.info/kia-rondo-2014-3-g-owner-s-manual/43","https://www.carmanualsonline.info/kia-rondo-2014-3-g-owner-s-manual/44","https://www.carmanualsonline.info/kia-rondo-2014-3-g-owner-s-manual/");
+   if(ca&&s==="NIRO PLUG-IN HYBRID"&&kind==="PHEV"&&[2019,2022].includes(y)){
+    const rules={oil:[12000,12],rotate:[12000,0],plug:[150000,120],cool:[192000,120,48000,24]};
+    if(y===2022)Object.assign(rules,{oilSevere:[8000,6],brakeFluid:[48000,48]});
+    return manualItems(rules,y===2019?"https://manualzz.com/doc/61124454/kia-2019-niro-owner-manual":"https://www.manualzz.com/doc/62967235/kia-niro-hybrid-ev-2022-owner-manual");
+   }
+   if(us&&y===2018&&s==="K900"&&!kind)return manualItems({oil:[7500,12],rotate:[7500,6],cabin:[15000,12],cool:[120000,120,30000,24]},"https://www.carmanualsonline.info/kia-k900-2018-owners-manual/?srch=maintenance+schedule","https://www.carmanualsonline.info/kia-k900-2018-owners-manual/44");
+   if(us&&y===2018&&/^NIRO(?: FE| TOURING)?$/.test(s)&&kind==="HEV")return manualItems({oil:[7500,12],rotate:[7500,0],cabin:[15000,12],air:[30000,24],plug:[105000,84],cool:[120000,120,30000,24]},"https://www.carmanualsonline.info/kia-niro-2018-owners-manual/?srch=service+schedule","https://www.carmanualsonline.info/amp/kia-niro-2018-owners-manual/49","https://www.carmanualsonline.info/kia-niro-2018-owners-manual/1");
+   if(us&&y===2018&&s==="OPTIMA PLUG-IN HYBRID"&&kind==="PHEV")return manualItems({oil:[7500,12],rotate:[7500,0],cabin:[15000,12],air:[30000,24],plug:[105000,84]},"https://www.carmanualsonline.info/kia-optima-hybrid-2018-owners-manual/43","https://www.carmanualsonline.info/kia-optima-hybrid-2018-owners-manual/","https://www.carmanualsonline.info/kia-optima-phev-2018-features-and-functions-guide/?srch=maintenance+schedule");
+   if(us&&y===2017&&/^SEDONA(?: SX| SXL)?$/.test(s)&&!kind)return mileageItems({oil:[7500,0],rotate:[7500,0],cabin:[15000,0],air:[30000,0]},"https://www.carmanualsonline.info/kia-sedona-2017-features-and-functions-guide/?srch=maintenance+schedule");
+   if(us&&y===2022&&/^SELTOS (AWD|FWD)$/.test(s)&&!kind){
+    const turbo=/Turbo/i.test(engine);
+    const rules={oil:[turbo?6000:7500,0],rotate:[turbo?6000:7500,0],cabin:[15000,0],air:[turbo?24000:30000,0]};
+    if(turbo)rules.plug=[42000,0];
+    return mileageItems(rules,"https://www.carmanualsonline.info/kia-seltos-2022-features-and-functions-guide/?srch=maintenance");
+   }
+   if(us&&y===2021&&s==="SORENTO HYBRID"&&kind==="HEV")return mileageItems({oil:[6000,0],rotate:[6000,0],air:[24000,0],plug:[42000,0]},"https://www.carmanualsonline.info/kia-sorento-hybrid-2021-features-and-functions-guide/7");
+   if(us&&y===2022&&(/^SORENTO HYBRID (AWD|FWD)$/.test(s)&&kind==="HEV"||s==="SORENTO PLUG-IN HYBRID"&&kind==="PHEV"))return mileageItems({oil:[8000,0],rotate:[8000,0],air:[24000,0],cabin:[16000,0],plug:[48000,0],brakeFluid:[48000,0]},kind==="PHEV"?"https://www.carmanualsonline.info/kia-sorento-phev-2022-features-and-functions-guide/?srch=power+steering+fluid":"https://www.carmanualsonline.info/kia-sorento-hybrid-2022-features-and-functions-guide/2/?srch=park+assist");
+  }
+
+  if(ca&&b==="Hyundai"&&y===2021&&/^PALISADE(?: AWD)?$/.test(s)&&parseFloat(engine)===3.8&&!kind)return found({oil:[12000,12],air:[36000,36],cabin:[12000,12],rotate:[12000,0],plug:[156000,0],beltCheck:[96000,72,24000,24],cool:[192000,120,48000,24],brakeFluid:[48000,48]},"https://device.report/m/67159761eb566c40bb4790255b7a61524edd01d41b3d8575ef9bc327b65ed09c","specific","Hyundai Canada, pages 7-7 to 7-11, normal use. Frequent short trips, road salt, heavy traffic and towing can require earlier service. On AWD models, replace oil in any submerged transfer case or rear differential.|加拿大 Hyundai 車主手冊第 7-7 至 7-11 頁所列為一般使用週期。經常短途行駛、路面撒鹽、塞車或拖曳可能需要提早保養。四輪驅動車型的分動箱或後差速器若浸水，應更換該部件的油液。|加拿大 Hyundai 车主手册第 7-7 至 7-11 页所列为一般使用周期。经常短途行驶、路面撒盐、堵车或拖曳可能需要提前保养。四轮驱动车型的分动箱或后差速器若浸水，应更换该部件的油液。");
+  if(ca&&b==="Hyundai"&&y===2016&&!kind&&[2,2.4].includes(parseFloat(engine))){
+    const turbo=parseFloat(engine)===2;
+    const shared=turbo?{oil:[5000,6,8000,6],oilSevere:[5000,3]}:{oil:[12000,12],oilSevere:[6000,6]};
+    const beltCheck=[96000,72,24000,24],air=[48000,24];
+    if(/^SONATA(?: SPORT\/LIMITED)?$/.test(s))return found({...shared,beltCheck,air,cool:[192000,120,48000,24]},"https://www.carmanualsonline.info/hyundai-sonata-2016-manuel-du-propri%C3%A9taire-in-french/62","specific",basic);
+    if(/^SANTA FE SPORT(?: AWD)?$/.test(s))return found({...shared,beltCheck,air,cabin:[24000,12],rotate:[12000,6],cool:[96000,60,48000,24],plug:turbo?[72000,36]:[168000,84]},"https://www.carmanualsonline.info/hyundai-santa-fe-sport-2016-manuel-du-propri%C3%A9taire-in-french/75","specific","Hyundai Canada, pp. 7-9 to 7-34. For towing, replace automatic transmission fluid every 96,000 km and AWD transfer case and rear axle oils every 120,000 km. Change the affected AWD oil after submersion at any mileage.|加拿大 Hyundai 手冊第 7-9 至 7-34 頁。拖曳時，自排變速箱油每 96,000 公里更換，四輪驅動分動箱和後軸油每 120,000 公里更換。若分動箱或後軸浸水，應立即更換相關油液。|加拿大 Hyundai 手册第 7-9 至 7-34 页。拖曳时，自动变速箱油每 96,000 公里更换，四轮驱动分动箱和后轴油每 120,000 公里更换。若分动箱或后轴浸水，应立即更换相关油液。");
+  }
+
+  // Kia Canada. Keep HEV and PHEV inverter limits separate from engine coolant.
+  if(ca&&b==="Kia"){
+   const carnival=y===2025&&s==="CARNIVAL HYBRID"&&kind==="HEV";
+   const sorento=y===2026&&(s==="SORENTO HYBRID AWD"&&kind==="HEV"||s==="SORENTO PLUG-IN HYBRID"&&kind==="PHEV");
+   const niro=y===2024&&(/^NIRO(?: FE)?$/.test(s)&&(!kind||kind==="HEV")||s==="NIRO PLUG-IN HYBRID"&&kind==="PHEV");
+   const sportage=y===2027&&/^SPORTAGE(?: AWD)?$/.test(s)&&!kind&&engine.startsWith("2.5 ");
+   const note="Selected items from a third-party archive of Kia Canada’s owner’s manual. Match the engine and severe-use conditions before using the intervals.|以下項目節錄自第三方存檔的加拿大 Kia 車主手冊。請先核對引擎及嚴苛行車條件。|以下项目节录自第三方存档的加拿大 Kia 车主手册。请先核对发动机及严苛驾驶条件。";
+   if((carnival||sorento||niro)&&engine.startsWith("1.6 ")||sportage){
+    const url=niro?"https://manuals.plus/m/466cad442cbc910257646ca6471259b90f060886c76780b8b2287bdd55a71a57_optim.pdf#page=506":sportage?"https://device.report/m/e4e9349eccd7be0894ec7cc1ea014221ca4d991f6eb1ab0f14be0a99d6a5e5a3":"https://ownersmanual.kia.com/full_webhelp/"+(carnival?"KA4KH/2025":"MQ4KH/2026")+"/en_CA/topics/chapter9_4_1.html";
+    const rules={oil:[13000,12],oilSevere:[8000,6],rotate:[13000,niro?0:12],air:[39000,36],cabin:[26000,24],brakeFluid:[78000,48],plug:[niro||sportage?156000:78000,0],cool:[195000,120,39000,24]};
+    const cooling=kind==="PHEV"?"The coolant interval shown is for the engine. The inverter coolant has a separate limit of 52,000 km or 36 months.|此處列出引擎冷卻液週期。逆變器冷卻液須每 52,000 公里或 36 個月更換。|此处列出发动机冷却液周期。逆变器冷却液须每 52,000 公里或 36 个月更换。":"The coolant interval shown covers the engine. Check the manual separately for inverter coolant where fitted.|此處列出引擎冷卻液週期。如配備逆變器，請另查其冷卻液週期。|此处列出发动机冷却液周期。如配备逆变器，请另查其冷却液周期。";
+    const label=niro||sportage?note:"Selected services from Kia Canada’s manual. Check which severe-use conditions apply.|資料節錄自加拿大 Kia 手冊。請核對適用的嚴苛行車條件。|资料节录自加拿大 Kia 手册。请核对适用的严苛驾驶条件。";
+    return found(rules,url,"specific",sportage?label:label.split("|").map((t,i)=>t+" "+cooling.split("|")[i]).join("|"));
+   }
+   if(y===2022&&!kind&&/^SPORTAGE(?: AWD)?$/.test(s)&&/^2\.[04] /.test(engine)){
+    const turbo=engine.startsWith("2.0 "),km=turbo?10000:12000;
+    return found({oil:[km,12],oilSevere:[turbo?5000:6000,6],rotate:[km,0],air:[4*km,48],cabin:[2*km,24],plug:[turbo?70000:156000,0],cool:turbo?[200000,120,50000,24]:[192000,120,48000,24]},"https://device.report/m/4967dc965b40b7bf4527c7b730e2275c55f4d6accd0e82f5260a95e6ac8d4d0d","specific",note);
+   }
+   if(y===2019&&engine.startsWith("2.0 ")&&(s==="OPTIMA HYBRID"&&kind==="HEV"||s==="OPTIMA PLUG-IN HYBRID"&&kind==="PHEV")){
+    return found({oil:[12000,12],oilSevere:[6000,6],rotate:[12000,0],air:[48000,48],cabin:[12000,12],plug:[156000,0],cool:[192000,120,48000,24]},"https://device.report/m/dd36147eaac11b0fd5276a0c63767bab174d5938d93a062ee22d78c14fad88ec","specific",note);
+   }
+  }
+
 });

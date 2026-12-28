@@ -1344,4 +1344,38 @@
     const release=s.includes("QUARTERMASTER")?"https://media.ineosgrenadier.com/en/news-articles/order-books-open-in-us-and-canada-for-ineos-grenadier-quartermaster-pick-up.html":ca?"https://media.ineosgrenadier.com/en/news-articles/ineos-automotive-names-canadian-dealers-in-preparation-for-first-grenadier-deliveries.html":"https://media.ineosgrenadier.com/en/news-articles/ineos-automotive-begins-production-of-grenadier-4x4s-for-north-america.html";
     return found({visit:[ca?19312:12000,12]},faq,"specific","INEOS gives the service interval as 12,000 miles (about 19,312 km) or 12 months, whichever comes first. Regular off-road use calls for more frequent checks. Follow any earlier limit in your service booklet.|INEOS 建議每 12,000 英里（約 19,312 公里）或 12 個月保養，以先到者為準。經常越野需更頻密檢查。若保養手冊列明更早的期限，請以手冊為準。|INEOS 建议每 12,000 英里（约 19,312 公里）或 12 个月保养，以先到者为准。经常越野需更频繁检查。若保养手册列明更早的期限，请以手册为准。",{sources:[faq,release]});
   }
+  if((ca||us)&&b==="Land Rover"&&!kind){
+   // LRNA 6/6/2005, 2003–05 Range Rover maintenance schedule. Only the visit header is unambiguous.
+   if(y===2005&&/^RANGE ROVER( 4X4)?$/.test(s)&&/^4\.4 L.*8 cyl/.test(engine))return found({visit:[us?15000:24000,12]},"https://www.scribd.com/document/661286705/l322-Maintenance-Schedule","specific","The 2005 Range Rover checklist shows nominal visits for normal driving. Follow an earlier service indicator. Tasks alternate by visit, so check the Passport to Service for details.|2005 年款 Range Rover 保養表列出一般行駛的參考週期。若儀錶提早提示，請依照提示保養。每次保養的項目不同，請查閱《Passport to Service》。|2005 年款揽胜保养表列出正常驾驶的参考周期。若仪表提前提示，请按照提示保养。每次保养的项目不同，请查阅《Passport to Service》。");
+   if(y===2009&&/^RANGE ROVER( 4X4)?$/.test(s)&&/^4\.4 L.*8 cyl/.test(engine)){
+    const doc="https://lemon-manuals.la/Land%20Rover/2009/Range%20Rover%20HSE/Repair%20and%20Diagnosis%20%28Single%20Page%29/Accessories%20%26%20Equipment/Warning%20Systems/Information%20And%20Message%20Center/Information%20And%20Message%20Center/Description%20%26%20Operation/Information%20And%20Message%20Center/Service%20Interval%20Indicator/";
+    return found({},doc,"monitor","The 2009 Range Rover HSE estimates oil service from fuel used. A separate clock can bring the inspection forward even if you drive very little. Follow the first OILSERVICE or INSPECTION message.|2009 年款 Range Rover HSE 根據燃油用量估算換油時間。即使行駛不多，也可能先到定期檢查時間。請依照先出現的 OILSERVICE 或 INSPECTION 提示保養。|2009 年款揽胜 HSE 根据燃油用量估算换油时间。即使行驶不多，也可能先到定期检查时间。请按照先出现的 OILSERVICE 或 INSPECTION 提示保养。",{sources:[doc,"https://autocatalogarchive.com/wp-content/uploads/2017/05/Land-Rover-Range-2009-USA.pdf",ca?"https://www.landrover.ca/en/ownership/servicing/index.html":"https://www.landroverusa.com/ownership/servicing/index.html"]});
+   }
+   // LRL162ENG (8), all first-generation Freelanders from 02MY, item 47. LRL0672NAS supplies the local equivalents.
+   if(y===2005&&/^FREELANDER( 4X4)?$/.test(s)&&/^2\.5 L.*6 cyl/.test(engine)){
+    const sheet="https://workshop-manuals.com/landrover/service-check-sheets/freelander/freelander_maintenance_check_sheet/freelander_maintenance_check_sheet_2002_model_year_on_page_1/",na="https://topix.landrover.jlrext.com/topix/service/archive/71329/owner%20maintenance.pdf";
+    return found({brakeFluid:[us?36000:60000,36]},na,"specific","The 2005 Freelander falls under Land Rover’s first-generation checklist from model year 2002 onward. The North American handbook gives the brake fluid limit in miles, kilometres and months. Check the service booklet for other work.|2005 年款 Freelander 適用於 Land Rover 自 2002 年款起的第一代保養表。北美手冊按英里、公里及月數列明煞車油期限。其他項目請查閱保養手冊。|2005 年款神行者适用路虎自 2002 年款起的第一代保养表。北美手册按英里、公里及月数列明制动液期限。其他项目请查阅保养手册。",{sources:[na,sheet,guide].filter(Boolean)});
+   }
+  }
+  // Jaguar Canada, Intelligent Servicing. The workshop index verifies which model years
+  // have the service interval display. It is not used as evidence for fixed distances.
+  if(ca&&b==="Jaguar"&&y>=2016&&y<=2025&&(!kind||kind==="Diesel")){
+   const name=s.split(" ")[0],litres=parseFloat(engine);
+   const gas=!kind;
+   const supported=name==="F-TYPE"&&gas&&[2017,2020,2021,2024].includes(y)&&(litres===5||y<=2021&&litres===3||[2020,2021].includes(y)&&litres===2)||
+     name==="F-PACE"&&((gas&&[2017,2020,2021,2022,2023,2024,2025].includes(y)&&[2,3,5].includes(litres))||(!gas&&y===2018&&litres===2))||
+     name==="E-PACE"&&gas&&y>=2020&&y<=2024&&litres===2||
+     name==="XE"&&[2017,2018].includes(y)&&(litres===2||gas&&litres===3);
+   if(supported){
+    const service="https://www.jaguar.com/en-ca/jdx/ownership/servicing/index.html";
+    const equipment="https://lemon-manuals.la/Jaguar/2020/XE%20R-Dynamic%20S/Repair%20and%20Diagnosis%20%28Single%20Page%29/Maintenance/Maintenance%20Reminder%20Light%20%28Reset%20Procedures%29/Maintenance%20Service%20Reminder/Notes/";
+    const handbook=name==="F-TYPE"&&y<=2021?(y===2017?"https://lemon-manuals.la/Jaguar/2021/E-Pace%20300%20Sport/Repair%20and%20Diagnosis/External%20Pages/Different%20car/Section%2096%20%28Information%20%26%20Message%20Center%20--%20F-Type%2FX152%29/Information%20And%20Message%20Center/Description%20And%20Operation/Description/Service%20Interval%20Indicator/":"https://lemon-manuals.la/Jaguar/2021/E-Pace%20300%20Sport/Repair%20and%20Diagnosis/External%20Pages/Different%20car/Section%20140%20%28Information%20And%20Message%20Center%20--%20F-Type%2FX152%29/"):"";
+    const car=y+" "+model;
+    return found({},service,"monitor",car+" · Look for the service reminder on the instrument panel. Follow the message and any earlier limit in your Canadian Passport to Service. The service indicator can account for driving conditions. The booklet lists what needs doing at each visit.|"+car+" 的儀錶會提示保養。請按照提示或加拿大版《Passport to Service》列出的期限保養，以較早者為準。提示可反映行車狀況，手冊列出每次的保養項目。|"+car+" 的仪表会提示保养。请按照提示或加拿大版《Passport to Service》列出的期限保养，以较早者为准。提示可反映行车状况，手册列出每次的保养项目。",{sources:[service,handbook,equipment,guide].filter(Boolean)});
+   }
+  }
+  if((ca||us)&&b==="Maserati"&&!kind&&parseFloat(engine)===3&&((y===2022&&s==="MC20")||(y===2023&&/^MC20(?: SPYDER)?$/.test(s)))){
+   const d=ca?15000:9320;
+   return found({visit:[d,12]},y===2023?"https://www.manualslib.com/manual/3677379/Maserati-Mc20-2023.html#page=240":"https://www.manualslib.com/manual/2728366/Maserati-Mc20-2022.html#page=234","specific","The MC20 service plan lists 12 visits. Track the annual date even if the distance reminder stays off. Follow any earlier oil change request.|MC20 保養表列出 12 次保養。即使未達指定里程，也請記下每年的保養日期。若提早出現換機油提示，請依提示更換。|MC20 保养表列出 12 次保养。即使未达指定里程，也请记下每年的保养日期。若提前出现换机油提示，请按提示更换。",{marks:{visit:Array.from({length:12},(_,i)=>[d*(i+1),12*(i+1)])}});
+  }
 });
