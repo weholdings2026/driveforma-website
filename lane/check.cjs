@@ -1,8 +1,18 @@
-// Compatibility site. Only publish the legacy customer guide and a retirement notice.
+"use strict";
 const fs = require("node:fs");
-const keep = new Set(["index.html","guide.js","illustrations.js","catalogue.js","guide.css","mark.svg","robots.txt","advisor.html","new-path.html","new-path.js"]);
-for(const name of fs.readdirSync("public")) {
- if (!keep.has(name)) fs.unlinkSync("public/"+name);
+const assert = require("node:assert/strict");
+const files = fs.readdirSync("public").sort();
+assert.deepEqual(files, ["advisor.html", "index.html", "moved.js", "robots.txt"]);
+const read = name => fs.readFileSync("public/"+name,"utf8");
+assert(read("advisor.html").includes("This link has been retired."));
+assert(!read("advisor.html").includes("<script"));
+assert(read("index.html").includes('src="/moved.js"'));
+const run=new Function("window","document",read("moved.js"));
+for (const hash of ["#2E25M9FRK3","#2T23M5KT2","#2S25M9FRK3",""]) {
+  let to;
+  const a = {};
+  run({location:{hash,replace:url=>{to=url}}},{getElementById:id=>a});
+  assert.equal(to,"https://driveforma.ai/lane"+hash);
+  assert.equal(a.href,to);
 }
-for(const name of keep) if(!fs.statSync("public/"+name).size) throw new Error("Missing "+name);
-if(/advisor\.js|id="paste-open"/.test(fs.readFileSync("public/advisor.html","utf8"))) throw Error("Old advisor route must remain retired");
+console.log("Customer bookmarks and retired advisor URL verified.");
