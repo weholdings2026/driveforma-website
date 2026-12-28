@@ -1,0 +1,65 @@
+// Build-time smoke tests for the static site. No dependencies or customer data.
+const fs = require('node:fs');
+const files = Object.fromEntries(fs.readdirSync('public').map(name=>[name,fs.readFileSync('public/'+name,'utf8')]));
+async function tests(files,origin="https://preview.example"){
+ const guideURL="https://driveforma.ai/service";
+ let checks=0;const ok=(v,msg)=>{if(!v)throw Error(msg);checks++};
+ class El{
+  constructor(n){this.name=n;this.children=[];this.attrs={};this.textContent="";this.value="";this.hidden=false;this.disabled=false}
+  append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n}
+  focus(){}select(){} setAttribute(n,v){this.attrs[n]=v}removeAttribute(n){delete this[n]}
+ }
+ function run(page,hash=""){
+  const dom={},src=files[page];
+  for(const m of src.matchAll(/ id="([^"]+)"/g)){ok(!dom[m[1]],"Duplicate ID "+m[1]);dom[m[1]]=new El(m[1])}
+  const get=id=>{ok(!!dom[id],id);return dom[id]};
+  const doc={documentElement:{},createElement:t=>new El(t),getElementById:get};
+  const window={location:{hash,origin},addEventListener:(n,f)=>window[n]=f,scrollTo(){}};
+  const nav={clipboard:{writeText:async t=>{nav.text=t}}};
+  const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1]]).join("\n");
+  new Function('window','document','navigator',js)(window,doc,nav);
+  return {get,window,nav,click:id=>{ok(!get(id).disabled,id+" disabled");return get(id).onclick()},sel:(id,v)=>{get(id).value=v;get(id).onchange()}};
+ }
+ const {get:g,nav,click,sel,window:win}=run("advisor.html");
+ ok(g("copy").disabled,"empty");
+ click("example");await click("copy");
+ const live=nav.text.split('\n').pop();ok(live===guideURL+"#2E25M9FRK3","example "+live);
+ const sample=nav.text;
+ const c=run("index.html",live.slice(guideURL.length)),el=id=>c.get('ln-'+id);
+ ok(!el("client").hidden&&el("person").textContent==="Your 2025 CX-90","vehicle");
+ ok(el("art").innerHTML.includes("Front differential")&&el("services").children.length===3,"art");
+ c.click("ln-next");ok(el("art").innerHTML.includes("Rear differential"),"next");
+ el("langs").children[1].onclick();ok(el("art").innerHTML.includes("後差速器"),"TC");
+ el("langs").children[2].onclick();ok(el("art").innerHTML.includes("后差速器"),"SC");
+ c.click("ln-continue");ok(el("art").innerHTML.includes("空调滤芯"),"next3");
+ c.window.location.hash="#2E25M9FRK";c.window.hashchange();ok(el("client").hidden&&!el("incomplete").hidden,"truncated");
+ click("new");ok(g("name").value===""&&g("year").value===""&&!g("text").value&&g("copy").disabled,"reset");
+ const boxes={};for(const group of g("choices").children)for(const label of group.children[1].children)boxes[label.children[0].value]=label.children[0];
+ const check=id=>{boxes[id].checked=true;boxes[id].onchange()};
+ check("db");check("bt");ok(!boxes.db.checked,"conflicting belts");
+ g("name").value="Alan";g("name").oninput();sel("model","M5");sel("year","2023");check("cf");g("langs").children[1].onclick();await click("link");ok(nav.text===guideURL+"#2T23M5KT2",nav.text);await click("copy");ok(nav.text.startsWith("Alan")&&nav.text.endsWith("M5KT2"),"greeting");
+ click("paste-open");click("two");click("import");ok(!g("review").hidden&&g("copy").disabled&&g("preview").href===live,"review first");
+ sel("status","ready");await click("link");ok(nav.text===live,"first");
+ g("rows").children.at(-1).onclick();ok(g("copy").disabled&&g("name").value==="Alex","batch");
+ sel("status","waiting");ok(g("copy").disabled,"waiting");
+ click("excerpt");click("import");ok(g("total").textContent==="3","excerpt");
+ g("paste").value="front diff\nrear diff, cabin filter\nunmatched text";click("import");ok(g("total").textContent==="3"&&!g("matching").hidden,"list");
+ sel("status","ready");nav.clipboard=null;await click("copy");ok(!g("fallback").hidden&&g("fallback").value.endsWith('XXFRK3'),"fallback");
+ win.pagehide();ok(g("fallback").hidden&&!g("fallback").value&&!g("text").value,"tab clear");
+ const api=new Function(files["catalogue.js"]+";return {decodeGuide,encodeGuide,models,catalog}")();
+ let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
+   const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
+   const hash=api.encodeGuide(input);
+   const output=api.decodeGuide(hash);
+   ok(output&&output.lang===lang&&output.model===model&&output.year===input.year&&output.items.get(c.key)===reason,"roundtrip "+hash);
+   ok(!api.decodeGuide(hash.slice(0,-1)),"reject truncated");n++;
+   if(!model&&!reason){const test=run("index.html",hash);ok(test.get("ln-art").innerHTML.includes(c.names[lang]),"single art")}
+ }
+ for(const i of ["","#2E25M9ZZ1","#2E25M9FF2","#2E25M9FRK4","#2E25M9DT2","#1-en-fd","#2E25M9F~Alan","#2E25M9F1?name=X"])ok(!api.decodeGuide(i),"bad "+i);
+ for(const page of ["index.html","advisor.html"]){
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(m[1].startsWith("/lane/") && !!files[m[1].slice(6)],m[1]);
+ }
+ for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
+ return {checks,roundtrips:n,sample};
+}
+tests(files).then(({checks,roundtrips}) => console.log(checks+' checks passed, including '+roundtrips+' link round trips')).catch(error=>{console.error(error);process.exitCode=1});

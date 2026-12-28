@@ -82,6 +82,20 @@ test -s "$final/walkthrough-button.css"
 test -s "$final/brand-assets/walkthrough-lettering.svg"
 test -s "$final/video-preview/driveforma-owner-film-loop.mp4"
 test -s "$final/luxury-examples-v177/bmw-m5.webp"
+# Add Lane at two previously unused paths. Never replace a marketing page.
+for route in lane service; do
+  test ! -e "$final/$route"
+  test ! -e "$final/$route.html"
+  mkdir "$final/$route"
+done
+cp lane/public/advisor.html "$final/lane/index.html"
+cp lane/public/index.html "$final/service/index.html"
+for asset in mark.svg advisor.css advisor.js catalogue.js guide.css guide.js illustrations.js; do
+  test -s "lane/public/$asset"
+  cp "lane/public/$asset" "$final/lane/$asset"
+done
+test -s "$final/lane/index.html"
+test -s "$final/service/index.html"
 rm -rf -- public
 mv "$final" public
 printf 'DriveForma marketing website v190 ready.\n'
