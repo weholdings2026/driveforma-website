@@ -1090,4 +1090,213 @@
       return found({oilLimit:oil},book,"monitor","The oil change indicator can come on early. Change oil and filter when it appears or at the listed limit, whichever comes first. Check the manual for demanding use, including extended off-road driving.|換油提示可能提早亮起。請按提示或列出的上限更換機油與濾芯，以先到者為準。長時間越野等嚴苛用途請查閱手冊。|换油提示可能提前亮起。请按提示或列出的上限更换机油和滤芯，以先到者为准。长时间越野等严苛用途请查阅手册。");
     }
   }
+
+  // Mopar maintenance charts and oil reminder limits. Covers only listed North American editions.
+  if ((ca || us) && y >= 2011 && ["Dodge","Chrysler","Jeep","Ram"].includes(b)) {
+   const family=(r=>{
+ const {market:c,year:y,make:b,model,engine,kind}=r, s=model.toUpperCase(),L=parseFloat(engine),diesel=kind==="Diesel",electric=kind==="BEV",plugIn=kind==="PHEV";
+ if(!["CA","US"].includes(c)||y<2011||y>2027||!["Dodge","Ram","Jeep","Chrysler"].includes(b))return;
+ if(electric)return b==="Dodge"&&/^CHARGER\b/.test(s)?"ChargerEV":b==="Jeep"&&/^WAGONEER S\b/.test(s)?"WagoneerS":b==="Jeep"&&/^RECON\b/.test(s)?"Recon":undefined;
+ if(b==="Jeep"){
+  if(/^GRAND CHEROKEE\b/.test(s))return diesel&&y===2019&&c==="CA"?undefined:diesel?"GrandCherokeeD":plugIn?"GrandCherokeeH":L>=6?"GrandCherokeeS":"GrandCherokee";
+  if(/^(GRAND )?WAGONEER\b/.test(s))return y>=2026&&L!==3?undefined:y===2023&&L===6.4?"Wagoneer64":y===2022&&L===3?"Wagoneer30":"Wagoneer";
+  if(/^CHEROKEE\b/.test(s))return y>=2026&&L!==1.6?undefined:"Cherokee";
+  if(/^GLADIATOR\b/.test(s))return diesel?"GladiatorD":"Gladiator";
+  if(/^NEW WRANGLER\b/.test(s))return "WranglerJL";
+  if(/^WRANGLER\b/.test(s))return diesel?"WranglerD":plugIn?"WranglerH":L===6.4?"WranglerS":L===3.6&&y===2027?"Wrangler36":"Wrangler";
+  if(/^NEW COMPASS\b/.test(s))return "CompassNew";
+  for(const key of ["Compass","Renegade","Liberty"])if(s.split(" ")[0]===key.toUpperCase())return key;
+ }
+ if(b==="Ram"||b==="Dodge"&&/^RAM 1500\b/.test(s)){
+  if(/^(RAM )?1500\b/.test(s))return diesel?"RamD":/\bTRX\b/.test(s)||L===6.2?"RamTRX":/\bRHO\b/.test(s)?"RamRHO":y===2027&&L!==3?"RamV":"Ram1500";
+  if(/^(C\/V|CARGO VAN)\b/.test(s))return "RamCV";
+  if(/^PROMASTER CITY\b/.test(s))return "City";
+ }
+ if(b==="Dodge"){
+  if(/^CHALLENGER\b/.test(s))return s.includes("DEMON 170")?"Demon":L>=6?"ChallengerS":"Challenger";
+  if(/^CHARGER\b/.test(s))return L>=6?"ChargerS":"Charger";
+  if(/^DURANGO\b/.test(s))return L>=6?"DurangoS":"Durango";
+  if(/^GRAND CARAVAN\b/.test(s))return "DodgeGC";
+  if(/^HORNET\b/.test(s))return plugIn?"HornetH":"Hornet";
+  for(const key of ["Viper","Journey","Caliber","Dart"])if(s.split(" ")[0]===key.toUpperCase())return key;
+ }
+ if(b==="Chrysler"){
+  if(/^300C?\b/.test(s))return L>=6?"C300S":"C300";
+  if(/^200\b/.test(s))return s.includes("CONVERTIBLE")?"C200C":"C200";
+  if(/^GRAND CARAVAN\b/.test(s)&&c==="CA")return "ChryslerGC";
+  if(/^VOYAGER\b/.test(s)&&(c==="US"||y===2020))return "Voyager";
+  if(/^PACIFICA\b/.test(s))return plugIn?"PacificaH":"Pacifica";
+  if(/^TOWN (AND|&) COUNTRY\b/.test(s))return "Town";
+ }
+})(r);
+   const entry=({"Liberty":{"2011":["E","https://manuals.plus/m/c0a36ebdabaa192a5a2676ed8c652c2fe2362c8ebc182b6fd630d6b0307f7ddf"]},
+    "Caliber":{"2012":["E","https://manuals.plus/m/c804f9685d0dec2357a714be1424b133f0f229fdbfcac1f3672af008f2f3d51e"]},
+    "Compass":{"2011":["E","https://manuals.plus/m/cefb07a6697bcb34f1d5e13442d0713848d05c7dd48100ba81d6f8c179dded9b"],"2024":["H","en-ca/Jeep/2024/Compass/5654629_24_MP_OM_EN_USC_DIGITAL_E1.pdf#page=212"],"2027":["H","en-us-ca/2027/Jeep/Compass/104659_27_MP_OM_EN_USC_DIGITAL_E1.pdf#page=190"]},
+    "Journey":{"2011":["E","en-us/Dodge/2011/Journey/707.pdf#page=460"]},
+    "C300":{"2011":["E","https://manuals.plus/m/d511736529c0836a459b7b7a18899007a55e9a2e37531d8abcdeb687aa9ed514"],"2012":["E","https://manuals.plus/m/55772589bf351e4c39c70546729b6c843e5d43103db9804de224b64d79482a86"]},
+    "Challenger":{"2011":["E","en-us/Dodge/2011/Challenger/702.pdf#page=441"]},
+    "ChallengerS":{"2011":["S","https://manuals.plus/m/f7c85864c4f9e022d62140b4b8153eee5b53c858b5255b0e88ad33253486947f"],"2012":["S","en-us/Dodge/2012/Challenger_SRT/324.pdf#page=374"],"2014":["S","en-us/Dodge/2014/Challenger/195.pdf#page=126"],"2022":["S","en-us/Dodge/2022/Challenger/P126631_22_LALD_S_SU_EN_USC_DIGITAL.pdf#page=66"],"2023":["S","en-us/Dodge/2023/Challenger/P136580_23_LALD_S_SU_EN_USC_DIGITAL.pdf#page=55"]},
+    "Durango":{"2011":["E","https://manuals.plus/m/ed1402335be4929c00430c48529e0510c261394ef10904a0430dda8377bb0937"],"2018":["H","en-us/Dodge/2018/Durango/8598.pdf#page=420"]},
+    "C200":{"2012":["E","https://manuals.plus/m/dd692cc442104540ee14bb35122038d45fdef06fe63bde6f893a7996cd41768f"]},
+    "C200C":{"2012":["E","https://www.dezosmanuals.com/wp-content/uploads/2021/09/2012-Chrysler-200-Convertible-OM.pdf#page=426"]},
+    "Town":{"2012":["T","en-us/Chrysler/2012/Town_Country/320.pdf#page=561"],"2014":["N","en-us/Chrysler/2014/Town_Country/220.pdf#page=133"]},
+    "Charger":{"2012":["E","https://manuals.plus/m/f82fe245797c581dbc6efbb18c63b08e98be5000cc6b0816798755d9c500bfb3"],"2016":["H","en-us/Dodge/2016/Charger_SRT/1040.pdf#page=206"],"2021":["H","en-us/Dodge/2021/Charger/P135582_21_LD_OM_EN_USC_DIGITAL.pdf#page=259"],"2022":["H","https://manuals.plus/m/fef0e335f920cbb69775b851cf42bf5bce3c36a34d286d15f0f137eff4f40d3e_optim.pdf#page=236","en-us/Dodge/2022/Charger/P135459_22_LD_OM_EN_USC_DIGITIAL.pdf#page=72"],"2026":["H","en-us-ca/2026/Dodge/Charger_2D4D/105085_26_LB_OM_EN_USC_DIGITAL_E2_V2.pdf#page=234"]},
+    "ChargerS":{"2012":["S","https://manuals.plus/m/11b7b7d39586b5dec8de3d2c7c0922be5f4541f69f7e5c2dcab73e11e27acfdd"],"2015":["S","en-us/Dodge/2015/Charger_SRT/165.pdf#page=209"],"2023":["S","en-us/Dodge/2023/Charger/P136580_23_LALD_S_SU_EN_USC_DIGITAL.pdf#page=55"]},
+    "DodgeGC":{"2012":["E","en-us/Dodge/2012/Grand_Caravan/328.pdf#page=554"],"2018":["H","en-us/Dodge/2018/Grand_Caravan/9600.pdf#page=154"]},
+    "GrandCherokeeS":{"2012":["S","en-us/Jeep/2012/Grand_Cherokee_SRT/336.pdf#page=523"]},
+    "Wrangler":{"2012":["E","en-us/Jeep/2012/Wrangler/339.pdf#page=567"],"2017":["H","en-us/Jeep/2017/Wrangler/2049.pdf#page=375"],"2018":["H","en-us/Jeep/2018/Wrangler_JK/9517.pdf#page=374"],"2019":["H","en-us/Jeep/2019/Wrangler/10386.pdf#page=196"],"2020":["H","en-us/Jeep/2020/Wrangler/P111328_20_JL_D_SU_EN_USC_DIGITAL.pdf#page=35"],"2027":["H","en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf#page=57"]},
+    "Ram1500":{"2012":["E","en-us/Ram/2012/1500/P130054_12_DSDJD2_UG_EN_USC_E5_V2.pdf#page=131"],"2014":["N","en-us/Ram/2014/1500/100285_14_DSDJD2_UG_EN_USC_E8_V3_DIGITAL.pdf#page=233"],"2016":["H","en-us/Ram/2016/1500/100291_16_DSDJD2_UG_EN_USC_E9_V3_DIGITAL.pdf#page=284"],"2018":["H","en-us/Ram/2018/1500/P127381_18_DSDJD2_OM_EN_USC_DIGITAL.pdf#page=541"],"2019":["H","en-us/Ram/2019/1500/9854.pdf#page=427"],"2025":["H","en-us/Ram/2025/1500_DT/101293_25_DT_OM_EN_USC_DIGITAL_E3.pdf#page=349"],"2026":["H","en-us-ca/2026/Ram/1500/103960_26_DT_OM_EN_USC_DIGITAL_E1_V1.pdf#page=307"],"2027":["H","en-us-ca/2027/Ram/1500/106021_27_DT_OH_EN_USC_DIGITAL_E3.pdf#page=71"]},
+    "RamCV":{"2012":["E","https://www.carmanualsonline.info/ram-cargo-van-2012-owner-s-manual/2/?srch=maintenance+schedule"],"2013":["N","en-us/Ram/2013/Cargo_Van/367.pdf#page=121"],"2014":["N","en-us/Ram/2014/Cargo_Van/283.pdf#page=583"],"2015":["H","en-us/Ram/2015/Cargo_Van/182.pdf#page=106"]},
+    "C300S":{"2013":["S","https://manuals.plus/m/49ac8d0f5f9f0c028b2968f7b100fb8d2ce9744ef7f2a0699e167574714700bb"],"2014":["S","en-us/Chrysler/2014/300/191.pdf#page=120"],"2023":["H","en-us/Chrysler/2023/300/P5580851_23_LXLXC_OM_EN_USC_DIGITAL_V2.pdf#page=196"]},
+    "Dart":{"2015":["N","en-us/Dodge/2015/Dart/233.pdf#page=579"],"2016":["H","en-us/Dodge/2016/Dart/50.pdf#page=598"]},
+    "Viper":{"2015":["S","en-us/Dodge/2015/Viper/507.pdf#page=314"],"2016":["S","en-us/Dodge/2016/Viper/72.pdf#page=343"],"2017":["S","en-us/Dodge/2017/Viper/1954.pdf#page=318"]},
+    "Cherokee":{"2016":["H","en-us/Jeep/2016/Cherokee/48.pdf#page=681"],"2021":["H","https://www.manualzz.com/doc/66982423/jeep-2021-cherokee-owner-s-manual?lang=id"],"2026":["R","en-us-ca/2026/Jeep/Cherokee/104842_26_KM74_OM_EN_USC_DIGITAL_E2.pdf#page=195","https://manuals.plus/m/7303d2243c2d1591000deee748df7d53dc8cf0b6ce9d0157b8b1b95d166d15a5_optim.pdf#page=53"],"2027":["H","en-us-ca/2027/Jeep/KM74/106381_27_KM74_OH_EN_USC_DIGITAL_E2V1.pdf#page=60"]},
+    "Renegade":{"2016":["H","en-us/Jeep/2016/Renegade/70.pdf#page=528"],"2017":["H","en-us/Jeep/2017/Renegade/4261.pdf#page=393"],"2018":["H","en-us/Jeep/2018/Renegade/9638.pdf#page=367"],"2021":["H","https://device.report/manuals/2021-jeep-renegade-owners-manual","en-us/Jeep/2021/Renegade/P135657_21_BV_OM_EN_USC_DIGITAL.pdf#page=75"],"2022":["H","en-us/Jeep/2022/Renegade/P137364_22_BV_OM_EN_USC_DIGITAL.pdf#page=309"]},
+    "Pacifica":{"2017":["H","en-ca/Chrysler/2017/Pacifica/7061.pdf#page=266"],"2018":["H","en-us/Chrysler/2018/Pacifica/9213.pdf#page=216"],"2021":["H","en-us/Chrysler/2021/Pacifica_Hybrid/P137828_21_RUP_OM_EN_USC_DIGITAL.pdf#page=286"],"2023":["H","https://manuals.plus/m/b2770d79fb12d363f4dc01406d18d9d76d93ef2446ec959664b9dba97a39738c_optim.pdf#page=266"]},
+    "PacificaH":{"2017":["H","en-us/Chrysler/2017/Pacifica_Hybrid/4275.pdf#page=450"],"2018":["H","en-us/Chrysler/2018/Pacifica_Hybrid/9112.pdf#page=440"],"2019":["H","en-us/Chrysler/2019/Pacifica_Hybrid/10465.pdf#page=193"],"2020":["P","en-us/Chrysler/2020/Pacifica_Hybrid/P101188_20_RU_H_SU_EN_USC_DIGITAL.pdf#page=87"],"2021":["P","en-us/Chrysler/2021/Pacifica_Hybrid/P112730_21_RU2_H_SU_EN_USC_DIGITAL.pdf#page=74"],"2022":["P","en-us/Chrysler/2022/Pacifica_Hybrid/P133785_22_RUP_H_SU_EN_USC_DIGITAL.pdf#page=62"],"2023":["P","en-us/Chrysler/2023/Pacifica_Hybrid/P132068_23_RUP_H_SU_EN_USC_DIGITAL.pdf#page=60"],"2024":["H","en-us/Chrysler/2024/Pacifica/5538911_24_RUP_OM_EN_USC_DIGITAL_E1.pdf#page=266"],"2025":["H","en-us/Chrysler/2025/Pacifica_Hybrid/101095_25_RUP_OH_EN_USC_DIGITAL_E1.pdf#page=72"],"2026":["H","en-us-ca/2026/Chrysler/Pacifica/103744_26_RUP_OH_EN_USC_DIGITAL_E2.pdf#page=76"]},
+    "CompassNew":{"2017":["H","en-us/Jeep/2017/Compass/2017-Compass_Next_Gen-OM-2nd_R1.pdf#page=240"]},
+    "RamD":{"2014":["N","en-us/Ram/2014/1500/100321_14_DS_D_SU_EN_USA_E8_V1.pdf#page=134"],"2015":["N","en-us/Ram/2015/1500/100324_15_DS_D_SU_EN_USA_E6_V1.pdf#page=134"],"2016":["N","en-us/Ram/2016/1500/100327_16_DS_D_SU_EN_USA_E6_V1.pdf#page=124"],"2017":["N","en-us/Ram/2017/1500/100330_17_DS_D_SU_EN_USA_E6_V1.pdf#page=84"],"2018":["N","en-us/Ram/2018/1500/100333_18_DS_D_SU_EN_USA_E5_V1.pdf#page=56"],"2019":["N","en-us/Ram/2019/1500/100336_19_DS_D_SU_EN_USA_E2_V1.pdf#page=50"],"2020":["N","en-us/Ram/2020/1500_DT/P136218_20_DT_OM_EN_USC_DIGITAL.pdf#page=272"],"2021":["N","en-us/Ram/2021/1500_DT/5633293_21_DT_OM_EN_USC_DIGITAL_E4.pdf#page=303"],"2022":["N","en-us/Ram/2022/1500_DT/P132845_22_DT_OM_EN_USC_DIGITAL.pdf#page=409"],"2023":["N","en-us/Ram/2023/1500_DT/5690659_23_DT_OM_EN_USC_DIGITAL_E6.pdf#page=320"]},
+    "DurangoS":{"2018":["S","en-us/Dodge/2018/Durango_SRT/8525.pdf#page=400"],"2021":["S","en-us/Dodge/2021/Durango/P111948_21_WD_S_SU_EN_USC_t_DIGITAL.pdf#page=47"],"2023":["S","en-us/Dodge/2023/Durango/P133116_23_WD_S_SU_EN_USC_DIGITAL.pdf#page=43"]},
+    "GrandCherokeeD":{"2014":["N","en-us/Jeep/2014/Grand_Cherokee/100303_14_WK_UG_EN_USC_E11_V1_DIGITAL.pdf#page=210"],"2015":["N","en-us/Jeep/2015/Grand_Cherokee/100306_15_WK_UG_EN_USC_E10_V2_DIGITAL.pdf#page=246"],"2016":["N","en-us/Jeep/2016/Grand_Cherokee/100309_16_WK_UG_EN_USC_E7_V3_DIGITAL.pdf#page=261"],"2018":["N","en-us/Jeep/2018/Grand_Cherokee/100315_18_WK_UG_EN_USC_E7_V1_DIGITAL.pdf#page=240"],"2019":["N","en-us/Jeep/2019/Grand_Cherokee/100354_19_WK_D_SU_EN_USA_E1_V1_DIGITAL.pdf#page=50"]},
+    "WranglerJL":{"2018":["H","en-us/Jeep/2018/Wrangler_JL/9510.pdf#page=440"]},
+    "RamV":{"2027":["L","en-us-ca/2027/Ram/1500/106021_27_DT_OH_EN_USC_DIGITAL_E3.pdf#page=71"]},
+    "City":{"2018":["H","en-us/Ram/2018/ProMaster_City/9161.pdf#page=244"],"2020":["H","en-us/Ram/2020/ProMaster_City/P100891_20_VM_UG_EN_USC_DIGITAL.pdf#page=111"],"2021":["H","en-us/Ram/2021/ProMaster_City/P128884_21_VM_OM_EN_USC_DIGITAL.pdf#page=186"]},
+    "Wrangler36":{"2027":["L","en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf#page=57"]},
+    "Voyager":{"2020":["H","en-us/Chrysler/2020/Pacifica/P124008_20_RU_OM_EN_USC_DIGITAL.pdf#page=347","https://manuals.plus/m/ada532f0194aa9afc3eb1ca58c267798b680d1dc718de8d7dad397e2dbd196d7"],"2021":["H","en-us/Chrysler/2021/Voyager/P137802_21_RUV_OM_EN_US_DIGITAL.pdf#page=283"],"2022":["H","en-us/Chrysler/2022/Voyager/P139964_22_RUV_OM_EN_US_DIGITAL.pdf#page=212"],"2023":["H","en-us/Chrysler/2023/Voyager/5653303_23_RUV_OM_EN_US_DIGITAL_E4.pdf#page=185"]},
+    "WranglerD":{"2020":["N","en-us/Jeep/2020/Wrangler/P111328_20_JL_D_SU_EN_USC_DIGITAL.pdf#page=35"],"2021":["N","en-us/Jeep/2021/Wrangler/5690670_21_JL_OM_EN_USC_DIGITAL_E5.pdf#page=301"],"2022":["N","en-us/Jeep/2022/Wrangler/5690672_22_JL_OM_EN_USC_DIGITAL_E3.pdf#page=296"],"2023":["N","en-us/Jeep/2023/Wrangler/5690673_23_JL_OM_EN_USC_DIGITAL_E3.pdf#page=300"]},
+    "ChryslerGC":{"2024":["H","https://manuals.plus/m/80ba2d4e32a0e5ae0bbdd3cb38e5d1e20b597df514cd0baf923051678488672f.pdf#page=186"],"2026":["H","en-ca/Chrysler/2026/Grand_Caravan/103423_26_RUG_OM_EN_US_DIGITAL_E1.pdf#page=256"]},
+    "GladiatorD":{"2021":["N","en-us/Jeep/2021/Gladiator/P138347_21_JT_OM_EN_USC_DIGITAL.pdf#page=335"],"2022":["N","en-us/Jeep/2022/Gladiator/5690666_22_JT_OM_EN_USC_DIGITAL_E4.pdf#page=305"],"2023":["N","en-us/Jeep/2023/Gladiator/5690668_23_JT_OM_EN_USC_DIGITAL_E2.pdf#page=308"]},
+    "GrandCherokee":{"2021":["H","en-us/Jeep/2021/Grand_Cherokee/P135632_21_WK_OM_EN_USC_DIGITAL.pdf#page=318"],"2022":["H","en-us/Jeep/2022/Grand_Cherokee_L/5617643_22_WL_OM_EN_USC_DIGITAL_E5.pdf#page=268","en-us/Jeep/2022/Grand_Cherokee_WK/P135509_22_WK_OM_EN_USC_DIGITAL.pdf#page=252"],"2026":["H","en-us-ca/2026/Jeep/Grand_Cherokee_and_4xe/104917_26_WL_OM_EN_USC_DIGITAL_E2.pdf#page=287"],"2027":["H","en-us-ca/2027/Jeep/Grand_Cherokee/105700_27_WL_OH_EN_USC_DIGITAL_E2.pdf#page=65"]},
+    "WranglerH":{"2021":["H","en-us/Jeep/2021/Wrangler_4xe/P125757_21_JL_H_SU_EN_USC_DIGITAL.pdf#page=57"],"2022":["H","en-us/Jeep/2022/Wrangler_4xe/P133041_22_JL_H_SU_EN_USC_DIGITAL.pdf#page=60"],"2023":["H","en-us/Jeep/2023/Wrangler_4xe/P139881_23_JL_H_SU_EN_USC_DIGITAL.pdf#page=53"],"2024":["H","en-us/Jeep/2024/Wrangler/5538906_24_JL_OM_EN_USC_DIGITAL_E2.pdf#page=284"]},
+    "RamTRX":{"2021":["S","en-us/Ram/2021/1500_DT/P131219_21_DT_TRX_SU_EN_USC_DIGITAL.pdf#page=88"],"2022":["S","en-us/Ram/2022/1500_DT/P131284_22_DT_TRX_SU_EN_USC_Digital.pdf#page=76"],"2023":["S","en-us/Ram/2023/1500_DT/P132076_23_DT_TRX_SU_EN_USC_DIGITAL.pdf#page=81"]},
+    "Gladiator":{"2022":["H","en-us/Jeep/2022/Gladiator/5690666_22_JT_OM_EN_USC_DIGITAL_E4.pdf#page=302"]},
+    "GrandCherokeeH":{"2022":["H","en-us/Jeep/2022/Grand_Cherokee_4xe/P137968_22_WL_H_SU_EN_USC_DIGITAL.pdf#page=46"],"2023":["H","https://manuals.plus/m/2b2bf8cace0ee29b52ee6e8aa58d66e67580d9e4e486b921abaf8b158648c393.pdf#page=49"],"2026":["H","en-us-ca/2026/Jeep/Grand_Cherokee_and_4xe/104917_26_WL_OM_EN_USC_DIGITAL_E2.pdf#page=287"]},
+    "Wagoneer":{"2022":["H","en-us/Wagoneer/2022/Wagoneer/5633299-22_WS_OM_EN_USC_DIGITAL_E6.pdf#page=280"],"2023":["H","https://www.carmanualsonline.info/jeep-wagoneer-2023-owners-manual/32","https://device.report/m/eb6addc76ae762b51d87095d86699c77d43e33aa29ad27e63a7c8273a8204e30"],"2026":["H","en-us-ca/2026/Jeep/Grand_Wagoneer/104467_26_WS_OH_EN_USC_DIGITAL_E2.pdf#page=58"],"2027":["H","en-us-ca/2027/Jeep/Grand_Wagoneer/106615_27_WS_OH_EN_USC_DIGITAL_E3.pdf#page=57"]},
+    "Wagoneer64":{"2023":["S","https://www.carmanualsonline.info/jeep-wagoneer-2023-owners-manual/32"]},
+    "WranglerS":{"2021":["S","https://www.manualslib.com/manual/2203658/Jeep-Wrangler-Rubicon-392-2021.html"],"2022":["S","en-us/Jeep/2022/Wrangler/P121624_22_JL_RUB_SU_EN_USC_DIGITAL.pdf#page=19"],"2023":["S","en-us/Jeep/2023/Wrangler/P132100_23_JL_RUB_SU_EN_USC_DIGITAL.pdf#page=20"],"2025":["S","en-us/Jeep/2025/Wrangler/102946_25_JL_OH_EN_USC_DIGITAL_E3.pdf#page=77"],"2027":["S","en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf#page=59"]},
+    "Demon":{"2023":["D","en-us/Dodge/2023/Challenger/5692772_P68644911AA_DIGITAL_E2.pdf#page=28"]},
+    "Hornet":{"2023":["H","en-us/Dodge/2023/Hornet/P140491_23_GG_OM_EN_USC_DIGITAL.pdf#page=225"]},
+    "ChargerEV":{"2024":["B","en-us/Dodge/2024/Charger/101191_24_LB_B_OH_EN_USC_DIGITAL_E2.pdf#page=60"],"2025":["R","en-ca/Dodge/2025/Charger/102517_45_LB_OM_EN_USC_DIGITAL_E2.pdf#page=209"],"2026":["B","en-us-ca/2026/Dodge/Charger_2D4D/104023_26_LB_OH_EN_USC_DIGITAL_E2_V2.pdf#page=76"]},
+    "HornetH":{"2024":["H","en-us/Dodge/2024/Hornet/5766307_24_GG_GH_OM_EN_USC_DIGITAL_E3.pdf#page=233","https://manuals.plus/m/377c73ee2610596fe1ac19a80fe95803fa15ca8f24a565c84fee262a68796486"]},
+    "WagoneerS":{"2024":["B","en-us/Jeep/2024/Wagoneer_S/103378_24_KM49_B_OH_EN_USC_DIGITAL_E2_V3.pdf#page=62"],"2025":["B","en-us/Jeep/2025/Wagoneer_S/103384_25_KM49_OH_EN_USC_DIGITAL_E1_V2.pdf#page=60"],"2026":["B","en-us-ca/2026/Jeep/Wagoneer_S/103264_26_KM49_OH_EN_USC_DIGITAL_E1.pdf#page=65"]},
+    "Recon":{"2026":["B","en-us-ca/2026/Jeep/Recon/104650_26_EJ_OH_EN_USC_DIGITAL_E3.pdf#page=67"]},
+    "Wagoneer30":{"2022":["W","en-us/Wagoneer/2022/Wagoneer/5633299-22_WS_OM_EN_USC_DIGITAL_E6.pdf#page=280","https://www.manualslib.com/manual/2567932/Jeep-Grand-Wagoneer-2022.html"]}})[family]?.[y];
+   if(entry){
+    const [key,...books]=entry;
+    const refs=books.map(p=>p.startsWith("https://")?p:"https://vehicleinfo.mopar.com/assets/publications/"+p);
+    const ref=refs[0];
+    const limit=(miles,km,months)=>[us?miles:km,months];
+    const isEV=key==="B"||key==="R";
+    const intervals={E:limit(8000,13000,6),T:limit(8000,13000,12),S:limit(6000,10000,6),D:limit(3000,5000,6),H:limit(10000,16000,12),L:limit(7500,12000,12),N:limit(10000,16000,12),P:[0,12],W:[0,12]};
+    const q=isEV?{rotate:limit(10000,16000,0)}:{oil:intervals[key]};
+    if(key==="B")q.brakeFluid=[0,24];
+    const note=isEV?
+      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。"]:
+      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"];
+    function append(a){a.forEach((t,i)=>note[i]+=" "+t);}
+    if(key==="P")append(["Only distance with the engine running counts toward the 10,000 mi (16,000 km) limit. The planner shows the time limit.","16,000 公里（10,000 英里）只計引擎運轉時的行駛里程。此處顯示時間上限。","16,000 公里（10,000 英里）只计发动机运转时的行驶里程。此处显示时间上限。"]);
+    if(key==="W")append(["The 3.0 L supplement and the main manual show different distance limits. Confirm the applicable mileage with your dealer. Only the shared time limit is shown.","3.0 公升補充手冊和主手冊列出的里程不同。請向經銷商確認適用里程，此處只列共同的時間上限。","3.0 升补充手册和主手册列出的里程不同。请向经销商确认适用里程，此处只列共同的时间上限。"]);
+    if("HLP".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。"]);
+    if(family==="Ram1500"&&(y===2025||y===2026)&&/\bHO\b/.test(s))append(["This is the standard 1500 schedule. For an RHO, use the separate 6,000 mi (10,000 km) or six-month limit.","此為一般 1500 的週期。RHO 另有 10,000 公里（6,000 英里）或 6 個月的上限。","此为普通 1500 的周期。RHO 另有 10,000 公里（6,000 英里）或 6 个月的上限。"]);
+    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。"]);
+    return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))]});
+   }
+  }
+
+  // Legacy GM books. Keep the year, manufacturer and powertrain tied to each publication.
+  if((us||ca)&&y>=2005&&y<=2017&&["Pontiac","Saturn","Hummer","GMC","Chevrolet"].includes(b)){
+   if(b==="Pontiac"&&!kind){
+    const vibe={"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/vibe/2005_pontiac_vibe_owners.pdf#page=329","2006":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/vibe/2006_pontiac_vibe_owners.pdf#page=339","2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/pontiac/vibe/2007_pontiac_vibe_owners.pdf#page=377","2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/pontiac/vibe/2008_pontiac_vibe_owners.pdf#page=317","2009":"https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=277","2010":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2010/pontiac/vibe/2010_pontiac_vibe_owners.pdf#page=271"}[y];
+    if(vibe&&/^VIBE(?: AWD| GT)?$/.test(s))return found({oil:[us?5000:8000,3],rotate:[us?5000:8000,0]},vibe,"specific","Change oil and filter at the earlier time or distance. Tire rotation follows distance. See the maintenance schedule for the other checks.|機油和濾芯以時間或里程先到者為準。輪胎按里程對調。其他檢查請參閱手冊。|机油和滤芯以时间或里程先到者为准。轮胎按里程换位。其他检查请参阅手册。");
+    const wave={"2005":"https://www.manualslib.com/manual/3120013/Chevrolet-Pontiac-Wave-2005.html?page=277","2006":"https://www.manualslib.com/manual/3094162/Chevrolet-Pontiac-Wave-2006.html?page=316","2007":"https://www.manualslib.com/manual/3185549/Chevrolet-Pontiac-Wave-2007.html?page=375","2008":"https://www.manualslib.com/manual/738745/Pontiac-Pontiac-Wave-2008.html?page=335"}[y];
+    const city=(ca&&wave&&/^WAVE(?: 5)?$/.test(s))?wave:y===2005&&s==="SUNFIRE"?"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/sunfire/2005_pontiac_sunfire_owners.pdf#page=301":"";
+    if(city)return found({oil:[us?3000:5000,3],...(/^WAVE/.test(s)&&[2006,2008].includes(y)?{timingBelt:[100000,0]}:{})},city,"specific",us?"These oil limits apply to short trips and city use. If none of the short-trip conditions apply, the highway limit is 7,500 miles or 12 months. Use the manual to choose your schedule.|下列機油週期適用於短途及市區行駛。若不符合任何短途條件，高速公路行駛的上限為 7,500 英里或 12 個月。請按手冊選擇週期。|下列机油周期适用于短途及市区驾驶。若不符合任何短途条件，高速公路行驶的上限为 7,500 英里或 12 个月。请按手册选择周期。":"These oil limits apply to short trips and city use. For long highway trips, check the separate schedule in the manual.|下列機油週期適用於短途及市區行駛。長途高速行駛請參閱手冊中相應的保養表。|下列机油周期适用于短途及市区驾驶。长途高速行驶请参阅手册中相应的保养表。");
+   }
+   const name=s.match(/^(?:MONTANA SV6|MONTANA|GRAND PRIX|GRAND AM|AZTEK|BONNEVILLE|G[3568]|GTO|PURSUIT|SOLSTICE|TORRENT|ASTRA|SKY|ION|RELAY|VUE HYBRID|AURA HYBRID|VUE|AURA|L300|H3T?|EXPRESS|SAVANA|SUBURBAN|YUKON)\b/)?.[0]||(us&&b==="Chevrolet"&&/^VAN 1500\/2500\b/.test(s)?"EXPRESS":"");
+   const eligible=name&&(!kind&&!s.includes("HYBRID")||kind==="HEV"&&/^(VUE|AURA) HYBRID$/.test(name)&&/^2\.4 L\b/.test(engine))&&
+    (!["YUKON","SUBURBAN"].includes(name)||/\b(?:2500|HD)\b/.test(s))&&
+    !/\b(CNG|DIESEL|POLICE|SVX)\b/.test(s);
+   if(eligible){
+    const books={"Pontiac AZTEK":{"2005":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/aztek/2005_pontiac_aztek_owners.pdf#page=299"},
+     "Pontiac BONNEVILLE":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/bonneville/2005_pontiac_bonneville_owners.pdf#page=280"},
+     "Pontiac GRAND AM":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/grand_am/2005_pontiac_grand_am_owners.pdf#page=226"},
+     "Pontiac GRAND PRIX":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/grand_prix/2005_pontiac_grand_prix_owners.pdf#page=308",
+      "2006":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/grand_prix/2006_pontiac_grand_prix_owners.pdf#page=325",
+      "2007":"https://assets.gm.com/manuals/pontiac/2007_pontiac_grand_prix_owners.pdf#page=353"},
+     "Pontiac MONTANA":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/montana/2005_pontiac_montana_owners.pdf#page=342"},
+     "Pontiac MONTANA SV6":{"2006":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/montana_sv6/2006_pontiac_montanasv6_owners.pdf#page=322",
+      "2007":"https://manuals.plus/m/2fccb9a6d036b6d1b13e665b4d0576527a738a6aed89314a2ed75bb2098817a9"},
+     "Pontiac PURSUIT":{"2005":"https://manuals.plus/m/48b63c48008ca4fb806e695a20334ccc89a404fe9fae2f7238701eb086454fa9.pdf#page=234",
+      "2006":"https://dezosmanuals.com/wp-content/uploads/2021/09/2006-Pontiac-Persuit-OM.pdf#page=256"},
+     "Pontiac GTO":{"2005":"https://assets.gm.com/manuals/pontiac/2005_pontiac_gto_owners.pdf#page=202",
+      "2006":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/gto/2006_pontiac_gto_owners.pdf#page=206"},
+     "Pontiac SOLSTICE":{"2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/pontiac/solstice/2007_pontiac_solstice_owners.pdf#page=252",
+      "2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/pontiac/solstice/2008_pontiac_solstice_owners.pdf#page=215",
+      "2009":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2009/pontiac/solstice/2009_pontiac_solstice_owners.pdf#page=221",
+      "2010":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2010/2k10solstice7886531082737177108.pdf#page=251"},
+     "Pontiac G5":{"2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/pontiac/g5/2007_pontiac_g5_owners.pdf#page=282",
+      "2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/pontiac/g5/2008_pontiac_g5_owners.pdf#page=250",
+      "2009":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2009/pontiac/g5/2009_pontiac_g5_owners.pdf#page=256",
+      "2010":"https://dezosmanuals.com/wp-content/uploads/2021/09/2010-Pontiac-G5-OM.pdf#page=280"},
+     "Pontiac G6":{"2006":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/g6/2006_pontiac_g6_owners.pdf#page=288",
+      "2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/pontiac/g6/2007_pontiac_g6_owners.pdf#page=328",
+      "2009":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2009/pontiac/g6/2009_pontiac_g6_owners.pdf#page=262"},
+     "Pontiac G3":{"2010":"https://dezosmanuals.com/wp-content/uploads/2021/09/2010-Pontiac-G3-OM.pdf#page=242"},
+     "Pontiac G8":{"2008":"https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/pontiac/g8/2008_pontiac_g8_owners.pdf#page=194"},
+     "Pontiac TORRENT":{"2009":"https://assets.gm.com/manuals/pontiac/2009_pontiac_torrent_owners.pdf#page=302"},
+     "Saturn ION":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/saturn/ion/2005_saturn_ion_owners.pdf#page=240",
+      "2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/saturn/ion/2007_saturn_ion_owners.pdf#page=288"},
+     "Saturn RELAY":{"2007":"https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/saturn/relay/2007_saturn_relay_owners.pdf#page=426"},
+     "Saturn VUE":{"2010":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2010/saturn/vue/2010_saturn_vue_owners.pdf#page=276"},
+     "Saturn AURA":{"2010":"https://www.dezosmanuals.com/wp-content/uploads/2021/09/2010-Saturn-Aura-OM.pdf#page=290"},
+     "Saturn SKY":{"2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/saturn/sky/2007_saturn_sky_owners.pdf#page=250",
+      "2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/saturn/sky/2008_saturn_sky_owners.pdf#page=213",
+      "2009":"https://manuals.plus/m/9eb95c71ef7113393376a03226e842ab6ffad0ee6bf0fafd2e8ff346a6d57ff6",
+      "2010":"https://dezosmanuals.com/wp-content/uploads/2021/09/2010-Saturn-Sky-OM.pdf#page=241"},
+     "Saturn ASTRA":{"2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/saturn/astra/2008_saturn_astra_owners.pdf#page=199",
+      "2009":"https://www.carmanualsonline.info/saturn-astra-2009-owners-manual/?srch=mileage"},
+     "Hummer H3":{"2009":"https://assets.gm.com/manuals/hummer/2009_hummer_h3_owners.pdf#page=252",
+      "2010":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2010/hummer/h3_suv/2010_hummer_h3_owners.pdf#page=277"},
+     "Hummer H3T":{"2009":"https://assets.gm.com/manuals/hummer/2009_hummer_h3_owners.pdf#page=252",
+      "2010":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2010/hummer/h3t/2010_hummer_h3t_owners.pdf#page=277"},
+     "Chevrolet EXPRESS":{"2005":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/chevrolet/express_passenger/2005_chevrolet_express_owners.pdf#page=246",
+      "2006":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/chevrolet/express_passenger/2006_chevrolet_express_owners.pdf#page=270",
+      "2007":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/chevrolet/express_passenger/2007_chevrolet_express_owners.pdf#page=302",
+      "2008":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/chevrolet/express_passenger/2008_chevrolet_express_owners.pdf#page=264",
+      "2011":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/express_passenger/2011_chevrolet_express_owners.pdf#page=283",
+      "2012":"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2012/chevrolet/express/en/2012_Chevrolet_Express_Manual_en_CA.pdf#page=274",
+      "2013":"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2013/chevrolet/express/en/2013_Chevrolet_Express_Manual_en_CA.pdf#page=258",
+      "2014":"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2014/chevrolet/express/en/2014_Chevrolet_Express_Manual_en_CA.pdf#page=260",
+      "2015":"https://cdn.dealereprocess.org/cdn/servicemanuals/chevrolet/2015-express.pdf",
+      "2016":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2016/Chevrolet/Express/2k16express1stPrint.pdf#page=221",
+      "2017":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2017/Chevrolet/Express/Owner%27s%20Manual.pdf"},
+     "Chevrolet SUBURBAN":{"2011":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/suburban/2011_chevrolet_suburban_owners.pdf#page=385",
+      "2012":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2012/chevrolet/suburban/2012_chevrolet_suburban_owners.pdf#page=382",
+      "2013":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/chevrolet/suburban/2013_chevrolet_suburban_tahoe_owners.pdf#page=349"},
+     "GMC SAVANA":{"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/gmc/savana_passenger/2005_gmc_savana_owners.pdf#page=254",
+      "2006":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/gmc/savana_passenger/2006_gmc_savana_owners.pdf#page=264",
+      "2007":"https://www.carmanual.org/OwnersManual/gmc/2007_gmc_savana.pdf",
+      "2008":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/gmc/savana_passenger/2008_gmc_savana_owners.pdf#page=258",
+      "2011":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/gmc/savana_passenger/2011_gmc_savana_owner.pdf#page=283",
+      "2012":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2012/gmc/savana_passenger/2012_gmc_savana_owners.pdf#page=276",
+      "2013":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/gmc/savana_cargo_van/2013_gmc_savana_owners.pdf#page=257",
+      "2014":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2014/gmc/savana_passenger/2014_gmc_savana_owners.pdf#page=262",
+      "2015":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2015/gmc/savana_cargo_van/2k15savana1stPrint.pdf#page=242",
+      "2016":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2016/GMC/Savana%20Passenger/2k16savana2ndPrint.pdf#page=220",
+      "2017":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2017/GMC/Savana/2017-gmc-savana-owners-manual.pdf#page=224"},
+     "GMC YUKON":{"2011":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/gmc/yukon/2011_gmc_yukon_owners.pdf#page=389",
+      "2012":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2012/gmc/yukon/2012_gmc_yukon_owners.pdf#page=378",
+      "2013":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/gmc/yukon_xl/2013_gmc_yukon_owners.pdf#page=357"},
+     "Saturn L300":{"2005":"https://www.carmanualsonline.info/saturn-l-series-2005-owners-manual/5/?srch=service"},
+     "Saturn VUE HYBRID":{"2007":"https://www.carmanualsonline.info/saturn-vue-hybrid-2007-owners-manual/?srch=oil+change",
+      "2008":"https://www.carmanualsonline.info/saturn-vue-hybrid-2008-owners-manual/34",
+      "2009":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2009/2009SaturnVUEHybridOwnersManual.pdf#page=234"},
+     "Saturn AURA HYBRID":{"2007":"https://www.carmanualsonline.info/saturn-aura-hybrid-2007-owners-manual/36",
+      "2008":"https://www.carmanualsonline.info/saturn-aura-hybrid-2008-owners-manual/32",
+      "2009":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2009/2k09auragreenhy.pdf#page=256"}};
+    const book=books[b+" "+name]?.[y];
+    if(book)return found({oil:[0,12]},book,"monitor","Follow the oil life reminder and change the oil and filter at least once a year. The date shown is the latest limit. See the manual for other service items.|請依照機油壽命提示更換機油和濾芯，最少每年一次。所示日期為最遲期限。其他保養項目請參閱手冊。|请按照机油寿命提示更换机油和滤芯，至少每年一次。所示日期为最晚期限。其他保养项目请参阅手册。");
+   }
+  }
+
 });
