@@ -1868,4 +1868,113 @@
    }
   }
 
+
+  // Mexico. The federal catalogue sometimes supplies only the trim, not the model name.
+  // Use the shared check points only when the listed powertrains agree.
+  if(c==="MX"&&(y===2025||y===2026)&&!ev){
+    if(b==="Suzuki"&&/^(BALENO|ERTIGA|FRONX|GRAND VITARA|JIMNY|SWIFT|DZIRE)\b/.test(s)){
+      const link="https://autos.suzuki.com.mx/pages/pasos-para-el-mantenimiento-y-la-revision-periodica-de-los-automoviles-suzuki";
+      return found({brakes:[10000,0],rotate:[20000,0]},link,"brand","Suzuki México’s general care guide recommends brake checks and tire rotation at the distances shown. Your service booklet may call for earlier care. Main service visits vary between 5,000 and 10,000 km by model and use. Confirm the exact interval in the booklet.|墨西哥 Suzuki 的一般保養指南按所示里程建議檢查煞車和輪胎換位。請以保養手冊所列較早期限為準。定期保養依車型及用途而異，可能是每 5,000 或 10,000 公里。請查閱手冊確認。|墨西哥 Suzuki 的日常保养指南按所示里程建议检查刹车和轮胎换位。请以保养手册所列较早期限为准。定期保养依车型及用途而异，可能是每 5,000 或 10,000 公里。请查阅手册确认。",{sources:[link,"https://www.suzuki.com.mx/autos/costos-de-mantenimiento"]});
+    }
+    if(b==="Mitsubishi"&&!kind){
+      const montero=y===2025&&s.startsWith("MONTERO SPORT ")&&parseFloat(engine)===3;
+      const trim=y===2026&&/^(SE PLUS|LIMITED)$/.test(s)&&r.gear==="Cvt"&&parseFloat(engine)===2.5;
+      if(montero||trim){
+        const link="https://www.mitsubishi-motors.mx/propietarios/mantenimiento";
+        const spec=trim?"https://mitsubishi-motors.mx/assets/Ficha-Tecnica-Mitsubishi-Outlander-2026_3375_sBIEZGDcrF.pdf#page=2":"https://mitsubishi-motors.mx/assets/MMDM-Manteleta-Precios-Mantenimiento-abril-2026_2357_u9ut6dfk36.pdf#page=1";
+        const note=trim?"Confirm the Outlander 2.5 CVT trim in the attached specifications. This is Mitsubishi México’s current-range service visit, with individual tasks in the service booklet.|請用規格表核對 Outlander 2.5 CVT 車型。這是墨西哥 Mitsubishi 現售車款的保養週期，個別項目請查閱保養手冊。|请用规格表核对 Outlander 2.5 CVT 车型。这是墨西哥 Mitsubishi 在售车型的保养周期，个别项目请查阅保养手册。":"Applies to Mitsubishi México’s seven-year service programme. If your booklet lists the separate FCA programme, follow its own schedule instead.|適用於墨西哥 Mitsubishi 七年保養計劃。若您的手冊列明 FCA 計劃，請依該計劃的保養表。|适用于墨西哥 Mitsubishi 七年保养计划。若您的手册列明 FCA 计划，请依该计划的保养表。";
+        return found({visit:[10000,6]},link,"brand",note,{sources:[link,spec]});
+      }
+    }
+    if(b==="Honda"){
+      const L=parseFloat(engine);
+      const gas=!kind&&r.gear==="Cvt"&&((s==="I STYLE"&&L===2)||(L===1.5&&/^(TOURING|UNIQ)$/.test(s)));
+      const hybrid=kind==="HEV"&&L===2&&(s==="SPORT HEV"||(y===2026&&s==="SPORT TOURING HEV")||(y===2025&&s==="TOURING HEV"));
+      const van=!kind&&y===2025&&L===3.5&&r.gear==="10At"&&/^(TOURING|BLACK EDITION)$/.test(s);
+      if(gas||hybrid||van){
+        const link="https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf";
+        const spec=van?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_ODYSSEY_2025.pdf#page=8":hybrid?(s==="SPORT HEV"?(y===2025?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_HYB_2025.pdf#page=8":"https://admatnclte.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_Hybrid_2026.pdf#page=8"):s==="SPORT TOURING HEV"&&y===2026?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CRV_Hybrid_2026.pdf#page=8":null):L===2?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_"+y+".pdf#page=8":"https://www.honda.mx/autos/br-v";
+        return found({visit:[10000,12]},link,"brand","The catalogue supplies a trim name. This is the normal service visit shared by the matching Honda México schedules. Use the exact model page for each task and follow any earlier reminder or severe-use requirement.|目錄只提供版本名稱。此為墨西哥 Honda 相符車型共用的一般保養週期。請依車型查閱各項目，並遵守較早的提醒或嚴苛使用要求。|目录只提供版本名称。此为墨西哥 Honda 相符车型共用的一般保养周期。请按车型查阅各项目，并遵守较早的提醒或严苛使用要求。",{sources:[link,spec].filter(Boolean)});
+      }
+    }
+  }
+
+
+  if(us&&b==="Honda"){
+   if(y===2014&&s==="FIT EV"&&kind==="BEV")return found({rotate:[7500,0],cabin:[30000,24],brakeFluid:[0,36],brakes:[15000,12]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AX91414OM/enu/X91414OM.PDF","specific","In severe conditions, have the brakes inspected every 7,500 miles or 6 months. The filter may also need attention sooner.|嚴苛行駛時，每 7,500 英里或 6 個月檢查煞車，濾網也可能要提早更換。|严苛行驶时，每 7,500 英里或 6 个月检查制动系统，滤芯也可能要提早更换。");
+   if((s==="CLARITY EV"&&kind==="BEV")||(s==="CLARITY FCV"&&kind==="FCEV")){
+    const ref={"E2017":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2017%2FClarity+Electric%2F2017_Clarity_BEV_Maintenance_Minder_System.pdf","E2018":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FClarity+Electric%2F2018_Clarity_BEV_Maintenance_Minder_System.pdf","E2019":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FClarity+Electric%2F2019_Clarity_BEV_Maintenance_Minder_System.pdf","F2017":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2017%2FClarity+Fuel+Cell%2F2017_Clarity_FCEV_Maintenance_Minder_System.pdf","F2018":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FClarity+Fuel+Cell%2F2018_Clarity_FCEV_Maintenance_Minder_System.pdf","F2019":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FClarity+Fuel+Cell%2F2019_Clarity_FCEV_Maintenance_Minder_System.pdf","F2020":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2020%2FClarity+Fuel+Cell%2F2020_Clarity_FCEV_Maintenance_Minder_System.pdf","F2021":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FClarity+Fuel+Cell%2F2021_Clarity_FCEV_Maintenance_Minder_System.pdf"}[(kind==="BEV"?"E":"F")+y];
+    if(ref){
+     if(y===2017&&kind==="FCEV")return found({},ref,"monitor","Use the service codes on the driver display. Check the fuel cell insulating fluid at each visit. Honda specifies a 15-year replacement for the hydrogen tank, ventilation drain and duct. Check the tank’s expiry label with a qualified technician.|依儀錶保養代碼安排保養。每次檢查燃料電池絕緣液。Honda 指定每 15 年更換儲氫罐、通風排水管和導管。請技師確認罐上的有效日期。|依仪表保养代码安排保养。每次检查燃料电池绝缘液。Honda 指定每 15 年更换储氢罐、通风排水管和导管。请技师确认罐上的有效日期。");
+     return found({brakeFluid:[0,36]},ref,"monitor","Follow the Maintenance Minder. If code 7 has not appeared three years after its last reset, the brake fluid is due. Check the manual for the other items under that code.|請依保養提示安排保養。若上次重設代碼 7 已滿三年仍未出現提示，請更換煞車油。此代碼的其他項目請查閱手冊。|请依保养提示安排保养。若上次重置代码 7 已满三年仍未出现提示，请更换制动液。此代码的其他项目请查阅手册。");
+    }
+   }
+   if(s==="CIVIC NATURAL GAS"&&y===2015&&engine.startsWith("1.8 L"))return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/QS/AH/ATR01515OG/enu/ATR01515OG.PDF","monitor","Follow the Maintenance Minder first. Check the separate expiration date on the natural gas tank. Honda bases its 15-year limit on the tank’s manufacture date.|以保養提示為先。請另外核對天然氣罐的有效日期，15 年期限自製造日起算。|以保养提示为先。请另外核对天然气罐的有效日期，15 年期限自制造日起算。");
+  }
+  if(us&&b==="Acura"&&s==="RLX HYBRID"&&kind==="HEV"&&(y===2018||y===2019)){
+   if(y===2018)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FRLX%2F2018_RLX_Hybrid_Maintenance_Minder.pdf","monitor",minder);
+   return found({brakeFluid:[0,36]},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FRLX%2F2019_RLX_Hybrid_Maintenance_Minder.pdf","monitor","Use the Maintenance Minder for engine oil. Change brake fluid every three years even if you haven’t seen a reminder.|機油保養請依儀錶提示。即使沒有提示，也要每三年更換煞車油。|机油保养请依仪表提示。即使没有提示，也要每三年更换制动液。");
+  }
+  if(us&&b==="Toyota"&&y===2024&&s==="GR 86"&&engine.startsWith("2.4 L")&&r.drive==="RWD"){
+   return found({oil:[7500,7.5],oilSevere:[3750,3.75],air:[30000,30],cabin:[7500,7.5,15000,15],cool:[135000,132,75000,72],brakeFluid:[30000,30],brakeFluidSevere:[15000,15]},"https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/T-MMS-24_86.pdf#page=37","specific","Repeated short trips or extreme cold shorten the oil interval. In high humidity or mountain driving, change brake fluid every 15,000 miles or 15 months.|經常短途行駛或極寒天氣需提早換機油。高濕度或山區行駛每 15,000 英里或 15 個月更換煞車油。|经常短途行驶或极寒天气需提早换机油。高湿度或山区行驶每 15,000 英里或 15 个月更换制动液。");
+  }
+
+  if(ca&&(b==="Nissan"||b==="Infiniti"||b==="Acura")){
+   const book=(rules,ref,note,extra=[])=>found(rules,ref,"specific",note,extra.length?{sources:[ref,...extra]}:{});
+   const item="The Canadian maintenance chart gives these limits for the selected items. Check the service booklet for other work and shorter intervals under severe conditions.|以下為加拿大保養表所列項目的週期。其他項目及嚴苛使用下較短的週期請查閱保養手冊。|以下为加拿大保养表所列项目的周期。其他项目及严苛使用下较短的周期请查阅保养手册。";
+   const both="The North American manual calls for both standard and severe maintenance in Canada. These intervals use the earlier limit, including a brake fluid change every 16,000 km or 12 months.|北美手冊要求在加拿大同時執行一般及嚴苛使用的保養。此處採用較早的上限，包括每 16,000 公里或 12 個月更換煞車油。|北美手册要求在加拿大同时执行常规及严苛使用的保养。此处采用较早的上限，包括每 16,000 公里或 12 个月更换刹车油。";
+   const north={oil:[8000,6],brakeFluid:[16000,12],brakes:[8000,6],plug:[168000,0],cool:[168000,84,120000,60]};
+   if(b==="Acura"&&!kind){
+    if(y===2006&&s==="CSX"&&/^2\.0 L · 4 cyl/.test(engine))return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://jelloslug.com/stuff/civic/service%20manual/Manual_Shop_Acura_CSX_06-09.pdf#page=46","monitor",minder);
+    if(y===2005&&s==="TL"&&/^3\.2 L · 6 cyl/.test(engine))return found({},"https://hondanews.ca/en-CA/releases/release-519a23469582d80780152ae42314fbaf-2005-tl-press-kit","monitor","Acura Canada lists Maintenance Minder for this TL. Follow the service codes shown in the car and check the maintenance section of your booklet for additional time limits.|Acura 加拿大列明此款 TL 配備保養提示系統。請按儀錶上的保養代碼安排服務，並查閱手冊中另列的時間限制。|Acura 加拿大列明此款 TL 配备保养提示系统。请按仪表上的保养代码安排服务，并查阅手册中另列的时间限制。");
+   }
+   if(b==="Infiniti"){
+    if(y===2013&&s==="G37X COUPE"&&/^3\.7 L · 6 cyl/.test(engine)&&r.gear==="AS7")return book({plug:[168000,84],cool:[168000,84,120000,60],brakeFluid:[48000,24]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/spark-plugs/?LocaleID=en_CA&MakeID=68&RegionID=2","These are standard-use limits for the AWD automatic. For severe use, brake fluid is due every 24,000 km or 12 months. Check the Canadian chart for your driving conditions.|以下為四輪驅動自排車的一般保養週期。嚴苛使用下，需每 24,000 公里或 12 個月更換煞車油。請按行車情況核對加拿大保養表。|以下为四轮驱动自动挡车的常规保养周期。严苛使用下，需每 24,000 公里或 12 个月更换刹车油。请按行车情况核对加拿大保养表。",["https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/engine-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/brake-fluid/?LocaleID=en_CA&MakeID=68&RegionID=2"]);
+    if(kind==="HEV"&&s==="QX60 HYBRID AWD"&&/^2\.5 L · 4 cyl/.test(engine)){
+     if(y===2014)return book({coolEV:[200000,180,120000,60]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2014/qx60/components/inverter-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","This interval covers coolant for the hybrid inverter. The engine uses a separate cooling circuit with its own service limits.|此週期適用於混合動力系統的逆變器冷卻液。引擎有獨立冷卻迴路及保養週期。|此周期适用于混合动力系统的逆变器冷却液。发动机有独立冷却回路及保养周期。");
+     if(y===2016)return book({plug:[168000,126],cabin:[24000,18]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2016/qx60/components/spark-plugs/?LocaleID=en_CA&MakeID=68&RegionID=2",item,["https://maintenance-schedules.infiniti.ca/maintenance-schedules/2016/qx60/components/in-cabin-microfilter/?LocaleID=en_CA&MakeID=68&RegionID=2"]);
+    }
+    if(y===2018&&!kind){
+     if(s==="Q70 AWD"&&/^(?:3\.7 L · 6|5\.6 L · 8) cyl/.test(engine))return book(north,"https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/q70/2018/2018-infiniti-Q70-owner-manual.pdf",both);
+     if(s==="QX80 4WD"&&/^5\.6 L · 8 cyl/.test(engine))return book(north,"https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx80/2018/2018-infiniti-qx80-owner-manual.pdf",both);
+    }
+   }
+   if(b==="Nissan"&&!kind){
+    if(y===2013&&s==="370Z ROADSTER"&&/^3\.7 L · 6 cyl/.test(engine))return book({air:[48000,24]},"https://maintenance-schedules.nissan.ca/maintenance-schedules/2013/370z/components/engine-air-filter-2-filters/?LocaleID=en_CA&MakeID=67&RegionID=2",item);
+    if(/^GT-R(?: TURBO)?$/.test(s)&&/^3\.8 L · 6 cyl/.test(engine)){
+     if(y===2014)return book({plug:[100000,0]},"https://maintenance-schedules.nissan.ca/maintenance-schedules/2014/gt-r/components/spark-plugs/?LocaleID=en_CA&MakeID=67&RegionID=2",item);
+     const perf={2009:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/GTR/2009/2009-GTR-owner-manual.pdf",2010:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/GTR/2010/2010-GTR-owner-manual.pdf",2012:"https://manualzz.com/doc/37280980/nissan-gt-r-car-owner-s-manual"}[y];
+     if(perf)return book({visit:[0,12]},perf,"This visit covers GT-R alignment, airflow and transmission checks in addition to regular maintenance. Nissan lists a first inspection at 1,000 miles (about 1,610 km), then at 12, 24 and 36 months. After that, use 12 months or 12,000 miles (about 19,300 km), whichever comes first.|此保養為 GT-R 定期保養以外的車輪定位、進氣平衡和變速箱檢查。首次於 1,000 英里（約 1,610 公里），其後為第 12、24 及 36 個月。之後每 12 個月或 12,000 英里（約 19,300 公里），以先到者為準。|此保养为 GT-R 定期保养以外的车轮定位、进气平衡和变速箱检查。首次于 1,000 英里（约 1,610 公里），其后为第 12、24 及 36 个月。之后每 12 个月或 12,000 英里（约 19,300 公里），以先到者为准。");
+    }
+    if(s==="VERSA"&&/^1\.6 L · 4 cyl/.test(engine)&&y>=2017&&y<=2020){
+     const src={2017:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/VersaSedan/2017/2017-VersaSedan-owner-manual.pdf",2018:"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/versasedan/2018/2018-Nissan-VersaSedan-owner-manual.pdf",2019:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/VersaSedan/2019/2019-VersaSedan-owner-manual.pdf",2020:"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/versasedan/2020/2020-nissan-VersaSedan-owner-manual.pdf"}[y];
+     const note={2017:"https://www.nissan-cdn.net/content/dam/Nissan/pr/Owners-manuals/versa-note/2017-VersaNote-owner-manual.pdf",2018:"https://www.nissan-cdn.net/content/dam/Nissan/pr/Owners-manuals/versa-note/2018-VersaNote-owner-manual.pdf",2019:"https://www.nissan-cdn.net/content/dam/Nissan/pr/Owners-manuals/versa-note/2019-VersaNote-owner-manual.pdf"}[y];
+     return book(north,src,both,note?[note]:[]);
+    }
+    if(y===2020&&/^FRONTIER(?: 4WD)?$/.test(s)&&/^3\.8 L · 6 cyl/.test(engine)&&r.gear==="AS9")return book({...north,rotate:[12000,0]},"https://manuals.plus/m/1660c4821e60c0d2a59382bcfea9a7187d6e8cccc06293cc527b9cd591383676",both);
+   }
+   if(b==="Nissan"&&y===2026&&kind==="PHEV"&&s==="ROGUE PLUG-IN HYBRID"&&/^2\.4 L · 4 cyl/.test(engine)){
+    return book({oil:[12000,6],oilSevere:[6000,3],rotate:[12000,6],air:[48000,24],cabin:[24000,12],brakeFluid:[48000,24],cool:[192000,96,144000,72]},"https://device.report/m/03a34d47968d5979084bb5a587de4b41d0deb21b41fb147daf9172b8bda945a5","These are normal-use intervals. For severe use, change oil and rotate tires every 6,000 km or 3 months. Replace the cabin filter every 12,000 km or 6 months and the engine air filter every 24,000 km or 12 months. Check the manual for transaxle service.|此為一般使用週期。嚴苛使用時，每 6,000 公里或 3 個月換機油並調換輪胎。每 12,000 公里或 6 個月換冷氣濾芯，每 24,000 公里或 12 個月換引擎空氣濾芯。驅動橋保養請查閱手冊。|此为常规使用周期。严苛使用时，每 6,000 公里或 3 个月换机油并调换轮胎。每 12,000 公里或 6 个月换空调滤芯，每 24,000 公里或 12 个月换发动机空气滤芯。驱动桥保养请查阅手册。",["https://maintenance-schedules.nissan.ca/maintenance-schedules/2026/rogue-plug-in-hybrid/components/liquide-de-refroidissement-moteur/?LocaleID=fr_CA&MakeID=67&RegionID=2"]);
+   }
+  }
+  if(ca&&b==="Honda"&&y===2026&&!kind&&/^RIDGELINE AWD(?: TRAILSPORT)?$/.test(s)&&/^3\.5 L · 6 cyl/.test(engine)&&r.gear==="AS9"){
+   return found({},"https://serra-honda-grandville.s3.amazonaws.com/brochures/2026/2026_honda_ridgeline_owners_manual.pdf#page=467","monitor","Open the Maintenance Minder screen to see oil life and service codes. The Canadian service code table in the manual lists what each code covers.|打開保養提示畫面即可查看機油壽命和保養代碼。手冊中的加拿大保養代碼表列明各代碼對應的工作。|打开保养提示画面即可查看机油寿命和保养代码。手册中的加拿大保养代码表列明各代码对应的工作。");
+  }
+  if(ca&&(b==="Nissan"||b==="Infiniti")){
+   const tire=(distance,src,warranty)=>found({rotate:[distance,0]},src,"specific","This item applies to matching tire sizes front and rear. Follow the rotation pattern in your manual. Uneven wear needs an earlier inspection. See the service booklet for other intervals.|此項適用於前後輪胎尺寸相同的車輛。請按手冊指定方向調換輪胎。磨耗不均需提早檢查。其他週期請查閱保養手冊。|此项适用于前后轮胎尺寸相同的车辆。请按手册指定方向调换轮胎。磨损不均需提前检查。其他周期请查阅保养手册。",warranty?{sources:[src,warranty]}:{});
+   if(b==="Nissan"&&!kind){
+    if(y===2005&&s==="QUEST"&&/^3\.5 L · 6 cyl/.test(engine))return tire(12000,"https://media.manuals.plus/m/714eb98813502c80751b47e201ae75f39b55d47c4b5dff3ae3d5d751e6fb585c");
+    if(y===2008&&s==="ARMADA 4X4"&&/^5\.6 L · 8 cyl/.test(engine))return tire(12000,"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/Armada/2008/2008-Armada-owner-manual.pdf#page=371","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2008.pdf");
+    if(y===2009){
+     if(s==="QUEST"&&/^3\.5 L · 6 cyl/.test(engine))return tire(12000,"https://www.manualzz.com/doc/2078850/nissan-quest-2009-quest-car-owners-manual","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2009_Nissan_Warranty_Booklet.pdf");
+     if(/^TITAN(?: 4X4)?$/.test(s)&&/^5\.6 L · 8 cyl/.test(engine))return tire(12000,"https://www.manualsdir.com/manuals/746597/nissan-2009-titan.html?page=343","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2009_Nissan_Warranty_Booklet.pdf");
+    }
+    if(y===2010&&s==="CUBE"&&/^1\.8 L · 4 cyl/.test(engine))return tire(12000,"https://www.carmanualsonline.info/nissan-cube-2010-3-g-owners-manual/27","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2010_Nissan_Warranty_Manual.pdf");
+    if(y===2015&&s==="VERSA"&&/^1\.6 L · 4 cyl/.test(engine))return tire(12000,"https://manualzz.com/doc/53326700/nissan-versa-sedan-2015-owner-s-manual","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2015_All_Models_Nissan_EN.pdf");
+   }
+   if(b==="Infiniti"){
+    if(y===2010&&!kind&&(/^M35X?$/.test(s)&&/^3\.5 L · 6 cyl/.test(engine)||/^M45X?$/.test(s)&&/^4\.5 L · 8 cyl/.test(engine)))return tire(12000,"https://manuals.plus/m/9db2e8103270d04eb0042e96695803b1066e4b2fa3776afafec66f8ced63bcde","https://www.infiniti.ca/content/dam/Infiniti/Canada/Owners/vehicle-resources/warranty/2010-infiniti-wib-english.pdf");
+    if(y===2014&&kind==="HEV"&&s==="Q70 HYBRID"&&/^3\.5 L · 6 cyl/.test(engine))return tire(8000,"https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/q70_hybrid/2014/2014-infiniti-q70-hybrid-owner-manual.pdf#page=450");
+   }
+  }
 });

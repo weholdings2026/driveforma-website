@@ -1617,4 +1617,134 @@
    if(b==="Lincoln"&&/^NAVIGATOR\b/.test(s)&&(y===2024||(us&&y===2027)))
     return found({oil:normal},y===2024?"https://manualzz.com/doc/74016824/lincoln-navigator-2024-owner-manual":"https://carmanuals2.com/lincoln/navigator-2027-owner-s-manual-143297","monitor",monitor);
   }
+
+  // Mexico. National maintenance tables and local vehicle manuals take precedence.
+  if(c==="MX"&&(y===2025||y===2026)){
+   const visitMX=(km,mo,src,scope="specific",note=basic)=>found({visit:[km,mo]},src,scope,note);
+   const indicatorMX=src=>found({oilLimit:[0,12]},src,"monitor","Change the oil when the dashboard reminder comes on or at 12 months, whichever comes first. Check the manual for any earlier distance or heavy-use limit.|儀表提示換油或滿 12 個月，以先到者為準。若手冊有更早的里程或嚴苛使用限制，請依手冊辦理。|仪表提示换油或满 12 个月，以先到者为准。若手册有更早的里程或严苛使用限制，请依手册办理。");
+   if(b==="Dodge"&&y===2025){
+    const src="https://www.dodge.com/mx/posventa/servicio-y-mantenimiento.html";
+    if(/^(ATTITUDE|JOURNEY)\b/.test(s))return visitMX(10000,12,src);
+    if(/^DURANGO\b/.test(s))return indicatorMX(src);
+   }
+   if(b==="Ram"&&y===2025){
+    const src="https://www.ram.com/mx/posventa/servicio-y-mantenimiento.html";
+    if(/^700\b/.test(s))return visitMX(15000,12,src);
+    if(/^1500\b/.test(s))return indicatorMX(src);
+   }
+   if(b==="FIAT"&&y===2025&&/^(ARGO|PULSE)\b/.test(s))return visitMX(15000,12,"https://www.fiat.com.mx/posventa/servicio-y-mantenimiento.html");
+   if(b==="Renault"&&y===2025){
+    const src="https://www.renault.com.mx/discover-renault-service.html?cat=1&opc=categoria";
+    if(/^MASTER\b/.test(s)&&kind==="Diesel")return visitMX(20000,12,src,"brand");
+    if(/^(ARKANA|DUSTER|KANGOO|KARDIAN|KOLEOS|KWID|LOGAN|OROCH|STEPWAY)\b/.test(s)&&!ev&&kind!=="Diesel")return visitMX(10000,12,src,"brand","Renault Mexico also calls for an interim check every 5,000 km or six months on gasoline and hybrid vehicles.|雷諾墨西哥另建議汽油車及油電車每 5,000 公里或 6 個月做一次中期檢查。|雷诺墨西哥另建议汽油车及油电车每 5,000 公里或 6 个月做一次中期检查。");
+   }
+   if(b==="Seat"){
+    if(y===2026&&/^SEAT (ARONA|ATECA|LEON|IBIZA)\b/.test(s))return visitMX(10000,12,"https://www.seat.mx/servicio/mantenimiento/inicio");
+    if(y===2026&&/^CUPRA (ATECA|FORMENTOR|LEON|TERRAMAR)\b/.test(s))return visitMX(10000,12,"https://www.cupraoficial.mx/propietarios/servicio-cupra");
+    if(y===2025&&/^CUPRA FORMENTOR\b/.test(s))return visitMX(10000,12,"https://www.cupraoficial.mx/content/dam/countries/mx/cupra-website/descargas/Mantenimiento/Servicios_de_Mantenimiento%20CUPRA_modelos_2026_y_%20anteriores_oct_dic_2026-service-guide-pricelist-all-NA-10-2026.pdf");
+   }
+   if(b==="Volkswagen Comerciales"&&y===2026&&/^(CADDY|TRANSPORTER|CRAFTER)\b/.test(s))return visitMX(15000,12,"https://www.vwcomerciales.com.mx/es/postventa/reparacion-y-mantenimiento/mantenimiento.html");
+   if(b==="Xpeng"&&y===2026&&/^XPENG G[69]\b/.test(s)&&kind==="BEV")return visitMX(20000,12,"https://www.xpeng.com/mx/explore/mantenimiento");
+   if(b==="Geely"){
+    if(/^(CITYRAY|EMGRAND|COOLRAY)\b/.test(s)&&!kind)return visitMX(10000,6,"https://www.geelymexico.com/servicios-de-mantenimiento");
+    if(y===2026&&/^EX2\b/.test(s)&&kind==="BEV")return visitMX(20000,12,"https://galerias.geelymexico.com/autos-electricos/servicios-de-mantenimiento/geely-ex2");
+    if(y===2026&&/^EX5 EM I\b/.test(s)&&kind==="PHEV")return visitMX(15000,12,"https://universidad.geelymexico.com/autos-nuevas-energias/servicios-de-mantenimiento/geely-ex5-em-i");
+   }
+   if(b==="Baic"&&/^U5 PLUS\b/.test(s))return found({oil:[5000,6,7500,6],oilSevere:[2500,0]},"https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manual_Propietario_U5PLUS____.pdf#page=255","specific","The first visit is at 5,000 km or six months. Under severe conditions the manual shortens the oil and filter interval to 2,500 km.|首次保養為 5,000 公里或 6 個月。嚴苛使用時，手冊要求每 2,500 公里更換機油及濾芯。|首次保养为 5,000 公里或 6 个月。严苛使用时，手册要求每 2,500 公里更换机油及滤芯。");
+   if(b==="MG"&&y===2025&&/^MG 3\b/.test(s))return visitMX(10000,6,"https://www.mgmotor.com.mx/resources/Legaleslucky7.pdf#page=2");
+   if(b==="Peugeot"&&y===2025&&/^(2008|3008|PARTNER|RIFTER)\b/.test(s))return visitMX(10000,0,"https://www.peugeot.com.mx/clientes-peugeot/servicios-y-mantenimiento/mantenimiento-periodico.html","brand","Peugeot Mexico also sets a time limit of six or 12 months, depending on the model. Follow the date in your booklet if it comes first.|標緻墨西哥另按車型訂出 6 或 12 個月的時限。若手冊列出的日期較早，請按該日期保養。|标致墨西哥另按车型订出 6 或 12 个月的时限。若手册列出的日期较早，请按该日期保养。");
+   if(b==="Jetour"||b==="Soueast"){
+    const chart="https://jetoursoueasttampico.com/wp-content/pdf/Tablas-de-mantenimiento-Jetour-Soueast-2026.pdf#page=1";
+    if(b==="Soueast"&&/^SOUEAST S(?:06 DM 1\.5T|07 1\.[56]T|09 1\.6T)\b/.test(s))return visitMX(10000,12,chart.replace("#page=1","#page=2"));
+    if(b==="Jetour"&&/^JETOUR (?:DASHING 1\.6T|T2 (?:I-DM 1\.5T|2\.0T))\b/.test(s))return visitMX(10000,12,chart);
+    if(b==="Jetour"&&/^JETOUR (DASHING|T[12])\b/.test(s)&&!kind)return visitMX(10000,12,"https://jetourmexico.com/pdf/Jetour_Poliza_Garantia.pdf#page=10","brand");
+   }
+  }
+
+
+  // GM México. Cite each local owner manual at its service table. Some web links on the
+  // Mexico site are for other countries or engines, e.g. the Panama diesel Colorado.
+  if(c==="MX"&&[2025,2026].includes(y)&&["Buick","Cadillac","Chevrolet","GMC"].includes(b)){
+    const name=s.replace(/ [A-Z]$/,"").replace(/^ESCALADE ESV$/,"ESCALADE").replace(/^YUKON XL$/,"YUKON").replace(/^HUMMER EV PICKUP$/,"HUMMER EV");
+    const books={"ENCLAVE25":"https://www.buick.com.mx/content/dam/buick/na/mx/es/index/vehicles/2025-enclave/mov/02-pdf/2025-Enclave-Manual-de-Propietario.pdf#page=362",
+     "OPTIQ25":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2025-optiq/mov/02-pdf/2025-optiq-manual-de-propietarios.pdf#page=354",
+     "ESCALADE25":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2025-escalade/mov/02-pdf/manual-de-propietario.pdf#page=457",
+     "ACADIA26":"https://www.gmc.com.mx/content/dam/gmc/na/mx/es/index/crossovers-suvs/2026-acadia/mov/02-pdf/2026-gmc-acadia-manual-de-propietario.pdf#page=367",
+     "TERRAIN26":"https://www.gmc.com.mx/content/dam/gmc/na/mx/es/index/crossovers-suvs/2026-terrain/mov/02-pdf/2026-gmc-terrain.pdf#page=315",
+     "ONIX25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2025-onix/mov/02-pdf/Manual-de-Propietario-Onix-MY2025.pdf#page=167",
+     "ONIX26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-onix/mov/02-pdf/Manual-de-Propietario-2026.pdf#page=190",
+     "TRAVERSE25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-traverse/mov/02-pdf/Traverse-2025-manual-de-propietario.pdf#page=370",
+     "AVEO26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-aveo-sedan/mov/02-pdf/2026-aveo-nb-manual-de-propietario.pdf#page=149",
+     "AVEO25":["https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2025-aveo-hb/mov/02-pdf/2025-Manual-de-Propietario-Aveo-HB.pdf#page=149","https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2025-aveo-sedan/mov/02-pdf/25-chev-aveo-om-manual-de-propietario.pdf#page=151"],
+     "BLAZER25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-blazer/mov/02-pdf/blazer-2025-manual-de-propietario.pdf#page=357",
+     "BLAZER EV25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/electric/2025-blazer-ev/mov/02-pdf/2025_blazer-ev-manual-propietario.pdf#page=371",
+     "TRACKER25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-tracker/mov/02-pdf/manual-de-propietario.pdf#page=207",
+     "TRACKER26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2026-tracker/mov/02-pdf/manual-de-propietario.pdf#page=205",
+     "CAPTIVA25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-captiva/mov/02-pdf/captiva-manual-de-propietario.pdf#page=185",
+     "CAPTIVA26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2026-captiva/mov/02-pdf/2026_Captiva_Manual_de_Propietario.pdf#page=184",
+     "CAPTIVA PHEV26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/electric/2026-captiva-phev/mov/02-pdf/2026-captiva-phev-manual-de-propietario.pdf#page=217",
+     "CHEYENNE25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-cheyenne/mov/02-pdf/2025-cheyenne-manual-propietario.pdf#page=484",
+     "CORVETTE25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/performance/2025-corvette-z06/mov/02-pdf/2025-Corvette-Z06-Manual-de-Propiertario.pdf#page=375",
+     "CORVETTE26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/performance/2026-corvette-z06/mov/02-pdf/2026-corvette-manual-de-propietario.pdf#page=397",
+     "EQUINOX EV25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/electric/2025-equinox-ev/mov/02-pdf/2025-equinox-ev-manual-propietario.pdf#page=363",
+     "EXPRESS MAX25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/vans-and-trucks/2025-express-max/mov/02-pdf/2025-express-max-manual-propietario.pdf#page=157",
+     "GROOVE25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-groove/mov/02-pdf/25-CHEV-Groove-Manual-de-propietario-v1.pdf#page=173",
+     "MONTANA25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-montana/mov/02-pdf/2025-montana-manual-propietario.pdf#page=193",
+     "S10 MAX25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-s10-max/mov/02-pdf/2025-S10-Max-Manual-Propietario.pdf#page=162",
+     "SUBURBAN25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-suburban/mov/02-pdf/2025-suburban-manual-de-propietario.pdf#page=442",
+     "TAHOE25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-tahoe/mov/02-pdf/2025-tahoe-manual-de-propietario.pdf#page=442",
+     "TORNADO VAN25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/vans-and-trucks/2025-tornado-van/mov/02-pdf/2025-tornado-manual-propietario.pdf#page=137",
+     "TORNADO VAN26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/vans-and-trucks/2026-tornado-van/mov/02-pdf/manual-de-propietario.pdf#page=136",
+     "TRAX25":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2025-trax-ng/mov/02-pdf/2025-Trax-NG-Manual-de-Propietario.pdf#page=325",
+     "SIERRA25":"https://www.gmc.com.mx/content/dam/gmc/na/mx/es/index/trucks/2025-sierra/mov/02-pdf/manual-de-propietario.pdf#page=485",
+     "HUMMER EV25":"https://www.gmc.com.mx/content/dam/gmc/na/mx/es/index/electric/hummer-ev/pickup/mov/02-pdf/2025-GMC-Hummer-EV-Pickup-Manual-de-Propietario.pdf#page=434",
+     "HUMMER EV SUV25":"https://www.gmc.com.mx/content/dam/gmc/na/mx/es/index/electric/hummer-ev/suv/mov/02-pdf/25_GMC_Hummer_EV_OM_es_MX_U_MX_18270642A_2024OCT10.pdf#page=435",
+     "EXPRESS MAX EV26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/electric/2026-express-max-ev/mov/02-pdf/2026-express-max-ev-manual-de-propietario.pdf#page=165",
+     "GROOVE26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/crossovers-suvs/2026-groove/mov/02-pdf/2026-groove-manual-de-propietario-v2.pdf#page=191",
+     "SPARK EUV26":"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/electric/2026-spark-euv/mov/02-pdf/manual-de-propietario-spark-euv-2026-v2.pdf#page=186"};
+    const book=books[name+(y-2000)],L=parseFloat(engine),mt=r.gear==="Manual",auto=r.gear==="Automática",cvt=r.gear==="Cvt";
+    if(book){
+      const sources=[].concat(book);
+      if(!sources[0].includes("www."+b.toLowerCase()+".com.mx/"))return;
+      const reminder="Selected normal-use intervals from the Mexican manual. Follow earlier reminders and the severe-use instructions for your driving. Check the manual for limits based on engine hours and any separate filter changes.|以下為墨西哥版手冊的一般使用保養項目。若提示較早出現或屬嚴苛使用，請依相應指示。請在手冊核對引擎運轉時數限制和個別濾芯週期。|以下为墨西哥版手册的一般使用保养项目。若提示较早出现或属严苛使用，请依相应指示。请在手册核对发动机运转时数限制和单独的滤芯周期。";
+      const plan=(q,note=reminder)=>found(q,sources[0],"specific",note,{sources});
+      const annual=[12000,12],long=[240000,72],brake=[0,60],cabin=[36000,24];
+      if(ev){
+        if(["OPTIQ","BLAZER EV","EQUINOX EV","HUMMER EV","HUMMER EV SUV"].includes(name))
+          return plan({rotate:annual,cabin,coolEV:[240000,60],brakeFluid:brake},"The Mexican manual also calls for electric drive unit fluid every 72,000 km. Only rotate tires between compatible positions. See the manual for additional work.|墨西哥版手冊亦規定每 72,000 公里更換電動驅動單元油液。輪胎只可在相容的位置之間換位。其他項目請查閱手冊。|墨西哥版手册还规定每 72,000 公里更换电动驱动单元油液。轮胎只能在兼容的位置之间换位。其他项目请查阅手册。");
+        if(name==="EXPRESS MAX EV")return plan({brakeFluid:[60000,24],coolEV:[60000,24]},"The reduction gear lubricant is also due at 72,000 km or 24 months. See the manual for all inspections.|減速齒輪潤滑油也須每 72,000 公里或 24 個月更換。檢查項目請查閱手冊。|减速齿轮润滑油也需每 72,000 公里或 24 个月更换。检查项目请查阅手册。");
+        if(name==="SPARK EUV")return plan({cabin:[24000,24]},"Cabin filter from the revised Mexican manual. Check its full table for the early drivetrain and coolant services.|車廂濾芯依墨西哥新版手冊。請查閱完整保養表，核對傳動系統及冷卻液的首次保養。|空调滤芯依墨西哥新版手册。请查阅完整保养表，核对传动系统及冷却液的首次保养。");
+        return;
+      }
+      if(kind==="PHEV"&&name==="CAPTIVA PHEV"&&L===1.5)return plan({oil:[6000,0,12000,0],air:annual,cabin:[36000,36],at:[48000,48],plug:[64000,0],brakeFluid:[24000,24,60000,0]});
+      if(kind==="Diesel"&&name==="EXPRESS MAX"&&mt&&L===2)return plan({oil:[5000,0,20000,0],rotate:[5000,0,20000,0],mt:[5000,0,80000,0],air:[20000,0],fuelFilter:[40000,0]});
+      if(kind)return;
+      if(["AVEO","GROOVE","CAPTIVA"].includes(name)&&L===1.5&&(mt||cvt)){
+        const q={oil:[6000,6,12000,12],oilSevere:[6000,6],rotate:annual,air:[12000,0],plug:[12000,0,24000,0]};
+        if(y===2025)q.cool=long;
+        if(name==="CAPTIVA"){q.air=[24000,0];q.plug=[24000,0];q.fuelFilter=[24000,0]}
+        if(cvt)q.at=[60000,0];
+        else if(name!=="CAPTIVA")q.mt=[6000,0,24000,0];
+        return plan(q);
+      }
+      if(name==="ONIX"&&[1,1.3].includes(L))return plan({oil:[6000,6],rotate:annual,air:[24000,12],plug:[36000,0],brakeFluid:[36000,24],cool:long,...(auto?{at:[72000,0]}:{})});
+      if((name==="TRACKER"||name==="MONTANA")&&L===1.2)
+        return plan({...(name==="TRACKER"?{oil:annual,oilSevere:[6000,6]}:{oilLimit:[0,12]}),rotate:annual,air:[48000,0],plug:[96000,0],brakeFluid:[36000,24],cool:[120000,60],...(auto?{at:[72000,0]}:{})});
+      if(name==="S10 MAX"&&[2,2.4].includes(L))return plan({oil:[6000,6],rotate:annual,air:[24000,0],plug:[24000,0],fuelFilter:[36000,0],cool:long,rearDiff:[6000,6,72000,36],...(mt?{mt:[6000,6,72000,0]}:{})});
+      if(name==="TORNADO VAN"&&L===1.5&&mt)return plan({visit:[6000,6],rotate:annual,air:[12000,0],fuelFilter:[12000,0],plug:[42000,0],mt:[6000,6,42000,0],...(y===2026?{oil:[6000,6,12000,12]}:{})});
+      if(name==="CORVETTE"&&L===5.5)return plan({oilLimit:[0,12],visit:annual},"Follow the oil life monitor and change oil and filter at least yearly. The dual-clutch transmission needs an initial external filter change around 12,000 km. See the manual for the exact break-in window and track use.|請遵循機油壽命提示，至少每年更換機油及濾芯。雙離合變速箱約 12,000 公里須首次更換外置濾芯，請查閱手冊的磨合期限與賽道使用規定。|请遵循机油寿命提示，至少每年更换机油及滤芯。双离合变速箱约 12,000 公里需首次更换外置滤芯，请查阅手册的磨合期限与赛道使用规定。");
+      const size={ENCLAVE:2.5,ACADIA:2.5,TERRAIN:1.5,TRAVERSE:2.5,BLAZER:3.6,TRAX:1.2,ESCALADE:6.2};
+      const v8=["CHEYENNE","TAHOE","SUBURBAN","SIERRA"].includes(name)&&[5.3,6.2].includes(L);
+      if((size[name]===L||v8)&&(auto||cvt)){
+        const q={air:[24000,0],cabin,at:[72000,0],brakeFluid:brake,cool:long};
+        if(name==="TERRAIN"){delete q.air;q.airCheck=[24000,0]}
+        q.oil=annual;
+        if(v8||["ENCLAVE","ACADIA","TERRAIN","TRAVERSE"].includes(name))q.rotate=annual;
+        if(name!=="ESCALADE")q.plug=[v8||name==="BLAZER"?156000:96000,0];
+        return plan(q);
+      }
+    }
+    if(b==="GMC"&&!kind&&/^(ACADIA|TERRAIN|YUKON)\b/.test(s))return general({visit:[12000,12]},"https://www.gmc.com.mx/suvs","GMC México’s basic SUV visit. Check your own model’s booklet for individual services and follow an earlier oil life message.|墨西哥 GMC 建議的休旅車基本保養週期。請核對車主手冊的各項保養並遵循較早的機油壽命提示。|墨西哥 GMC 建议的 SUV 基本保养周期。请核对车主手册的各项保养并遵循较早的机油寿命提示。");
+  }
+
 });

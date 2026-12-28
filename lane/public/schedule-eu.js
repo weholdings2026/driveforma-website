@@ -686,7 +686,7 @@
    }
   }
 
-  if((us||ca||c==="MX")&&b==="Land Rover"&&!ev&&y>=2012&&y<=2027&&/^(RANGE ROVER|DEFENDER|DISCOVERY|LR[24])/.test(s)){
+  if((us||ca||c==="MX")&&b==="Land Rover"&&!ev&&!(c==="MX"&&/MHEV$/.test(s))&&y>=2012&&y<=2027&&/^(RANGE ROVER|DEFENDER|DISCOVERY|LR[24])/.test(s)){
     const current=y>=2023&&!/VELAR.*SV|SVR|V8|PHEV|DIESEL/.test(s)&&!kind&&/[46] cyl/.test(engine);
     const url=us?"https://www.landroverusa.com/ownership/contact-us/faq.html":ca?"https://www.landrover.ca/en/ownership/contact-us/faq.html":"https://www.landrover.com.mx/ownership/contact-us/faq.html";
     if(current)return found({visit:[21000,24]},url,"brand","This is Land Rover’s general estimate for your market. The vehicle and InControl app can show an earlier date based on use. Follow your engine’s booklet and service indicator first. Some engines need shorter intervals.|這是 Land Rover 在當地提供的一般估算。按使用情況，車內及 InControl 應用程式可能會提早提示。請優先遵從所用引擎的保養手冊及車內提示，部分引擎的週期較短。|这是路虎在当地提供的一般估算。根据使用情况，车内和 InControl 应用可能会提前提醒。请优先遵循所用发动机的保养手册和车内提醒，部分发动机的周期较短。");

@@ -146,6 +146,10 @@ def rows_mx(year):
         # identifies propulsion on the trim-only PRIME and PRIME CVT listings.
         trim_only=r.get("marca","").upper()=="HONDA" and m.upper() in ("PRIME","PRIME CVT")
         k=fuel_type("" if trim_only else m,r.get("tipocombustible",""))
+        # JLR's Mexican MHEV trims have combustion engines and electric assist.
+        # Some CONUEE fuel labels also contain "eléctrico".
+        if year==2025 and r.get("marca","").upper() in ("JAGUAR","LAND ROVER") and k=="BEV" and re.search(r"\bMHEV\b",m.upper()):
+            k="HEV"
         cc=r.get("desplazamientocm3","").replace(",","")
         # CONUEE also encodes displacement as "1498.0" and cylinders as "4L".
         size=cyl=""
@@ -165,6 +169,13 @@ def collect(task):
             if not str(y).strip().isdigit() or not 2005<=int(y)<=MAX_YEAR:continue
             if not clean(make) or not clean(m):continue
             found.add((market,int(y),make_name(make),clean(m),clean(spec),clean(gear),d,k))
+        # CONUEE 2026 repeats eight Buick trims under BAIC. Only coalesce
+        # an exact same-year duplicate of a matching model, engine and gearbox.
+        # https://www.buick.com.mx/suvs
+        if market=="MX" and src==2026:
+            for item in tuple(found):
+                if item[2]=="Baic" and item[3] in ("ENCLAVE B","ENCLAVE P","ENCORE GX F","ENCORE GX G","ENVISION F","ENVISION G","ENVISTA D","ENVISTA U") and (*item[:2],"Buick",*item[3:]) in found:
+                    found.remove(item)
         if not found:raise ValueError("no matching rows")
         return found
     except Exception as err:

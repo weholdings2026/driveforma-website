@@ -174,7 +174,8 @@
     {"oil":[13000,12],"rotate":[13000,0],"air":[39000,36],"cabin":[26000,24],"brakeFluid":[48000,48],"plug":[156000,0],"turboPlug":[78000,0],"cool":[195000,120,39000,24],"conditional":8000}];
    const family=model.match(/^(?:Sorento|Seltos|Sportage|Carnival|Soul|Niro|Forte|Stinger|K4|K5|Telluride|EV6|EV9)/i)?.[0];
    const name=family&&family.replace(/^./,v=>v.toUpperCase()).replace(/(.)(.*)/,(_,a,z)=>a+(a==="E"?z.toUpperCase():z.toLowerCase()));
-   const hybrid=kind==="HEV"||kind==="PHEV"||/\b(?:HEV|PHEV|HYBRID)\b/.test(s);
+   const niroHEV=ca&&name==="Niro"&&(y===2023||y===2025)&&/^NIRO(?: FE)?$/.test(s)&&engine==="1.6 L · 4 cyl"&&r.gear==="AM6";
+   const hybrid=niroHEV||kind==="HEV"||kind==="PHEV"||/\b(?:HEV|PHEV|HYBRID)\b/.test(s);
    const electric=ev||/^EV[69]|^(?:SOUL|NIRO) EV\b/.test(s);
    const record=books[c+name+(electric?"E":hybrid?"H":"")+y];
    if(record&&!(name==="Niro"&&y===2027&&kind==="PHEV")){
@@ -1719,4 +1720,81 @@
   if(us&&b==="Kia"&&ev&&/^EV3 /.test(model)&&y===2027)
    return found({rotate:[8000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_ev3_ffg.pdf#page=145","specific","Kia’s US EV3 quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 EV3 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 EV3 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
 
+  // Additional manufacturer tables. Resolve the exact catalogue model and engine.
+  if((b==="Hyundai"||b==="Genesis")&&(us||ca)&&kind!=="Diesel"){
+   const book={
+    "CA2014ACCENT":[0,{"1.6 L · 4 cyl":0}],
+    "CA2014SANTA FE":[1,{"3.3 L · 6 cyl":0}],
+    "CA2014SANTA FE 4WD":[1,{"3.3 L · 6 cyl":0}],
+    "CA2017SONATA PLUG-IN HYBRID":[2,{"2.0 L · 4 cyl · PHEV · 50 kW":1}],
+    "CA2017SONATA HYBRID":[2,{"2.0 L · 4 cyl · HEV":1}],
+    "CA2017SONATA HYBRID SE":[2,{"2.0 L · 4 cyl · HEV":1}],
+    "CA2022ELANTRA":[3,{"1.6 L · 4 cyl":2,"2.0 L · 4 cyl":2}],
+    "CA2022ELANTRA (ISG)":[3,{"2.0 L · 4 cyl":2}],
+    "CA2023TUCSON":[4,{"2.5 L · 4 cyl":3}],
+    "CA2023TUCSON AWD":[4,{"2.5 L · 4 cyl":3}],
+    "CA2025KONA ELECTRIC (17\" WHEELS)":[5,{"BEV · 150 kW":4}],
+    "CA2025KONA ELECTRIC (19\" WHEELS)":[5,{"BEV · 150 kW":4}],
+    "US2010ELANTRA TOURING":[6,{"2.0 L · 4 cyl":5}],
+    "US2012ELANTRA TOURING":[7,{"2.0 L · 4 cyl":6}],
+    "US2012GENESIS COUPE":[8,{"2.0 L · 4 cyl · Turbo":7,"3.8 L · 6 cyl":6}],
+    "US2014SONATA":[9,{"2.0 L · 4 cyl · Turbo":8}],
+    "US2015TUCSON FUEL CELL":[10,{"FCEV":9}],
+    "US2017SONATA HYBRID":[11,{"2.0 L · 4 cyl · HEV":6}],
+    "US2017SONATA HYBRID SE":[11,{"2.0 L · 4 cyl · HEV":6}],
+    "US2018TUCSON AWD":[12,{"1.6 L · 4 cyl · Turbo":10,"2.0 L · 4 cyl":11,"2.4 L · 4 cyl":11}],
+    "US2018TUCSON FWD":[12,{"1.6 L · 4 cyl · Turbo":10,"2.0 L · 4 cyl":11,"2.4 L · 4 cyl":11}],
+    "US2024TUCSON PLUG-IN HYBRID":[13,{"1.6 L · 4 cyl · Turbo · PHEV":12}],
+    "US2026KONA AWD":[14,{"2.0 L · 4 cyl":13}],
+    "US2026KONA FWD":[14,{"2.0 L · 4 cyl":13}],
+    "US2026KONA AWD SX2 1.6T 8AT AWD":[14,{"1.6 L · 4 cyl · Turbo":13}],
+    "US2026KONA AWD W/STOP-START":[14,{"2.0 L · 4 cyl":13}],
+    "US2026KONA FWD SX2 1.6T 8AT FWD":[14,{"1.6 L · 4 cyl · Turbo":13}],
+    "US2026KONA FWD W/STOP-START":[14,{"2.0 L · 4 cyl":13}],
+    "US2026PALISADE HYBRID AWD":[15,{"2.5 L · 4 cyl · Turbo · HEV":14}],
+    "US2026PALISADE HYBRID FWD":[15,{"2.5 L · 4 cyl · Turbo · HEV":14}],
+    "US2026PALISADE HYBRID FWD BLUE":[15,{"2.5 L · 4 cyl · Turbo · HEV":14}]
+   }[c+y+s],id=book?.[1][engine];
+   if(id!==undefined){
+    const plans=[
+    {"oil":[12000,12]},
+    {"oil":[6000,6]},
+    {"oil":[8000,6]},
+    {"visit":[8000,6]},
+    {"visit":[12000,12]},
+    {"oil":[7500,12],"oilSevere":[3750,6]},
+    {"oil":[7500,12]},
+    {"oil":[3000,6,4800,6]},
+    {"oil":[3000,6,5000,6]},
+    {"visit":[6500,6]},
+    {"oil":[6000,12],"rotate":[6000,0]},
+    {"oil":[7500,12],"rotate":[7500,0]},
+    {"oil":[8000,12],"rotate":[8000,0],"brakeFluid":[48000,0],"plug":[48000,0]},
+    {"oil":[8000,12]},
+    {"oil":[8000,12],"plug":[48000,0]}
+    ],sources=[
+    "https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2014/accent/rb-cane-7.pdf",
+    "https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2014/santa-fe-xl/nc-can-eng-7.pdf",
+    "https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2017/service-passport/2017-service-passport-en.pdf",
+    "https://manuals.plus/m/a30b220ed2228d3dcd1e59ab32490e07bd3fa67b7b6b067ad5dd8e1f17a9f40f",
+    "https://manuals.plus/m/72623d4efc797a14bfc542556193beda178e1a5fabe81fa33802e835450cbada_optim.pdf#page=1",
+    "https://device.report/m/0a260ddc6fe629f971e68e77013817e4e4ab6c46b41ca84ce846f3d86eb326c1",
+    "https://manualzz.com/doc/2241554/hyundai-elantra-touring-quick-reference-guide",
+    "https://manuals.plus/m/fd4c43a0ef1fe60dda68269a70d43dc5dead999d43d191413e37e130302a1595",
+    "https://device.report/m/86ae48636c56932c12d36f1daf6a818c2eef632f9edf28f1e4ba4dd93b8ededa",
+    "https://manuals.plus/m/cd4daa72c7a6991915e898607609d2a7152b4d92b81e0397cb779a16be4d541f",
+    "https://device.report/m/7df16c390afa009fd91c1eaf79bae0cc93a1b86b9b994f07b8b4d83bf8a15fb1",
+    "https://manuals.plus/m/1527124213f6e1e98dde1485be857103d384549683cc5d180c08215a97ec1090",
+    "https://manualzz.com/doc/53857996/hyundai-2018-tucson-owner-manual",
+    "https://carmanuals2.com/hyundai/tucson-plug-in-hybrid-2024-owner-s-manual-123909",
+    "https://carmanuals2.com/hyundai/kona-2026-owner-s-manual-134818",
+    "https://manuals.plus/m/0146413a2c2092d3904ede83e922087fe5ce722c56a126dce1b051b4ff4cb43a"
+    ];
+    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。");
+   }
+  }
+  if(c==="MX"&&y===2025&&b==="Hyundai"&&kind==="BEV"&&/^IONIQ 5(?: |$)/.test(s)){
+   const n=/^IONIQ 5 N\b/.test(s);
+   return found(n?{visit:[15000,12]}:{visit:[15000,12],cool:[195000,120,30000,24]},n?"https://www.hyundai.com.mx/resources/images/manual-de-propietario/ioniq5n/manual-de-usuario-ioniq5n.pdf#page=546":"https://www.hyundai.com.mx/resources/images/manual-de-propietario/IONIQ5.pdf#page=620","specific","Selected items from the Mexican EV schedule. Confirm the coolant type in your manual.|以下為墨西哥版電動車的部分保養項目。冷卻液種類請參閱車主手冊。|以下为墨西哥版电动车的部分保养项目。冷却液种类请参阅车主手册。");
+  }
 });

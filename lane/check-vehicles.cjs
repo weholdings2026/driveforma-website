@@ -40,6 +40,7 @@ for(const [market,years] of Object.entries(directory)){
   if(market==="MX"){
    // Only the original snapshot misidentified the Honda PRIME trim as a plug-in.
    if(make==="Honda"&&/^PRIME(?: CVT)?$/.test(model))kind="PHEV";
+   if(+year===2025&&(make==="Jaguar"||make==="Land Rover")&&kind==="HEV"&&/MHEV$/.test(model)&&!model.startsWith("NEW "))kind="BEV";
    engine=kind;
   }
   const id=[make,model,engine,gear,drive,kind,year].join("|");
@@ -97,6 +98,11 @@ for(const [market,years] of Object.entries(directory)){
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));
    report(make,model,engine,gear,drive,kind,year,scope,rules);
+   // Keep both original audit IDs. The duplicate can only be satisfied
+   // by an actual matching Buick schedule, never by dropping a BAIC row.
+   if(market==="MX"&&+year===2026&&make==="Buick"&&/^(?:ENCLAVE [BP]|ENCORE GX [FG]|ENVISION [FG]|ENVISTA [DU])$/.test(model)){
+    report("Baic",model,engine,gear,drive,kind,year,scope,rules);
+   }
    count[scope]++;
    recordIntervals(scope,rules);
    if(scope!=="manual"){
