@@ -997,4 +997,26 @@
     return found({brakeFluid:[0,24]},y===2022?"https://www.mbvans.com/content/dam/mb-vans/us/owner-manuals/MY22_OM_Metris_w.pdf":"https://www.mbvans.com/content/dam/mb-vans/us/manuals/2023/metris/owners.pdf","specific","The technical data section sets this brake fluid interval. See ASSYST PLUS for your next maintenance visit.|技術資料列出此煞車油周期。下次保養日期請參閱 ASSYST PLUS。|技术资料列出此制动液周期。下次保养日期请查看 ASSYST PLUS。");
   if(ca&&b==="Mercedes-Benz"&&y===2013&&/^SLS AMG\b/.test(s)&&!s.includes("BLACK")&&!ev)
     return found({visit:[15000,12],brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2013/service-booklets/2013_SLS-AMG_Service.pdf","specific","Service A and B alternate. The manual lists brake fluid under Service 4. Track use requires different care.|A 和 B 保養交替進行。手冊將煞車油列在第 4 項。賽道使用另有要求。|A 和 B 保养交替进行。手册将制动液列在第 4 项。赛道使用另有要求。");
+
+  if((ca||us)&&b==="Aston Martin"&&!kind){
+    const d=us?10000:16000;
+    if(y===2021&&/^DBX V8$/.test(s)&&/^4\.0 L/.test(engine)){
+      return found({oil:[us?9300:16000,12],brakeFluid:[0,24],rearDiff:[us?37500:60000,0]},"https://www.astonmartin.com/guides/MY83-19A321-HA.pdf","specific","DBX handbook, Service A.6. Canada uses 16,000 km and the U.S. uses 9,300 miles for the oil service. Both have a one-year limit. Sustained high speed or track driving can shorten rear differential oil life.|DBX 手冊 A.6 的換油上限為加拿大 16,000 公里、美國 9,300 英里，兩地均最遲每年一次。持續高速或賽道行駛會縮短後差速器油的壽命。|DBX 手册 A.6 的换油上限为加拿大 16,000 公里、美国 9,300 英里，两地均最迟每年一次。持续高速或赛道行驶会缩短后差速器油的寿命。");
+    }
+    const family=/^DB9\b/.test(s)&&/^5\.9 L/.test(engine)?"db9":/^DB11\b/.test(s)&&/^[45]\.[02] L/.test(engine)?"db11":/^(?:V8 VANTAGE|VANTAGE V8)$/.test(s)&&/8 cyl/.test(engine)?"vantage":"";
+    const src={
+      db9:{2006:"https://manualzz.com/doc/68803384/aston-martin-2006-db9-owner-manual",2007:"https://www.scribd.com/document/644475933/Aston-Martin-DB9-2007-Owner-s-and-Maintenance-Manual-pdf",2008:"https://manualzz.com/doc/68803383/aston-martin-2008-db9-owner-manual",2009:"https://www.manualslib.com/manual/2957289/Aston-Martin-Db9-2009.html?page=294",2010:"https://www.astonmartin.com/guides/AG43-19A321-HA.pdf#page=275",2011:"https://manualzz.com/doc/68803382/aston-martin-2011-db9-owner-manual",2013:us&&"https://manualzz.com/doc/68803389/aston-martin-2013-db9-owner-manual",2014:us&&"https://www.astonmartin.com/guides/EG43-19A321-HA.pdf#page=216"},
+      db11:{2017:us&&"https://manualzz.com/doc/65625318/aston-martin-2017-db11-owner-manual",2018:"https://manualzz.com/doc/65625317/aston-martin-2018-db11-owner-manual",2020:"https://manualzz.com/doc/65625314/aston-martin-2020-db11-owner-manual",2021:"https://manualzz.com/doc/65625312/aston-martin-2021-db11-owner-manual"},
+      vantage:{2006:"https://db9s.com/wp-content/uploads/2023/04/Aston-Martin-V8-Vantage-2006-Owners-Manual.pdf#page=238",2008:"https://www.manualslib.com/manual/4585659/Aston-Martin-V8-Vantage-2008.html?page=296",2009:"https://manualzz.com/doc/53328608/aston-martin-v8-vantage-owners-manual",2019:"https://www.astonmartin.com/guides/KY63-19A321-AA.pdf#page=254",2020:"https://manualzz.com/doc/o/2e8f3a/aston-martin-2020-vantage-owner-manual-maintenance-and-technical-data"}
+    }[family]?.[y];
+    if(src){
+      let spec={visit:[d,12]};
+      if(family==="vantage"&&[2006,2008,2019].includes(y)||family==="db9"&&[2007,2010,2011,2013,2014].includes(y))spec={oil:[d,12]};
+      if(family==="vantage"&&y===2008)spec.air=[d*3,36];
+      if(family==="db9"&&y===2010)spec.air=[d*2,24];
+      if(family==="db9"&&y===2014)Object.assign(spec,{cool:[0,60],plug:[70000,0]});
+      return found(spec,src,"specific","Regular visits after any initial service. Check the handbook’s service tables for first checks, equipment differences and shorter intervals for demanding use.|以下是首次保養後的定期項目。首次檢查、不同配備及嚴苛使用的較短週期，請查閱手冊保養表。|以下是首次保养后的定期项目。首次检查、不同配置及严苛使用的较短周期，请查阅手册保养表。");
+    }
+  }
+
 });

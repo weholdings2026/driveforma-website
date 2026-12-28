@@ -1742,13 +1742,18 @@
     const ref=y===2022&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)&&(!kind||kind==="PHEV")?"https://viewer.joomag.com/2022-warranty-maintenance-roadside-assistance/0711234001636407405/p25":y===2026&&!kind&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)?"https://viewer.joomag.com/2026-subaru-warranty-maintenance-roadside-assistance/0253326001761239794/p26":y===2025&&s==="FORESTER E-BOXER HYBRID AWD"&&kind==="HEV"?"https://viewer.joomag.com/2025-subaru-hybrid-warranty-maintenance-roadside-assistance/0579410001761233453/p26":y===2024&&s==="SOLTERRA AWD"&&kind==="BEV"?"https://viewer.joomag.com/2024-solterra-warranty-maintenance-warranty-maintenance-roadside-assistance/0613080001712947337/p24":null;
     if(ref){
      const note="Subaru Canada’s warranty booklet sets this visit schedule. The work varies by visit. Check the booklet for extra work in severe use.|加拿大 Subaru 保養手冊訂明此週期。每次項目不同，嚴苛使用時請查看額外要求。|加拿大斯巴鲁保养手册规定此周期。每次项目不同，严苛使用时请查看额外要求。";
-     if(y===2026&&s==="BRZ"){
-      const spec={visit:[10000,6],cool:[220000,132,120000,72],rearDiff:[96000,48]};
-      if(/^M/.test(r.gear))spec.mt=[96000,48];
-      if(/^A/.test(r.gear))spec.at=[110000,66];
-      return found(spec,ref,"specific",note,{sources:[ref,"https://www.subaru.ca/WebPage.aspx?WebPageID=23036&WebSiteID=282",guide]});
+     if(y===2026){
+      const spec={visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],air:[50000,30],brakeFluid:[50000,30],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72],brakes:[20000,12],rotate:[10000,6]};
+      const sources=[ref,ref.replace(/p26$/,"p27"),ref.replace(/p26$/,"p28"),guide];
+      if(s==="BRZ"){
+       spec.rearDiff=[96000,48];
+       if(/^M/.test(r.gear))spec.mt=[96000,48];
+       if(/^A/.test(r.gear))spec.at=[110000,66];
+       sources.push("https://www.subaru.ca/WebPage.aspx?WebPageID=23036&WebSiteID=282");
+      }
+      return found(spec,ref,"specific","For mountain driving or high humidity, change brake fluid every 20,000 km or 15 months, whichever comes first. See the booklet for other severe conditions.|在山區或高濕度地區行駛，每 20,000 公里或 15 個月更換煞車油，以先到者為準。其他嚴苛條件請參閱手冊。|在山区或高湿度地区行驶，每 20,000 公里或 15 个月更换制动液，以先到者为准。其他严苛条件请参阅手册。",{sources});
      }
-     return general({visit:[10000,6]},ref,note);
+     return found({visit:[10000,6]},ref,"specific",note);
     }
    }
    if(us&&/^SOLTERRA\b/.test(s)&&kind==="BEV"&&(y===2023||y===2024)){
