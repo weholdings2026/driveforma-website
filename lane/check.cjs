@@ -72,7 +72,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(h("art").innerHTML.includes(apiNames.get("fd")[l])&&h("list").children.length===19&&!h("pager").hidden,"library opens at default topic");
+   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 20"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -137,7 +137,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===19,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===20,"compatible "+hash);
   const names=new Set();
   for(const option of h("list").children){
    option.onclick();
@@ -145,22 +145,28 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===19,"unique library items");
+  ok(names.size===20,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
- ok(filter("")==="bf,fb,rb,cf,ac,co,fd,rd,db,bt,ef,of,lb,me,ma,sp,tb,tr,ti","component order");
- for(const [q,keys] of [["br","bf,fb,rb"],["BR f","bf,fb"],["br fr","fb"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fb,rb"],["煞車","bf,fb,rb"],["刹车","bf,fb,rb"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
+ ok(active()===h("list").children[0].value,"plain service URL starts at first menu item");
+ home.window.history={replaceState:(state,title,hash)=>{home.window.location.hash=hash}};
+ h("list").children.find(b=>b.value==="fd").onclick();
+ ok(home.window.location.hash==="#services-fd","front differential has an explicit URL");
+ home.window.hashchange();ok(active()==="fd","front differential survives reload");
+ go("#services");
+ ok(filter("")==="ba,bf,fb,rb,cf,ac,co,fd,rd,db,bt,ef,of,lb,me,ma,sp,tb,tr,ti","component order");
+ for(const [q,keys] of [["cca","ba"],["br","bf,fb,rb"],["BR f","bf,fb"],["br fr","fb"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fb,rb"],["煞車","bf,fb,rb"],["刹车","bf,fb,rb"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(h("list").children.length===19&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(h("list").children.length===20&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
- ok(h("art").innerHTML.includes("Front differential"),"ignore IME composition");
+ ok(h("art").innerHTML.includes("12 V battery replacement"),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  h("langs").children[1].onclick();ok(active()==="sp"&&h("list").children[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(h("list").children.length===19,"escape clears search");
+ ok(h("list").children.length===20,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   ok(active()===code&&h("art").innerHTML.includes(apiNames.get(code)[2]),"public service deep link "+code);
@@ -244,7 +250,34 @@ async function tests(files,origin="https://preview.example"){
  ok(!g("model").value&&!g("matching").hidden&&g("preview").hidden&&g("link").disabled,"invalid year/model never carried into link");
  click("reset");ok(!g("year").value&&options().join()===full.join()&&g("total").textContent==="1","reset restores options and keeps services");
  win.pagehide();ok(g("fallback").hidden&&!g("fallback").value&&!g("text").value,"tab clear");
- const api=new Function(files["catalogue.js"]+";return {decodeGuide,encodeGuide,models,catalog}")();
+ const api=new Function(files["catalogue.js"]+";return {decodeGuide,encodeGuide,models,catalog,batteryTest}")();
+ const measure=(rated,tested)=>api.batteryTest({items:new Map([["ba",""]]),cca:[rated,tested]});
+ for(const [rated,tested,trigger] of [[600,500,true],[600,501,false],[300,210,false],[300,209,true],[600,600,false],[600,635,false],[600,0,true]]){
+  ok(measure(rated,tested).review===trigger,"CCA boundary "+rated+" "+tested);
+ }
+ for(const invalid of [[0,10],[600,""],["",300],[500,-1],[500,1.5],[500,10000]])ok(measure(...invalid).error,"invalid CCA "+invalid);
+ const fillCCA=(key,value)=>{const input=g("cca-"+key);input.value=value;input.oninput()};
+ check("ba");ok(!g("battery-test").hidden&&!g("copy").disabled&&g("preview").href.endsWith("#2EXXXXV1"),"generic battery");
+ fillCCA("rated","600");ok(g("copy").disabled&&g("preview").hidden&&!g("text").value,"partial battery test");
+ fillCCA("tested","400");ok(!g("copy").disabled&&g("preview").href===guideURL+"#2EXXXXV1c06000400"&&g("cca-summary").textContent.includes("66.67%"),"advisor CCA preview");
+ const batteryHash="#2E25M5V1c06000400",reader=run("index.html",batteryHash),result=reader.get("ln-battery");
+ ok(!result.hidden&&reader.get("ln-person").textContent==="Your 2025 CX-5"&&result.children[2].textContent.includes("replacement review"),"test results with vehicle");
+ for(const l of [0,1,2]){
+  reader.get("ln-langs").children[l].onclick();
+  ok(result.children[0].children.map(c=>c.children[1].textContent).join()==="600,400,66.67%"&&result.children[1].textContent.includes("200 CCA"),"translated readings "+l);
+  const hash=batteryHash.replace("#2E","#2"+"ETS"[l]);
+  ok(api.encodeGuide(api.decodeGuide(hash))===hash,"CCA link translation "+l);
+ }
+ for(const bad of [batteryHash.slice(0,-1),batteryHash+"1","#2E25M5V1c00000400","#2E25M5K1c06000400"])ok(!api.decodeGuide(bad),"bad readings "+bad);
+ reader.window.location.hash="#services-ba";reader.window.hashchange();
+ ok(result.hidden&&!result.children.length,"no readings in public library");
+ click("new");ok(!g("cca-rated").value&&!g("cca-tested").value&&g("battery-test").hidden,"new guide resets readings");
+ g("rows").children[0].onclick();ok(g("cca-tested").value==="400","restore draft CCA");
+ click("clear");check("ba");ok(!g("cca-tested").value&&!g("cca-rated").value,"clear services resets both readings");
+ g("paste").value="12V battery replacement";click("import");
+ ok(!g("battery-test").hidden&&g("copy").disabled,"pasted battery needs review");
+ sel("status","ready");fillCCA("rated","650");fillCCA("tested","600");
+ ok(g("copy").disabled&&g("status").value==="check","readings invalidate earlier review");
  let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);
@@ -294,6 +327,10 @@ async function tests(files,origin="https://preview.example"){
  ok(!spec(2024,"MX-30").oil&&!spec(2024,"MX-30").plug&&spec(2024,"MX-30").brakeFluid[0]===32000,"EV only");
  ok(spec(2021,"CX-30").brakeFluidElectric[1]===24,"booster variant");
  ok(!/bgprod|frigi[- ]|bgproducts|dealereprocess|autotrader|centuryu/i.test(files["mazda.js"]+files["planner.js"]),"source policy");
+ const commonTurbo=spec(2025,"CX-5",r=>r.engine.includes("Turbo")).plug;
+ ok(commonTurbo[0]===64000&&spec(2025,"CX-90",r=>r.engine.includes("Turbo")).plug===commonTurbo,"shared 2.5 and 3.3 turbo interval");
+ ok(spec(2013,"Mazdaspeed3").plug[0]===120000&&spec(2013,"Mazdaspeed3").plugSevere[0]===96000,"DISI schedule preserved");
+ ok(spec(2025,"CX-90",r=>r.engine.includes("Turbo")).rotate[0]===12000&&spec(2023,"CX-9").rotate[0]===8000,"vehicle-specific tire rotation");
  const seen=new Set();
  for(const v of db.rows){
   const id=[v.year,v.model,v.engine,v.gear,v.drive,v.trim].join(":");
@@ -302,12 +339,55 @@ async function tests(files,origin="https://preview.example"){
   if(!v.verified){ok(v.profile<0,"no fallback "+id);continue}
   const profile=db.profiles[v.profile];
   ok(profile&&profile.brakes,"profile "+id);
+  if(/^(?:2\.5|3\.3)L .*Turbo/.test(v.engine))ok(profile.plug===commonTurbo,"shared plug rule "+id);
+  if(v.plugReview)ok(profile.plug===commonTurbo&&v.plugReview===48&&v.sources.some(s=>/maintenance.*pdf/.test(s)),"service menu "+id);
+  if(profile.beltCheck){
+   const b=profile.beltCheck;
+   if(b[1])ok(mp.calc(b,100,month0,month0+b[1]).review,"inspect by age "+id);
+   if(b[0])ok(mp.calc(b,b[0],month0,month0+1).review,"inspect by distance "+id);
+  }
   for(const [key,value] of Object.entries(profile)){
    ok([2,4].includes(value.length)&&value.every(n=>Number.isInteger(n)&&n>=0)&&value.some(Boolean),"interval "+key+" "+id);
   }
  }
  const walk=n=>n&&typeof n==="object"?[n,...n.children.flatMap(walk)]:[];
  const tree=()=>walk(planner.get("ln-planner")),query=f=>tree().find(f);
+ ok(!files["planner.js"].includes("116,000")&&query(n=>n.placeholder==="Enter km"),"neutral odometer hint");
+ const control=name=>query(n=>n.name===name);
+ const choose=(key,val)=>{const n=control(key);ok(n&&!n.disabled&&n.children.some(o=>o.value===val),"select "+key+" "+val);n.value=val;n.onchange()};
+ const roadOptions=()=>control("roadYear").children.slice(1).map(x=>x.value);
+ ok(control("roadYear").disabled&&control("roadMonth").disabled,"select model year first");
+ choose("year","2023");ok(roadOptions().join()==="2022,2023,2024","three years around 2023");
+ choose("model","CX-9");choose("trim","GT");choose("roadYear","2023");choose("roadMonth","06");
+ const odo=query(n=>n.placeholder==="Enter km");odo.value="1,200";odo.oninput();
+ const schedule=()=>query(n=>n.textContent==="See my schedule").onclick();
+ schedule();
+ const bundle=query(n=>n.className==="mx-included");
+ ok(bundle&&walk(bundle).some(n=>n.textContent==="What’s included")&&walk(bundle).some(n=>n.textContent.includes("Lubricate hinges")),"grouped inspections");
+ ok(!query(n=>["mx-hinges","mx-locks","mx-washer","mx-lights","mx-fluidCheck"].includes(n.id)),"no routine inspection cards");
+ ok(query(n=>n.id==="mx-rotate")&&query(n=>n.textContent.includes("four-year visit")),"menu review and scheduled rotation");
+ const beltLine=()=>walk(query(n=>n.id==="mx-beltCheck")).map(x=>x.textContent).join(" ");
+ ok(beltLine().includes("ages even when")&&beltLine().includes("36 months or 48,000 km"),"age before distance on belt inspection");
+ ok(mp.calc(spec(2023,"CX-9").beltCheck,1200,month0,month0+36).review,"low mileage inspection by time");
+ ok(mp.calc(spec(2023,"CX-9").beltCheck,48000,month0,month0+12).review,"early OEM mileage inspection");
+ ok(tree().some(x=>x.textContent.includes("50,000–60,000 km"))&&!spec(2023,"CX-9").rearDiff,"advisor guidance separate from schedule");
+ ok(walk(direct.get("ln-timing")).some(n=>n.textContent.includes("Vancouver")),"customer diff guidance");
+ for(const key of ["db","bt"]){
+  const guide=run("index.html","#services-"+key);
+  ok(guide.get("ln-why").textContent.includes("even when your car sits"),"all drive belt topics mention aging");
+ }
+ const savedBelt=walk(query(n=>n.id==="mx-beltCheck"));
+ const beltInputs=savedBelt.filter(n=>n.name==="input");
+ beltInputs[0].value="1000";beltInputs[1].value="2025-04";
+ savedBelt.find(n=>n.textContent==="Apply").onclick();
+ ok(query(n=>n.textContent==="Edit last inspection")&&beltLine().includes("2028-04"),"belt history may follow model year window");
+ const current=new Date(),currentYear=current.getFullYear();
+ if(control("year").children.some(o=>+o.value===currentYear)){
+  choose("year",String(currentYear));ok(!control("roadYear").value&&control("roadMonth").disabled,"discard stale month");
+  ok(roadOptions().every(v=>+v<=currentYear),"no future year");
+  choose("roadYear",String(currentYear));ok(control("roadMonth").children.length===current.getMonth()+2,"no future months");
+ }
+ query(n=>n.textContent==="Reset").onclick();
  const example=query(n=>n.textContent==="Try a 2025 CX-5");ok(example,"example");
  example.onclick();ok(tree().some(n=>n.textContent==="2025 CX-5"),"example renders");
  const record=query(n=>n.id==="mx-plug");
@@ -317,11 +397,11 @@ async function tests(files,origin="https://preview.example"){
  walk(record).find(n=>n.textContent==="Apply").onclick();
  ok(tree().some(n=>n.textContent.includes("124,000")),"record adjusts timeline");
  planner.get("ln-langs").children[1].onclick();
- ok(tree().some(n=>n.textContent==="更換火花塞"),"TC plan");
+ ok(tree().some(n=>n.textContent==="更換火花塞")&&query(n=>n.textContent==="保養包括哪些項目"),"TC plan");
  mw.location.hash="#services-sp-sc";mw.hashchange();
  ok(planner.get("ln-timing").children.some(n=>n.textContent.includes("64,000")),"linked plug interval");
  mw.location.hash="#maintenance-sc";mw.hashchange();
- ok(tree().some(n=>n.textContent==="更换火花塞"),"SC plan");
+ ok(tree().some(n=>n.textContent==="更换火花塞")&&query(n=>n.textContent==="保养包含哪些项目"),"SC plan");
  ok(tree().every(n=>!String(n.textContent).includes("undefined")),"defined labels");
  return {checks,roundtrips:n,sample};
 }

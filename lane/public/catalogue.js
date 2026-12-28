@@ -48,7 +48,8 @@ const codes = {
  "lb": "L",
  "me": "X",
  "ac": "Q",
- "of": "O"
+ "of": "O",
+ "ba": "V"
 };
 const order = [
  "fd",
@@ -69,7 +70,8 @@ const order = [
  "lb",
  "me",
  "ac",
- "of"
+ "of",
+ "ba"
 ];
 const labels = {
  "langs": [
@@ -502,9 +504,9 @@ const catalog = [
    "传动皮带带动发动机的附件。发动机转速和用电负荷变化时，张紧器保持适当的张力，让皮带紧贴带轮。"
   ],
   "why": [
-   "A weak spring, rough pulley bearing or failing damper can let the belt bounce or run off-centre. Squealing, rattling or uneven belt wear can be signs that both parts need attention.",
-   "彈簧疲弱、皮帶輪軸承轉動不順或阻尼器失效，都可能令皮帶跳動或走偏。尖叫聲、異響或偏磨，可能表示皮帶和張緊器都要處理。",
-   "弹簧疲软、带轮轴承转动不顺或阻尼器失效，都可能使皮带跳动或跑偏。尖叫声、异响或偏磨，可能表示皮带和张紧器都需要处理。"
+   "Belt rubber ages even when your car sits. A weak tensioner spring, rough pulley bearing or worn damper can also make the belt bounce or run off-centre. A technician checks the belt for wear and tests the tensioner separately before recommending both parts.",
+   "即使車輛長期停放，皮帶橡膠仍會老化。張緊器彈簧疲弱、皮帶輪軸承轉動不順或阻尼器失效，也可能令皮帶跳動或走偏。技師會檢查皮帶磨損情況，並另行測試張緊器，才判斷是否需要一併更換。",
+   "即使车辆长期停放，皮带橡胶仍会老化。张紧器弹簧疲软、带轮轴承转动不顺或阻尼器失效，也可能使皮带跳动或跑偏。技师会检查皮带磨损情况，并单独测试张紧器，再判断是否需要一起更换。"
   ],
   "benefit": [
    "When both parts are worn, replacing them together helps the belt track straight. It protects the new belt from the same slipping and edge wear that damaged the old one.",
@@ -548,9 +550,9 @@ const catalog = [
    "附件皮带的沟槽与带轮咬合，带动发电机或空调压缩机等设备。实际带动哪些设备取决于发动机设计。"
   ],
   "why": [
-   "Rubber wears away from the ribs a little at a time. A belt can lose grip even without obvious cracks. Fraying, missing material and slipping are reasons to replace it.",
-   "皮帶上的凸紋會逐漸磨平，即使看不到明顯裂紋，也可能失去抓力。邊緣起毛、缺角或打滑都是更換的理由。",
-   "皮带上的凸筋会逐渐磨平，即使没有明显裂纹，也可能失去抓力。边缘起毛、缺损或打滑都是更换的理由。"
+   "Belt rubber ages even when your car sits. Heat speeds up that process. Some belts crack, while others lose grip as the ribs wear down without obvious cracks. A technician checks the ribs and edges for wear, missing pieces and fraying, even on a low-mileage car.",
+   "即使車輛長期停放，皮帶橡膠仍會老化，高溫更會加速老化。有些皮帶會龜裂，有些則會因凸紋磨平而打滑，即使看不到裂紋。即使行車里數不多，技師也會檢查凸紋和邊緣有否磨損、缺角或起毛。",
+   "即使车辆长期停放，皮带橡胶仍会老化，高温还会加速老化。有些皮带会开裂，有些则会因凸筋磨平而打滑，即使没有明显裂纹。即使行驶里程很少，技师也会检查凸筋和边缘是否磨损、缺损或起毛。"
   ],
   "benefit": [
    "A new belt restores grip. When the tensioner and pulleys are in good condition, replacing just the belt keeps the cost focused on the worn part.",
@@ -1086,8 +1088,65 @@ const catalog = [
   "大量油泥可能堵塞吸油口，令軸承缺油。不建議定期沖洗引擎油路。受污染的清洗設備可能損壞引擎。油壓警示燈亮起時請安全停車並關掉引擎。",
   "大量油泥可能堵塞吸油口，导致轴承缺油。不建议定期冲洗发动机油路。受污染的清洗设备可能损坏发动机。油压警示灯亮起时请安全停车并关闭发动机。"
  ]
+},
+{
+ "key": "ba",
+ "names": [
+  "12 V battery replacement",
+  "更換 12 V 電池",
+  "更换 12 V 蓄电池"
+ ],
+ "short": "Battery replacement",
+ "tags": [
+  [
+   "12 V battery",
+   "12 V 電池",
+   "12 V 蓄电池"
+  ],
+  [
+   "Battery tester",
+   "電池測試儀",
+   "蓄电池测试仪"
+  ]
+ ],
+ "cut": [
+  "replacement",
+  "12 V 電池",
+  "12 V 蓄电池"
+ ],
+ "what": [
+  "The 12 V battery powers the car’s electronics and, in many vehicles, the starter motor. Cold cranking amps (CCA) describe how much current a starting battery can supply in the cold. The number on the battery label is its rating. A shop tester estimates what it can deliver today.",
+  "12 V 電池為車內電子系統供電，亦為許多車型的起動摩打提供電力。冷啟動電流（CCA）代表起動電池在低溫下的供電能力。電池標籤列出額定值，測試儀則估算電池現時可提供的電流。",
+  "12 V 蓄电池为车内电子系统供电，也为许多车型的起动机提供电力。冷启动电流（CCA）表示启动电池在低温下的供电能力。电池标签列出额定值，测试仪则估算电池目前能提供的电流。"
+ ],
+ "why": [
+  "A slow start can point to a weak battery, a poor connection or a charging problem. Short trips can leave a healthy battery undercharged. If the tester calls for a recharge, charge and retest before deciding on replacement.",
+  "起動緩慢可能與電池老化、接點鬆脫或充電系統有關。經常短途行駛，即使電池狀態良好，亦可能充電不足。如測試儀提示先充電，應充電後再測試，才決定是否更換。",
+  "启动缓慢可能与电池老化、接触不良或充电系统故障有关。经常短途行驶，即使电池状况良好，也可能充电不足。如果测试仪提示先充电，应充电后重新测试，再决定是否更换。"
+ ],
+ "benefit": [
+  "When a test confirms the battery can no longer supply enough starting current, a correctly specified replacement helps restore reliable starts, especially on cold mornings.",
+  "若測試確認電池已無法提供足夠的起動電流，更換規格合適的電池有助車輛順利起動，尤其在寒冷的早上。",
+  "如果测试确认电池已无法提供足够的启动电流，更换规格合适的电池有助于车辆顺利启动，尤其是在寒冷的早晨。"
+ ],
+ "wait": [
+  "A weak battery can leave you needing a boost or roadside assistance. A battery warning light while driving can indicate a charging system fault. Replacing the battery alone won’t fix that fault.",
+  "電池太弱可能令車輛無法起動，需要借電或召喚道路救援。行駛時亮起電池警示燈可能代表充電系統故障，單靠更換電池無法解決。",
+  "电池过弱可能导致车辆无法启动，需要搭电或道路救援。行驶中电池警告灯亮起可能表示充电系统故障，单靠更换电池无法解决。"
+ ]
 }
 ];
+// CCA is a comparison against the installed battery's label. A review flag
+// is not a diagnosis. Use integer comparisons before rounding for display.
+function batteryTest(d){
+ const rated=String(d.cca?.[0]??""),tested=String(d.cca?.[1]??"");
+ if(!rated&&!tested)return null;
+ if(!d.items.has("ba")||!/^\d{1,4}$/.test(rated)||!+rated||!/^\d{1,4}$/.test(tested))
+  return {error:"Enter both CCA readings in whole amps, or leave both blank. Rated CCA must be above zero."};
+ const gap=rated-tested,percent=+(100*tested/rated).toFixed(2);
+ return {rated:+rated,tested:+tested,gap,percent,review:10*tested<7*rated||gap>=100,
+  suffix:"c"+rated.padStart(4,"0")+tested.padStart(4,"0")};
+}
 function encodeGuide(d){
  const lng="ETS"[d.lang],model=d.model||"XX",year=d.year||"";
  if(!lng||!d.items.size||d.items.has("bt")&&d.items.has("db")||model!=="XX"&&!Object.hasOwn(models,model))return "";
@@ -1095,10 +1154,14 @@ function encodeGuide(d){
  const prefix="2"+lng+(year?year.slice(2):"XX")+model;
  const list=order.filter(k=>d.items.has(k));
  if(list.length!==d.items.size||list.some(k=>!Object.hasOwn(labels.reasons,d.items.get(k))))return "";
- return "#"+prefix+list.map(k=>codes[k]+d.items.get(k)).join("")+list.length;
+ const test=batteryTest(d);
+ if(test?.error)return "";
+ return "#"+prefix+list.map(k=>codes[k]+d.items.get(k)).join("")+list.length+(test?.suffix||"");
 }
 
 function decodeGuide(hash){
+ const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
+ if(readings)hash=hash.slice(0,-9);
  if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,19}(?:[1-9]|1[0-9])$/.test(hash))return null;
  const lang="ETS".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
  const tokens=hash.slice(7).match(/[A-Z][kti]?/g);
@@ -1108,7 +1171,8 @@ function decodeGuide(hash){
    items.set(id,token.slice(1));
  }
  const d={lang,year:year==="XX"?"":"20"+year,model:model==="XX"?"":model,items};
- return encodeGuide(d)===hash?d:null;
+ if(readings)d.cca=[+readings[1],+readings[2]];
+ return encodeGuide(d)===original?d:null;
 }
 
 function vehicle(d){return [d.year,models[d.model]].filter(Boolean).join(" ")}

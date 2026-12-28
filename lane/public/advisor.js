@@ -1,6 +1,6 @@
 "use strict";
-const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["fb","rb","ti","tr"]],["Belts & lights",["db","bt","lb"]]];
-const display={"fd":"Front differential fluid","rd":"Rear differential fluid","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Belt + tensioner","fb":"Front brakes","rb":"Rear brakes","ti":"Tire replacement","tr":"Tire repair","ma":"MAF sensor","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
+const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["fb","rb","ti","tr"]],["Battery, belts & lights",["ba","db","bt","lb"]]];
+const display={"ba":"12 V battery replacement","fd":"Front differential fluid","rd":"Rear differential fluid","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Belt + tensioner","fb":"Front brakes","rb":"Rear brakes","ti":"Tire replacement","tr":"Tire repair","ma":"MAF sensor","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
 function clean(value){return String(value??"").normalize("NFC").replace(/[ \u3000]+/g," ").trim()}
 function modelText(value){
  return clean(value).replace(/\b(CX|MX|RX)\s*[-–]?\s*(\d{1,2})(?=\b)/ig,(_,m,n)=>m.toUpperCase()+"-"+n);
@@ -51,6 +51,7 @@ function matchItem(line,catalog){
  const exact=catalog.find(s=>[s.short,...s.names].some(n=>n.toLowerCase()===q));
  if(exact)return exact.key;
  const aliases=[
+ ["ba",/^(?:(?:12 ?v|starter|starting|car) )?battery(?: replacement| replace| test and replace)?$/],
  ["fd",/^(?:f|front) (?:diff|differential)(?: (?:fluid|oil|gear oil))?(?: (?:service|replacement|change|flush))?$/],
  ["rd",/^(?:r|rear) (?:diff|differential)(?: (?:fluid|oil|gear oil))?(?: (?:service|replacement|change|flush))?$/],
  ["bf",/^brake fluid(?: (?:change|service|flush|replacement|exchange))?$/],
@@ -193,6 +194,8 @@ function sms(d,href){
  function select(row){
    d=row;
    $("name").value=d.name;
+   $("cca-rated").value=d.cca?.[0]??"";
+   $("cca-tested").value=d.cca?.[1]??"";
    vehicleFields();
    refresh();
  }
@@ -234,7 +237,13 @@ function sms(d,href){
    if(d.missed)warn.push(`${d.missed} unmatched or conflicting item${d.missed===1?"":"s"} omitted. Compare with the original list before copying.`);
    $("matching").hidden=!warn.length;$("matching").textContent=warn.join(" ");
    $("review").hidden=d.state==="manual";$("status").value=d.state;
-   const problem=validatePerson(d),hash=encodeGuide(d);
+   const test=batteryTest(d);
+   $("battery-test").hidden=!d.items.has("ba");
+   $("cca-summary").setAttribute("data-review",String(!!(test?.review||test?.error)));
+   $("cca-summary").textContent=!test?"Optional. Use the same CCA standard for both readings, or leave both blank.":test.error||
+     (test.percent+"% of rated CCA · "+(!test.gap?"Matches rating. ":Math.abs(test.gap)+" CCA "+(test.gap<0?"above":"below")+" rating. ")+
+       (test.review?"Review for replacement. Confirm the tester result and retest if undercharged.":"No shop threshold reached. Check the tester result."));
+   const problem=validatePerson(d)||test?.error,hash=encodeGuide(d);
    const allowed=!!hash&&!problem&&["ready","manual"].includes(d.state);
    const link=hash?guideURL+hash:"";
    $("copy").disabled=$("link").disabled=!allowed;
@@ -272,7 +281,7 @@ function sms(d,href){
       if(input.checked){
        if(key==="db"||key==="bt")d.items.delete(key==="db"?"bt":"db");
        d.items.set(key,"");
-      }else d.items.delete(key);
+      }else{d.items.delete(key);if(key==="ba")clearBattery()}
       refresh();
     };
     label.append(input,display[key]);boxes.set(key,input);grid.append(label);
@@ -284,8 +293,16 @@ function sms(d,href){
  $("name").oninput=()=>{d.name=$("name").value;refresh(false)};
  $("model").onchange=()=>{d.model=$("model").value;d.missing=false;dirty();refresh(false)};
  $("year").onchange=()=>{d.year=$("year").value;d.missing=false;vehicleFields();dirty();refresh(false)};
- $("clear").onclick=()=>{d.items.clear();dirty();refresh()};
- $("reset").onclick=()=>{d.model=d.name=d.year="";d.missing=false;dirty();select(d)};
+ function clearBattery(){
+  delete d.cca;
+  $("cca-rated").value=$("cca-tested").value="";
+ }
+ $("cca-rated").oninput=$("cca-tested").oninput=()=>{
+  d.cca=[$("cca-rated").value,$("cca-tested").value];
+  dirty();refresh(false);
+ };
+ $("clear").onclick=()=>{d.items.clear();clearBattery();dirty();refresh()};
+ $("reset").onclick=()=>{d.model=d.name=d.year="";d.missing=false;clearBattery();dirty();select(d)};
  const pasteClose=()=>{$("paste-box").hidden=true;$("paste").value="";$("notice").textContent=""};
  $("new").onclick=()=>{pasteClose();add([blank()]);$("name").focus()};
  $("remove").onclick=()=>{rows=rows.filter(r=>r!==d);if(!rows.length)rows=[blank()];select(rows[0])};

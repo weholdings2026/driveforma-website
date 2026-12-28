@@ -43,6 +43,11 @@
 #lane-example .mx-block,#lane-example .mx-more{margin-top:33px}
 #lane-example .mx-block h2+.mx-copy{margin-bottom:16px;font-size:14px}
 #lane-example .mx-line{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(128px,1fr);padding:20px 0;gap:15px;border-bottom:1px solid #dad8d2}
+#lane-example .mx-included{grid-column:1/-1;font-size:14px;min-width:0}
+#lane-example .mx-included>details>summary{color:var(--violet);padding:7px 0}
+#lane-example .mx-checks{padding:12px 0 12px 13px;border-left:3px solid #d5cff7;margin-top:8px}
+#lane-example .mx-checks .mx-copy{line-height:1.6;margin-top:3px}
+#lane-example .mx-included .mx-reminder{font-weight:600;color:#59421d}
 #lane-example .mx-line h3{font-size:18px;font-weight:665;line-height:1.33;letter-spacing:-.022em}
 #lane-example .mx-line .mx-copy{margin-top:4px;font-size:14px}
 #lane-example .mx-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:15px}
@@ -62,6 +67,9 @@
 #lane-example .mx-timing{padding:14px 0;border-top:1px solid #dedbd4}
 #lane-example .mx-timing summary{font-size:15px;padding:4px 0}
 #lane-example .mx-timing .mx-copy{font-size:14px}
+#lane-example .mx-local{margin-bottom:14px}
+#lane-example .mx-local strong{color:#433cb5;font-weight:650;font-size:14px}
+#lane-example .mx-local .mx-copy{margin-top:5px}
 @media(max-width:930px){
  #lane-example .mx-layout{grid-template-columns:minmax(300px,40fr) minmax(0,60fr);gap:24px}
  #lane-example .mx-edit .mx-fields{grid-template-columns:1fr}

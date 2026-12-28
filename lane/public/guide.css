@@ -39,6 +39,12 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .badge strong{background:#b4a8ff;color:#12192e;min-width:23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 Arial,sans-serif}
 #lane-example .badge:last-child strong{background:#ffbd50}
 #lane-example .sub{padding-top:15px;min-height:45px}
+#lane-example #ln-battery{margin-block:18px 24px;padding:clamp(14px,3vw,22px);border-radius:16px;background:#eeecfa}
+#lane-example .cca-values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#lane-example .cca-values div{display:grid;grid-template-rows:1fr auto}
+#lane-example .cca-values span{font-size:clamp(12px,2.5vw,14px);font-weight:600;color:#4b5362}
+#lane-example .cca-values strong{font-size:clamp(20px,5vw,30px);font-weight:680;color:var(--violet);letter-spacing:-.045em;overflow-wrap:anywhere}
+#lane-example #ln-battery p{font-size:15px;color:#34414b;line-height:1.55;margin-top:10px}
 #lane-example .sub .eyebrow{color:var(--muted)}
 #lane-example .quiet{border:none;background:transparent;color:var(--violet);min-height:34px;padding:5px 0 5px 8px}
 #lane-example p{font-size:16px;line-height:1.52;letter-spacing:-.012em}

@@ -51,6 +51,13 @@
 <h3 id="subject"></h3>
 <p id="empty">Select a service to start. A link appears here as you work.</p>
 <div id="picked"></div>
+<div id="battery-test" hidden>
+<div class="cca-fields">
+<label>Rated CCA<input id="cca-rated" inputmode="numeric" maxlength="4" placeholder="Battery label" autocomplete="off"></label>
+<label>Tested CCA<input id="cca-tested" inputmode="numeric" maxlength="4" placeholder="Tester reading" autocomplete="off"></label>
+</div>
+<p class="minor" id="cca-summary" role="status"></p>
+</div>
 <div id="matching" role="status" hidden></div>
 <div id="review" class="state" hidden><label for="status">P&amp;A status</label><select id="status"><option value="check">Review the matches</option><option value="waiting">Waiting for parts</option><option value="ready">Checked against estimate</option></select></div>
 <label id="text-label" for="text">TruVideo message</label>
@@ -60,7 +67,7 @@
 <p class="minor" id="tip" role="status"></p>
 <textarea id="fallback" aria-label="Copy this text" rows="3" readonly hidden></textarea>
 </section>
-<p class="privacy">Only the language, model, year and selected service codes go into the link. Verify the vehicle and work on the estimate. You send the message in TruVideo.</p>
+<p class="privacy">The link includes the language, vehicle, service codes and any CCA readings you enter. Verify the vehicle and work on the estimate. You send the message in TruVideo.</p>
 </div>
 </div>
 </main>

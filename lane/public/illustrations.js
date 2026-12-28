@@ -222,6 +222,29 @@ function draw(item,lang){
   tags([311,37,255,106],[65,207,131,176]);
  }
 
+ if(k==='ba'){
+  const redLead="M78 75C78 15 167 32 217 32S306 26 306 89";
+  const blackLead="M202 75C202 43 244 45 265 52S349 37 349 89";
+  const lead=(d,color)=>glint(d,ink,11)+glint(d,color,6);
+  art=pal(390,42,.76)+star(45,43,7,ice)+
+   lead(redLead,red)+flows(redLead,white,2.6)+lead(blackLead,dark)+glint(blackLead,sil,1.6)+
+   box(45,92,189,122,11,rim,ink,4)+box(39,84,201,26,7,metal,ink,4)+
+   rep(2,i=>box(61+i*124,71,34,15,3,i?dark:red)+box(67+i*124,63,22,11,4,metal,ink,2))+
+   glint("M71 97H85M78 90V104M195 97H209",ink,3.3)+
+   box(56,118,167,86,6,rub)+rep(6,i=>box(62+i*26,124,24,74,3,i%2?violet:metal,ink,1.8))+
+   dot(139,161,36,dark,ink,4)+dot(139,161,31,none,lilac,2)+
+   path("M143 135L119 165H136L130 187L159 155H141L151 135Z",oil,ink,2.4)+
+   motion(glint("M143 141L129 159H139",white,2.7),"light")+
+   box(274,84,107,132,17,violet,ink,4)+box(281,91,93,118,11,dark,ink,2.5)+
+   box(289,99,77,54,6,ice,ink,2.6)+
+   path("M299 134A29 29 0 0 1 356 134",none,dark,4)+
+   rep(5,i=>group(glint("M328 109V114",dark,2),"rotate("+(i*37-74)+" 328 137)"))+
+   glint("M328 137L340 119",ink,4)+dot(328,137,4.5,oil,ink,2)+
+   rep(3,i=>box(291+26*i,160,21,10,4,i===1?gold:metal,ink,2))+
+   dot(327,190,12,rim,ink,2.5)+glint("M324 190H330",ice,3)+
+   motion(dot(355,190,4.5,gold,none),"light")+
+   tags([43,222,85,180],[398,211,366,174]);
+ }
  const desc=(item.names[lang]+" · A — "+item.tags[0][lang]+" · B — "+item.tags[1][lang]).replaceAll("&","&amp;");
  return `<svg class="ln-mechanism" role="img" aria-label="${desc}" viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><title>${desc}</title>${defs}${e(219,235,159,12,'#0d142b',none,0,'opacity=".52"')}${star(27,152,6)}${star(412,131,5,lilac)}${star(335,21,5)}${star(102,231,5,ice)}${art}</svg>`;
 }

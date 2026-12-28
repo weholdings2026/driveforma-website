@@ -8,7 +8,7 @@
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};
  const source=new Map(catalog.map(c=>[c.key,c]));
- const short={fd:["Front diff","前差速器","前差速器"],rd:["Rear diff","後差速器","后差速器"],cf:["Cabin filter","冷氣隔塵網","空调滤芯"],ef:["Engine filter","引擎濾芯","发动机滤芯"],me:["Emissions","積碳清潔","积碳清洁"],ma:["MAF sensor","空氣流量感應器","空气流量传感器"]};
+ const short={ba:["12 V battery","12 V 電池","12 V 蓄电池"],fd:["Front diff","前差速器","前差速器"],rd:["Rear diff","後差速器","后差速器"],cf:["Cabin filter","冷氣隔塵網","空调滤芯"],ef:["Engine filter","引擎濾芯","发动机滤芯"],me:["Emissions","積碳清潔","积碳清洁"],ma:["MAF sensor","空氣流量感應器","空气流量传感器"]};
  let selected=null,active="",language=0;
  let planning=false,plannerLoading=false;
  const words={
@@ -92,7 +92,7 @@
  const libraryLabel=["Service library","保養項目一覽","保养项目一览"];
  let feature=0,library=false;
  function libraryLink(key,l){
-  return "#services"+(key&&key!=="fd"?"-"+key:"")+(l?"-"+labels.langs[l]:"");
+  return "#services"+(key?"-"+key:"")+(l?"-"+labels.langs[l]:"");
  }
  // Pause the current frame in place, including when changing topics or language.
  let paused=false;
@@ -204,6 +204,7 @@
  });
  // Display names and search aliases are independent of the link encoding order.
  const directory={
+ "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
  "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge oil change lubrication 油泥 潤滑 润滑"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
@@ -319,6 +320,33 @@
   move(ids[(ids.indexOf(active)+delta+ids.length)%ids.length],up);
  }
  function paint(){get("art").innerHTML=draw(source.get(active),language)}
+ function showBattery(l){
+  const box=get("battery");
+  const test=active==="ba"&&batteryTest(selected);
+  box.hidden=!test;box.replaceChildren();
+  if(!test)return;
+  const values=make("div","cca-values");
+  for(const [label,value] of [
+   [["Rated CCA","額定 CCA","额定 CCA"],test.rated],
+   [["Tested CCA","實測 CCA","实测 CCA"],test.tested],
+   [["% of rating","額定值比例","额定值比例"],test.percent+"%"]
+  ]){
+   const cell=make("div"),name=make("span"),number=make("strong");
+   name.textContent=label[l];number.textContent=value;cell.append(name,number);values.append(cell);
+  }
+  const info=make("p"),gap=Math.abs(test.gap);
+  info.textContent=(!gap?["The reading matches the rating.","實測值與額定值相同。","实测值与额定值相同。"]:
+    test.gap>0?[gap+" CCA below the rating.","實測值比額定值低 "+gap+" CCA。","实测值比额定值低 "+gap+" CCA。"]:
+    [gap+" CCA above the rating.","實測值比額定值高 "+gap+" CCA。","实测值比额定值高 "+gap+" CCA。"])[l]+
+    [" This percentage compares starting current with the label rating. It doesn’t measure charge or remaining battery life.","這個百分比只比較起動電流與額定值，並不代表剩餘電量或壽命。","该百分比仅比较启动电流与额定值，不代表剩余电量或寿命。"][l];
+  const result=make("p");
+  result.textContent=(test.review?[
+   "This reading meets the advisor’s threshold for a replacement review (below 70% of rated CCA or at least 100 CCA below the rating). A confirmed weak battery is a reason to replace it.",
+   "實測值符合顧問評估是否需要更換電池的條件（低於額定值的 70%，或比額定值低至少 100 CCA）。若測試確認電池性能衰退，便建議更換。",
+   "实测值符合顾问评估是否需要更换蓄电池的条件（低于额定值的 70%，或比额定值低至少 100 CCA）。如果测试确认电池性能衰退，建议更换。"
+  ]:["This reading alone doesn’t trigger the advisor’s replacement review. The full test result and any starting problems still matter.","單憑這個讀數未達顧問的更換評估門檻，仍要參考完整測試結果及起動情況。","仅凭此读数未达到顾问的更换评估门槛，仍要参考完整测试结果及启动情况。"])[l];
+  box.append(values,info,result);
+ }
  function render(){
   const ids=idsForGuide(),i=ids.indexOf(active),item=source.get(active),l=language;
   directoryView(l);
@@ -342,7 +370,7 @@
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
   const axle=["fd","fb"].includes(active)?"front":["rd","rb"].includes(active)?"rear":"example";
   set("caption",labels[axle][l]);
-  set("what",item.what[l]);
+  set("what",item.what[l]);showBattery(l);
   for(const key of ["why","benefit","wait"]){
    set(key+"-title",labels[key][l]);set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
   }
@@ -371,8 +399,8 @@
   if(!lightMode)get("wl-grid").replaceChildren();
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
-   const initial=demo[1]||"fd";
-   const ordered=[initial,...order.filter(k=>k!==initial)];
+   const initial=demo[1]||(hash.startsWith("#sample")?"fd":alphabetical[0]);
+   const ordered=[initial,...alphabetical.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
   }else selected=lightMode||planning?null:decodeGuide(hash);
   get("robots").content=home?"index,follow":"noindex,nofollow,noarchive";

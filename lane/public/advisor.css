@@ -53,6 +53,10 @@ legend{padding:0;font-size:14px;color:var(--grey);font-weight:600;margin:0 0 8px
 #empty{margin-bottom:18px}
 #picked{margin:9px 0 15px}
 .service{display:grid;grid-template-columns:1fr minmax(128px,43%);align-items:center;gap:7px;border-bottom:1px solid #eeecf2;padding:9px 0;font-weight:540;font-size:15px}
+.cca-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cca-fields label,.cca-fields input{font-size:14px}
+#cca-summary{margin-bottom:12px}
+#cca-summary[data-review=true]{color:#804510}
 .service select{margin:0;font-size:14px;min-height:38px;padding:7px 25px 7px 9px}
 #text,textarea{resize:vertical;line-height:1.46;overflow-wrap:anywhere;min-height:98px;margin:7px 0 13px}
 #text{background:#f4f2fc;border-color:#e6e2f8}

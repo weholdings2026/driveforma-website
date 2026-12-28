@@ -124,7 +124,8 @@ window.LanePlanner=(()=>{
  "batteryCheck": [
   "Inspect 12 V battery",
   "檢查 12 V 電池",
-  "检查 12 V 蓄电池"
+  "检查 12 V 蓄电池",
+  "ba"
  ],
  "steering": [
   "Inspect steering and linkage",
@@ -436,6 +437,20 @@ window.LanePlanner=(()=>{
  function byModel(q){return q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase()}
  const same=(year,model)=>row&&(!year||+year===+row.year)&&(!model||byModel(row.model)===byModel(model)&&(!/PHEV|Hybrid/.test(model)||row.engine.includes(model.split(" ").pop())));
  const ttl=()=>[row.year,row.model,row.engine,row.gear,row.drive].filter(Boolean).join(" · ");
+ // A local preventive suggestion stays out of the factory schedule and due-date engine.
+ function localDiffApplies(){
+  return row&&profile&&row.drive!=="FWD"&&!profile.rearDiff&&!profile.rearDiffSevere&&!profile.rearDiffLoad;
+ }
+ function localDiff(){
+  const box=el("div","","mx-local");
+  box.append(el("strong",t("Advisor recommendation · Vancouver|保養顧問建議 · 溫哥華|服务顾问建议 · 温哥华")),
+    note(t("For driving in humid or coastal areas such as Vancouver, our advisor suggests changing differential oil every 50,000–60,000 km when the unit has its own oil and the manufacturer gives no regular change interval. Follow your vehicle’s schedule first. If the unit was submerged, have it checked promptly without waiting for this mileage.|在溫哥華等潮濕或沿海地區行駛，如差速器使用獨立油液，而原廠沒有訂明定期換油週期，保養顧問建議每 50,000–60,000 公里更換差速器油。以車主手冊為先。若差速器曾浸水，應盡快檢查，毋須等到上述里數。|在温哥华等潮湿或沿海地区行驶，如果差速器使用独立油液，且厂家没有规定定期换油周期，服务顾问建议每 50,000–60,000 公里更换差速器油。以车主手册为准。如果差速器曾被水淹，应尽快检查，无需等到上述里程。")));
+  return box;
+ }
+ function plugReview(x){
+  return t("Mazda’s manual specifies |Mazda 車主手冊列明每 |马自达车主手册列明每 ")+fmt(x.rule[0])+
+   t(". The Canadian service menu also lists plugs at the four-year visit. Review them then if you drive less.| 更換。加拿大保養表亦把火花塞列入第四年的保養項目，里數較少也請在四年時核對。| 更换。加拿大保养表也将火花塞列入第四年的保养项目，里程较少也请在四年时核对。");
+ }
  function topic(target,key,l,year,model,library){
   lang=l;target.replaceChildren();
   const matches=ready&&library&&same(year,model);
@@ -443,9 +458,25 @@ window.LanePlanner=(()=>{
    const list=rules().filter(x=>terms[x.id]?.[3]?.split(",").includes(key));
    if(list.length){
     target.append(el("strong",ttl()));
-    for(const x of list)target.append(note(terms[x.id][l]+" · "+cadence(x)));
-    cite(target,refs(row).slice(0,1));
+    for(const x of list){
+     target.append(note(terms[x.id][l]+" · "+cadence(x)));
+     if(x.id==="plug"&&row.plugReview)target.append(note(plugReview(x)));
+    }
+    cite(target,refs(row).slice(0,key==="sp"&&row.plugReview?2:1));
    }
+  }
+  if((key==="fd"||key==="rd")&&(!matches||localDiffApplies()))target.append(localDiff());
+  if(key==="db"||key==="bt"){
+   const box=el("details","","mx-evidence");
+   box.append(el("summary",t("Drive belt inspection|傳動皮帶檢查|传动皮带检查")),note(beltNote()));
+   cite(box,[["NHTSA · "+t("Belts and hoses|皮帶及喉管|皮带与软管"),"https://www.nhtsa.gov/sites/nhtsa.gov/files/documents/13631-summer_driving_tips_2018_050818_v2_tag.pdf#page=2"]]);
+   target.append(box);
+  }
+  if(key==="ba"){
+   const box=el("details","","mx-evidence");
+   box.append(el("summary",t("How battery testing works|電池測試原理|蓄电池测试原理")),
+    note(t("Compare the same test standard on the label and tester. CCA applies to a starting battery with a CCA rating. It does not measure the condition of a hybrid or EV traction battery.|標籤及測試儀須採用相同標準。CCA 適用於標有該額定值的起動電池，不能用來判斷混能車或電動車的動力電池狀況。|标签和测试仪须使用相同标准。CCA 适用于有该额定值的启动电池，不能用来判断混动或电动汽车的动力电池状况。")));
+   cite(box,[["Virginia Tech · Kerley",studies.battery[1][0][1].replace("#page=14","#page=22")]]);target.append(box);
   }
   if(studies[key]){
    const box=el("details","","mx-evidence");
@@ -473,10 +504,10 @@ window.LanePlanner=(()=>{
   for(const value of options){const a=el("option",value);a.value=value;s.append(a)}
   s.value=state[key];s.disabled=options.length<1||(options.length===1&&!blank);
   s.onchange=()=>{
-   state[key]=s.value;
+   const previous=state[key];state[key]=s.value;
    const keys=["year","model","trim","engine","gear","drive"];
    for(const k of keys.slice(keys.indexOf(key)+1))state[k]="";
-   if(key==="year"||key==="model"){state.start="";state.km=""}
+   if(key==="year"||key==="model"&&previous){state.start="";state.km=""}
    clearRecords();state.show=false;
    build();root.querySelector?.('select[name="'+key+'"]')?.focus({preventScroll:true});
   };n.append(s);return n;
@@ -484,15 +515,43 @@ window.LanePlanner=(()=>{
  function field(label,key,val=""){
   const n=el("label",t(label)),input=el("input");
   input.type=key==="km"?"text":"month";input.value=val;input.autocomplete="off";
-  if(key==="km"){input.inputMode="numeric";input.placeholder="116,000";input.maxLength=9}
+  if(key==="km"){input.inputMode="numeric";input.placeholder=t("Enter km|輸入公里數|输入公里数");input.maxLength=9}
   else{input.max=date(today());input.placeholder="YYYY-MM"}
   n.append(input);return [n,input];
+ }
+ // Native month pickers can still display decades outside their min/max.
+ // Limit only the in-service date. A service record may be many years later.
+ function firstOnRoad(){
+  const year=el("select"),mo=el("select");
+  const yLabel=t("First on road · year|首次上路年份|首次上路年份"),mLabel=t("Month|月份|月份");
+  const yBox=el("label",yLabel),mBox=el("label",mLabel);
+  yBox.append(year);mBox.append(mo);
+  year.name="roadYear";mo.name="roadMonth";
+  year.setAttribute("aria-label",yLabel);mo.setAttribute("aria-label",t("First on road · month|首次上路月份|首次上路月份"));
+  const add=(n,value,text)=>{const opt=el("option",text);opt.value=value;n.append(opt)};
+  const [y0,m0]=state.start.split("-"),y=+state.year,now=today();
+  const years=y?[y-1,y,y+1].filter(v=>v*12<=now).map(String):[];
+  const choose=t("Select|請選擇|请选择");
+  add(year,"",choose);for(const yr of years)add(year,yr,yr);
+  year.disabled=!years.length;year.value=years.includes(y0)?y0:"";
+  function fillMonths(preferred){
+   mo.replaceChildren();add(mo,"",choose);mo.disabled=!year.value;
+   const count=year.value?Math.min(12,now-12*Number(year.value)+1):0;
+   const names=["January","February","March","April","May","June","July","August","September","October","November","December"];
+   for(let i=1;i<=count;i++)add(mo,String(i).padStart(2,"0"),lang?i+"月":names[i-1]);
+   mo.value=preferred&&+preferred<=count?preferred:"";
+  }
+  fillMonths(m0);
+  const input={get value(){return year.value?year.value+(mo.value?"-"+mo.value:""):""}};
+  year.onchange=()=>{fillMonths(mo.value);input.oninput()};
+  mo.onchange=()=>input.oninput();
+  return [yBox,mBox,input];
  }
  function read(k,d,rec=false){
   const raw=k.value.trim(),m=d.value.trim();
   if(!/^(?:\d{1,7}|\d{1,3}(?:,\d{3}){1,2})$/.test(raw))return null;
   const v=Number(raw.replaceAll(",","")),a=month(m);
-  if(v>9999999||(rec&&v>+state.km)||((rec||m)&&(a==null||a>today()||a<(+row.year-2)*12||rec&&state.start&&a<month(state.start))))return null;
+  if(v>9999999||(rec&&v>+state.km)||((rec||m)&&(a==null||a>today()||a<(+row.year-1)*12||!rec&&a>=(+row.year+2)*12||rec&&state.start&&a<month(state.start))))return null;
   return {km:v,month:a};
  }
  const errors=()=>t("Enter whole kilometres and a valid month, no later than today. Check that the record fits the vehicle’s age and current mileage.|請輸入整數公里數和不晚於本月的有效月份，並核對車齡和目前里數。|请输入整数公里数和不晚于本月的有效月份，并核对车龄和当前里程。");
@@ -540,18 +599,19 @@ window.LanePlanner=(()=>{
   }
   row=pool.length===1?pool[0]:null;
   profile=row?.verified?data.profiles[row.profile]:null;
-  const [odo,k]=field("Odometer · km|里數 · km|里程 · km","km",state.km),[start,d]=field("First on road|首次上路年月|首次上路年月","start",state.start);
-  fields.append(odo,start);
+  const [odo,k]=field("Odometer · km|里數 · km|里程 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
+  odo.className="mx-wide";fields.append(odo,roadYear,roadMonth);
   const alert=note("");alert.setAttribute("role","alert");
   const show=()=>{
    if(!profile)return;
+   if(d.value&&d.value.length===4){alert.textContent=t("Choose the month the vehicle first went on the road, or clear the year.|請選擇首次上路的月份，或清除年份。|请选择首次上路的月份，或清除年份。");return}
    const values=read(k,d);
    if(!values){alert.textContent=errors();return}
    state.km=String(values.km);state.start=d.value;state.show=ready=true;
    alert.textContent="";paint(results);results.focus({preventScroll:true});results.scrollIntoView?.({block:"start"});
   };
   const go=btn("See my schedule|查看保養計劃|查看保养计划",show,"mx-run");go.disabled=!profile;
-  const edited=()=>{state.km=k.value;state.start=d.value;state.show=ready=false;state.records={};intro()};
+  const edited=()=>{alert.textContent="";state.km=k.value;state.start=d.value;state.show=ready=false;state.records={};intro()};
   k.oninput=d.oninput=edited;
   k.onkeydown=ev=>{if(ev.key==="Enter")show()};
   if(profile)options(side);
@@ -627,25 +687,87 @@ window.LanePlanner=(()=>{
   for(const [id,v] of Object.entries(row.visits||{}))if(!p[id]&&terms[id])all.push({id,rule:[0,0],visits:v});
   return all;
  }
+ function beltNote(){
+  return t("Rubber ages even when the car sits. Have the belt checked for cracks, fraying and worn ribs, even at low mileage. Replace it if inspection shows damage or excessive wear.|即使車輛停放不用，皮帶橡膠仍會老化。里數少也應檢查皮帶有否龜裂、起毛或凸紋磨損。如有損壞或過度磨損，便應更換。|即使车辆停放不用，皮带橡胶仍会老化。里程少也应检查皮带是否开裂、起毛或凸筋磨损。如有损坏或过度磨损，就应更换。");
+ }
  function cadence(x){
   const count=x.visits;
   const info=count?(lang?t("Every |每 |每 ")+count+t(" visits| 次定期保養| 次定期保养"):count===1?"Each scheduled visit":"Every "+(count===2?"second":count===3?"third":"fourth")+" scheduled visit"):"";
-  return [info,x.rule[0]||x.rule[1]?(info?t("Limit · |上限 · |上限 · "):"")+interval(x.rule):""].filter(Boolean).join("  ·  ");
+  let schedule=interval(x.rule);
+  if(x.id==="beltCheck"){
+   const [km,mo]=x.rule;
+   if(mo&&km)schedule=t("Every |每 |每 ")+months(mo)+or()+fmt(km)+t(", whichever comes first.|，以先到者為準。|，以先到者为准。");
+   else if(km)schedule=t("Mazda inspection interval · |Mazda 檢查週期 · |马自达检查周期 · ")+schedule;
+  }
+  return [info,x.rule[0]||x.rule[1]?(info?t("Limit · |上限 · |上限 · "):"")+schedule:""].filter(Boolean).join("  ·  ");
  }
  const formatted=(km,when)=>[km!=null?fmt(km):"",when!=null?date(when):""].filter(Boolean).join(or());
  function history(x,host){
   const box=el("details","","mx-edit"),id=x.id,rec=state.records[id];
-  box.append(el("summary",rec?t("Edit last service|更新上次保養|更新上次保养"):t("Add last service|加入上次保養|添加上次保养")));
+  const action=id==="beltCheck"?(rec?t("Edit last inspection|更新上次檢查|更新上次检查"):t("Add last inspection|加入上次檢查|添加上次检查")):
+   rec?t("Edit last service|更新上次保養|更新上次保养"):t("Add last service|加入上次保養|添加上次保养");
+  box.append(el("summary",action));
   const grid=el("div","","mx-fields"),[a,k]=field("Kilometres|公里|公里","km",rec?String(rec.km):""),[b,d]=field("Month|年月|年月","start",rec?date(rec.month):"");
   const alert=note("");alert.setAttribute("role","alert");
+  d.min=state.start||(+row.year-1)+"-01";
   const change=v=>{if(!v)delete state.records[id];else state.records[id]=v;paint(host);root.querySelector?.("#mx-"+id)?.focus({preventScroll:true})};
   grid.append(a,b,btn("Apply|套用|应用",()=>{const v=read(k,d,true);if(!v){alert.textContent=errors();return}change(v)},"mx-run"));
   if(rec)grid.append(btn("Remove|移除|移除",()=>change(null)));
   box.append(grid,alert);return box;
  }
+ // Fold routine checks into the visit without giving them all the oil interval.
+ const inspections=new Set(["brakes","drumCheck","fluidCheck","beltCheck","batteryCheck","steering","suspension",
+  "brakeLines","boots","exhaust","emissions","fuelLines","hinges","body","locks","tires","airCheck","coolantCheck",
+  "lights","kit","bolts","washer","booster","atCheck","frontDiffCheck","rearDiffCheck","valveCheck","powerLevel",
+  "cooling","parking","lugs","pcvCheck","shield"]);
+ function included(checks,host,rotation){
+  const wrap=el("div","","mx-included"),details=el("details");
+  const belt=checks.find(x=>x.id==="beltCheck");
+  const title=t("What’s included|保養包括哪些項目|保养包含哪些项目");
+  const groups=new Map();
+  const frequencyOf=x=>x.rule[1]||Infinity;
+  for(const x of checks.slice().sort((a,b)=>frequencyOf(a)-frequencyOf(b)||a.rule[0]-b.rule[0])){
+   if(x===belt)continue;
+   const group=cadence(x);
+   if(!groups.has(group))groups.set(group,[]);
+   const name=terms[x.id][lang].replace(/^(?:Inspect |Check |檢查|检查)/,"");
+   groups.get(group).push(lang?name:name[0].toUpperCase()+name.slice(1));
+  }
+  const focus=checks.some(x=>terms[x.id][3]?.split(",").includes(state.focus));
+  details.open=Boolean(focus||state.records.beltCheck);
+  details.append(el("summary",title));
+  for(const [frequency,names] of groups){
+   const block=el("div","","mx-checks");
+   block.append(el("strong",frequency),note(names.join(lang?"、":" · ")));details.append(block);
+  }
+  if(!rotation)details.append(note(t("Tire rotation depends on wear and whether the tire setup allows it.|視乎輪胎磨損及輪胎配置是否適合，決定是否換位。|根据轮胎磨损情况及轮胎配置是否合适，决定是否换位。")));
+  if(belt){
+   const b=el("div","","mx-checks");b.id="mx-beltCheck";b.tabIndex=-1;
+   const mark=(when,km)=>[when!=null?date(when):"",km!=null?fmt(km):""].filter(Boolean).join(or());
+   const when=belt.review?mark(belt.lastMonth,belt.lastKm):mark(belt.dueDate,belt.dueKm);
+   const name=t("Drive belt|傳動皮帶|传动皮带");
+   const status=belt.review?t("Verify the last inspection|核對上次檢查|核对上次检查"):
+    belt.due?t("Inspection due|到期檢查|到期检查"):t("Next inspection|下次檢查|下次检查");
+   const timing=name+" · "+status+" · "+when;
+   if(when&&(belt.review||belt.due||belt.soon))wrap.append(el("p",timing,belt.due?"mx-alert":"mx-reminder"));
+   b.append(el("strong",name+" · "+cadence(belt)),note(beltNote()));
+   if(when&&!belt.review&&!belt.due&&!belt.soon)b.append(note(timing));
+   if(belt.rule[0]||belt.rule[1])b.append(history(belt,host));
+   b.append(link(t("How the belt works|傳動皮帶原理|传动皮带原理"),"#services-"+(state.focus==="bt"?"bt":"db")+suffix(lang)));
+   details.append(b);
+  }
+  wrap.append(details);return wrap;
+ }
  function paint(host){
   const list=rules(),now=today(),start=month(state.start),km=+state.km;
-  const entries=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id])}));
+  const all=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id])}));
+  const core=all.find(x=>x.id==="oil")||all.find(x=>x.id==="brakes");
+  const plugs=all.find(x=>x.id==="plug");
+  if(plugs&&row.plugReview&&start!=null&&!state.records.plug&&!plugs.review&&
+     now>=start+row.plugReview-6)plugs.soon=true;
+  const cleanBrakes=row.note?.startsWith("Mazda Canada also lists cleaning")&&!profile.brakeService;
+  const checks=all.filter(x=>inspections.has(x.id)&&!(cleanBrakes&&x.id==="brakes"));
+  const entries=all.filter(x=>x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
   top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",row.year+" "+row.model),note([row.engine,row.gear,row.drive,row.trim].filter(Boolean).join(" · ")));
   cite(top,refs(row));
@@ -664,7 +786,8 @@ window.LanePlanner=(()=>{
   if(special.children.length)top.append(special);
   host.replaceChildren(top);
   const priority=x=>state.focus&&terms[x.id][3]?.split(",").includes(state.focus);
-  const groups=[["focus","From your guide|剛才查看的項目|刚才查看的项目",priority],
+  const groups=[["scheduled","Scheduled maintenance|定期保養|定期保养",x=>x===core],
+    ["focus","From your guide|剛才查看的項目|刚才查看的项目",priority],
     ["due","At the recorded service limit|已達保養期限|已达保养期限",x=>x.due],
     ["near","Coming up|即將到期|即将到期",x=>x.soon],
     ["past","Check past records|核對保養紀錄|核对保养记录",x=>x.review],
@@ -676,28 +799,39 @@ window.LanePlanner=(()=>{
   for(const [key,title,pick] of groups){
    const cards=entries.filter(x=>!selected.has(x)&&pick(x));if(!cards.length)continue;
    const section=el("section","","mx-block"),h=subhead(title);section.append(h);
-   bar.append(btn(t(title)+" · "+cards.length,()=>section.scrollIntoView?.({block:"start"})));
+   bar.append(btn(t(title)+(key==="scheduled"?"":" · "+cards.length),()=>section.scrollIntoView?.({block:"start"})));
    if(key==="near")section.append(note(t("Within 8,000 km or six months. This is Lane’s planning window. It doesn’t change the factory limit.|未來 8,000 公里或六個月內。這是 Lane 的預覽範圍，原廠週期不變。|未来 8,000 公里或六个月内。这是 Lane 的预览范围，原厂周期不变。")));
    if(key==="past"||key==="near")section.append(note(t("Without a service record, mileage and calendar marks are separate reference points from new. They cannot tell us which work was completed.|缺少紀錄時，里數與日期由新車起分開估算，不能代表實際保養情況。|缺少记录时，里程与日期从新车起分别估算，不能代表实际保养情况。")));
    for(const x of cards){
     selected.add(x);const c=el("article","","mx-line"),id=x.id,rec=state.records[id],label=terms[id];
     c.id="mx-"+id;c.tabIndex=-1;
     const left=el("div"),right=el("div","","mx-right");
-    left.append(el("h3",label[lang]),note(cadence(x)));
-    if(id==="brakes"&&row.note?.startsWith("Mazda Canada also lists cleaning"))left.append(note(t("Includes cleaning discs and pads.|包括清潔煞車碟和煞車皮。|包括清洁制动盘和制动片。")));
+    const serviceName=id==="brakes"&&cleanBrakes?terms.brakeService[lang]:
+     x===core&&id!=="oil"?t("Electric vehicle service|電動車保養|电动车保养"):
+     x===core&&x.rule[1]===12?t("Annual service · engine oil and filter|年度保養 · 更換引擎機油及濾芯|年度保养 · 更换机油和机滤"):
+     x===core?t("Engine oil, filter and routine checks|更換機油及濾芯、例行檢查|更换机油和机滤、例行检查"):label[lang];
+    left.append(el("h3",serviceName));
+    if(id==="belt")left.append(note(t("Replace a damaged belt earlier, even if the car has covered very little distance.|如皮帶已損壞，即使里數少也應提早更換。|如皮带已损坏，即使里程很少也应提前更换。")));
+    left.append(note(cadence(x)));
+    if(id==="rotate")left.append(note(t("Mazda specifies this interval. Tire wear and wheel fitment determine the rotation pattern.|以上為 Mazda 指定的週期，換位方式視乎輪胎磨損及輪圈配置。|以上为马自达指定的周期，换位方式取决于轮胎磨损和轮圈配置。")));
+    if(id==="plug"&&row.plugReview)left.append(note(plugReview(x)));
     if(id==="oil"&&p.oilSevere&&x.rule!==p.oilSevere)left.append(note(t("Severe use · |嚴苛使用 · |严苛使用 · ")+interval(p.oilSevere)));
     if(id==="plug"&&p.plugSevere)left.append(note(t("Short trips or other listed conditions · |短途等指定情況 · |短途等指定情况 · ")+fmt(p.plugSevere[0])+t(" or sooner| 或更早| 或更早")));
     if(rec)left.append(note(t("Last visit · |上次 · |上次 · ")+fmt(rec.km)+" · "+date(rec.month)));
     if(x.review)left.append(note(t("Previous marks · |已到里程碑 · |已到节点 · ")+[x.lastKm?fmt(x.lastKm):"",x.lastMonth?date(x.lastMonth):""].filter(Boolean).join(" / ")));
     const next=formatted(x.dueKm,x.dueDate);
     if(x.due)right.append(el("strong",t("Limit reached|已達期限|已达期限"),"mx-alert"));
-    if(next)right.append(el("div",rec?t("From last visit|由上次起計|从上次起算"):t("Next markers|下個里程碑|下个节点"),"mx-tag"),el("b",next));
+    if(id==="plug"&&row.plugReview&&start!=null&&!rec&&!x.review)right.append(el("div",t("Review · |核對 · |核对 · ")+date(start+row.plugReview),"mx-flag"));
+    const marker=rec?t("From last visit|由上次起計|从上次起算"):t("Next markers|下個里程碑|下个节点");
+    if(next)right.append(el("div",marker,"mx-tag"),el("b",next));
     if(x.review)right.append(el("div",t("Check history|核對紀錄|核对记录"),"mx-flag"));
     if(!next&&!x.due)right.append(note(t("Check visit count or enter service dates.|請核對保養次數或填寫日期。|请核对保养次数或填写日期。")));
     if(x.rule[0]||x.rule[1])left.append(history(x,host));
-    const code=id==="coolantCheck"&&row.model==="MX-30"?null:label[3]?.split(",")[0];
+    const code=x===core?null:label[3]?.split(",")[0];
     if(code)right.append(link(t("How it works|服務解說|服务说明"),"#services-"+code+suffix(lang)));
-    c.append(left,right);section.append(c);
+    c.append(left,right);
+    if(x===core)c.append(included(checks,host,p.rotate));
+    section.append(c);
    }host.append(section);
   }
   extras(host);
@@ -706,7 +840,15 @@ window.LanePlanner=(()=>{
   const panel=el("section","","mx-more");
   panel.append(subhead("Beyond the calendar|按車況保養|按车况保养"),note(t("These checks depend on symptoms, tests and equipment. A mileage reading alone can’t confirm a fault.|這些項目要按症狀、測試和配備判斷。單靠里數不能確診。|这些项目要按症状、检测和配置判断。仅靠里程不能确诊。")));
   const battery=el("details");battery.append(el("summary",t("12 V battery|12 V 電池|12 V 蓄电池")),note(t("Many conventional starting batteries last about three to five years. Repeated short trips can leave them undercharged. Have the battery and charging system tested before replacing parts. A charging light can point to a system fault.|一般起動電池壽命約三至五年。經常短途駕駛可能充電不足。換件前應測試電池及充電系統，充電燈亮起也可能是系統故障。|常规启动蓄电池寿命约三到五年。经常短途驾驶可能充电不足。换件前应测试蓄电池和充电系统，充电灯亮起也可能是系统故障。")));
+  battery.append(link(t("Battery replacement and CCA|更換電池與冷啟動電流|更换蓄电池与冷启动电流"),"#services-ba"+suffix(lang)));
   cite(battery,studies.battery[1]);panel.append(battery);
+  if(!row||localDiffApplies()){
+   const diff=el("details");
+   diff.open=state.focus==="fd"||state.focus==="rd";
+   diff.append(el("summary",t("Differential oil|差速器油|差速器油")),localDiff(),
+    link(t("See the illustration|查看動畫|查看动画"),"#services-"+(state.focus==="fd"?"fd":"rd")+suffix(lang)));
+   panel.append(diff);
+  }
   const ev=/MX-30/.test(row?.model||"");
   for(const id of ev?["ac"]:["ac","me","ma","tb","of"]){
    if(id==="me"&&/diesel|2\.2D/i.test(row?.engine||""))continue;
