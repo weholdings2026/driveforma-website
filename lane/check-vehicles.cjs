@@ -10,7 +10,35 @@ for(const name of ["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-
 require("./public/market.js");
 const byModel=q=>q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase();
 const {match}=window.LaneMarket;
+// Independent, immutable inventory of the 14,496 manual-only entries at 99f266f.
+// Missing listings and generic brand links both count against that original total.
+const inventory=fs.readFileSync(require("node:path").join(__dirname,"unverified-v17.psv"),"utf8").trimEnd().split("\n").map(l=>l.split("|"));
+const pool=new Map();
+let total=0;
+for(const [market,make,model,engine,gear,drive,kind,years] of inventory){
+ if(!pool.has(market))pool.set(market,new Set());
+ const keys=pool.get(market);
+ for(const yy of years.split(",")){
+  keys.add([make,model,engine,gear,drive,kind,2000+Number(yy)].join("|"));total++;
+ }
+}
+assert.equal(total,14496);
+assert.deepEqual(["CA","US","MX"].map(m=>pool.get(m).size),[6755,6882,859]);
+for(const m of pool.keys())assert(directory[m],"Missing market "+m);
 for(const [market,years] of Object.entries(directory)){
+ const pending=new Set(pool.get(market));
+ const progress={specific:0,monitorWithLimit:0,monitorOnly:0,brand:0,manual:0};
+ function report(make,model,engine,gear,drive,kind,year,scope,rules){
+  // The pre-fix PHEV import placed motor kW and cylinder count in the
+  // displacement and gearbox columns. Compare using the old identity only here.
+  if(market==="CA"&&kind==="PHEV"&&engine.endsWith(" kW")){
+   gear=engine.match(/(\d+) cyl/)?.[1]||"";
+   engine=engine.match(/(\d+) kW$/)[1]+" L · "+(/Turbo/.test(engine)?"Turbo · ":"")+"PHEV";
+  }
+  if(!pending.delete([make,model,engine,gear,drive,kind,year].join("|")))return;
+  const type=scope==="monitor"?(Object.values(rules).some(x=>x.some(Boolean))?"monitorWithLimit":"monitorOnly"):scope;
+  progress[type]++;
+ }
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
  const numeric={specific:0,monitor:0,brand:0};
@@ -21,11 +49,8 @@ for(const [market,years] of Object.entries(directory)){
  const seen=new Set(),makes=new Set(),gaps={};
  const families=new Map(),byBrand=new Map();
  // Only government catalogue data. Never reads a driver's selections or service history.
- const audit=new Map();
+
  function missing(make,model,year,kind,engine,gear,drive){
-  const configId=JSON.stringify([make,model,engine,gear,drive,kind]);
-  if(!audit.has(configId))audit.set(configId,[]);
-  audit.get(configId).push(+year-2000);
   gaps[make]=(gaps[make]||0)+1;
   const name=model.toUpperCase().replace(/\b(?:AWD|4WD|2WD|RWD|FWD|4X4|4X2)\b/g,"").replace(/\s+/g," ").trim();
   const id=make+" "+name+(kind?" "+kind:"");
@@ -46,6 +71,7 @@ for(const [market,years] of Object.entries(directory)){
  }
  const curated=market==="CA"?window.LaneMazda.rows:[];
  for(const r of curated){
+  report("Mazda",r.model,r.engine,r.gear,r.drive,"",r.year,r.verified?"specific":"manual",window.LaneMazda.profiles[r.profile]);
   if(r.verified){checkComparisons(r);recordIntervals("specific",window.LaneMazda.profiles[r.profile])}
   count[r.verified?"specific":"manual"]++;
   if(!r.verified)missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
@@ -59,6 +85,7 @@ for(const [market,years] of Object.entries(directory)){
    const {rules,sources,scope}=result;
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));
+   report(make,model,engine,gear,drive,kind,year,scope,rules);
    count[scope]++;
    recordIntervals(scope,rules);
    if(scope!=="manual"){
@@ -70,18 +97,8 @@ for(const [market,years] of Object.entries(directory)){
   }
  }
  assert.equal(Object.values(gaps).reduce((a,b)=>a+b,0),count.manual);
- // Private build audit of the unverified government listings at the v17 baseline.
- let batch=[],part=0;
- function emit(){
-  if(batch.length)console.log("Lane baseline",market,part++,JSON.stringify(batch));
-  batch=[];
- }
- for(const [id,ys] of audit){
-  batch.push([...JSON.parse(id),ys]);
-  if(JSON.stringify(batch).length>6200)emit();
- }
- emit();
  const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
+ console.log("Lane original backlog",market,JSON.stringify({...progress,absent:pending.size,remaining:progress.brand+progress.manual+pending.size}));
  console.log("Lane outstanding",market,JSON.stringify(sorted));
  for(const [brand,n] of sorted)if(n>=25){
   const row=byBrand.get(brand);

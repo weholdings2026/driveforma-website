@@ -993,4 +993,554 @@
    }
   }
 
+
+  // Honda / Acura North American owner manuals. Map the body, fuel and edition first.
+  // Each archive entry below has both time caps in that book's Maintenance Minder table.
+  if((us||ca)&&(b==="Honda"||b==="Acura")&&(!kind||kind==="HEV"||kind==="PHEV")&&!/\bGX\b|CNG|NATURAL GAS|FUEL CELL|\bEV\b/.test(s+" "+engine)){
+   const family=(b==="Honda"?/^(?:ACCORD )?(CROSSTOUR)\b|^(ACCORD|CIVIC|CR-V|HR-V|PILOT|ODYSSEY|ELEMENT|RIDGELINE|FIT|INSIGHT|S2000|PASSPORT|CR-Z|CLARITY)\b/:/^(MDX|RDX|TSX|TL|TLX|RL|RLX|ILX|ZDX|NSX|ADX)\b/).exec(s);
+   const f=family&&(family[1]||family[2]);
+   if(f&&!/WAGON|TYPE[ -]?R\b/.test(s)){
+    const coupe=/COUPE|2[ -]?D/.test(s),hatch=/HATCH|5[ -]?D/.test(s);
+    const plug=kind==="PHEV"||/PLUG[ -]?IN/.test(s);
+    const hybrid=kind==="HEV"||/\bHYBRID\b/.test(s);
+    const name=f+(plug?" PLUG-IN HYBRID":hybrid&&!["INSIGHT","NSX","CR-Z"].includes(f)?(/^(MDX|RLX)$/.test(f)?" SPORT HYBRID":" HYBRID"):coupe?" COUPE":hatch?" HATCHBACK":"");
+    const archive="See the archived owner’s manual for this model year. The manufacturer’s lookup is also linked.|請查閱此年份的車主手冊存檔，也可使用原廠手冊查詢連結。|请查阅此年份的车主手册存档，也可通过链接查询原厂手册。";
+    const annotated=msg=>msg.split("|").map((line,i)=>line+" "+archive.split("|")[i]).join("|");
+    const early={"ACCORD 2005":"https://www.manualslib.com/manual/848447/Honda-2005-Accord.html","INSIGHT 2005":"https://www.carmanualsonline.info/honda-insight-2005-1-g-owners-manual/?srch=oil","INSIGHT 2006":"https://www.carmanualsonline.info/honda-insight-2006-1-g-owners-manual/?srch=service+schedule","MDX 2005":"https://www.carmanualsonline.info/acura-mdx-2005-owner-s-manual/24","MDX 2006":"https://www.carmanualsonline.info/acura-mdx-2006-owner-s-manual/24","S2000 2005":"https://www.carmanualsonline.info/honda-s2000-2005-2-g-owners-manual/?srch=manual+transmission","CIVIC HYBRID 2005":"https://www.carmanualsonline.info/honda-civic-hybrid-2005-7-g-owners-manual/15","ELEMENT 2006":"https://www.manualslib.com/manual/1373529/Honda-Element-2006.html?page=196","CR-V 2005":"https://techinfo.honda.com/rjanisis/pubs/om/ah/a9b0505om/enu/9b0505om.pdf#page=190","CR-V 2006":"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A9B0606OM/enu/9B0606OM.pdf#page=190","ELEMENT 2005":"https://techinfo.honda.com/rjanisis/pubs/om/ah/ael0505om/enu/el0505om.pdf#page=167"}[name+" "+y];
+    if(early&&!(ca&&name==="CR-V"&&y===2005)&&(name!=="ACCORD"||/\b[46] cyl\b/i.test(engine))){
+     const short=name==="MDX"||name==="INSIGHT"||name==="S2000"||name==="ACCORD"&&/\b6 cyl\b/i.test(engine);
+     const spec={brakeFluid:[0,36],cool:ca?[192000,120,96000,60]:[120000,120,60000,60]};
+     if(ca||name!=="ELEMENT"||y!==2006)spec.oilLimit=ca?[short?6000:8000,6]:[short?7500:10000,12];
+     if(name==="CR-V"||name==="ELEMENT"&&y===2005&&us){
+      Object.assign(spec,{oilFilter:[ca?16000:20000,12],rotate:[ca?16000:10000,0],air:[ca?48000:30000,0],beltCheck:[ca?48000:30000,24],cabin:[ca?48000:30000,24],plug:[ca?176000:110000,0]});
+      if(/^M/i.test(r.gear))spec.mt=ca?[96000,36]:[120000,72];
+      if(/^A/i.test(r.gear))spec.at=ca?[96000,36,48000,24]:[120000,72,90000,60];
+      if(["AWD","4WD"].includes(r.drive))spec.rearDiff=ca?[96000,48]:[90000,60];
+     }
+     const mi=short?"3,750":"5,000";
+     const note=ca?"The Canadian schedule uses the severe driving table. Check that table for additional work and the oil filter interval.|加拿大採用嚴苛行駛保養表。請按該表核對其他項目及機油濾芯週期。|加拿大采用严苛工况保养表。请按该表核对其他项目及机油滤芯周期。":
+      "Selected items for normal driving. For mainly severe use, change engine oil every "+mi+" miles or six months, whichever comes first. Check the table for filter changes and other work.|以下為一般行駛的部分項目。主要在嚴苛環境行駛，每 "+mi+" 英里或六個月換機油，以先到者為準。請查閱保養表核對濾芯及其他項目。|以下为常规驾驶的部分项目。主要在严苛工况下行驶，每 "+mi+" 英里或六个月换机油，以先到者为准。请查阅保养表核对滤芯及其他项目。";
+     return found(spec,early,"specific",early.includes("techinfo.honda.com")?note:annotated(note));
+    }
+    if(us||f==="TL"||f==="NSX"||f==="CLARITY"||f==="TSX"&&y===2014||f==="ELEMENT"&&y===2011||f==="RL"&&y===2012||f==="RIDGELINE"&&y===2024){
+     const docs={"MDX":{"2007":"https://www.carmanualsonline.info/acura-mdx-2007-owner-s-manual/?srch=water+pump","2008":"https://www.carmanualsonline.info/acura-mdx-2008-owner-s-manual/?srch=water+pump","2009":"https://www.carmanualsonline.info/acura-mdx-2009-owner-s-manual/40","2010":"https://www.notice-facile.com/en/manual/1971275/acura%2Bmdx-2010","2011":"https://www.carmanualsonline.info/acura-mdx-2011-owner-s-manual/52","2012":"https://www.carmanualsonline.info/amp/acura-mdx-2012-owner-s-manual/?srch=boot","2013":"https://www.carmanualsonline.info/acura-mdx-2013-owner-s-manual/3/?srch=maintenance","2015":"https://manualzz.com/doc/52179464/acura-2015-mdx-owner-s-guide","2016":"https://www.carmanualsonline.info/acura-mdx-2016-owner-s-manual/?srch=brake+fluid","2017":"https://www.carmanualsonline.info/acura-mdx-2017-owner-s-manual/47","2018":"https://www.carmanualsonline.info/acura-mdx-2018-owner-s-manual/?srch=oil+change","2024":"https://www.manualslib.com/manual/3225942/Acura-Mdx-2024.html?page=602","2026":"https://manualzz.com/doc/84735500/acura-mdx-2026-owner-manual"},
+      "MDX SPORT HYBRID":{"2017":"https://www.manualslib.com/manual/1256682/Acura-Mdx-Sport-Hybrid-2017.html?page=338","2018":"https://www.manualslib.com/manual/1743175/Acura-Mdx-Sport-Hybrid-2018.html?page=71","2020":"https://www.manualslib.com/manual/3227522/Acura-Mdx-Sport-Hybrid-2020.html?page=569"},
+      "TL":{"2007":"https://www.carmanualsonline.info/acura-tl-2007-owner-s-manual/?srch=water+pump","2008":"https://www.carmanualsonline.info/acura-tl-2008-owner-s-manual/?srch=spark+plugs+replace","2009":"https://www.carmanualsonline.info/acura-tl-2009-owner-s-manual/?srch=timing+belt","2011":"https://www.carmanualsonline.info/acura-tl-2011-owner-s-manual/51","2013":"https://www.carmanualsonline.info/acura-tl-2013-owner-s-manual/?srch=engine+coolant","2014":"https://www.carmanualsonline.info/acura-tl-2014-owner-s-manual/?srch=brake+fluid"},
+      "TSX":{"2007":"https://www.carmanualsonline.info/acura-tsx-2007-owner-s-manual//?srch=maintenance+reset","2008":"https://www.carmanualsonline.info/acura-tsx-2008-owner-s-manual/2/?srch=Brakes","2009":"https://www.carmanualsonline.info/acura-tsx-2009-owner-s-manual/?srch=oil+level","2010":"https://www.carmanualsonline.info/acura-tsx-2010-owner-s-manual/?srch=Brake+fluid","2011":"https://www.carmanualsonline.info/acura-tsx-2011-owner-s-manual/?srch=brake+fluid","2012":"https://www.carmanualsonline.info/acura-tsx-2012-owner-s-manual/?srch=transmission+fluid","2013":"https://www.carmanualsonline.info/amp/acura-tsx-2013-owner-s-manual/2/?srch=oil","2014":"https://www.carmanualsonline.info/acura-tsx-2014-owner-s-manual/?srch=coolant+level"},
+      "TLX":{"2015":"https://www.carmanualsonline.info/acura-tlx-2015-owner-s-manual/?srch=Brake+fluid","2016":"https://www.carmanualsonline.info/amp/acura-tlx-2016-owner-s-manual/?srch=suspension","2017":"https://www.carmanualsonline.info/acura-tlx-2017-owner-s-manual/?srch=maintenance+reset","2018":"https://www.carmanualsonline.info/acura-tlx-2018-owner-s-manual/4/?srch=service","2023":"https://www.carmanualsonline.info/acura-tlx-2023-owners-manual/?srch=coolant","2024":"https://manuals.plus/m/13d6e9ff26de15c283bb2c28548c232c42925643c382eaeb90f6c4ff296b4ac3","2025":"https://device.report/m/2b9f6f70ee3164ce82498a4315b34a5371959abe53e09812d141b587b2f240eb_optim.pdf#page=543"},
+      "RL":{"2005":"https://www.carmanualsonline.info/acura-rl-2005-owner-s-manual/?srch=fuel+filter","2007":"https://www.carmanualsonline.info/acura-rl-2007-owner-s-manual/?srch=fluid","2009":"https://www.carmanualsonline.info/acura-rl-2009-owner-s-manual/3/?srch=maintenance","2010":"https://www.carmanualsonline.info/acura-rl-2010-owner-s-manual/?srch=suspension","2011":"https://www.carmanualsonline.info/acura-rl-2011-owners-manual/?srch=fuel+filter","2012":"https://www.carmanualsonline.info/acura-rl-2012-owners-manual/?srch=fuel+filter"},
+      "RLX":{"2014":"https://www.carmanualsonline.info/acura-rlx-2014-owner-s-manual/?srch=service+reset","2016":"https://www.carmanualsonline.info/acura-rlx-2016-owner-s-manual/48","2017":"https://www.manualslib.com/manual/1237365/Acura-Rlx-2017.html?page=449","2018":"https://www.manualzz.com/doc/61124101/acura-2018-rlx-owner-manual"},
+      "ILX":{"2013":"https://www.carmanualsonline.info/acura-ilx-2013-owner-s-manual/2/?srch=service","2014":"https://www.carmanualsonline.info/amp/acura-ilx-2014-owner-s-manual/?srch=Brake+fluid","2015":"https://www.carmanualsonline.info/acura-ilx-2015-owner-s-manual/26","2016":"https://www.carmanualsonline.info/acura-ilx-2016-owner-s-manual/?srch=transmission+oil","2017":"https://www.carmanualsonline.info/acura-ilx-2017-owner-s-manual/?srch=brake+fluid","2018":"https://manualzz.com/doc/52179397/acura-2018-ilx-guide","2019":"https://www.carmanualsonline.info/acura-ilx-2019-owner-s-manual/?srch=Front+suspension"},
+      "ILX HYBRID":{"2013":"https://www.manualslib.com/manual/4505134/Acura-Ilx-Hybrid-2013.html?page=267","2014":"https://www.manualsdir.com/manuals/659153/acura-2014-ilx-hybrid-owners-manual.html?page=267"},
+      "ZDX":{"2010":"https://www.carmanualsonline.info/acura-zdx-2010-owners-manual/4/?srch=parking","2012":"https://www.carmanualsonline.info/acura-zdx-2012-owner-s-manual/28","2013":"https://www.carmanualsonline.info/acura-zdx-2013-owner-s-manual/?srch=differential"},
+      "RDX":{"2010":"https://www.carmanualsonline.info/acura-rdx-2010-owners-manual/5/?srch=park","2015":"https://www.manualslib.com/manual/979966/Acura-2015-Rdx.html?page=274","2016":"https://www.carmanualsonline.info/acura-rdx-2016-owner-s-manual/?srch=power+steering+fluid","2017":"https://www.carmanualsonline.info/acura-rdx-2017-owner-s-manual/?srch=power+steering+fluid","2018":"https://www.carmanualsonline.info/amp/acura-rdx-2018-owner-s-manual/?srch=fluids"},
+      "NSX":{"2017":"https://www.carmanualsonline.info/acura-nsx-2017-owner-s-manual/?srch=brake+fluid","2018":"https://www.carmanualsonline.info/acura-nsx-2018-owner-s-manual/?srch=check+oil","2019":"https://www.carmanualsonline.info/acura-nsx-2019-owner-s-manual/?srch=air+suspension","2020":"https://www.carmanualsonline.info/amp/acura-nsx-2020-owners-manual/?srch=spark+plugs+replace","2021":"https://www.carmanualsonline.info/acura-nsx-2021-owners-manual/?srch=air+suspension","2022":"https://www.carmanualsonline.info/acura-nsx-2022-owners-manual/2/?srch=engine+oil"},
+      "CIVIC":{"2006":"https://www.carmanualsonline.info/honda-civic-2006-8-g-owners-manual/18","2007":"https://www.carmanualsonline.info/honda-civic-2007-8-g-owners-manual/22","2011":"https://www.carmanualsonline.info/amp/honda-civic-2011-8-g-owners-manual/30","2015":"https://www.manualslib.com/manual/1051827/honda-civic-2015.html"},
+      "CIVIC COUPE":{"2007":"https://www.carmanualsonline.info/honda-civic-coupe-2007-8-g-owners-manual/?srch=maintenance+reset","2009":"https://www.carmanualsonline.info/honda-civic-coupe-2009-8-g-owners-manual/?srch=maintenance+reset","2011":"https://www.carmanualsonline.info/honda-civic-coupe-2011-8-g-owners-manual/31","2013":"https://manuals.plus/m/07e87d81ad06bfca822a08e9eaf2ba01fd437d1dfb342a638db7d103926dc581","2015":"https://www.carmanualsonline.info/honda-civic-coupe-2015-9-g-owners-manual/35/","2016":"https://www.manualzz.com/doc/48523649/honda-civic-coupe-2016-car-owner%E2%80%99s-guide?lang=ja","2018":"https://www.carmanualsonline.info/honda-civic-coupe-2018-owner-s-manual-in-english/?srch=brake+fluid"},
+      "CIVIC HYBRID":{"2008":"https://www.carmanualsonline.info/honda-civic-hybrid-2008-8-g-owners-manual/?srch=suspension","2011":"https://www.manualzz.com/doc/22409103/honda-civic-hybrid-2011-owner-manual","2012":"https://www.carmanualsonline.info/amp/honda-civic-hybrid-2012-9-g-owners-manual/?srch=brake+fluid","2014":"https://www.carmanualsonline.info/honda-civic-hybrid-2014-9-g-owners-manual/?srch=check+oil","2015":"https://www.carmanualsonline.info/honda-civic-hybrid-2015-9-g-owners-manual/?srch=suspension"},
+      "CIVIC TYPE R":{"2020":"https://www.manualzz.com/doc/53398875/honda-civic-type-r-2020-owner-manual?lang=id"},
+      "CR-V":{"2015":"https://www.carmanualsonline.info/honda-cr-v-2015-rm1-rm3-rm4-4-g-owners-manual/44","2016":"https://www.carmanualsonline.info/honda-cr-v-2016-rm1-rm3-rm4-4-g-owners-manual/44"},
+      "ACCORD":{"2015":"https://www.carmanualsonline.info/honda-accord-2015-9-g-owners-manual/?srch=coolant+level","2021":"https://www.manualzz.com/doc/54430357/honda-accord-sedan-2021-owner-manual"},
+      "ACCORD HYBRID":{"2007":"https://www.manualslib.com/manual/839595/Honda-Accord-Hybrid-2007.html?page=202","2015":"https://www.manualslib.com/manual/1042905/Honda-Accord-Hybrid-2015.html?page=474","2020":"https://www.manualslib.com/manual/3588786/Honda-Accord-Hybrid-2020.html?page=580"},
+      "ACCORD COUPE":{"2008":"https://www.carmanualsonline.info/honda-accord-coupe-2008-8-g-owners-manual/?srch=oil+change","2009":"https://www.carmanualsonline.info/honda-accord-coupe-2009-8-g-owners-manual/?srch=coolant","2010":"https://www.carmanualsonline.info/honda-accord-coupe-2010-8-g-owners-manual/32","2012":"https://www.carmanualsonline.info/honda-accord-coupe-2012-8-g-owners-manual/?srch=coolant","2013":"https://www.manualzz.com/doc/65245819/honda-accord-coupe-2013-owner-s-manual","2014":"https://www.carmanualsonline.info/honda-accord-coupe-2014-9-g-owners-manual/50","2015":"https://www.carmanualsonline.info/honda-accord-coupe-2015-9-g-owners-manual/?srch=spark+plugs","2016":"https://www.carmanualsonline.info/honda-accord-coupe-2016-9-g-owners-manual/51"},
+      "ELEMENT":{"2009":"https://www.carmanualsonline.info/honda-element-2009-1-g-owners-manual/?srch=brake+fluid","2010":"https://www.carmanualsonline.info/honda-element-2010-1-g-owners-manual/27","2011":"https://www.carmanualsonline.info/honda-element-2011-1-g-owners-manual/?srch=brake+fluid"},
+      "HR-V":{"2016":"https://www.carmanualsonline.info/honda-hr-v-2016-2-g-owners-manual/?srch=air+suspension","2017":"https://www.carmanualsonline.info/honda-hr-v-2017-2-g-owners-manual/?srch=brake+fluid","2018":"https://www.carmanualsonline.info/honda-hr-v-2018-owner-s-manual-in-english/?srch=oil+temperature","2021":"https://www.manualslib.com/manual/2531123/Honda-Hr-V-2021.html?page=533"},
+      "S2000":{"2007":"https://www.manualzz.com/doc/60197705/honda-s2000-2007-owner-manual","2008":"https://www.carmanualsonline.info/honda-s2000-2008-2-g-owners-manual/3/?srch=change"},
+      "ODYSSEY":{"2015":"https://www.carmanualsonline.info/honda-odyssey-2015-rc1-rc2-5-g-quick-guide/?srch=brake+fluid","2016":"https://www.manualzz.com/doc/o/1hto3w/honda-odyssey-2016-owner-manual-maintenance","2017":"https://www.carmanualsonline.info/honda-odyssey-2017-rc1-rc2-5-g-owners-manual/4/?srch=Brake+system","2024":"https://www.manualslib.com/manual/3304048/Honda-Odyssey-2024.html?page=590","2026":"https://www.manualzz.com/doc/86736482/honda-odyssey-2026-owner-manual"},
+      "PILOT":{"2015":"https://www.carmanualsonline.info/honda-pilot-2015-2-g-owners-manual/3/?srch=maintenance","2016":"https://www.carmanualsonline.info/honda-pilot-2016-3-g-owners-manual/5/?srch=transmission","2017":"https://www.carmanualsonline.info/honda-pilot-2017-3-g-owners-manual/?srch=suspension","2018":"https://www.carmanualsonline.info/honda-pilot-2018-owner-s-manual-in-english/60"},
+      "RIDGELINE":{"2008":"https://www.carmanualsonline.info/honda-ridgeline-2008-1-g-owners-manual/25","2013":"https://www.carmanualsonline.info/honda-ridgeline-2013-1-g-owners-manual/33","2014":"https://www.carmanualsonline.info/honda-ridgeline-2014-1-g-owners-manual/?srch=power+steering","2017":"https://www.carmanualsonline.info/honda-ridgeline-2017-2-g-owners-manual/51","2018":"https://www.manualzz.com/doc/53399002/honda-ridgeline-2018-owner-manual","2024":"https://www.manualslib.com/manual/3301256/Honda-Ridgeline-2024.html?page=474"},
+      "FIT":{"2010":"https://www.carmanualsonline.info/honda-fit-2010-2-g-owners-manual/?srch=suspension","2011":"https://www.carmanualsonline.info/honda-fit-2011-2-g-owners-manual/26","2016":"https://www.carmanualsonline.info/honda-fit-2016-3-g-owners-manual/?srch=transmission+oil","2017":"https://www.manualslib.com/manual/3115957/Honda-Fit-2017.html?page=361","2018":"https://www.carmanualsonline.info/honda-fit-2018-owner-s-manual-in-english/50"},
+      "INSIGHT":{"2010":"https://www.carmanualsonline.info/honda-insight-2010-2-g-owners-manual/?srch=maintenance+reset","2011":"https://www.carmanualsonline.info/honda-insight-2011-2-g-owners-manual/32","2012":"https://www.manualzz.com/doc/60197662/honda-insight-2012-owner-s-manual","2013":"https://www.carmanualsonline.info/honda-insight-2013-2-g-owners-manual/3/?srch=oil","2014":"https://www.manualzz.com/doc/o/1f6hwp/honda-insight-2014-owner-manual-maintenance","2022":"https://www.carmanualsonline.info/honda-insight-2022-owners-manual/4/?srch=power+steering"},
+      "CR-Z":{"2013":"https://manuals.plus/m/24658bc443a91a40e1238a545580e85bd5d29f30fd53c02a1e3d3b3219ea869c","2014":"https://www.carmanualsonline.info/honda-cr-z-2014-1-g-owners-manual/?srch=spark+plugs+replace","2015":"https://www.carmanualsonline.info/honda-cr-z-2015-1-g-owners-manual/?srch=oil+filter","2016":"https://www.carmanualsonline.info/honda-cr-z-2016-1-g-owners-manual/?srch=power+steering+fluid"},
+      "CROSSTOUR":{"2011":"https://www.carmanualsonline.info/honda-crosstour-2011-owner-s-manual-in-english/3/?srch=maintenance","2014":"https://www.manualslib.com/manual/693295/Honda-Crosstour-2014.html?page=469","2015":"https://www.carmanualsonline.info/honda-crosstour-2015-1-g-owners-manual/?srch=power+steering+fluid"},
+      "CLARITY PLUG-IN HYBRID":{"2018":"https://www.manualslib.com/manual/3602000/Honda-Clarity-Plug-In-Hybrid-2018.html?page=479","2020":"https://www.manualzz.com/doc/o/1htj9i/honda-clarity-plug-in-hybrid-2020-owner-manual-maintenance"},
+      "ADX":{"2026":"https://www.notice-facile.com/en/manual/1629112/acura%2Badx-2026"},
+      "CR-V HYBRID":{"2020":"https://www.carmanualsonline.info/honda-cr-v-hybrid-2020-owner-s-manual-in-english/?srch=coolant+temperature","2021":"https://manuals.plus/m/8f8e7b2cee2b0cc92446b90d790d741b0e74bf8d1e48aa3f01d2753be1f26426_optim.pdf#page=595","2022":"https://device.report/m/f3070303d9351a0d6bb1d430f10280b489a9b5fa886535b9b73738d7c97c9ce3"},
+      "PASSPORT":{"2024":"https://manuals.plus/m/46586a8caa919dbd2aca14bbc073a46488706b2997d4a3115ca3eff93a3b5454_optim.pdf#page=499"}};
+     const link=docs[name]?.[y];
+     if(link)return found({oilLimit:[0,12],brakeFluid:[0,36]},link,"monitor",annotated(minder),us&&f!=="NSX"?{code:"US"}:{});
+    }
+   }
+  }
+  // Subaru Canada's extended maintenance charts are distance-based. These common
+  // mileage items apply to all three groups. Turbo models rotate more frequently.
+  if(ca&&b==="Subaru"&&y===2005&&!kind&&/^(BAJA|FORESTER|IMPREZA|LEGACY|OUTBACK)\b/.test(s)&&/\b[46] cyl\b/.test(engine)){
+   const turbo=/\bXT\b|\bWRX\b|2\.5GT|\bTURBO\b/.test(s+" "+engine.toUpperCase());
+   const book=turbo?"Turbo_2002-2011":/\b6 cyl\b/.test(engine)?"NA_2000-2009_H6":"NA_1990-2009_H4";
+   const spec={oil:[6000,0],rotate:[turbo?12000:24000,0],brakeService:[24000,0]};
+   return found(spec,"https://www.subaru.ca/content/7907/Media/General/webimage/500k/500K_"+book+"_MaintGuide_EN.pdf","specific","Distance milestones from Subaru Canada’s extended chart through 504,000 km. Follow any earlier time limit in the warranty booklet. Check the chart for belt, fluid and spark plug work.|里程取自加拿大 Subaru 延長保養表，列至 504,000 公里。保養手冊的時間期限如較早到達，請以該期限為準。請按表核對皮帶、油液和火花塞。|里程取自加拿大斯巴鲁延长保养表，列至 504,000 公里。保养手册的时间期限如较早到达，请以该期限为准。请按表核对皮带、油液和火花塞。");
+  }
+  if(c==="MX"&&b==="Acura"&&y===2026&&!kind&&/^(ADX|INTEGRA|RDX|MDX)\b/.test(s))
+   return general({visit:[10000,6]},"https://rp.honda.mx/wp-content/documentos/Acura_incluye_mantenimiento_sin_costo_por_dos_aos_en_sus_modelos_2026.pdf","Acura México specifies this visit interval for these 2026 models. The included maintenance programme covers the first 40,000 km or two years. Check the service booklet for the work at each visit and later intervals.|墨西哥 Acura 為這些 2026 年車款訂明此保養週期。隨車保養計劃涵蓋首 40,000 公里或兩年。請查閱手冊核對每次項目和其後週期。|墨西哥讴歌为这些 2026 年款规定此保养周期。随车保养计划涵盖前 40,000 公里或两年。请查阅手册核对每次项目和后续周期。");
+
+
+  // Nissan / INFINITI North American component tables. An exact catalogue
+  // identity points to year -> [interval profile, source pattern, model slug].
+  // Only listed powertrains and fuel types are covered. No year interpolation.
+  if((ca||us)&&(b==="Nissan"||b==="Infiniti")){
+   const labels=["FX35 AWD","3.5 L · 6 cyl","FX45 AWD","4.5 L · 8 cyl","G35 #","G35 AWD","G35 COUPE","G35 SEDAN","QX56 4X4","5.6 L · 8 cyl","350Z","350Z #","350Z ROADSTER","ARMADA 4X4","FRONTIER V6","4.0 L · 6 cyl","FRONTIER V6 4X4","MAXIMA","MURANO","MURANO AWD","QUEST","X-TRAIL","2.5 L · 4 cyl","X-TRAIL AWD","G35","G35 COUPE #","350Z ROADSTER #","ALTIMA","FRONTIER","SENTRA","1.8 L · 4 cyl","XTERRA 4X4","G35X","M35X","ALTIMA HYBRID","2.5 L · 4 cyl · HEV","PATHFINDER 4X4","G37 COUPE","3.7 L · 6 cyl","M45X","TITAN","TITAN 4X4","EX35 AWD","M35","QX56 4WD","370Z COUPE","FX50 AWD","5.0 L · 8 cyl","G37X","G37X COUPE","370Z","370Z ROADSTER","ARMADA 4WD","CUBE","TITAN 4WD","G25X","2.5 L · 6 cyl","G37 CONVERTIBLE","M37","M37X","M56","M56X","ALTIMA COUPE","FRONTIER 4WD","GT-R","3.8 L · 6 cyl","PATHFINDER 4WD","XTERRA 4WD","G25","M35H","JUKE","1.6 L · 4 cyl","JUKE AWD","LEAF","BEV · 80 kW","EX37","FX37 AWD","NV200 CARGO VAN","2.0 L · 4 cyl","VERSA","Q50 HYBRID","3.5 L · 6 cyl · HEV","Q50 HYBRID AWD","Q60 AWD COUPE","Q60 CONVERTIBLE","Q60 COUPE","Q70","Q70 AWD","Q70 HYBRID","QX50 AWD","QX70 AWD","PATHFINDER HYBRID 4WD","Q60","Q60 AWD","QX80 4WD","JUKE NISMO RS","JUKE NISMO RS AWD","Q50S AWD","3.0 L · 6 cyl","Q50S RED SPORT","Q50S RED SPORT AWD","LEAF (24 KWH)","LEAF (30 KWH)","QX60","QX60 AWD","PATHFINDER","PATHFINDER 4WD PLATINUM","SENTRA (TURBO)","1.6 L · 4 cyl · Turbo","SENTRA NISMO","ALTIMA SR","BEV · 110 kW","Q60 AWD RED SPORT","LEAF (40 KWH)","LEAF S PLUS","BEV · 160 kW","LEAF SV/SL PLUS","Q50 AWD","Q50 AWD RED SPORT","TITAN 4WD PRO-4X","ALTIMA AWD","ALTIMA AWD SR/PLATINUM","QASHQAI","QASHQAI AWD","SENTRA SR","QX55 AWD","Z","ARIYA ENGAGE","ARIYA EVOLVE E-4ORCE","BEV · 250 kW","ARIYA EVOLVE+","BEV · 178 kW","ARIYA EVOLVE+ E-4ORCE","BEV · 290 kW","ARIYA PLATINUM+ E-4ORCE","LEAF SV","LEAF SV PLUS","Z NISMO","ARIYA EVOLVE+ PLATINUM E-4ORCE","ARIYA EVOLVE+ PREMIERE E-4ORCE","ARIYA SL E-4ORCE","ARIYA SL+","ARIYA SL+ E-4ORCE","ARIYA SV","FRONTIER 4WD PRO-4X","LEAF PLATINUM PLUS","SENTRA S","SENTRA SL/SR","SENTRA SV","Q45","FRONTIER V6 2WD","FRONTIER V6 4WD","Q45 SPORT","M45","3.8 L · 6 cyl · Turbo","TITAN FE 2WD FFV","ARMADA 2WD FFV","ARMADA 4WD FFV","TITAN 2WD FFV","TITAN 4WD FFV","BEV · 80 kW DCPM","Q40","Q40 AWD","NV200 NYC TAXI","Q50S","3.0 L · 6 cyl · Turbo","LEAF (24 KW-HR BATTERY PACK)","LEAF (30 KW-HR BATTERY PACK)","Q60S RED SPORT","Q60S RED SPORT AWD","ROGUE HYBRID AWD","2.0 L · 4 cyl · HEV","ROGUE HYBRID FWD","Q50 RED SPORT","Q50 RED SPORT AWD","Q60 RED SPORT","Q60 RED SPORT AWD","BEV · 110 kW DCPM","ALTIMA SR/PLATINUM","2.0 L · 4 cyl · Turbo","KICKS","LEAF (40 KW-HR BATTERY PACK)","LEAF (62 KW-HR BATTERY PACK)","BEV · 160 kW DCPM","LEAF SV/SL (62 KW-HR BATTERY PACK)","ALTIMA SV/SL","ROGUE SPORT","ROGUE SPORT AWD","ARIYA ENG PLUS/EVO PLUS E-4ORCE 87KWH","BEV · 160 and 160 AC 3-phase","ARIYA ENGAGE FWD 63KWH","BEV · TBD","ARIYA ENGAGE E-4ORCE 63KWH","ARIYA EVO PLUS/EMP PLUS/PRM FWD 87KWH","ARIYA PLAT PLUS E-4ORCE 87KWH 19","ARIYA PLAT PLUS E-4ORCE 87KWH 20","ARIYA VENTURE PLUS FWD 87KWH","ALTIMA SL/SR","BEV · 160 kW AC 3-phase","BEV · 160 and 160 kW AC 3-phase","ARIYA ENGAGE+/EVOLVE+ E-4ORCE 87KWH","ARIYA EVOLVE+/EMPOWER+ FWD 87KWH","BEV · 178 kW AC 3-phase","ARIYA PLATINUM+ E-4ORCE 87KWH 19IN. WHEELS","ARIYA PLATINUM+ E-4ORCE 87KWH 20IN. WHEELS","ARIYA EVOLVE+ FWD 87KWH","BEV · 178 and 160 kW AC 3-phase","ARIYA FWD 63KWH","ARIYA E-4ORCE 63KWH","KICKS PLAY","LEAF 75KWH (18 INCH ALLOY WHEELS)","LEAF 75KWH (18 INCH STEEL WHEELS)","LEAF 75KWH (19 INCH WHEELS)","SENTRA (2-MODE)","SENTRA (3-MODE)","QX60 FWD","QX65 AWD","QX80 2WD","3.5 L · 6 cyl · Turbo"];
+   const table={"CAI0-1-":{"2005":[0,0,"fx35"],"2007":[1,0,"fx35"],"2008":[2,0,"fx35"],"2009":[19,0,"fx35"],"2010":[4,0,"fx35"],"2011":[20,0,"fx35"]},
+    "CAI2-3-":{"2008":[3,0,"fx45"]},
+    "CAI4-1-":{"2005":[4,0,"g35"]},
+    "CAI5-1-":{"2005":[4,0,"g35"],"2006":[5,0,"g35"]},
+    "CAI6-1-":{"2005":[4,0,"g35"],"2006":[5,0,"g35"]},
+    "CAI7-1-":{"2005":[4,0,"g35"]},
+    "CAI8-9-":{"2005":[6,0,"qx56"],"2006":[7,0,"qx56"],"2007":[8,0,"qx56"],"2008":[3,0,"qx56"]},
+    "CAN10-1-":{"2005":[9,1,"350z"],"2008":[5,2,"350z"]},
+    "CAN11-1-":{"2005":[9,1,"350z"],"2006":[5,2,"350z"]},
+    "CAN12-1-":{"2005":[9,1,"350z"],"2006":[5,2,"350z"],"2008":[5,2,"350z"],"2009":[5,2,"350z"]},
+    "CAN13-9-":{"2006":[10,2,"armada"],"2007":[10,2,"armada"],"2009":[10,2,"armada"]},
+    "CAN14-15-":{"2005":[4,2,"frontier"],"2006":[11,2,"frontier"],"2007":[11,2,"frontier"]},
+    "CAN16-15-":{"2005":[4,2,"frontier"],"2006":[11,2,"frontier"],"2007":[11,2,"frontier"]},
+    "CAN17-1-":{"2005":[10,2,"maxima"],"2006":[0,2,"maxima"],"2007":[10,4,"maxima"],"2008":[10,2,"maxima"],"2010":[10,2,"maxima"],"2012":[12,2,"maxima"],"2013":[12,2,"maxima"],"2014":[13,2,"maxima"],"2018":[14,4,"maxima"],"2019":[14,4,"maxima"],"2022":[49,7,"maxima"]},
+    "CAN18-1-":{"2005":[10,3,"murano"],"2015":[13,2,"murano"]},
+    "CAN19-1-":{"2005":[10,3,"murano"],"2013":[12,2,"murano"],"2015":[13,2,"murano"]},
+    "CAN20-1-":{"2006":[11,2,"quest"],"2007":[11,2,"quest"],"2008":[10,2,"quest"],"2013":[12,2,"quest"],"2014":[13,2,"quest"]},
+    "CAN21-22-":{"2005":[10,2,"x-trail"],"2006":[10,2,"x-trail"]},
+    "CAN23-22-":{"2005":[10,2,"x-trail"],"2006":[10,2,"x-trail"]},
+    "CAI24-1-":{"2006":[5,0,"g35"],"2008":[3,0,"g35"]},
+    "CAI25-1-":{"2006":[5,0,"g35"]},
+    "CAN26-1-":{"2006":[5,2,"350z"]},
+    "CAN27-22-":{"2006":[10,2,"altima"],"2007":[10,2,"altima"],"2018":[14,2,"altima"]},
+    "CAN27-1-":{"2006":[10,2,"altima"],"2007":[10,2,"altima"],"2018":[14,2,"altima"]},
+    "CAN28-22-":{"2006":[10,2,"frontier"],"2007":[10,2,"frontier"],"2011":[12,2,"frontier"],"2012":[12,2,"frontier"],"2014":[13,2,"frontier"],"2015":[13,2,"frontier"],"2018":[14,2,"frontier"]},
+    "CAN29-30-":{"2006":[10,2,"sentra"],"2015":[13,2,"sentra"]},
+    "CAN29-22-":{"2006":[10,2,"sentra"]},
+    "CAN31-15-":{"2006":[10,2,"xterra"]},
+    "CAI32-1-":{"2008":[3,0,"g35"]},
+    "CAI33-1-":{"2007":[15,0,"m35"],"2009":[4,0,"m35"]},
+    "CAN34-35-HEV":{"2007":[10,2,"altima"],"2008":[10,2,"altima"],"2009":[10,2,"altima"],"2010":[10,2,"altima"],"2011":[12,2,"altima"]},
+    "CAN36-15-":{"2007":[10,2,"pathfinder"],"2008":[10,2,"pathfinder"],"2009":[10,2,"pathfinder"]},
+    "CAI37-38-":{"2008":[1,0,"g37"],"2011":[16,5,"g37"]},
+    "CAI39-3-":{"2008":[17,0,"m45"]},
+    "CAN36-9-":{"2008":[10,2,"pathfinder"],"2009":[10,2,"pathfinder"]},
+    "CAN40-9-":{"2008":[11,4,"titan"],"2010":[10,2,"titan"],"2011":[12,2,"titan"],"2012":[12,2,"titan"],"2015":[13,2,"titan"]},
+    "CAN41-9-":{"2008":[11,4,"titan"]},
+    "CAI42-1-":{"2009":[18,0,"ex35"],"2011":[23,0,"ex35"]},
+    "CAI43-1-":{"2009":[4,0,"m35"]},
+    "CAI44-9-":{"2009":[18,0,"qx56"],"2010":[18,0,"qx56"],"2011":[23,0,"qx56"],"2012":[23,0,"qx56"]},
+    "CAN45-38-":{"2009":[21,2,"370z"],"2015":[22,2,"370z"]},
+    "CAI46-47-":{"2010":[19,0,"fx50"],"2011":[23,0,"fx50"],"2012":[20,0,"fx50"],"2013":[20,0,"fx50"]},
+    "CAI48-38-":{"2010":[24,0,"g37"],"2011":[16,5,"g37"],"2012":[25,0,"g37"]},
+    "CAI49-38-":{"2010":[24,0,"g37"],"2011":[16,5,"g37"],"2012":[25,0,"g37"]},
+    "CAN50-38-":{"2010":[21,2,"370z"],"2011":[26,2,"370z"],"2012":[26,2,"370z"],"2014":[22,2,"370z"],"2017":[27,2,"370z"],"2018":[27,2,"370z"],"2019":[27,2,"370z"],"2020":[28,2,"370z"]},
+    "CAN51-38-":{"2010":[21,2,"370z"],"2011":[26,2,"370z"],"2012":[26,2,"370z"],"2014":[22,2,"370z"],"2015":[22,2,"370z"],"2017":[27,2,"370z"],"2018":[27,2,"370z"],"2019":[27,2,"370z"],"2020":[28,2,"370z"]},
+    "CAN52-9-":{"2011":[20,2,"armada"],"2013":[12,2,"armada"],"2014":[13,2,"armada"],"2015":[29,2,"armada"],"2018":[14,2,"armada"],"2019":[14,2,"armada"],"2020":[51,2,"armada"],"2023":[49,2,"armada"],"2024":[49,2,"armada"]},
+    "CAN53-30-":{"2011":[12,2,"cube"],"2012":[12,4,"cube"],"2013":[9,1,"cube"]},
+    "CAN54-9-":{"2010":[10,2,"titan"],"2011":[12,2,"titan"],"2012":[12,2,"titan"],"2015":[13,2,"titan"],"2021":[49,2,"titan"]},
+    "CAI55-56-":{"2011":[20,0,"g25"],"2012":[12,0,"g25"]},
+    "CAI57-38-":{"2011":[16,5,"g37"]},
+    "CAI58-38-":{"2011":[30,0,"m37"],"2012":[31,0,"m37"],"2013":[20,0,"m37"]},
+    "CAI59-38-":{"2011":[30,0,"m37"],"2012":[31,0,"m37"],"2013":[20,0,"m37"]},
+    "CAI60-9-":{"2011":[32,0,"m56"]},
+    "CAI61-9-":{"2011":[32,0,"m56"]},
+    "CAN62-22-":{"2011":[12,2,"altima"],"2012":[12,2,"altima"]},
+    "CAN62-1-":{"2011":[12,2,"altima"],"2012":[12,2,"altima"]},
+    "CAN28-15-":{"2011":[12,2,"frontier"],"2012":[12,2,"frontier"],"2014":[13,2,"frontier"],"2015":[13,2,"frontier"],"2018":[14,2,"frontier"]},
+    "CAN63-15-":{"2011":[12,2,"frontier"],"2012":[12,2,"frontier"],"2014":[13,2,"frontier"],"2015":[13,2,"frontier"],"2018":[14,2,"frontier"]},
+    "CAN64-65-":{"2011":[33,4,"gt-r"],"2013":[33,2,"gt-r"],"2015":[34,2,"gt-r"],"2016":[34,2,"gt-r"],"2017":[34,2,"gt-r"],"2018":[34,2,"gt-r"],"2019":[34,2,"gt-r"],"2020":[34,2,"gt-r"],"2021":[34,2,"gt-r"],"2023":[35,2,"gt-r"],"2024":[34,2,"gt-r"]},
+    "CAN66-15-":{"2011":[12,2,"pathfinder"],"2012":[20,4,"pathfinder"]},
+    "CAN67-15-":{"2011":[12,2,"xterra"],"2014":[13,2,"xterra"]},
+    "CAI68-56-":{"2012":[12,0,"g25"]},
+    "CAI69-1-":{"2012":[12,0,"m35h"],"2013":[12,0,"m35h"]},
+    "CAN70-71-":{"2012":[12,2,"juke"]},
+    "CAN72-71-":{"2012":[12,2,"juke"]},
+    "CAN73-74-BEV":{"2013":[36,2,"leaf"],"2014":[36,2,"leaf"],"2015":[36,2,"leaf"],"2017":[36,2,"leaf"]},
+    "CAI75-38-":{"2013":[20,0,"ex37"]},
+    "CAI76-38-":{"2013":[20,0,"fx37"]},
+    "CAN77-78-":{"2013":[37,2,"nv200"],"2014":[13,2,"nv200"],"2015":[29,2,"nv200"],"2017":[14,2,"nv200"],"2018":[14,2,"nv200"],"2019":[14,2,"nv200"],"2020":[38,2,"nv200"],"2021":[39,2,"nv200"]},
+    "CAN79-71-":{"2013":[37,4,"versa"]},
+    "CAI80-81-HEV":{"2014":[40,0,"q50"],"2015":[40,0,"q50"],"2016":[40,0,"q50"]},
+    "CAI82-81-HEV":{"2014":[40,0,"q50"],"2015":[40,0,"q50"],"2016":[40,0,"q50"]},
+    "CAI83-38-":{"2014":[22,0,"q60"]},
+    "CAI84-38-":{"2014":[22,0,"q60"],"2015":[41,0,"q60"]},
+    "CAI85-38-":{"2014":[22,0,"q60"]},
+    "CAI86-38-":{"2015":[29,0,"q70"]},
+    "CAI86-9-":{"2015":[29,0,"q70"]},
+    "CAI87-38-":{"2015":[29,0,"q70"],"2017":[42,0,"q70"],"2019":[43,6,"q70"]},
+    "CAI87-9-":{"2015":[29,0,"q70"],"2017":[42,0,"q70"],"2019":[43,6,"q70"]},
+    "CAI88-81-HEV":{"2015":[29,0,"q70"],"2016":[44,5,"q70"]},
+    "CAI89-38-":{"2014":[13,0,"qx50"],"2015":[13,0,"qx50"],"2017":[14,0,"qx50"]},
+    "CAI90-38-":{"2014":[45,0,"qx70"],"2015":[46,0,"qx70"],"2016":[29,0,"qx70"]},
+    "CAI90-47-":{"2014":[45,0,"qx70"]},
+    "CAN91-35-HEV":{"2014":[47,2,"pathfinder"],"2015":[47,2,"pathfinder"]},
+    "CAI92-38-":{"2015":[41,0,"q60"]},
+    "CAI93-38-":{"2015":[41,0,"q60"]},
+    "CAI94-9-":{"2015":[29,0,"qx80"],"2017":[27,0,"qx80"],"2019":[27,0,"qx80"],"2021":[48,0,"qx80"],"2022":[49,0,"qx80"]},
+    "CAN95-71-":{"2015":[50,2,"juke"],"2017":[50,2,"juke"]},
+    "CAN96-71-":{"2015":[50,2,"juke"],"2017":[50,2,"juke"]},
+    "CAI97-98-":{"2016":[29,0,"q50"]},
+    "CAI99-98-":{"2016":[29,0,"q50"]},
+    "CAI100-98-":{"2016":[29,0,"q50"]},
+    "CAN101-74-BEV":{"2016":[36,2,"leaf"]},
+    "CAN102-74-BEV":{"2016":[36,2,"leaf"]},
+    "CAI103-1-":{"2017":[14,0,"qx60"]},
+    "CAI104-1-":{"2017":[14,0,"qx60"]},
+    "CAN105-1-":{"2017":[14,2,"pathfinder"]},
+    "CAN66-1-":{"2017":[14,2,"pathfinder"]},
+    "CAN106-1-":{"2017":[14,2,"pathfinder"]},
+    "CAN107-108-":{"2017":[14,2,"sentra"]},
+    "CAN109-71-":{"2017":[50,2,"sentra"],"2018":[50,2,"sentra"],"2019":[22,2,"sentra"]},
+    "CAN110-22-":{"2018":[14,2,"altima"]},
+    "CAN73-111-BEV":{"2018":[36,4,"leaf"]},
+    "CAI93-78-":{"2019":[52,0,"q60"]},
+    "CAI93-98-":{"2019":[53,0,"q60"],"2020":[53,0,"q60"],"2022":[54,0,"q60"]},
+    "CAI112-98-":{"2019":[53,0,"q60"],"2020":[53,0,"q60"],"2022":[54,0,"q60"]},
+    "CAN113-111-BEV":{"2019":[36,2,"leaf"],"2020":[36,2,"leaf"],"2021":[36,2,"leaf"],"2022":[36,2,"leaf"]},
+    "CAN114-115-BEV":{"2019":[36,2,"leaf"],"2020":[36,2,"leaf"],"2021":[36,2,"leaf"],"2022":[36,2,"leaf"],"2026":[55,2,"leaf"]},
+    "CAN116-115-BEV":{"2019":[36,2,"leaf"],"2020":[36,2,"leaf"],"2021":[36,2,"leaf"],"2022":[36,2,"leaf"]},
+    "CAN28-65-":{"2026":[49,2,"frontier"]},
+    "CAN63-65-":{"2026":[49,2,"frontier"],"2027":[49,2,"frontier"]},
+    "CAI117-98-":{"2021":[54,0,"q50"],"2022":[54,0,"q50"]},
+    "CAI118-98-":{"2021":[54,0,"q50"],"2022":[54,0,"q50"]},
+    "CAN119-9-":{"2021":[49,2,"titan"]},
+    "CAN120-22-":{"2022":[56,2,"altima"]},
+    "CAN121-22-":{"2022":[56,2,"altima"]},
+    "CAN122-78-":{"2022":[49,2,"qashqai"]},
+    "CAN123-78-":{"2022":[49,2,"qashqai"]},
+    "CAN124-78-":{"2022":[57,2,"sentra"],"2023":[58,2,"sentra"],"2024":[57,2,"sentra"],"2025":[57,2,"sentra"]},
+    "CAI125-78-":{"2023":[59,0,"qx55"],"2024":[60,0,"qx55"]},
+    "CAN126-98-":{"2023":[61,2,"z"],"2024":[62,2,"z"],"2025":[62,2,"z"],"2026":[62,2,"z"]},
+    "CAN127-115-BEV":{"2024":[55,2,"ariya"],"2025":[55,2,"ariya"]},
+    "CAN128-129-BEV":{"2024":[55,2,"ariya"],"2025":[55,2,"ariya"]},
+    "CAN130-131-BEV":{"2024":[55,2,"ariya"],"2025":[55,2,"ariya"]},
+    "CAN132-133-BEV":{"2024":[55,2,"ariya"],"2025":[55,2,"ariya"]},
+    "CAN134-133-BEV":{"2024":[55,2,"ariya"],"2026":[55,2,"ariya"]},
+    "CAN135-111-BEV":{"2024":[36,2,"leaf"],"2025":[36,2,"leaf"]},
+    "CAN136-115-BEV":{"2024":[36,2,"leaf"],"2025":[36,2,"leaf"],"2026":[55,2,"leaf"]},
+    "CAN137-98-":{"2024":[63,2,"z"],"2025":[63,2,"z"],"2026":[63,2,"z"]},
+    "CAN138-133-BEV":{"2025":[55,2,"ariya"]},
+    "CAN139-133-BEV":{"2025":[55,2,"ariya"]},
+    "CAI104-78-":{"2026":[64,0,"qx60"]},
+    "CAN140-129-BEV":{"2026":[55,2,"ariya"]},
+    "CAN141-131-BEV":{"2026":[55,2,"ariya"]},
+    "CAN142-133-BEV":{"2026":[55,2,"ariya"]},
+    "CAN143-115-BEV":{"2026":[55,2,"ariya"]},
+    "CAN144-65-":{"2026":[49,2,"frontier"]},
+    "CAN145-115-BEV":{"2026":[55,2,"leaf"]},
+    "CAN146-78-":{"2026":[65,2,"sentra"]},
+    "CAN147-78-":{"2026":[65,2,"sentra"]},
+    "CAN148-78-":{"2026":[65,2,"sentra"]},
+    "USI2-3-":{"2005":[66,8,"fx45"]},
+    "USI149-3-":{"2005":[67,9,"q45"],"2006":[67,8,"q45"]},
+    "USN10-1-":{"2005":[66,10,"350z"],"2006":[66,10,"350z"],"2007":[66,10,"350z"]},
+    "USN12-1-":{"2005":[66,10,"350z"],"2006":[66,10,"350z"],"2007":[66,10,"350z"]},
+    "USN150-15-":{"2005":[67,10,"frontier"],"2006":[68,10,"frontier"]},
+    "USN151-15-":{"2005":[67,10,"frontier"],"2006":[68,10,"frontier"]},
+    "USI152-3-":{"2006":[67,8,"q45"]},
+    "USI6-1-":{"2007":[69,9,"g35"]},
+    "USI32-1-":{"2007":[69,9,"g35"],"2008":[70,9,"g35"]},
+    "USI33-1-":{"2007":[71,9,"m35"],"2008":[72,9,"m35"],"2009":[73,8,"m35"]},
+    "USI153-3-":{"2007":[71,11,"m45"],"2008":[72,9,"m45"]},
+    "USN34-35-HEV":{"2007":[66,10,"altima"]},
+    "USI39-3-":{"2008":[72,9,"m45"],"2009":[73,8,"m45"]},
+    "USI46-47-":{"2009":[74,11,"fx50"]},
+    "USI57-38-":{"2009":[75,9,"g37"]},
+    "USI37-38-":{"2009":[75,9,"g37"]},
+    "USI48-38-":{"2009":[75,9,"g37"]},
+    "USI49-38-":{"2009":[75,9,"g37"]},
+    "USN64-154-":{"2009":[76,10,"gt-r"],"2010":[79,12,"gt-r"],"2011":[79,12,"gt-r"],"2012":[79,10,"gt-r"],"2013":[79,12,"gt-r"],"2014":[79,12,"gt-r"],"2015":[81,10,"gt-r"],"2016":[81,10,"gt-r"],"2017":[81,10,"gt-r"],"2018":[81,10,"gt-r"],"2019":[81,13,"gt-r"],"2020":[81,10,"gt-r"],"2021":[81,10,"gt-r"],"2023":[81,12,"gt-r"],"2024":[81,10,"gt-r"]},
+    "USN155-9-":{"2009":[77,10,"titan"]},
+    "USN156-9-":{"2010":[77,10,"armada"],"2011":[78,10,"armada"]},
+    "USN157-9-":{"2010":[77,10,"armada"],"2011":[78,10,"armada"]},
+    "USN158-9-":{"2010":[77,10,"titan"],"2011":[80,10,"titan"]},
+    "USN159-9-":{"2010":[77,10,"titan"],"2011":[80,10,"titan"]},
+    "USN73-160-BEV":{"2011":[82,10,"leaf"],"2012":[82,12,"leaf"],"2013":[82,10,"leaf"],"2014":[82,10,"leaf"],"2015":[82,10,"leaf"],"2017":[82,10,"leaf"]},
+    "USI161-38-":{"2015":[83,9,"q40"]},
+    "USI162-38-":{"2015":[83,9,"q40"]},
+    "USN163-78-":{"2015":[84,10,"nv200"],"2016":[84,12,"nv200"],"2017":[85,10,"nv200"],"2018":[85,10,"nv200"],"2019":[85,10,"nv200"]},
+    "USI164-165-":{"2016":[86,9,"q50"]},
+    "USI97-165-":{"2016":[86,9,"q50"]},
+    "USI99-165-":{"2016":[86,9,"q50"],"2017":[87,9,"q50"]},
+    "USI100-165-":{"2016":[86,9,"q50"],"2017":[87,9,"q50"]},
+    "USN166-160-BEV":{"2016":[82,10,"leaf"]},
+    "USN167-160-BEV":{"2016":[82,10,"leaf"]},
+    "USI168-165-":{"2017":[87,9,"q60"]},
+    "USI169-165-":{"2017":[87,9,"q60"]},
+    "USI86-38-":{"2017":[88,9,"q70"],"2018":[88,8,"q70"]},
+    "USI86-9-":{"2017":[88,9,"q70"],"2018":[88,8,"q70"]},
+    "USI87-38-":{"2017":[88,9,"q70"],"2018":[88,8,"q70"]},
+    "USI87-9-":{"2017":[88,9,"q70"],"2018":[88,8,"q70"]},
+    "USI88-81-HEV":{"2017":[89,9,"q70"],"2018":[89,8,"q70"]},
+    "USN50-38-":{"2017":[88,10,"370z"],"2018":[90,10,"370z"],"2019":[88,10,"370z"],"2020":[91,10,"370z"]},
+    "USN95-108-":{"2017":[92,10,"juke"]},
+    "USN96-108-":{"2017":[92,10,"juke"]},
+    "USN77-78-":{"2017":[93,10,"nv200"],"2018":[93,10,"nv200"],"2019":[93,10,"nv200"],"2020":[94,12,"nv200"],"2021":[95,10,"nv200"]},
+    "USN20-1-":{"2017":[93,10,"quest"]},
+    "USN170-171-HEV":{"2017":[96,10,"rogue"],"2018":[96,10,"rogue"]},
+    "USN172-171-HEV":{"2017":[96,10,"rogue"],"2018":[96,10,"rogue"]},
+    "USN109-108-":{"2017":[92,10,"sentra"],"2018":[97,10,"sentra"],"2019":[97,10,"sentra"]},
+    "USI173-165-":{"2018":[87,9,"q50"],"2019":[87,9,"q50"],"2020":[87,9,"q50"],"2021":[98,8,"q50"],"2022":[98,9,"q50"],"2023":[98,9,"q50"],"2024":[98,11,"q50"]},
+    "USI174-165-":{"2018":[87,9,"q50"],"2019":[87,9,"q50"],"2020":[87,9,"q50"],"2021":[98,8,"q50"],"2022":[98,9,"q50"],"2023":[98,9,"q50"],"2024":[98,11,"q50"]},
+    "USI175-165-":{"2018":[87,9,"q60"],"2019":[87,9,"q60"],"2020":[87,9,"q60"],"2021":[98,9,"q60"],"2022":[98,9,"q60"]},
+    "USI176-165-":{"2018":[87,9,"q60"],"2019":[87,9,"q60"],"2020":[87,9,"q60"],"2021":[98,9,"q60"],"2022":[98,9,"q60"]},
+    "USN51-38-":{"2018":[90,10,"370z"],"2019":[88,10,"370z"],"2020":[91,10,"370z"]},
+    "USN110-22-":{"2018":[93,10,"altima"],"2021":[107,10,"altima"],"2022":[107,10,"altima"]},
+    "USN73-177-BEV":{"2018":[82,10,"leaf"],"2024":[82,10,"leaf"],"2025":[82,10,"leaf"]},
+    "USN178-179-":{"2019":[99,10,"altima"],"2020":[99,10,"altima"],"2021":[100,10,"altima"]},
+    "USN178-22-":{"2019":[101,10,"altima"],"2020":[102,10,"altima"]},
+    "USN180-71-":{"2019":[103,10,"kicks"]},
+    "USN181-177-BEV":{"2019":[82,10,"leaf"],"2020":[104,10,"leaf"],"2022":[82,10,"leaf"]},
+    "USN182-183-BEV":{"2019":[82,10,"leaf"],"2020":[104,10,"leaf"],"2022":[82,10,"leaf"]},
+    "USN184-183-BEV":{"2019":[82,10,"leaf"],"2020":[104,10,"leaf"],"2022":[82,10,"leaf"]},
+    "USN124-78-":{"2020":[105,10,"sentra"],"2021":[106,10,"sentra"],"2022":[106,10,"sentra"],"2023":[106,10,"sentra"],"2024":[106,10,"sentra"],"2025":[106,14,"sentra"]},
+    "USN185-22-":{"2021":[107,10,"altima"],"2022":[107,10,"altima"]},
+    "USN110-179-":{"2022":[100,10,"altima"],"2023":[100,10,"altima"],"2024":[108,10,"altima"]},
+    "USN186-78-":{"2022":[109,10,"rogue-sport"]},
+    "USN187-78-":{"2022":[109,10,"rogue-sport"]},
+    "USN188-189-BEV":{"2023":[110,10,"ariya"]},
+    "USN190-191-BEV":{"2023":[110,10,"ariya"]},
+    "USN192-189-BEV":{"2023":[110,10,"ariya"]},
+    "USN193-191-BEV":{"2023":[110,10,"ariya"]},
+    "USN194-189-BEV":{"2023":[110,10,"ariya"]},
+    "USN195-189-BEV":{"2023":[110,10,"ariya"]},
+    "USN196-191-BEV":{"2023":[110,10,"ariya"]},
+    "USN197-22-":{"2023":[107,10,"altima"],"2024":[111,10,"altima"],"2025":[106,14,"altima"]},
+    "USN73-191-BEV":{"2023":[82,10,"leaf"]},
+    "USN135-191-BEV":{"2023":[82,10,"leaf"]},
+    "USN126-165-":{"2023":[112,10,"z"],"2026":[113,14,"z"]},
+    "USN190-198-BEV":{"2024":[110,14,"ariya"]},
+    "USN192-199-BEV":{"2024":[110,14,"ariya"]},
+    "USN200-199-BEV":{"2024":[110,14,"ariya"],"2025":[110,14,"ariya"]},
+    "USN201-202-BEV":{"2024":[110,14,"ariya"]},
+    "USN203-199-BEV":{"2024":[110,14,"ariya"],"2025":[110,14,"ariya"]},
+    "USN204-199-BEV":{"2024":[110,14,"ariya"],"2025":[110,14,"ariya"]},
+    "USN196-202-BEV":{"2024":[110,14,"ariya"]},
+    "USN135-183-BEV":{"2024":[82,10,"leaf"],"2025":[82,10,"leaf"]},
+    "USN137-165-":{"2024":[114,10,"z"],"2026":[114,14,"z"]},
+    "USN205-206-BEV":{"2025":[110,14,"ariya"]},
+    "USN207-198-BEV":{"2025":[110,14,"ariya"]},
+    "USN208-199-BEV":{"2025":[110,14,"ariya"]},
+    "USN209-71-":{"2025":[115,14,"kicks-play"]},
+    "USN27-22-":{"2026":[116,14,"altima"]},
+    "USN120-22-":{"2026":[116,14,"altima"]},
+    "USN210-198-BEV":{"2026":[110,14,"leaf"]},
+    "USN211-198-BEV":{"2026":[110,14,"leaf"]},
+    "USN212-198-BEV":{"2026":[110,14,"leaf"]},
+    "USN213-78-":{"2026":[117,14,"sentra"]},
+    "USN214-78-":{"2026":[117,14,"sentra"]},
+    "USN147-78-":{"2026":[117,14,"sentra"]},
+    "USI104-179-":{"2027":[100,11,"qx60"]},
+    "USI215-179-":{"2027":[100,11,"qx60"]},
+    "USI216-179-":{"2027":[100,11,"qx65"]},
+    "USI217-218-":{"2027":[118,11,"qx80"]},
+    "USI94-218-":{"2027":[118,11,"qx80"]}};
+   const lookup=table[c+b[0]+labels.indexOf(s)+"-"+labels.indexOf(engine)+"-"+(kind||"")]?.[y];
+   if(lookup){
+    const [i,j,slug]=lookup;
+    const [q,severe]=[[{"air":[48000,24],"beltCheck":[96000,48,24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,24],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakes":[24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3],"rotate":[12000,0]},null],
+     [{"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakes":[24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakes":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},[24000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,126],"rotate":[8000,0]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,0],"rotate":[8000,0]},[16000,12]],
+     [{"air":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3],"rotate":[12000,0]},null],
+     [{"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},null],
+     [{"air":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},[24000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakes":[24000,12],"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6]},[16000,12]],
+     [{"air":[48000,24],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},[24000,12]],
+     [{"cabin":[24000,12],"cool":[96000,48,48000,24],"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,24],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3]},null],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3]},[24000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,0]},[16000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,0]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,24],"brakeFluid":[48000,24],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84]},[24000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},[24000,12]],
+     [{"air":[48000,24],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},[24000,12]],
+     [{"air":[50000,0],"beltCheck":[40000,24,20000,12],"brakeFluid":[0,24],"brakes":[20000,12],"cabin":[20000,12],"cool":[40000,24],"oil":[10000,6],"plug":[100000,0]},null],
+     [{"air":[50000,0],"beltCheck":[40000,24,20000,12],"brakeFluid":[0,24],"brakes":[20000,12],"cabin":[20000,12],"cool":[40000,24],"oil":[10000,6]},null],
+     [{"air":[50000,0],"beltCheck":[40000,24,20000,12],"brakes":[20000,12],"cabin":[20000,12],"cool":[40000,24],"oil":[10000,6]},null],
+     [{"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"inverter":[200000,180,120000,60],"rotate":[12000,6]},[24000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[6000,3],"plug":[168000,84],"rotate":[12000,0]},[24000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,0],"rotate":[12000,0]},[16000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,84]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"inverter":[200000,180,120000,60],"oil":[8000,6],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,0]},[16000,12]],
+     [{"oil":[8000,6]},null],
+     [{"air":[48000,36],"brakeFluid":[32000,24],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"inverter":[200000,180,120000,60],"oil":[8000,6],"plug":[168000,126],"rotate":[8000,0]},[16000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,84]},[16000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,84],"rotate":[12000,6]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[8000,6],"rotate":[8000,0]},[16000,12]],
+     [{"air":[48000,24],"beltCheck":[96000,48,24000,12],"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"cool":[168000,84,120000,60],"oil":[12000,6],"oilSevere":[8000,6],"plug":[168000,0],"rotate":[12000,0]},[16000,12]],
+     [{"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"oil":[16000,12]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,0]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126]},[16000,12]],
+     [{"brakeFluid":[48000,24],"brakes":[24000,12],"cabin":[24000,12],"rotate":[12000,6]},[24000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[16000,12],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126],"rotate":[8000,6]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126],"rotate":[8000,6]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126],"rotate":[8000,6]},null],
+     [{"air":[48000,48],"beltCheck":[48000,48,12000,12],"brakeFluid":[24000,24],"brakes":[12000,12],"cabin":[18000,18],"cool":[168000,84,120000,60],"oil":[12000,12],"plug":[168000,168]},[12000,12]],
+     [{"air":[48000,48],"brakeFluid":[24000,24],"brakes":[12000,12],"cabin":[18000,18],"cool":[168000,84,120000,60],"oil":[12000,12],"plug":[168000,168],"rotate":[12000,12]},[12000,12]],
+     [{"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[96000,72,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,126]},[16000,12]],
+     [{"air":[48000,36],"beltCheck":[96000,72,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12]},[16000,12]],
+     [{"air":[48000,48],"brakeFluid":[24000,24],"brakes":[12000,12],"cabin":[12000,12],"cool":[168000,84,120000,60],"oil":[12000,12],"plug":[168000,168]},[12000,12]],
+     [{"air":[48000,36],"beltCheck":[64000,48,16000,12],"brakeFluid":[32000,24],"brakes":[16000,12],"cabin":[16000,12],"cool":[168000,126,120000,60],"oil":[16000,12],"plug":[168000,126],"rotate":[16000,12]},[16000,12]],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakes":[15000,12],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84]},null],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakes":[15000,12],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84],"rotate":[7500,0]},null],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakes":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84]},null],
+     [{"brakes":[15000,12],"cabin":[15000,12],"oil":[7500,6],"oilSevere":[3750,3]},null],
+     [{"air":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84]},null],
+     [{"air":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"oil":[7500,6],"oilSevere":[3750,3],"rotate":[7500,0]},null],
+     [{"air":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84],"rotate":[7500,0]},null],
+     [{"air":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84],"rotate":[7500,0]},null],
+     [{"air":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3],"plug":[105000,84]},null],
+     [{"air":[30000,24],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[7500,6],"oilSevere":[3750,3]},null],
+     [{"air":[30000,0],"beltCheck":[24000,24,12000,12],"brakeFluid":[0,36,0,24],"brakes":[12000,12],"cabin":[12000,12],"cool":[24000,24],"oil":[6000,6],"plug":[60000,0]},null],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakes":[15000,12],"cabin":[15000,12],"cool":[60000,48,30000,24],"oil":[3750,3],"plug":[105000,84],"rotate":[7500,0]},null],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cool":[105000,84,75000,60],"oil":[3750,3],"plug":[105000,84],"rotate":[7500,0]},[15000,12]],
+     [{"air":[30000,0],"beltCheck":[24000,24,12000,12],"brakeFluid":[0,24],"brakes":[12000,12],"cabin":[12000,12],"cool":[24000,24],"oil":[6000,6],"plug":[60000,0]},null],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"cool":[105000,84,75000,60],"oil":[3750,3],"plug":[105000,84],"rotate":[7500,0]},[15000,12]],
+     [{"air":[30000,0],"beltCheck":[24000,24,12000,12],"brakeFluid":[0,24],"brakes":[12000,12],"cabin":[12000,12],"cool":[24000,24],"oil":[6000,6]},null],
+     [{"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"inverter":[125000,180,75000,60],"rotate":[7500,6]},[15000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,126],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[3750,3],"plug":[105000,126],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[3750,3],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,126]},[10000,12]],
+     [{"air":[30000,36],"brakeFluid":[20000,24],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"inverter":[125000,180,75000,60],"oil":[5000,6],"plug":[105000,0]},[10000,12]],
+     [{"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,0]},[10000,12]],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"cool":[105000,84,75000,60],"oil":[7500,6],"oilSevere":[5000,6],"plug":[105000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cool":[105000,84,75000,60],"oil":[7500,6],"oilSevere":[5000,6],"plug":[105000,0],"rotate":[7500,0]},[10000,12]],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cool":[105000,84,75000,60],"oil":[7500,6],"oilSevere":[5000,6],"plug":[105000,84]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"inverter":[125000,180,75000,60],"oil":[5000,6],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6]},[10000,12]],
+     [{"air":[30000,36],"brakeFluid":[20000,24],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126]},[10000,12]],
+     [{"air":[30000,48],"beltCheck":[30000,48,7500,12],"brakeFluid":[15000,24],"brakes":[7500,12],"cabin":[11250,18],"cool":[105000,84,75000,60],"oil":[7500,12],"plug":[105000,0],"rotate":[7500,0]},[7500,12]],
+     [{"air":[30000,48],"beltCheck":[30000,48,7500,12],"brakeFluid":[15000,24],"brakes":[7500,12],"cabin":[7500,12],"cool":[105000,84,75000,60],"oil":[7500,12],"plug":[105000,168],"rotate":[7500,12]},[7500,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[30000,48,7500,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"air":[30000,36],"brakeFluid":[20000,24],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[5000,6],"plug":[105000,0],"rotate":[5000,0]},[10000,12]],
+     [{"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"inverter":[125000,180,75000,60]},[15000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,0]},null],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126],"rotate":[5000,6]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[10000,12],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126],"rotate":[5000,6]},[10000,12]],
+     [{"air":[30000,48],"beltCheck":[30000,48,7500,12],"brakeFluid":[15000,24],"brakes":[7500,12],"cabin":[11250,18],"cool":[105000,84,75000,60],"oil":[7500,12],"plug":[105000,168],"rotate":[7500,12]},[7500,12]],
+     [{"air":[30000,24],"beltCheck":[60000,48,15000,12],"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"cool":[105000,84,75000,60],"oil":[7500,6],"oilSevere":[5000,6],"plug":[105000,84],"rotate":[7500,6]},[10000,12]],
+     [{"brakeFluid":[30000,24],"brakes":[15000,12],"cabin":[15000,12],"rotate":[7500,6]},[15000,12]],
+     [{"air":[30000,36],"beltCheck":[30000,48,7500,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18,5000,6],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126],"rotate":[5000,6]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[60000,72,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[105000,126]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[60000,72,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"cool":[105000,84,75000,60],"oil":[10000,12]},[10000,12]],
+     [{"air":[30000,24],"cabin":[15000,12],"oil":[7500,6],"oilSevere":[5000,6]},null],
+     [{"air":[30000,36],"brakeFluid":[20000,24],"cabin":[10000,12],"oil":[10000,12],"plug":[105000,126],"rotate":[10000,12]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[10000,12],"cool":[105000,126,75000,60],"oil":[10000,12],"plug":[105000,126],"rotate":[10000,12]},[10000,12]],
+     [{"air":[30000,36],"beltCheck":[60000,72,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[10000,12],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[60000,72],"rotate":[10000,12]},[10000,12]]][i];
+    const link=["https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&MakeID=67&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&ModelID=892&RegionID=2&YearID=2005","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&ModelID=891&RegionID=2&YearID=2022","https://www.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&RegionID=1","https://www.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=68&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&RegionID=1","https://maintenance-schedules.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=68&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&ModelID=6807&RegionID=1&YearID=2019","https://maintenance-schedules.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&RegionID=1"][j].replace("{year}",y).replace("{slug}",slug);
+    const note=["These are selected service intervals. Check the full schedule for your trim, equipment and driving conditions. Follow any earlier reminder.","以下列出部分保養週期。請依車型、配備及行車情況查閱完整保養表，並遵從較早出現的保養提示。","以下列出部分保养周期。请按车型、配置及驾驶情况查阅完整保养表，并遵循较早出现的保养提示。"];
+    if(severe){
+     const d=severe[0].toLocaleString("en-US")+(ca?" km":" mi"),m=severe[1];
+     note[0]+=" Under severe use, change brake fluid every "+d+" or "+m+" months, whichever comes first.";
+     note[1]+=" 嚴苛使用時，每 "+d+" 或 "+m+" 個月更換煞車油，以先到者為準。";
+     note[2]+=" 严苛使用时，每 "+d+" 或 "+m+" 个月更换制动液，以先到者为准。";
+    }
+    if(slug==="gt-r"){
+     note[0]+=" Track use and high fluid temperatures can require extra service. See the GT-R performance instructions.";
+     note[1]+=" 賽道駕駛或油液溫度過高時，請參考 GT-R 高性能駕駛的額外保養要求。";
+     note[2]+=" 赛道驾驶或油液温度过高时，请参考 GT-R 高性能驾驶的额外保养要求。";
+    }
+    return found(q,link,"specific",note.join("|"));
+   }
+  }
+
+
+  // Mitsubishi Canada service charts, 2024 edition. VIN-dependent work has no fixed rule here.
+  if(ca&&b==="Mitsubishi"&&y<=2024){
+   const book=page=>"https://img1.d2cmedia.ca/globalpages/cb65d6db6b06d17/Mitsubishi/4d57c337-c77e-6298-dcc2-1ba674b4523e/2024-Mitsubishi-Service-Packages-EN.pdf#page="+page;
+   const out=/^OUTLANDER\b/.test(s)&&!/SPORT/.test(s);
+   if(out&&y>=2018&&kind==="PHEV"){
+    const rules={oil:[8000,5],rotate:[8000,5],brakeFluid:y<2023?[56000,35]:[48000,30]};
+    if(y>=2023)Object.assign(rules,{cabin:[16000,10],air:[32000,20],brakes:[16000,10],brakeLines:[16000,10],boots:[16000,10],kit:[16000,10],beltCheck:[32000,20],exhaust:[32000,20],suspension:[32000,20],steering:[32000,20],fuelLines:[32000,20]});
+    const note=y<2023?
+     "Service 3 includes both air filters and brake service. Use the chart’s individual distances, including 74,000 km at 45 months.|第 3 項保養包括更換引擎及車廂空氣濾芯和保養煞車。請按表中各次里數安排，包括 45 個月或 74,000 公里。|第 3 项保养包括更换发动机及车厢空气滤芯和保养制动系统。请按表中各次里程安排，包括 45 个月或 74,000 公里。":
+     "Replace the keyless remote battery every 24,000 km or 15 months. The longer inspection includes the high-voltage wiring.|每 24,000 公里或 15 個月更換遙控鑰匙電池。詳細檢查包括高壓電線。|每 24,000 公里或 15 个月更换遥控钥匙电池。详细检查包括高压电线。";
+    const first=["First engine coolant change at 192,000 km or 96 months. Iridium plugs at 168,000 km or 105 months. Use the earlier limit for each.","首次更換引擎冷卻液為 192,000 公里或 96 個月，銥金火嘴為 168,000 公里或 105 個月，各以先到者為準。","首次更换发动机冷却液为 192,000 公里或 96 个月，铱金火花塞为 168,000 公里或 105 个月，各以先到者为准。"];
+    return found(rules,book(y<2023?5:6),"specific",note.split("|").map((v,i)=>v+" "+first[i]).join("|"));
+   }
+   if(!kind&&!/PHEV|PLUG.IN|HYBRID/.test(s)){
+    const lancer=/^LANCER\b/.test(s),sport=/\b(?:EVO(?:LUTION)?|RALLIART|TURBO)\b/i.test(s+" "+engine);
+    if(lancer&&sport&&y>=2008&&y<=2015&&/^2(?:\.0)?\s*L\b/i.test(engine))
+     return found({oil:[5000,3],brakeService:[25000,15]},book(3),"specific","Mitsubishi uses a separate schedule for the turbocharged Evolution and Ralliart. Check the B, C and D packages for inspections, including the twin-clutch gearbox if fitted.|三菱為渦輪增壓 Evolution 和 Ralliart 另訂保養表。請查閱 B、C、D 套餐的檢查項目，包括雙離合器變速箱（如有）。|三菱为涡轮增压 Evolution 和 Ralliart 另订保养表。请查阅 B、C、D 套餐的检查项目，包括双离合变速箱（如有）。");
+    const page=(out&&y>=2010&&y<=2020||lancer&&!sport&&y>=2010&&y<=2017&&/^(?:M5|AV6?)$/.test(r.gear))?1:
+      (/^RVR\b/.test(s)&&y>=2011||/^MIRAGE$/.test(s)&&y>=2014||/^ECLIPSE CROSS\b/.test(s)&&y>=2018)?2:0;
+    if(page)return found({oil:[8000,5],brakes:[8000,5],brakeLines:[8000,5],boots:[8000,5],beltCheck:[8000,5],airCheck:[16000,10],brakeService:[24000,15],steering:[24000,15],suspension:[24000,15],cooling:[24000,15],exhaust:[24000,15],valveCheck:[24000,15]},book(page),"specific",
+      "Packages B and D also include a cabin filter check. Fluid changes, spark plugs and belt replacement depend on your vehicle’s identification number. Check the service booklet for those items.|B 及 D 套餐亦包括檢查車廂空氣濾芯。油液、火嘴及皮帶的更換週期視車身號碼而定，請核對保養手冊。|B 及 D 套餐也包括检查车厢空气滤芯。油液、火花塞及皮带的更换周期视车辆识别码而定，请核对保养手册。");
+   }
+  }
+  // North American Suzuki owner booklets. Preserve 7½-month limits as text, never round to whole months.
+  if((us||ca)&&b==="Suzuki"&&!kind){
+   const archive=path=>"https://www.carmanualsonline.info/suzuki-"+path;
+   const manualBox=/^M(?:anual|5|6)/i.test(r.gear);
+   const auto=/^(?:A[45]|Automatic [45]-spd)$/i.test(r.gear);
+   if(us&&((y===2007||y===2008)&&/^FORENZA\b/.test(s)||y===2008&&/^RENO\b/.test(s))&&/^2\.0 L/.test(engine)){
+    const path=y===2007?"forenza-2007":s.startsWith("RENO")?"reno-2008-1-g":"forenza-2008-1-g";
+    const rules={oil:[7500,6],oilSevere:[3750,3],rotate:[7500,0],air:[30000,24],beltCheck:[7500,6]};
+    if(y===2008)rules.cool=[150000,60];
+    return found(rules,archive(path+"-owners-manual/21/"),"specific",
+     "Follow section 6 for the timing belt and transmission. Check the coolant type before service. Short trips and heavy use can require earlier oil changes.|正時皮帶和變速箱保養請參閱第 6 節。請先核對冷卻液規格。經常短途或高負荷行駛可能需要提早換油。|正时皮带和变速箱保养请参阅第 6 节。请先核对冷却液规格。经常短途或高负荷行驶可能需要提前换油。");
+   }
+   if((y===2007||y===2008)&&/^XL-?7\b/.test(s)&&/^3\.6 L/.test(engine)){
+    const url=y===2007?archive("xl7-2007-2-g-owners-manual/25/"):"https://www.manualowl.com/am/Suzuki/2008-XL7/Manual/1246?page="+(ca?233:228);
+    return found({oil:[0,ca?10:12],fuelLines:[ca?40000:25000,0],exhaust:[ca?40000:25000,0]},url,"monitor",ca?
+     "Follow the oil reminder if earlier. Rotate tires every 8,000 to 13,000 km. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 8,000 至 13,000 公里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 8,000 至 13,000 公里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。":
+     "Follow the oil reminder if earlier. Rotate tires every 5,000 to 8,000 miles. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 5,000 至 8,000 英里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 5,000 至 8,000 英里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。");
+   }
+   const aerio=y===2007&&/^AERIO\b/.test(s)&&/^2\.3 L/.test(engine);
+   const vitara=/^GRAND VITARA(?: 4WD| AWD| 4X4)?$/.test(s);
+   const gv=vitara&&/^2\.7 L/.test(engine)&&(y===2007||y===2008);
+   if(us&&vitara&&y===2009&&/^(2\.4|3\.2) L/.test(engine)){
+    const rules={air:[30000,30],beltCheck:[30000,30],cooling:[30000,30],exhaust:[30000,30],fuelLines:[30000,30],plug:[60000,60]};
+    if(auto)rules.at=[105000,0];
+    return found(rules,"https://www.manualowl.com/am/Suzuki/2009-Grand%20Vitara/Manual/1247?page=224","specific","Normal use. Change oil and filter every 7,500 miles or 7½ months, whichever comes first. Check the coolant type and severe driving table for other work.|一般使用時每 7,500 英里或 7 個半月更換機油及機油濾芯，以先到者為準。其他保養請按冷卻液規格及嚴苛行車保養表核對。|一般使用时每 7,500 英里或 7 个半月更换机油及机油滤芯，以先到者为准。其他保养请按冷却液规格及严苛工况保养表核对。");
+   }
+   const sx=/^SX-?4\b/.test(s)&&/^2\.0 L/.test(engine)&&(y===2008||y===2009||us&&y===2010);
+   const kiz=us&&y===2010&&/^KIZASHI\b/.test(s)&&/^2\.4 L/.test(engine);
+   if(aerio||gv||sx||kiz){
+    const source=aerio?archive("aerio-2007-1-g-owners-manual/16/"):
+     gv?archive(y===2007?"grand-vitara-2007-3-g-owners-manual/15":"grand-vitara-2008-3-g-owners-manual/21/"):
+     kiz?archive("kizashi-2010-1-g-owners-manual/29/"):
+     y===2008?archive("sx4-2008-1-g-owners-manual/?srch=maintenance+schedule"):
+     y===2009?"https://www.manualslib.com/manual/232353/Suzuki-2009-Sx4-Sedan.html?page=194":
+     archive("sx4-2010-1-g-owners-manual/21/");
+    const d=ca?50000:30000;
+    const rules={air:[d,30],beltCheck:[d,30],cooling:[d,30],exhaust:[d,30],fuelLines:[d,30],plug:[d*2,60]};
+    if(y<=2008)rules.cool=[d,30];
+    if(y!==2009){
+     rules.brakeFluid=[d*2,60];
+     if(!aerio)rules.cabin=[d,30];
+    }
+    if(gv)rules.belt=[d*2,60];
+    if((gv||aerio)&&manualBox)rules.mt=[d,30];
+    if(auto&&y<=2009)rules.at=[ca?175000:105000,0];
+    const unit=ca?["12,500 km","12,500 公里","12,500 公里"]:["7,500 miles","7,500 英里","7,500 英里"];
+    const note=["Normal use on paved roads. Change engine oil and filter every "+unit[0]+" or 7½ months, whichever comes first. Check the severe-use table for shorter intervals.","一般鋪裝道路行駛時，每 "+unit[1]+" 或 7 個半月更換機油和濾芯，以先到者為準。嚴苛行駛請查閱手冊中的較短週期。","一般铺装道路行驶时，每 "+unit[2]+" 或 7 个半月更换机油和滤芯，以先到者为准。严苛工况请查阅手册中的较短周期。"];
+    if(y>=2009){
+     note[0]+=" Check Suzuki’s blue and green coolant schedules separately.";
+     note[1]+="請按鈴木藍色或綠色冷卻液的相應週期保養。";
+     note[2]+="请按铃木蓝色或绿色冷却液的相应周期保养。";
+    }
+    return found(rules,source,"specific",note.join("|"));
+   }
+  }
 });

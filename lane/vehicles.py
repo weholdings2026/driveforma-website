@@ -121,6 +121,14 @@ def rows_ca(url):
         if bev:
             spec="BEV"+(" · "+size+" kW" if size.strip().isdigit() else "")
             trans=next((x for x in c[5:8] if re.fullmatch("[A-Z]{1,3}[0-9]{1,2}",x.strip())),"")
+        elif phev:
+            # In NRCan's plug-in table column 5 is motor power. Engine size,
+            # cylinders and transmission follow it, unlike the gasoline table.
+            if len(c)<8:raise ValueError("incomplete NRCan plug-in row")
+            motor,size,cyl,trans=c[4:8]
+            if trans.strip().isdigit():raise ValueError("unexpected NRCan plug-in transmission")
+            spec=engine(size,cyl,k,"Turbo" if "turbo" in m.lower() else "")
+            if motor.strip().isdigit():spec+=" · "+motor.strip()+" kW"
         else:spec=engine(size,cyl,k,"Turbo" if "turbo" in m.lower() else "")
         yield y,make,m,spec,trans,drive(m),k
 
@@ -131,8 +139,9 @@ def rows_mx(year):
         records = result["records"]
     except Exception:
         records=csv.DictReader(io.StringIO(read("https://www.datos.gob.mx/datastore/dump/"+rid+"?format=csv").decode("utf-8-sig","replace")))
-    for entry in records:
+    for idx,entry in enumerate(records):
         r={norm(key):clean(x) for key,x in entry.items() if key}
+        if idx==0:print("Lane MX columns",year,list(r.keys()),str(r.get("desplazamientocm3"))[:24],str(r.get("numerocilindros"))[:12])
         m=r.get("modelo","")
         k=fuel_type(m,r.get("tipocombustible",""))
         cc=r.get("desplazamientocm3","").replace(",","")
