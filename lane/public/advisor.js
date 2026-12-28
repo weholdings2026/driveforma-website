@@ -131,7 +131,7 @@ function sms(d,href){
  const blank=()=>({name:"",year:"",model:"",items:new Map(),lang:0,state:"manual",missed:0});
  let d=blank(),rows=[d],revision=0;
  const boxes=new Map(),eligible=new Set(["sp","bf","cf","ef","fd","rd","co","me"]);
- const guideURL="https://driveforma.ai/service";
+ const guideURL="https://driveforma.ai/lane";
  function resetCopy(){
    revision++;$("fallback").value="";$("fallback").hidden=true;
  }

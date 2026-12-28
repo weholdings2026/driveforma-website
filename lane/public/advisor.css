@@ -69,3 +69,12 @@ legend{padding:0;font-size:14px;color:var(--grey);font-weight:600;margin:0 0 8px
 @media(max-width:780px){main,.bar{max-width:640px}.layout{display:block}.right{position:static;margin-top:15px}.mast{margin:23px 0 16px}.bar{padding:11px 0}.brand svg{width:61px}.left{gap:13px}.service select{font-size:16px}.service{grid-template-columns:1fr minmax(145px,42%)}button,.button,.langs button,.ghost{min-height:44px}}
 @media(max-width:535px){.brand>span{display:none}.bar .actions{gap:6px}.mast{gap:5px}main,.bar{width:calc(100% - 24px)}.paper,#queue{padding:14px}.bar button{font-size:14px;padding:9px}.pick{padding:8px;gap:6px;min-height:48px}.grid{gap:5px}.row{margin-bottom:11px}h2{font-size:19px}.fields{gap:8px}.minor{font-size:13px}button.primary{padding:10px}.send button{padding:8px}.service{font-size:14px}.actions button{flex:1}}
 @media(max-width:365px){.service,.grid{grid-template-columns:1fr}.bar .actions button{padding:7px}.brand svg{width:54px}.langs button{font-size:13px}.row{gap:4px}}
+
+footer{padding-top:12px;border-top:1px solid var(--line);background:#f8f7f2}
+.df-links{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1.7vw,12px);padding:0 10px max(20px,env(safe-area-inset-bottom));flex-wrap:wrap}
+.df-links a{box-sizing:border-box;display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 9px;text-decoration:none;color:#16232c;font-size:13px;letter-spacing:-.015em;font-weight:600;border-radius:10px;line-height:1.3}
+.df-links a:first-child{color:#4b46c8;font-size:14px}
+.df-links a:hover,.df-links a:focus-visible{background:#ebe9fa;color:#3c37ad}
+.df-links a:focus-visible{outline:2px solid #4b46c8;outline-offset:2px}
+.df-links a svg{flex:none}
+@media(max-width:390px){.df-links a span{display:none}.df-links a svg[width="20"]{width:22px;height:22px}.df-links{gap:10px}}

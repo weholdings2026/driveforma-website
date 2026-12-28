@@ -1,5 +1,9 @@
 "use strict";
 (function guide(){
+ if(/^\/service\/?$/.test(window.location.pathname)){
+  window.location.replace("https://driveforma.ai/lane"+window.location.hash);
+  return;
+ }
  const get=id=>document.getElementById("ln-"+id);
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};
