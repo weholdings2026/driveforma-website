@@ -53,7 +53,8 @@ const codes = {
  "fm": "G",
  "rm": "J",
  "fr": "N",
- "rr": "Y"
+ "rr": "Y",
+ "bs": "U"
 };
 const order = [
  "fd",
@@ -79,9 +80,10 @@ const order = [
  "fm",
  "rm",
  "fr",
- "rr"
+ "rr",
+ "bs"
 ];
-const serviceAlternatives=[["db","bt"],["fb","fm","fr"],["rb","rm","rr"]];
+const serviceAlternatives=[["db","bt"],["fb","fm","fr"],["rb","rm","rr"],["bs","fb"],["bs","rb"]];
 const labels = {
  "langs": [
   "en",
@@ -1145,7 +1147,39 @@ const catalog = [
  ]
 }
 ];
-// A brake service, resurfacing and rotor replacement are separate choices per axle.
+// Routine service covers four wheels. Keep the old axle-specific service
+// entries for previously sent customer links only.
+const brakeChoices={
+ fm:"Brake pads + rotor machining (front)",
+ rm:"Brake pads + rotor machining (rear)",
+ fr:"Brake pads + rotor replacement (front)",
+ rr:"Brake pads + rotor replacement (rear)",
+ bs:"Brake service (all four wheels)"
+};
+catalog.push({
+ key:"bs",short:"Brake service",names:["Four-wheel brake service","四輪煞車保養","四轮刹车保养"],
+ cut:["brake service","煞車保養","刹车保养"],tags:catalog.find(c=>c.key==="fb").tags,
+ what:[
+  "When you press the pedal, the brakes slow all four wheels. When you lift your foot, the brakes should release. The technician checks all four brakes for wear, cleans the moving parts and lubricates the points specified for your vehicle.",
+  "踩下煞車時，四個車輪都會減速。鬆開腳踏後，煞車應該放開。技師會檢查四輪煞車的磨損，清潔活動部件，並按車廠規定潤滑指定位置。",
+  "踩下刹车时，四个车轮都会减速。松开踏板后，刹车应该放开。技师会检查四轮刹车的磨损，清洁活动部件，并按厂家要求润滑指定位置。"
+ ],
+ why:[
+  "Road salt, moisture and dirt can make brake parts stick. On a disc brake, a small pin helps the caliper slide. If that pin sticks, one pad can keep rubbing the disc even when you’re off the brakes.",
+  "路鹽、濕氣及污垢會令煞車部件卡住。碟式煞車靠導銷讓卡鉗滑動，若導銷卡住，鬆開煞車後，一側煞車皮可能仍然磨擦煞車碟。",
+  "道路盐分、湿气和污垢会让刹车部件卡住。盘式刹车靠导向销让卡钳滑动。如果导向销卡住，松开刹车后，一侧刹车片可能仍在摩擦刹车盘。"
+ ],
+ benefit:[
+  "Keeping the hardware moving freely helps the brakes release evenly and can extend pad and rotor life. Machining rotors or replacing worn parts is a separate repair.",
+  "讓配件活動順暢，有助煞車均勻放開，減少煞車皮和煞車碟提早磨損。車削煞車碟或更換零件屬另外的維修項目。",
+  "让配件活动顺畅，有助于刹车均匀松开，减少刹车片和刹车盘过早磨损。车削刹车盘或更换零件属于另外的维修项目。"
+ ],
+ wait:[
+  "A dragging brake builds up heat. It can wear out one pad early and damage the rotor. A seized caliper may need replacement. If you hear grinding or braking feels weak, stop safely and arrange assistance.",
+  "煞車拖滯會產生高熱，可能令單邊煞車皮提早磨光，甚至損壞煞車碟。卡鉗若已卡死，可能需要更換。若聽到金屬磨擦聲或制動力減弱，請安全停車並求助。",
+  "刹车拖滞会产生高温，可能让单侧刹车片提前磨光，甚至损坏刹车盘。卡钳如果已经卡死，可能需要更换。若听到金属摩擦声或制动力减弱，请安全停车并求助。"
+ ]
+});
 // Keep the existing service keys for old links and share the matching axle illustration.
 for(const [base,side,tc,sc,machine,replace] of [
  ["fb","Front","前輪","前轮","fm","fr"],
@@ -1235,7 +1269,7 @@ function encodeGuide(d){
 function decodeGuide(hash){
  const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
  if(readings)hash=hash.slice(0,-9);
- if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,19}(?:[1-9]|1[0-9])$/.test(hash))return null;
+ if(!/^#2[ETS](?:XX|\d{2})[A-Z0-9]{2}(?:[A-Z][kti]?){1,20}(?:[1-9]|1[0-9]|20)$/.test(hash))return null;
  const lang="ETS".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
  const tokens=hash.slice(7).match(/[A-Z][kti]?/g);
  for(const token of tokens){

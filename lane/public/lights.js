@@ -317,13 +317,13 @@ window.LaneLights = (() => {
   white:["White","白色","白色","white grey gray 白 灰"]
  };
  const copy={
-  "wl-kicker":["Dashboard lights","儀錶警示燈及指示燈","仪表警告灯和指示灯"],
-  "wl-question":["What’s that","亮起的是","亮起的是"],
-  "wl-highlight":["light?","哪盞燈？","哪盏灯？"],
+  "wl-kicker":["Dashboard symbols","儀錶板符號","仪表盘符号"],
+  "wl-question":["What does this","這個符號","这个符号"],
+  "wl-highlight":["symbol mean?","代表甚麼？","代表什么？"],
   "wl-intro":["Park safely before looking up a symbol. Match its shape and colour, then check whether it’s flashing or steady.","請先在安全地方停車，再按圖案和顏色查找，留意燈號是閃爍還是長亮。","请先在安全的地方停车，再按图案和颜色查找，留意灯光是闪烁还是常亮。"],
   "wl-note":["Many lights come on briefly at startup for a self-check. Symbols vary by model. Follow your vehicle’s messages and owner’s manual first.","啟動時多個燈號短暫亮起，通常是系統自檢。不同車款的圖案會有差異，請以車輛提示和車主手冊為準。","启动车辆时多盏灯短暂亮起，通常是系统自检。不同车型的图案会有差异，请以车辆提示和车主手册为准。"],
   "wl-empty":["No matches. Try a shape like “triangle” or remove a colour filter.","找不到相符燈號。試試「三角形」等形狀，或取消顏色篩選。","找不到匹配灯号。试试“三角形”等形状，或取消颜色筛选。"],
-  "wl-all":["See all dashboard lights","查看所有燈號","查看全部灯号"]
+  "wl-all":["See all dashboard symbols","查看所有儀錶板符號","查看全部仪表盘符号"]
  };
  const el=id=>document.getElementById("ln-wl-"+id);
  const node=(tag,cls,value)=>{
@@ -331,7 +331,7 @@ window.LaneLights = (() => {
  };
  const hashFor=(key,l)=>"#lights"+(key?"-"+key:"")+["","-tc","-sc"][l];
  const tokens=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff]|!/g)||[];
- const ignored=new Set("a an the on in with and of my is car dashboard dash light lights warning symbol icon like shaped looks 燈 灯 號 号 有 的 色 警 示 告".split(" "));
+ const ignored=new Set("a an the on in with and of my is car dashboard dash light lights warning warnings symbol symbols icon like shaped looks 燈 灯 號 号 有 的 色 警 示 告".split(" "));
  const colourTerms=new Map(Object.entries(tones).flatMap(([id,t])=>tokens(t[3]).map(word=>[word,id])));
  const searchable=new Map(entries.map(r=>[r.id,tokens([r.id,r.aliases,...r.copy.map(c=>c[0]),...r.colors.map(c=>tones[c][3])].join(" "))]));
  let language=0,filter="",single="",compact=false;
@@ -359,7 +359,7 @@ window.LaneLights = (() => {
    if(single||details.isConnected===false)return;
    if(details.open)expanded.add(r.id);else expanded.delete(r.id);
   };
-  const button=node("button","wl-copy",["Copy link to this light","複製此燈號連結","复制此灯号链接"][l]);
+  const button=node("button","wl-copy",["Copy link to this symbol","複製此符號連結","复制此符号链接"][l]);
   button.type="button";
   const feedback=node("span","wl-feedback");feedback.setAttribute("role","status");
   button.onclick=async()=>{
@@ -415,7 +415,7 @@ window.LaneLights = (() => {
   el("tools").hidden=el("total").hidden=!!single;
   el("mode").onclick=()=>{compact=!compact;results()};
   q.placeholder=["Search “yellow !”, ABS, flashing…","搜尋「黃色感嘆號」、ABS、閃爍…","搜索“黄色感叹号”、ABS、闪烁…"][l];
-  q.setAttribute("aria-label",["Search dashboard lights","搜尋燈號","搜索灯号"][l]);
+  q.setAttribute("aria-label",["Search dashboard symbols","搜尋儀錶板符號","搜索仪表盘符号"][l]);
   q.oninput=results;
   const clear=()=>{q.value="";q.focus();results()};
   q.onkeydown=e=>{if(!e.isComposing&&e.key==="Escape"){e.preventDefault();clear()}};

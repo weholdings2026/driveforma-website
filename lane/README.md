@@ -10,7 +10,7 @@ Use only permitted, minimal recommendations and review against the estimate. The
 
 Version 2 fragments use language E/T/S, two-digit 2000s year or XX, model code or XX, ordered service codes with optional reason (i, k, t), and decimal count. A guide with 12 V battery replacement (V) may append c and two four-digit, zero-padded CCA readings after the count, rated first and tested second. A below-70% reading or a gap of at least 100 CCA flags an advisor review. Confirm the tester result before recommending replacement. These readings are visible to anyone with the link. Test delivery through the actual messaging channel before sharing with customers.
 
-## Dashboard lights
+## Dashboard symbols
 
 The directory at `/lane#lights` loads public/lights.js on demand. The fragment stores only a permanent symbol ID and an optional language suffix. For example, `#lights-cel`, `#lights-tpms-tc` and `#lights-rear-fog-sc` open the selected entry. Keep these IDs stable. Search terms, filter settings and customer information never enter these links. The public site needs no new database, upload endpoint, redirect service or analytics.
 
@@ -59,4 +59,4 @@ The Canadian Mazda schedule dataset takes priority for matching models. Other ma
 
 ## Brake repairs
 
-Front and rear each allow one of three choices. General brake service retains its original link code. Brake pads with machining and brake pads with new rotors have distinct codes. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).
+Brake service covers all four wheels. Previous axle-specific links retain their original meanings. On each axle the advisor can choose new pads with either rotor machining or rotor replacement. These choices can accompany routine service. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).

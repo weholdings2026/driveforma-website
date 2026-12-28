@@ -73,7 +73,7 @@
   "Lane 是 DriveForma 提供的独立指南，与维修店或汽车制造商没有隶属关系。维修店负责诊断和报价，Lane 讲解服务顾问选择的项目。"
  ]
 };
- const lightsTitle=["Dashboard lights","儀錶燈號","仪表灯号"];
+ const lightsTitle=["Dashboard symbols","儀錶板符號","仪表盘符号"];
  let lightMode=false,lightKey="",lightsLoading=false;
  const privacy=["Privacy Policy","私隱政策（英文）","隐私政策（英文）"];
  const libraryLabel=["Service library","保養項目一覽","保养项目一览"];
@@ -172,7 +172,7 @@
    return;
   }
   body.hidden=true;status.hidden=false;
-  status.textContent=["Loading dashboard lights…","正在載入燈號…","正在加载灯号…"][l];
+  status.textContent=["Loading dashboard symbols…","正在載入儀錶板符號…","正在加载仪表盘符号…"][l];
   if(lightsLoading)return;
   lightsLoading=true;
   const script=make("script");script.src="/lane/lights.js";
@@ -206,10 +206,11 @@
  "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge oil change lubrication 油泥 潤滑 润滑"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
- "fm": ["Brake pads (front) + machine rotors","前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
- "fr": ["Brake pads (front) + new rotors","前輪煞車皮＋新煞車碟","前轮刹车片＋新刹车盘","brakes discs replace replacement frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 換碟 换盘"],
- "rm": ["Brake pads (rear) + machine rotors","後輪煞車皮＋車削煞車碟","后轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 車碟 车盘"],
- "rr": ["Brake pads (rear) + new rotors","後輪煞車皮＋新煞車碟","后轮刹车片＋新刹车盘","brakes discs replace replacement rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 換碟 换盘"],
+ "fm": [brakeChoices.fm,"前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
+ "fr": [brakeChoices.fr,"前輪煞車皮＋新煞車碟","前轮刹车片＋新刹车盘","brakes discs replace replacement frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 換碟 换盘"],
+ "rm": [brakeChoices.rm,"後輪煞車皮＋車削煞車碟","后轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 車碟 车盘"],
+ "rr": [brakeChoices.rr,"後輪煞車皮＋新煞車碟","后轮刹车片＋新刹车盘","brakes discs replace replacement rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 換碟 换盘"],
+ "bs": [brakeChoices.bs,"煞車保養（四輪）","刹车保养（四轮）","brakes caliper pins slides lubricant lubrication service 4 wheels 迫力 卡鉗 卡钳 养护 保養"],
  "fb": ["Brake service (front)","煞車保養（前輪）","刹车保养（前轮）","brakes pads rotors discs frontbrakes 迫力 前迫力 前煞車 前刹车 前制动"],
  "rb": ["Brake service (rear)","煞車保養（後輪）","刹车保养（后轮）","brakes pads rotors discs rearbrakes 迫力 後迫力 後煞車 后刹车 后制动"],
  "cf": ["Cabin air filter","冷氣隔塵網","空调滤芯","pollen hvac ac a/c cabinfilter cabinairfilter airfilter 冷氣濾網 空調濾芯 空调滤清器"],
@@ -227,10 +228,11 @@
  "tr": ["Tire repair","輪胎修補","轮胎修补","tires tyre tyres puncture flat patch fix 補胎 补胎"],
  "ti": ["Tire replacement","輪胎更換","轮胎更换","tires tyre tyres replace new tread 換胎 换胎"]
 };
- const alphabetical=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"));
- const topicRoute=new RegExp("^#services(?:-("+alphabetical.join("|")+"))?(?:-(tc|sc))?$");
+ const sortedKeys=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"));
+ const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb");
+ const topicRoute=new RegExp("^#services(?:-("+sortedKeys.join("|")+"))?(?:-(tc|sc))?$");
  const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff]+/g)||[];
- const index=new Map(alphabetical.map(k=>[k,wordsOf([...directory[k],...source.get(k).names].join(" "))]));
+ const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names].join(" "))]));
  const input=get("search"),list=get("list"),sidebar=get("directory");
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
  let matching=[],expanded=false;
@@ -254,7 +256,7 @@
  function search(){
   if(!selected||sidebar.hidden)return;
   const l=language,terms=wordsOf(input.value);
-  const items=alphabetical.filter(k=>selected.items.has(k));
+  const items=sortedKeys.filter(k=>selected.items.has(k));
   matching=items.filter(k=>terms.every(t=>index.get(k).some(w=>/[\u3400-\u9fff]/.test(t)?w.includes(t):w.startsWith(t))));
   const total=matching.length;
   get("clear").hidden=!input.value;
@@ -372,7 +374,7 @@
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
   const component=item.brakeService||active;
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
-  set("caption",labels[axle][l]);
+  set("caption",active==="bs"?["All four wheels","四輪","四轮"][l]:labels[axle][l]);
   set("what",item.what[l]);showBattery(l);
   for(const key of ["why","benefit","wait"]){
    set(key+"-title",labels[key][l]);set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
@@ -402,7 +404,7 @@
   if(!lightMode)get("wl-grid").replaceChildren();
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
-   const initial=demo[1]||(hash.startsWith("#sample")?"fd":alphabetical[0]);
+   const initial=["fb","rb"].includes(demo[1])?"bs":demo[1]||(hash.startsWith("#sample")?"fd":alphabetical[0]);
    const ordered=[initial,...alphabetical.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
   }else selected=lightMode||planning?null:decodeGuide(hash);

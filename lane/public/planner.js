@@ -90,7 +90,7 @@ window.LanePlanner=(()=>{
   "Inspect disc brakes",
   "檢查碟式煞車",
   "检查盘式制动器",
-  "fb,rb"
+  "bs"
  ],
  "drumCheck": [
   "Inspect drum brakes where fitted",
@@ -101,7 +101,7 @@ window.LanePlanner=(()=>{
   "Clean and service disc brakes",
   "清潔保養煞車碟及煞車皮",
   "清洁保养制动盘及制动片",
-  "fb,rb"
+  "bs"
  ],
  "fluidCheck": [
   "Check brake fluid level",
@@ -268,7 +268,7 @@ window.LanePlanner=(()=>{
   "Lubricate caliper slides",
   "潤滑煞車卡鉗滑軌",
   "润滑制动卡钳滑轨",
-  "fb,rb"
+  "bs"
  ],
  "parking": [
   "Inspect parking brake",

@@ -39,7 +39,7 @@
 <a class="nameplate" href="/lane"><svg xmlns="http://www.w3.org/2000/svg" class="ln-logo" viewBox="0 0 2012 743" role="img" aria-label="lane."><g fill="#16232c" transform="translate(6 722) scale(1 -1)"><path d="M0 0H142V714H0Z"/><path transform="translate(158 0)" d="M421 260Q421 228 415.0 198.0Q409 168 395.0 144.5Q381 121 357.5 107.0Q334 93 299 93Q266 93 242.5 107.5Q219 122 203.5 145.5Q188 169 181.0 199.0Q174 229 174 259Q174 291 180.5 320.5Q187 350 201.5 373.0Q216 396 240.0 410.0Q264 424 299 424Q334 424 357.0 410.0Q380 396 394.5 373.5Q409 351 415.0 321.5Q421 292 421 260ZM423 66V0H558V517H416V454H414Q390 492 348.5 511.5Q307 531 261 531Q204 531 161.0 508.5Q118 486 89.5 449.0Q61 412 46.5 363.5Q32 315 32 263Q32 209 46.5 159.0Q61 109 89.5 70.5Q118 32 162.0 9.5Q206 -13 264 -13Q315 -13 355.5 5.5Q396 24 421 66Z"/><path transform="translate(774 0)" d="M0 0V517H135V446H138Q192 531 298 531Q483 531 483 332V0H341V293Q341 414 251 414Q142 414 142 268V0Z"/><path transform="translate(1268 0)" d="M402 314H171Q172 329 177.5 348.0Q183 367 196.5 384.0Q210 401 232.5 412.5Q255 424 289 424Q341 424 366.5 396.0Q392 368 402 314ZM171 224H544Q548 284 534.0 339.0Q520 394 488.5 437.0Q457 480 408.0 505.5Q359 531 293 531Q234 531 185.5 510.0Q137 489 102.0 452.5Q67 416 48.0 366.0Q29 316 29 258Q29 198 47.5 148.0Q66 98 100.0 62.0Q134 26 183.0 6.5Q232 -13 293 -13Q381 -13 443.0 27.0Q505 67 535 160H410Q403 136 372.0 114.5Q341 93 298 93Q238 93 206.0 124.0Q174 155 171 224Z"/><path transform="translate(1772 -13)" d="M60 154V0H217V154Z" fill="#4b46c8"/></g></svg><div class="powered"><span id="ln-powered">Powered by</span> <strong class="word">Drive<b>Forma</b></strong></div></a>
 <nav id="ln-quick" aria-label="Lane">
 <a id="ln-quick-browse" href="#services">Browse services</a>
-<a id="ln-quick-lights" href="#lights">Dashboard lights</a>
+<a id="ln-quick-lights" href="#lights">Dashboard symbols</a>
 <a id="ln-quick-plan" href="#maintenance">Maintenance planner</a>
 </nav>
 <div class="langs" id="ln-langs" role="group" aria-label="Language"></div>
@@ -53,7 +53,7 @@
 <p id="ln-intro">Lane shows you what each recommended service involves, how it helps and when it’s worth doing. Spend your time and money on the work your car needs.</p>
 <div class="lc-actions">
 <a class="lane-cta" id="ln-demo" href="#services"><span id="ln-try">Browse services</span></a>
-<a class="lane-cta" id="ln-lights-cta" href="#lights">Dashboard lights</a>
+<a class="lane-cta" id="ln-lights-cta" href="#lights">Dashboard symbols</a>
 </div>
 </div>
 <figure class="lane-showcase">
@@ -86,12 +86,12 @@
 </section>
 <section id="ln-planner" class="client-body mx" hidden></section>
 <section id="ln-lights" class="client-body" hidden aria-labelledby="ln-wl-title">
-<p id="ln-wl-loading" role="status">Loading dashboard lights…</p>
+<p id="ln-wl-loading" role="status">Loading dashboard symbols…</p>
 <div id="ln-wl-body" hidden>
 <div class="wl-top lane-pitch">
 <div>
-<p class="lane-kicker" id="ln-wl-kicker">Dashboard lights</p>
-<h1 id="ln-wl-title" tabindex="-1"><span id="ln-wl-question">What’s that</span> <span id="ln-wl-highlight" class="accent">light?</span></h1>
+<p class="lane-kicker" id="ln-wl-kicker">Dashboard symbols</p>
+<h1 id="ln-wl-title" tabindex="-1"><span id="ln-wl-question">What does this</span> <span id="ln-wl-highlight" class="accent">symbol mean?</span></h1>
 <p id="ln-wl-intro"></p>
 </div>
 <div class="wl-dash"><svg id="ln-gauge" aria-hidden="true" viewBox="0 0 286 148" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
@@ -119,7 +119,7 @@
 </div>
 <div id="ln-wl-tools">
 <div class="ln-searchbox"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="ln-wl-query" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Search dashboard lights" aria-controls="ln-wl-grid">
+<input id="ln-wl-query" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Search dashboard symbols" aria-controls="ln-wl-grid">
 <button type="button" id="ln-wl-clear" aria-label="Clear search" hidden>×</button>
 </div>
 <div id="ln-wl-filters" role="group" aria-label="Filter by colour"></div>
@@ -130,7 +130,7 @@
 </div>
 <p id="ln-wl-empty" hidden></p>
 <div class="wl-grid" id="ln-wl-grid"></div>
-<a id="ln-wl-all" class="lane-cta" href="#lights" hidden>See all dashboard lights</a>
+<a id="ln-wl-all" class="lane-cta" href="#lights" hidden>See all dashboard symbols</a>
 </div>
 </section>
 <section id="ln-client" hidden>
@@ -207,7 +207,7 @@
 <a id="ln-home-link" href="/lane">About Lane</a>
 <a id="ln-browse" href="#services">Browse services</a>
 <a id="ln-plan-link" href="#maintenance">Maintenance planner</a>
-<a id="ln-lights-link" href="#lights">Dashboard lights</a>
+<a id="ln-lights-link" href="#lights">Dashboard symbols</a>
 </nav>
 </div>
 <div id="ln-note" class="lane-note"><p id="ln-about">Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.</p></div>

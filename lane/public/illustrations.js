@@ -25,7 +25,7 @@ function draw(item,lang){
  };
  const tags=(a,b)=>flag("A",...a)+flag("B",...b);
  const fan=(x,y,r)=>group(dot(0,0,51,rub)+spin(0,0,4.4,radial(0,0,6,path("M-5 -6Q-26 -43 -2 -44Q6 -46 16 -39Q-1 -30 5 -8Z",metal,ink,2.5)))+dot(0,0,11,violet)+hex(0,0,6),`translate(${x} ${y}) scale(${r/51})`);
- const car=(front)=>group(path("M3 30V15Q4 10 22 9L40 -5Q47 -10 76 -8L95 7L105 11L106 29Z",metal,ink,3)+path("M32 8L46 -2H57V8ZM64 -2H75L88 8H64Z",dark,ink,2)+box(4,15,12,6,3,gold,ink,1.5)+box(95,13,10,5,2,red,ink,1.5)+[24,84].map((x,i)=>dot(x,30,12,rub)+dot(x,30,6,sil,ink,1.8)+(front===(i===0)?dot(x,30,16,none,gold,4)+arrow(x,4,90,gold,.95):"")).join(""),"translate(16 23) scale(.78)");
+ const car=(front)=>group(path("M3 30V15Q4 10 22 9L40 -5Q47 -10 76 -8L95 7L105 11L106 29Z",metal,ink,3)+path("M32 8L46 -2H57V8ZM64 -2H75L88 8H64Z",dark,ink,2)+box(4,15,12,6,3,gold,ink,1.5)+box(95,13,10,5,2,red,ink,1.5)+[24,84].map((x,i)=>dot(x,30,12,rub)+dot(x,30,6,sil,ink,1.8)+(front==="both"||front===(i===0)?dot(x,30,16,none,gold,4)+arrow(x,4,90,gold,.95):"")).join(""),"translate(16 23) scale(.78)");
  const engine=(x,y,s=1)=>group(box(0,15,95,66,12,metal)+box(10,4,71,17,5,rub)+box(19,-3,20,10,2,oil)+box(15,71,61,18,5,dark)+box(-10,34,16,24,4,sil)+box(90,28,15,38,5,sil)+path("M31 28H68L78 41V60H24V36Z",violet)+rep(3,i=>box(33+i*12,34,7,20,3,metal,ink,1.5)),`translate(${x} ${y}) scale(${s})`);
  const pipe=(d,w=12)=>glint(d,ink,w+6)+glint(d,"#455975",w)+glint(d,sil,w*.45);
  const vanes=(x,y,rx,ry,n,col)=>group(spin(0,0,21.6,radial(0,0,n,path('M-5 -48L-4 -57H4L5 -48Z',col,ink,1.8))+dot(0,0,49,col,ink,2.6)+dot(0,0,40,rub,ink,2.4)+radial(0,0,8,hex(0,-34,4.1))),`translate(${x} ${y}) scale(${rx/57} ${ry/57})`);
@@ -56,8 +56,8 @@ function draw(item,lang){
   rep(4,i=>motion(e(127+i*14,177+(i%2)*9,3.7,6,gold,ink,1.5),"splash",0,0,`animation-delay:${-i*.325}s`))+
   [[107,103],[129,65],[227,34],[282,42],[329,104],[332,161],[286,214],[217,225],[134,207],[103,160]].map(([x,y])=>hex(x,y,6.1)).join("")+
   tags([66,77,143,92],[359,210,264,199]);
- }else if(k==='fb'||k==='rb'){
-  const front=k==='fb';
+ }else if(k==='fb'||k==='rb'||k==='bs'){
+  const front=k==='bs'?"both":k==='fb';
   art=car(front)+pal(378,59,.8)+
    dot(167,133,100,rub)+dot(161,129,99,metal,ink,4)+
    rep(8,i=>dot(161,129,59+i*5,none,i%2?white:"#53698c",.9))+
