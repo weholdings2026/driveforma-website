@@ -44,35 +44,54 @@ if page.count('id="lane"') != 1 or page.count('href="#lane"') != 1:
     raise SystemExit("Missing or duplicate Lane privacy anchors")
 policy.write_text(page, encoding="utf-8")
 
-# Attach the secondary product link to every shared website footer,
-# including future pages. Leave embedded demos and HTML fragments alone.
-tagline = '<p class="footer-tagline">The automotive sales workspace.</p>'
-product_link = """<div class="df-family-lane">
-<span>Also by DriveForma</span>
-<a href="/lane"><strong>lane<b>.</b></strong> <span>Car service, explained.</span></a>
-</div>"""
-# One icon and destination set for the Drive and Lane footers.
+# Reuse the public footer markup and stylesheet on all Drive pages. Preserve
+# page-specific destinations, active-page markers, legal text and account links.
 lane_html = (src / "index.html").read_text(encoding="utf-8")
-networks = re.findall(r'<nav [^>]*class="df-links"[^>]*>.*?</nav>', lane_html, re.S)
-if len(networks) != 1:
-    raise SystemExit("Expected one public Lane social navigation")
-social_links = networks[0]
-profiles = ('https://www.instagram.com/drive.bydriveforma/', 'https://www.facebook.com/1527896543720871/')
-if tuple(re.findall(r'href="([^"]+)"', social_links)) != profiles:
-    raise SystemExit("Review the DriveForma social destinations")
-product_style = """<style id="df-family-lane-style">
-#site-footer .footer-brand .df-links{display:flex;justify-content:flex-start;align-items:center;gap:4px;flex-wrap:wrap;padding:0;margin:10px 0 0 -7px}
-#site-footer .footer-brand .df-links a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px;color:#16232c;padding:0 7px;font-size:14px;font-weight:550;letter-spacing:-.015em;line-height:1.3;text-decoration:none;border-radius:10px}
-#site-footer .footer-brand .df-links a:is(:hover,:focus-visible){background:#ebe9fa;color:#3c37ad;text-decoration:underline;text-underline-offset:4px}
-#site-footer .footer-brand .df-links svg{display:block;width:20px;height:20px;flex:none}
-#site-footer .footer-brand .df-family-lane{display:grid;gap:5px;justify-items:start;margin:clamp(16px,1.8vw,26px) 0 0;text-align:left;color:#16232c}
-#site-footer .df-family-lane>span{font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#5b666d;text-transform:uppercase}
-#site-footer .footer-brand .df-family-lane a{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding-block:9px;box-sizing:border-box;text-decoration:none;line-height:1.35;color:inherit;font-size:15px;font-weight:500;letter-spacing:-.015em}
-#site-footer .df-family-lane a strong{font:750 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
-#site-footer .df-family-lane a b{color:#4b46c8}
-#site-footer .footer-brand .df-family-lane a:is(:hover,:focus-visible){color:#4b46c8;text-decoration:underline;text-underline-offset:4px}
-</style>"""
 footer_pattern = re.compile(r'<footer\b[^>]*\bid="site-footer"[^>]*>.*?</footer>', re.S)
+
+def single(pattern, html):
+    matches = re.findall(pattern, html, re.S)
+    if len(matches) != 1:
+        raise SystemExit("Review footer template slot: " + pattern)
+    return matches[0]
+
+template = single(footer_pattern.pattern, lane_html)
+lane_mark = single(r'<a href="/lane" class="ln-brandlink">(.*?)</a>', template)
+lane_tagline = single(r'<p id="ln-tagline">(.*?)</p>', template)
+primary = single(r'<a href="/lane" class="ln-brandlink">.*?</a>\s*<p id="ln-tagline">.*?</p>', template)
+secondary = single(r'<a class="ln-product".*?</a>', template)
+nav_slot = single(r'<nav class="ln-explore".*?</nav>', template)
+note_slot = single(r'<div id="ln-note".*?</div>', template)
+legal_slot = single(r'<nav class="lane-legal".*?</nav>', template)
+copyright_slot = single(r'<p id="ln-copyright">.*?</p>', template)
+profiles = ('https://www.instagram.com/drive.bydriveforma/', 'https://www.facebook.com/1527896543720871/')
+stylesheet = '<link rel="stylesheet" href="/lane/footer.css">'
+
+def drive_footer(original):
+    # The two products swap positions, with the same logos in both places.
+    brand = single(r'<a class="footer-product".*?</a>', original).replace('class="footer-product"', 'class="ln-brandlink"')
+    tagline = single(r'<p class="footer-tagline">(.*?)</p>', original)
+    menu = single(r'<nav class="footer-navigation".*?</nav>', original)
+    links = re.findall(r'<a\b[^>]*>.*?</a>', menu, re.S)
+    legal = single(r'<nav class="footer-legal-v116".*?</nav>', original)
+    copyright_text = single(r'<p class="footer-copyright">(.*?)</p>', original)
+    notices = re.findall(r'<p class="footer-illustration-note-v38">(.*?)</p>', original, re.S)
+    note = '<div class="lane-note">' + ''.join(f'<p>{item}</p>' for item in notices) + '</div>' if notices else ''
+    if not links or 'data-app-login' not in menu:
+        raise SystemExit("Review Drive footer destinations")
+    result = template.replace(primary, brand + f'\n<p id="ln-tagline">{tagline}</p>')
+    result = result.replace(secondary, f'<a class="ln-product" href="/lane">{lane_mark}<span>{lane_tagline}</span></a>')
+    result = result.replace(nav_slot, '<nav class="ln-explore" aria-labelledby="ln-explore">\n<h2 id="ln-explore">Explore</h2>\n' + '\n'.join(links) + '\n</nav>')
+    result = result.replace(note_slot, note)
+    result = result.replace(legal_slot, legal.replace('class="footer-legal-v116"', 'class="lane-legal"'))
+    result = result.replace(copyright_slot, f'<p id="ln-copyright">{copyright_text}</p>')
+    result = result.replace('href="https://driveforma.ai/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer"', 'href="/" aria-label="DriveForma"')
+    if any(result.count(f'href="{url}"') != 1 for url in ('/lane', *profiles)):
+        raise SystemExit("Expected exactly one product link and each social network")
+    if any(link not in result for link in links) or '>driveforma.ai<' in result:
+        raise SystemExit("Check footer destinations")
+    return result
+
 expected = {
     "index.html", "ai.html", "marketing.html", "inventory.html", "follow-up.html",
     "teams-dealerships.html", "pricing.html", "walkthrough.html", "privacy.html",
@@ -85,27 +104,22 @@ for file in sorted(root.rglob("*.html")):
     if not footer:
         continue
     name = file.relative_to(root).as_posix()
-    original = footer.group()
-    if original.count(tagline) != 1 or html.count("</head>") != 1 or 'class="df-family-lane"' in html:
-        raise SystemExit(f"Review product link placement in {name}")
-    updated = original.replace(tagline, tagline + "\n" + social_links + "\n" + product_link, 1)
-    if any(updated.count(f'href="{profile}"') != 1 for profile in profiles):
-        raise SystemExit(f"Expected one link per social network in the footer of {name}")
-    if updated.count('href="/lane"') != 1:
-        raise SystemExit(f"Expected one Lane link in the footer of {name}")
+    if html.count("</head>") != 1 or stylesheet in html:
+        raise SystemExit(f"Review footer styles in {name}")
+    updated = drive_footer(footer.group())
     html = html[:footer.start()] + updated + html[footer.end():]
-    html = html.replace("</head>", product_style + "\n</head>", 1)
+    html = html.replace("</head>", stylesheet + "\n</head>", 1)
     file.write_text(html, encoding="utf-8")
     linked.add(name)
 if expected - linked:
     raise SystemExit("Missing Lane footer links in " + ", ".join(sorted(expected - linked)))
 print(f"Verified social and Lane links in {len(linked)} DriveForma footers.")
-for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wordmark-dark.svg", "terms.html"):
+for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wordmark-dark.svg", "font-assets/Manrope-variable.ttf", "terms.html"):
     if not (root / name).is_file():
         raise SystemExit("Missing Lane footer asset " + name)
 
 # No directory listing, advisor files or private link in the public guide.
-for name in ("index.html", "catalogue.js", "guide.js", "illustrations.js", "guide.css", "mark.svg"):
+for name in ("index.html", "catalogue.js", "guide.js", "illustrations.js", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
 copy("index.html", legacy / "index.html")
 

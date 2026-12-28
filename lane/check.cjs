@@ -20,6 +20,10 @@ async function tests(files,origin="https://preview.example"){
   new Function('window','document','navigator',js)(window,doc,nav);
   return {get,window,nav,click:id=>{ok(!get(id).disabled,id+" disabled");return get(id).onclick()},sel:(id,v)=>{get(id).value=v;get(id).onchange()}};
  }
+ ok(files["index.html"].includes('href="/lane/footer.css"')&&files["footer.css"].includes(".ln-fgrid"),"shared product footer");
+ const footer=files["index.html"].split('<footer class="ln-footer" id="site-footer">')[1].split("</footer>")[0];
+ const slots=["ln-fbrand","ln-explore","ln-sibling","ln-bottom"].map(n=>footer.indexOf('class="'+n+'"'));
+ ok(slots.every((idx,i)=>idx>=0&&(!i||idx>slots[i-1])),"product, navigation, companion, legal");
  const home=run("index.html"),h=id=>home.get("ln-"+id);
  ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
  ok(h("tagline").textContent==="Car service, explained.","Lane footer tagline");

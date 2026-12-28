@@ -1,0 +1,58 @@
+/* The shared Drive and Lane footer. The component width also covers a single customer guide. */
+@font-face{font-family:"DF Brand";font-display:swap;font-style:normal;font-weight:200 800;src:url("/font-assets/Manrope-variable.ttf") format("truetype")}
+#site-footer.ln-footer{
+  container:df-footer / inline-size;
+  margin:0;padding:0;border:0;display:block;width:100%;
+  color:#16232c;background:#f5f4ee;text-align:left;
+  font:450 15px/1.5 "DF Brand",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+  letter-spacing:-.012em;-webkit-font-smoothing:antialiased
+}
+#site-footer.ln-footer *{box-sizing:border-box;min-width:0}
+#site-footer.ln-footer [hidden]{display:none!important}
+#site-footer.ln-footer :is(nav,p,h2){margin:0;padding:0;border:0}
+#site-footer.ln-footer a{color:inherit;font:inherit;text-decoration:none;border:0}
+#site-footer.ln-footer a:is(:hover,:focus-visible){color:#4b46c8;text-decoration:underline;text-underline-offset:4px}
+#site-footer.ln-footer a:focus-visible{outline:2px solid #4b46c8;outline-offset:3px}
+#site-footer.ln-footer .ln-inner{width:min(90%,1360px);margin-inline:auto;padding:clamp(44px,5cqi,68px) 0 max(24px,env(safe-area-inset-bottom))}
+#site-footer .ln-fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr;gap:clamp(24px,4cqi,66px);align-items:start}
+#site-footer.ln-footer h2{margin:0 0 14px;font:650 12px/18px "DF Brand",system-ui,sans-serif;letter-spacing:.08em;color:#59656b;text-transform:uppercase}
+#site-footer .ln-brandlink{display:flex;width:fit-content;min-height:44px;align-items:center}
+#site-footer .ln-brandlink :is(svg,img){display:block;height:35px;width:auto;max-width:100%;object-fit:contain}
+#site-footer.ln-footer #ln-tagline{margin:2px 0 0;color:#526069;font-size:16px;line-height:24px;font-weight:450;letter-spacing:-.02em}
+#site-footer.ln-footer .df-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 0 -7px}
+#site-footer.ln-footer .df-links a{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;padding:0 7px;border-radius:10px;font-size:14px;font-weight:550;line-height:1.3}
+#site-footer.ln-footer .df-links a:is(:hover,:focus-visible){background:#ebe9fa}
+#site-footer .df-links svg{display:block;flex:none;width:20px;height:20px}
+#site-footer.ln-footer .ln-explore{display:flex;flex-direction:column;align-items:flex-start}
+#site-footer.ln-footer .ln-explore a{display:flex;align-items:center;min-height:44px;padding:5px 0;font-size:14px;font-weight:500;line-height:1.45}
+#site-footer.ln-footer .ln-product{display:inline-flex;min-height:44px;align-items:baseline;gap:11px;padding:10px 0;max-width:100%}
+#site-footer .ln-product :is(svg,img){display:block;height:21px;width:auto;flex:none}
+#site-footer .ln-product span{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.015em}
+#site-footer.ln-footer .lane-note{margin:32px 0 0;max-width:82ch;color:#56646b;font-size:12px;line-height:1.65;letter-spacing:0}
+#site-footer.ln-footer .lane-note p+p{margin-top:6px}
+#site-footer .ln-bottom{margin-top:24px;border-top:1px solid #d6d8d4;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+#site-footer .ln-bottom img{display:block;width:224px;max-width:100%;height:auto}
+#site-footer.ln-footer .lane-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 26px}
+#site-footer.ln-footer .lane-legal a{display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;line-height:1.4}
+#site-footer.ln-footer #ln-copyright{color:#56646b;text-align:right;font-size:12px;margin-top:7px;line-height:1.55}
+@container df-footer (max-width:1080px){
+ #site-footer.ln-footer .ln-product{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@container df-footer (max-width:820px){
+ #site-footer.ln-footer .ln-inner{width:calc(100% - 40px);padding-top:32px}
+ #site-footer .ln-fgrid{grid-template-columns:1fr 1fr;gap:26px 20px}
+ #site-footer .ln-fbrand{grid-column:1/-1}
+ #site-footer.ln-footer h2{font-size:11px;letter-spacing:.065em;margin-bottom:8px}
+ #site-footer .ln-brandlink :is(svg,img){height:29px}
+ #site-footer.ln-footer .df-links{margin-top:6px}
+ #site-footer.ln-footer .lane-note{margin-top:24px}
+ #site-footer .ln-bottom img{width:184px}
+}
+@container df-footer (max-width:560px){
+ #site-footer .ln-bottom{flex-direction:column;align-items:flex-start;gap:9px;padding-top:26px}
+ #site-footer.ln-footer #ln-copyright{text-align:left;margin-top:0}
+ #site-footer.ln-footer .lane-legal{justify-content:flex-start;gap:0 20px}
+}
+@container df-footer (max-width:359px){
+ #site-footer .ln-fgrid{grid-template-columns:1fr;gap:20px}
+}
