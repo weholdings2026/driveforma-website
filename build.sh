@@ -66,6 +66,10 @@ python3 apply_website_update.py --source "$previous" --output "$final" --release
 previous="$final"
 final="$release_tmp/v190"
 python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v190
+previous="$final"
+final="$release_tmp/v191"
+python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v191
+test -s "$final/plans-v191.css"
 test -s "$final/plans-v190.css"
 test -s "$final/plans-v188.css"
 test -s "$final/pricing.html"
@@ -98,4 +102,4 @@ test -s "$final/lane/index.html"
 test -s "$final/service/index.html"
 rm -rf -- public
 mv "$final" public
-printf 'DriveForma marketing website v190 ready.\n'
+printf 'DriveForma marketing website v191 ready.\n'
