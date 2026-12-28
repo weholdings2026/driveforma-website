@@ -42,39 +42,39 @@
   "适时保养的好处"
  ],
  "prompt": [
-  "Here’s how three common services can protect your car, improve your drive or save you money.",
-  "以下三個例子讓你了解保養如何保護愛車、提升駕駛舒適度，或幫你節省開支。",
-  "下面三个例子让你了解保养如何保护爱车、提升驾驶舒适度，或帮你节省开支。"
+  "An oil change is only part of the job. Your mileage, driving habits and service history help determine what else needs attention and when.",
+  "換機油只是保養的一部分。行車里數、駕駛習慣和保養紀錄，都有助判斷愛車還有哪些地方需要保養，以及何時處理最合適。",
+  "换机油只是保养的一部分。行驶里程、驾驶习惯和保养记录，都有助于判断爱车还有哪些地方需要保养，以及什么时候处理最合适。"
  ],
  "q1": [
-  "Differential fluid",
-  "差速器油",
-  "差速器油"
+  "Help parts last longer",
+  "延長零件壽命",
+  "延长零件寿命"
  ],
  "a1": [
-  "Fresh oil helps protect gears and bearings from wear. Once the metal is badly damaged, the whole differential may need replacing.",
-  "新油有助減少齒輪和軸承的磨損。金屬表面一旦嚴重受損，就可能需要更換整個差速器。",
-  "新油有助于减少齿轮和轴承的磨损。一旦金属表面严重受损，就可能需要更换整个差速器。"
+  "Fluids throughout your car protect moving parts and help prevent corrosion. As those fluids age, parts can wear out faster, even when the car still feels fine.",
+  "車內多種油液都能保護活動零件，減少磨損或腐蝕。油液老化後，即使駕駛時感覺一切正常，零件也可能加快磨損。",
+  "车内多种油液都能保护活动部件，减少磨损或腐蚀。油液老化后，即使开起来感觉一切正常，零件也可能加速磨损。"
  ],
  "q2": [
-  "Cabin air filter",
-  "冷氣隔塵網",
-  "空调滤芯"
+  "Keep repair costs down",
+  "減少日後的維修費",
+  "减少日后的维修费用"
  ],
  "a2": [
-  "Replacing a clogged filter helps air flow freely through the vents again. That can clear a foggy windshield faster on a wet morning.",
-  "換掉堵塞的隔塵網有助恢復出風量，下雨天早上擋風玻璃起霧時，除霧也可以更快。",
-  "更换堵塞的滤芯有助于恢复出风量，下雨天早上挡风玻璃起雾时，除雾也能更快。"
+  "A worn part can damage the parts around it. For example, replacing brake pads before they wear through can save you the cost of replacing the rotors too.",
+  "一個零件磨損，可能連帶損壞其他零件。例如在煞車皮磨盡前更換，就有機會保住仍可使用的煞車碟，省下一筆維修費。",
+  "一个零件磨损，可能连带损坏其他零件。例如在刹车片磨光前更换，就有机会保住仍可使用的刹车盘，省下一笔维修费。"
  ],
  "q3": [
-  "Drive belt",
-  "引擎皮帶",
-  "发动机传动皮带"
+  "Stay on the road",
+  "減少中途拋錨的機會",
+  "减少半路抛锚的风险"
  ],
  "a3": [
-  "If the tensioner and pulleys are in good shape, replacing just the worn belt restores grip and saves you the cost of extra parts.",
-  "如果張緊器和皮帶輪狀況良好，只需更換磨損的皮帶就能恢復抓力，省下額外的零件費。",
-  "如果张紧器和皮带轮状况良好，只需更换磨损的皮带就能恢复抓力，省下额外的零件费。"
+  "Spotting a worn belt or a slow tire leak early gives you time to plan a repair. Left unchecked, either could leave you waiting for a tow.",
+  "及早發現皮帶磨損或輪胎慢漏氣，就能預先安排維修。一直拖延，可能會令你在路邊等拖車，打亂整天的行程。",
+  "及早发现皮带磨损或轮胎缓慢漏气，就能提前安排维修。一直拖延，可能会让你在路边等拖车，打乱一整天的行程。"
  ],
  "about": [
   "Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.",
@@ -97,7 +97,6 @@
  const privacy=["Privacy Policy","私隱政策（英文）","隐私政策（英文）"];
  const libraryLabel=["Service library","保養項目一覽","保养项目一览"];
  let feature=0,library=false;
- const topicKeys=["fd","cf","db"];
  function libraryLink(key,l){
   return "#services"+(key&&key!=="fd"?"-"+key:"")+(l?"-"+labels.langs[l]:"");
  }
@@ -117,7 +116,7 @@
   set("more",["Also by DriveForma","DriveForma 其他產品","DriveForma 其他产品"][l]);
   set("sales",["The automotive sales workspace.","汽車銷售工作平台。","汽车销售工作平台。"][l]);
   set("terms",["Terms of Service","服務條款（英文）","服务条款（英文）"][l]);
-  set("copyright","© "+(get("copyright").dataset?.year||new Date().getFullYear())+" DriveForma. "+["All rights reserved.","版權所有。","版权所有。"][l]);
+  set("copyright","© "+(get("copyright").dataset?.year||Math.max(2027,new Date().getFullYear()))+" DriveForma. "+["All rights reserved.","版權所有。","版权所有。"][l]);
   set("home-link",["About Lane","關於 Lane","关于 Lane"][l]);
  }
  function showExample(){
@@ -133,7 +132,6 @@
   mast(language);
   document.title=["Car service explained","汽車保養指南","汽车保养指南"][language]+" · lane. by DriveForma";
   for(const [id,t] of Object.entries(words))set(id,t[language]);
-  topicKeys.forEach((k,i)=>{get("topic"+(i+1)).href=libraryLink(k,language)});
   showExample();
  }
  get("demo-prev").onclick=()=>{feature=(feature+samples.length-1)%samples.length;showExample()};

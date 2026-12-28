@@ -40,11 +40,8 @@ async function tests(files,origin="https://preview.example"){
   ok(h("title-start").textContent.includes(cn),"localised headline");
   ok(h("try").textContent===["Browse services","查看保養項目","查看保养项目"][l]&&h("browse").textContent===h("try").textContent,"CTA");
   ok(!h("note").hidden&&!h("browse").hidden&&h("home-link").hidden,"footer on landing");
-  for(const [i,code] of ["fd","cf","db"].entries()){
-   home.window.location.hash=h("topic"+(i+1)).href;home.window.hashchange();
-   ok(active()===code&&h("shell").className==="client lane-library","linked service");
-   home.window.location.hash="";home.window.hashchange();
-  }
+  ok(h("copyright").textContent.includes("2027")||new Date().getFullYear()>2027,"2027 brand year");
+  ok(h("q1").textContent===["Help parts last longer","延長零件壽命","延长零件寿命"][l]&&!files["index.html"].includes("ln-topic1"),"benefit headings without unrelated links");
   for(const name of [["Front differential","前差速器","前差速器"],["Cabin air filter","冷氣隔塵網","空调滤芯"],["Spark plug","火花塞","火花塞"]]){
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
@@ -141,7 +138,7 @@ async function tests(files,origin="https://preview.example"){
   ok(anchors.length===2 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
   ok(!files[page].includes('>driveforma.ai<')&&/<a [^>]*href="https:\/\/driveforma\.ai\/"[^>]*><img src="\/brand-assets\/driveforma-wordmark-dark\.svg"/.test(files[page]),"DriveForma wordmark is the home link");
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#services-fd","#services-cf","#services-db","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
  return {checks,roundtrips:n,sample};

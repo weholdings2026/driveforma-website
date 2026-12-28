@@ -229,8 +229,6 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .reason:has(#ln-wait){border:0;background:#fff1da;padding:16px 17px;margin-top:5px;border-radius:13px}
 #lane-example .reason:has(#ln-wait) h2{color:#7d450c}
 #lane-example .reason:last-of-type{margin-bottom:18px}
-#lane-example .lane-money h3 a{color:inherit;text-decoration:none}
-#lane-example .lane-money h3 a:is(:hover,:focus-visible){color:var(--violet);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* The public directory and selected-service guides share the same reader. */
 #lane-example #ln-count{font-size:14px;font-variant-numeric:tabular-nums;min-width:66px;text-align:center;color:#455464;font-weight:650}

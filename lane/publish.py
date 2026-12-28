@@ -48,9 +48,9 @@ policy.write_text(page, encoding="utf-8")
 # Reuse the public footer markup and stylesheet on all Drive pages. Preserve
 # page-specific destinations, active-page markers, legal text and account links.
 # Give both product footers the same release year without another script.
-year = datetime.now(timezone.utc).year
+year = max(2027, datetime.now(timezone.utc).year)
 lane_html = (src / "index.html").read_text(encoding="utf-8")
-lane_html = lane_html.replace('<p id="ln-copyright">© DriveForma.', f'<p id="ln-copyright" data-year="{year}">© {year} DriveForma.', 1)
+lane_html = lane_html.replace('<p id="ln-copyright">© 2027 DriveForma.', f'<p id="ln-copyright" data-year="{year}">© {year} DriveForma.', 1)
 footer_pattern = re.compile(r'<footer\b[^>]*\bid="site-footer"[^>]*>.*?</footer>', re.S)
 
 def single(pattern, html):
