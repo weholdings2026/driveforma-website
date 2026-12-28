@@ -357,4 +357,201 @@
    }
   }
 
+
+  // Ford / Lincoln normal gasoline schedules. Each owner manual was checked
+  // separately. A missing Canadian link means this entry applies only in the US.
+  if((us||ca)&&(b==="Ford"||b==="Lincoln")&&y>=2011&&y<=2026&&!kind&&
+     !/(?:SHELBY|GT[- ]?(?:350|500)|DARK HORSE|MACH[- ]?(?:1|E)|FOCUS (?:RS|ST)|FIESTA ST|RAPTOR|LIGHTNING|POLICE|SPECIAL SERVICE|SUPER DUTY|CNG|ELECTRIC|ENERGI|HYBRID|HEV|DIESEL|POWER[- ]?BOOST|E[- ]?TRANSIT|F-?150 SVT)/i.test(s+" "+engine)){
+   const name=s.replace(/[^A-Z0-9]/g,"");
+   const family=(b==="Ford"?/^(?:F150|ESCAPE|EXPLORER|EXPEDITION|FUSION|EDGE|MUSTANG|BRONCOSPORT|BRONCO|MAVERICK|RANGER|TRANSITCONNECT|TRANSIT|FIESTA|FOCUS|FLEX|TAURUS)/:/^(?:MKX|MKT|MKZ|MKC|MKS|NAVIGATOR|NAUTILUS|AVIATOR|CORSAIR|CONTINENTAL)/).exec(name)?.[0];
+   // Format is [US page, Canada page (true for shared book), US item flags, Canada flag override].
+   // For web pages, the template index is followed by the exact Ford document identifiers.
+   const pages={
+    "F1502014":[[0,1627845,1627842,2999],[1,1627845,1627842,2999],"pxta"],
+    "F1502018":["Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1622086&Uid=G1952015&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=4640","Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1622086&Uid=G1952015&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=can&vFilteringEnabled=False&variantid=4640",""],
+    "F1502023":[[2,2304758,2304757,9043],[3,2304758,2304757,9043],"pcabvt"],
+    "F1502026":[[5,2426200,2426199,10802],[6,2426200,2426199,10802],"pcabvt"],
+    "ESCAPE2014":[[7,1614707,1614704,2929],null,"pcaxt"],
+    "ESCAPE2015":[[8,1614707,1614704,3362],[1,1614707,1614704,3362],"pcaxt"],
+    "ESCAPE2016":[[0,1614707,1614704,3712],[1,1614707,1614704,3712],"pcaxt"],
+    "ESCAPE2017":[[7,1936327,1936326,4036],null,"pcaxt"],
+    "ESCAPE2018":[[8,1936327,1936326,4725],[1,1936327,1936326,4725],"pcaxt"],
+    "ESCAPE2019":[[8,1936327,1936326,6414],null,"pcaxt"],
+    "ESCAPE2025":[[8,2037562,1995755,10278],[1,2037562,1995755,10278],"pcabyt"],
+    "ESCAPE2026":[[8,2037562,1995755,11123],[1,2037562,1995755,11123],"pcabyt"],
+    "EXPLORER2016":[[0,1725769,1840646,3618],[1,1725769,1840646,3618],"pcaxt"],
+    "EXPLORER2019":[[0,1847434,1847431,6426],[9,1847434,1847431,6426],"pcax"],
+    "EXPLORER2020":[[0,2017767,2017766,6725],[10,2017767,2017766,6725],"pcabyt"],
+    "EXPLORER2021":[[11,2017767,2017766,7505],[9,2017767,2017766,7505],"pcabyt"],
+    "EXPLORER2024":[[11,2425604,2425603,10074],[9,2425604,2425603,10074],"pcabyt"],
+    "EXPLORER2025":[[12,2425606,2425605,9454],null,"pcabyt"],
+    "EXPEDITION2019":[[8,2007601,2008415,6550],[1,2007601,2008415,6550],"pcavt"],
+    "EXPEDITION2020":[[8,2044534,2044533,6997],[1,2044534,2044533,6997],"pcabvt"],
+    "EXPEDITION2021":[[8,2044534,2044533,7543],[1,2044534,2044533,7543],"pcabvt"],
+    "EXPEDITION2023":[[13,2215957,2215956,9222],null,"pcabvt"],
+    "EXPEDITION2024":[[5,2426691,2427468,9671],[6,2426691,2427468,9671],"pcabvt"],
+    "FUSION2015":[[8,1734877,1734876,3251],[1,1734877,1734876,3251],"pcaxt"],
+    "FUSION2016":[[0,1618144,1618140,3649],[1,1618144,1618140,3649],"pcaxt"],
+    "FUSION2019":[[0,1618144,1618140,6210],[1,1618144,1618140,6210],"pcaxt"],
+    "FUSION2020":[[8,2034335,2034334,6939],[1,2034335,2034334,6939],"pcabyt"],
+    "EDGE2015":[[7,1688820,1676505,3427],[1,1688820,1676505,3427],"pcaxt"],
+    "EDGE2017":[[8,1688820,1676505,4224],[1,1688820,1676505,4224],"pcaxt"],
+    "EDGE2019":[[11,2140662,2140634,6275],[9,2140662,2140634,6275],"pcayt"],
+    "EDGE2020":[[7,2063586,2063585,7056],[10,2063586,2063585,7056],"pcabvt"],
+    "EDGE2022":[[0,2140662,2140634,8501],[1,2140662,2140634,8501],"pcayt"],
+    "EDGE2023":[[7,2140662,2140634,8987],[1,2140662,2140634,8987],"pcayt"],
+    "EDGE2024":[[12,2425592,2425591,9611],[14,2425592,2425591,9611],"pcabvt"],
+    "MUSTANG2015":[[4,1649139,1634876,3259],[3,1649139,1634876,3259],"pcaxt"],
+    "MUSTANG2018":[[8,1750458,1750456,4741],[1,1750458,1750456,4741],"pcax"],
+    "MUSTANG2024":[[13,2176004,2271691,9122],null,"pcabvt"],
+    "MUSTANG2026":[[12,2426962,2426961,10793],[6,2426962,2426961,10793],"pcabvt"],
+    "BRONCO2023":[[0,2144555,2115095,9196],[1,2144555,2115095,9196],"pcabyt"],
+    "BRONCO2026":[[12,2426436,2426435,10832],[6,2426436,2426435,10832],"pcabyt"],
+    "BRONCOSPORT2021":[[0,2145076,2088262,7450],[1,2145076,2088262,7450],"pcabyt"],
+    "BRONCOSPORT2024":[[5,2426440,2426682,9533],[6,2426440,2426682,9533],"pcabvt"],
+    "BRONCOSPORT2025":[[13,2426440,2426682,10119],[9,2426440,2426682,10119],"pcabvt"],
+    "MAVERICK2022":[[8,2213641,2213639,8431],[1,2213641,2213639,8431],"pcabyt"],
+    "MAVERICK2024":[[13,2426440,2426958,9734],null,"pcabvt"],
+    "MAVERICK2026":[[12,2426440,2426958,10811],[6,2426440,2426958,10811],"pcabvt"],
+    "RANGER2025":[[13,2426964,2426963,10332],null,"pcabvt"],
+    "TRANSIT2015":[[11,1635187,1635183,3230],[9,1635187,1635183,3230],"pxta"],
+    "TRANSIT2016":[[8,1635187,1635183,3829],null,"pxta"],
+    "TRANSIT2020":[[0,2102265,2102264,7553],[1,2102265,2102264,7553],"pcbvta"],
+    "TRANSIT2022":[[4,2203750,2203749,8416],[9,2203750,2203749,8416],"pcbvta"],
+    "TRANSIT2023":[[15,2203750,9103],null,"pcbvta"],
+    "TRANSITCONNECT2014":[[8,1623681,1674901,3023],null,"pcabxt"],
+    "TRANSITCONNECT2016":[[0,1623681,1674901,3817],null,"pcabxt"],
+    "TRANSITCONNECT2021":[[7,2081614,2081613,7828],[1,2081614,2081613,7828],"pcabxt"],
+    "TRANSITCONNECT2022":[[0,2081614,2081613,9178],[1,2081614,2081613,9178],"pcabxt"],
+    "TRANSITCONNECT2023":[[8,2081614,2081613,9261],[1,2081614,2081613,9261],"pcabxt"],
+    "FIESTA2015":[[8,1686026,1686022,3324],[1,1686026,1686022,3324],"pcax"],
+    "FIESTA2016":[[4,1686026,1686022,3746],[9,1686026,1686022,3746],"pcax"],
+    "FIESTA2018":[[0,1934993,1934990,6041],[1,1934993,1934990,6041],"pcax"],
+    "FOCUS2015":[[13,1688557,1688555,3468],[1,1688557,1688555,3468],"pcaxt"],
+    "FLEX2016":[[8,1725769,1774519,3979],[1,1725769,1774519,3979],"pcaxt"],
+    "FLEX2018":[[8,1725769,1774519,4696],[10,1725769,1774519,4696],"pcaxt"],
+    "TAURUS2017":[[0,1725769,1790641,4374],[1,1725769,1790641,4374],"pcaxt"],
+    "TAURUS2018":[[11,1725769,1790641,4768],null,"pcaxt"],
+    "TAURUS2019":[[8,1725769,1790641,6564],[1,1725769,1790641,6564],"pcaxt"],
+    "MKX2016":[[16,1688820,1734813,3648],[17,1688820,1734813,3648],"pcaxt"],
+    "MKX2017":[[18,1688820,1734813,4198],[17,1688820,1734813,4198],"pcaxt"],
+    "MKT2016":[[16,1725769,1777444,3977],null,"pcaxt"],
+    "MKT2017":[[16,1876273,1876272,4377],null,"pcaxt"],
+    "MKT2018":[[19,1876273,1876272,4699],null,"pcaxt"],
+    "MKT2019":[[20,1876273,1876272,6259],null,"pcaxt"],
+    "MKZ2015":[[19,1618155,1618153,3313],[17,1618155,1618153,3313],"pcaxt"],
+    "MKZ2016":[[16,1618155,1618153,3653],null,"pcaxt"],
+    "MKZ2017":[[19,1834985,1834984,4019],null,"pcaxt"],
+    "MKZ2019":[[19,1975213,1975212,6368],null,"pcaxt"],
+    "MKZ2020":[[19,2034285,2034281,6987],null,"pcabyt"],
+    "MKC2015":[[16,1623681,1619383,3161],[17,1623681,1619383,3161],"pcaxt","pcabxt"],
+    "MKC2018":[[18,1891688,1891687,4772],[17,1891688,1891687,4772],"pcaxt"],
+    "MKC2019":[[18,1891688,1891687,6192],[17,1891688,1891687,6192],"pcaxt"],
+    "MKS2015":[[21,1618155,1635758,3263],null,"pcaxt"],
+    "MKS2016":[[20,1618155,1635758,4011],null,"pcaxt"],
+    "NAVIGATOR2016":[[19,1753955,1753952,3798],null,"pcaxt"],
+    "NAVIGATOR2018":[[16,2007601,2007600,4733],[17,2007601,2007600,4733],"pcavt"],
+    "NAVIGATOR2019":[[16,2007601,2007600,6526],[17,2007601,2007600,6526],"pcavt"],
+    "NAVIGATOR2020":[[16,2044534,2045246,6999],[17,2044534,2045246,6999],"pcabvt"],
+    "NAVIGATOR2021":[[22,2044534,2045246,7545],[17,2044534,2045246,7545],"pcabvt"],
+    "NAVIGATOR2023":[[20,2215957,2216970,9224],[17,2215957,2216970,9224],"pcabvt"],
+    "NAVIGATOR2025":[[23,2426691,2426690,9961],[24,2426691,2426690,9961],"pcabvt"],
+    "CORSAIR2020":[[16,2037561,1990261,6786],[17,2037561,1990261,6786],"pcabvt"],
+    "CORSAIR2021":[[16,2037561,1990261,7655],[17,2037561,1990261,7655],"pcabvt"],
+    "CORSAIR2022":[[19,2037561,1990261,8551],[17,2037561,1990261,8551],"pcabvt"],
+    "CORSAIR2023":[[20,2037561,1990261,9006],[25,2037561,1990261,9006],"pcabvt"],
+    "CORSAIR2024":[[23,2426440,2426957,9725],[24,2426440,2426957,9725],"pcabvt"],
+    "AVIATOR2021":[[19,2017767,2018977,7503],null,"pcabyt"],
+    "AVIATOR2023":[[16,2371897,2371900,9002],null,"pcabyt"],
+    "AVIATOR2024":[[16,2371897,2371900,10080],null,"pcabyt"],
+    "AVIATOR2025":[[26,2425604,2425929,9458],[25,2425604,2425929,9458],"pcabyt"],
+    "NAUTILUS2019":[[20,2140662,2144619,6214],[27,2140662,2144619,6214],"pcayt"],
+    "NAUTILUS2020":[[22,2063588,2063587,7047],[17,2063588,2063587,7047],"pcabvt"],
+    "NAUTILUS2021":[[22,2063588,2063587,7614],[17,2063588,2063587,7614],"pcabvt"],
+    "NAUTILUS2026":[[20,2426440,2426439,10626],null,"pcabvt"],
+    "CONTINENTAL2019":[[22,1832881,1816766,6415],[17,1832881,1816766,6415],"pcaxt"],
+    "CONTINENTAL2020":[[18,2034264,2034262,7105],[17,2034264,2034262,7105],"pcabyt"],
+    "F1502019":[[11,1622086,1952015,6500],[9,1622086,1952015,6500],""],
+    "EXPLORER2023":[[11,2054011,1977737,9655],[9,2054011,1977737,9655],""],
+    "EXPEDITION2026":[[11,2066315,2385884,10785],[28,2066315,2385884,10785],""],
+    "BRONCO2025":[[29,2427133,2427132,10129],[30,2427133,2427132,10129],""],
+    "BRONCOSPORT2023":[[29,2327710,2327709,9156],null,""],
+    "RANGER2024":[[31,2066315,2328629,9478],null,""],
+    "TRANSIT2017":[[29,1635186,1635182,4189],[30,1635186,1635182,4189],""],
+    "MKC2016":[[32,1614692,1619382,3717],null,""],
+    "NAVIGATOR2026":[[32,2066315,2391132,10795],[33,2066315,2391132,10795],""],
+    "TRANSITCONNECT2011":["Ford_Content/catalog/owner_guides/11trcog2e.pdf#page=275",true,"ot"],
+    "FIESTA2011":["Ford_Content/catalog/owner_guides/11fstog1e.pdf#page=338",true,"pcaxt"],
+    "FLEX2015":["Ford_Content/Catalog/owner_information/2015-Flex-Owners-Manual-version-1_om_EN-US_10_2014.pdf#page=553",true,"pcaxt"],
+    "TAURUS2015":["ford_content/catalog/owner_information/2015-taurus-owners-manual-version-1_om_en-us_05_2014.pdf#page=540",true,"pcaxt"],
+    "MKX2014":["Ford_Content/Catalog/owner_information/2014-Lincoln-MKX-Owners-Manual-version-2_om_EN-US_04_2014.pdf#page=438",true,"pcaxt"],
+    "NAVIGATOR2015":["Ford_Content/Catalog/owner_information/2015-Lincoln-Navigator-Owners-Manual-version-2_om_EN-US_1_2015.pdf#page=457",true,"paxt"]
+   };
+   const entry=family&&pages[family+y];
+   const page=entry&&(ca&&entry[1]!==true?entry[1]:entry[0]);
+   if(page&&!(family==="MUSTANG"&&/^5\.[24] L/.test(engine))&&
+      !((family==="MAVERICK"||family==="ESCAPE"&&y>=2020||family==="CORSAIR")&&/^2\.5 L/.test(engine))&&
+      !(family==="F150"&&y===2014&&!/^(?:3\.[57]|5\.0|6\.2) L/.test(engine))){
+    const paths=[
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=usa&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=usa&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=True&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildType=web&countryCode=USA&div=f&languageCode=EN&userMarket=CAN&vCode=&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&userMarket=can&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildType=web&countryCode=USA&div=f&languageCode=EN&userMarket=USA&vCode=&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=can&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&userMarket=usa&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=usa&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612532&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612532&userMarket=USA&vFilteringEnabled=True&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildType=web&countryCode=USA&div=l&languageCode=EN&userMarket=USA&vCode=&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildType=web&countryCode=USA&div=l&languageCode=EN&userMarket=CAN&vCode=&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=EN&userMarket=CAN&vCode=&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=CAN&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildType=web&countryCode=USA&div=f&languageCode=EN&userMarket=USA&vCode=&vFilteringEnabled=True&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=@",
+     "ProcUid=G@&Uid=G@&buildtype=web&countryCode=USA&div=l&languageCode=en&moidRef=G1612530&userMarket=CAN&vFilteringEnabled=False&variantid=@"
+    ];
+    let cursor=1;
+    const link="https://www.fordservicecontent.com/"+(typeof page==="string"?page:"Ford_Content/vdirsnet/OwnerManual/Home/Content?"+paths[page[0]].replace(/@/g,()=>page[cursor++]));
+    // p plugs, c cabin, a intake, b brake fluid, x/y/v coolant, t automatic transmission.
+    const flags=ca?(entry[3]??entry[2]):entry[2],has=f=>flags.includes(f),mi=(a,z,m=0)=>[us?a:z,m];
+    const fixed=has("o")||family==="F150"&&y===2014&&/^6\.2 L/.test(engine);
+    const rules={oil:fixed?mi(7500,12000,6):mi(10000,16000,12)};
+    if(fixed){
+     rules.plug=has("o")?mi(105000,168000):mi(97500,156000);
+     rules.air=mi(30000,48000);
+     if(has("o"))rules.cabin=mi(15000,24000);
+     rules.cool=[us?105000:168000,72,us?45000:72000,36];
+    }else{
+     if(has("p"))rules.plug=mi(100000,160000);
+     if(has("c"))rules.cabin=mi(20000,32000);
+     if(has("a"))rules.air=mi(30000,48000);
+     if(has("b"))rules.brakeFluid=[0,36];
+     if(has("x"))rules.cool=[us?100000:160000,72,us?50000:80000,36];
+     if(has("y")||has("v"))rules.cool=[us?200000:has("v")?320000:322000,120,us?100000:160000,60];
+    }
+    if(has("t")&&/^(?:A(?:uto|[MSV]?\d)|CVT)/i.test(r.gear)&&!/5-spd/i.test(r.gear))rules.at=mi(150000,240000);
+    const normal="Selected items for normal use. The oil interval is a maximum. Follow an earlier oil life reminder. Towing, heavy loads and long periods of idling may shorten intervals. Check your manual for equipment and special use. Cabin filters apply where fitted.|以下為一般行駛的部分保養項目。換油週期為上限，如儀錶提早提示，請提前換油。拖車、重載或長時間怠速可能需要縮短週期。請按車上裝備和用途查閱手冊。冷氣濾芯只適用於有此配備的車輛。|以下为常规驾驶的部分保养项目。换油周期为上限，如仪表提前提示，请提前换油。拖车、重载或长时间怠速可能需要缩短周期。请按车辆配置和用途查阅手册。空调滤芯仅适用于有此配置的车辆。";
+    return found(rules,link,fixed?"specific":"monitor",normal);
+   }
+  }
+
+
 });

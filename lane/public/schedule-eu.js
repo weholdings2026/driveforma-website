@@ -478,4 +478,65 @@
       return found({},us?"https://ask.porsche.com/us/en-US/smart-service/":"https://ask.porsche.com/ca/en-CA/smart-service/","monitor","If Porsche Connect includes Smart Service and it is active, select Smart Service on the car’s home screen or in My Porsche under Vehicle details. It shows selected components. Check your booklet for the full schedule, especially if the feature is inactive.|如 Porsche Connect 已啟用 Smart Service，可在車內主畫面或 My Porsche 的車輛詳情選取 Smart Service，查看部分零件的保養提示。完整週期請查閱隨車手冊，尤其在功能未啟用時。|如果 Porsche Connect 已启用 Smart Service，可在车内主屏幕或 My Porsche 的车辆详情中选择 Smart Service，查看部分零件的保养提醒。完整周期请查阅随车手册，尤其在功能未启用时。");
   }
 
+
+  if((ca||us)&&b==="Volvo"&&y>=2005&&y<2018&&!ev&&kind!=="Diesel"){
+   const family=(s.match(/^(XC\d\d|S\d\d|V\d\d|C\d\d)/)||[])[1];
+   const book="Check the service reminder and your vehicle’s booklet. Driving time can bring service forward even when the odometer changes very little.|請核對車內提示和保養手冊。即使里數增加不多，引擎運行時間長也可能要提早保養。|请核对车内提醒和保养手册。即使里程增加不多，发动机运行时间长也可能需要提前保养。";
+   if(us&&[2012,2013].includes(y)){
+    const src=({C30:"https://www.volvocars.com/us/media/press-releases/0975833FB595B90F/",C70:"https://www.volvocars.com/us/media/press-releases/4448D256548FF3A9/",XC60:"https://www.volvocars.com/us/media/press-releases/B7BC3563C50363A7/",XC90:"https://www.volvocars.com/us/media/press-releases/00C399D8C86BE607/"})[family];
+    if(src||y===2013){
+     const time=src&&family!=="XC90"&&y===2013?12:0;
+     return general({visit:[y===2012?7500:10000,time]},src||"https://www.volvocars.com/us/media/press-releases/00C399D8C86BE607/","Volvo USA changed the service distance with the switch to full synthetic oil for the 2013 model year. Check your service booklet for time limits and individual items.|Volvo 美國由 2013 年款起改用全合成機油，保養里數也隨之調整。請核對手冊中的時間上限及各項目週期。|沃尔沃美国自 2013 年款起改用全合成机油，保养里程也随之调整。请核对手册中的时间上限和各项目周期。");
+    }
+   }
+   if(us&&(y===2014||y===2015))return found({},y===2014?"https://www.volvocars.com/us/media/press-releases/E5C219DE8FCB78DE/":"https://www.volvocars.com/us/media/press-releases/0D44F4B00A86F5A1/","monitor","Volvo USA lists the first three visits at 10,000, 20,000 and 30,000 miles. Check your service booklet for time limits, later visits and the work at each one.|Volvo 美國列出的首三次保養為 10,000、20,000 及 30,000 英里。請查閱手冊，核對時間上限、其後的保養週期及每次項目。|沃尔沃美国列出的前三次保养为 10,000、20,000 和 30,000 英里。请查阅手册，核对时间上限、后续保养周期和每次项目。");
+   if(us&&y>=2016){
+    const q={oil:[10000,0],air:[40000,0],fuelLines:[40000,0]};
+    if(/4 cyl/.test(engine))q.plug=[60000,0];
+    return general(q,"https://www.volvocars.com/files/cs/v3/assets/blt84e01a6904dbd2e8/blt11e9bebbd0d8ad49/66e02fafd6b0fb793be6d61f/volvo-prepaid-maintenance-digital-brochure.pdf?branch=prod_alias","Volvo’s U.S. chart covers the first 100,000 miles. Check the service reminder and your booklet for time limits and any earlier work for your engine.|Volvo 美國的保養表列出首 100,000 英里的項目。請按車內提示及手冊，核對時間上限及所用引擎是否須提早保養。|沃尔沃美国的保养表列出前 100,000 英里的项目。请按车内提醒和手册核对时间上限以及所用发动机是否需要提前保养。");
+   }
+   if(y===2009&&family==="S80")return found({},"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt8e3c1c175362a784/68596631c4877563e5612dfb/S80_OM_US_MY09-web.pdf?branch=prod_alias","monitor",book);
+   if(ca&&y>=2014){
+    const src=({S60:y===2014?"https://www.volvocars.com/en-ca/support/car/s60/13w46/article/75435787c4f53741c0a801e801f1dd6f/":/CROSS COUNTRY/.test(s)?"https://www.volvocars.com/en-ca/support/car/s60-cross-country/15w17/article/e127ae4dbfecd06fc0a801e800edb88e/":"https://www.volvocars.com/en-ca/support/car/s60/2015/article/e127ae4dbfecd06fc0a801e800edb88e/",V60:/CROSS COUNTRY/.test(s)?"https://www.volvocars.com/en-ca/support/car/v60-cross-country/14w46/article/e127ae4dbfecd06fc0a801e800edb88e/":y===2015?"https://www.volvocars.com/en-ca/support/car/v60/2015/article/e127ae4dbfecd06fc0a801e800edb88e/":"https://www.volvocars.com/en-ca/support/car/v60/2016/article/e127ae4dbfecd06fc0a801e800edb88e/",S80:y===2015?"https://www.volvocars.com/en-ca/support/car/s80/2015/article/e127ae4dbfecd06fc0a801e800edb88e/":"https://www.volvocars.com/en-ca/support/car/s80/15w46/article/9444ed03aa3a7737c0a801e80007847b/161672e5aa3c940cc0a801e800eb79cd/e127ae4dbfecd06fc0a801e800edb88e/",XC60:"https://www.volvocars.com/en-ca/support/car/xc60/2016/article/e127ae4dbfecd06fc0a801e800edb88e/",XC70:"https://www.volvocars.com/en-ca/support/car/xc70/15w17/article/e127ae4dbfecd06fc0a801e800edb88e/"})[family];
+    if(src&&(y>=2015||family==="S60"))return found({},src,"monitor",book);
+   }
+  }
+
+  if((us||ca||c==="MX")&&b==="Land Rover"&&!ev&&y>=2012&&y<=2027&&/^(RANGE ROVER|DEFENDER|DISCOVERY|LR[24])/.test(s)){
+    const current=y>=2023&&!/VELAR.*SV|SVR|V8|PHEV|DIESEL/.test(s)&&!kind&&/[46] cyl/.test(engine);
+    const url=us?"https://www.landroverusa.com/ownership/contact-us/faq.html":ca?"https://www.landrover.ca/en/ownership/contact-us/faq.html":"https://www.landrover.com.mx/ownership/contact-us/faq.html";
+    if(current)return found({visit:[21000,24]},url,"brand","This is Land Rover’s general estimate for your market. The vehicle and InControl app can show an earlier date based on use. Follow your engine’s booklet and service indicator first. Some engines need shorter intervals.|這是 Land Rover 在當地提供的一般估算。按使用情況，車內及 InControl 應用程式可能會提早提示。請優先遵從所用引擎的保養手冊及車內提示，部分引擎的週期較短。|这是路虎在当地提供的一般估算。根据使用情况，车内和 InControl 应用可能会提前提醒。请优先遵循所用发动机的保养手册和车内提醒，部分发动机的周期较短。");
+    const flexible=us?"https://www.landroverusa.com/ownership/servicing/index.html":ca?"https://www.landrover.ca/en/ownership/servicing/index.html":"https://www.landrover.com.mx/ownership/servicing/index.html";
+    return found({},flexible,"monitor","Check the service indicator when you start your vehicle. Where fitted, Flexible Service adjusts the reminder to your driving conditions. Use the schedule in your service booklet for the individual tasks and any shorter severe-use intervals.|啟動車輛時查看保養提示。配備彈性保養系統的車款會按行車情況調整提示。請查閱保養手冊，核對各項保養及嚴苛行車環境下較短的週期。|启动车辆时查看保养提醒。配备灵活保养系统的车型会根据驾驶情况调整提醒。请查阅保养手册，核对各项保养和严苛工况下较短的周期。");
+  }
+  if((us||ca)&&b==="Jaguar"&&!ev){
+    const group=s.replace(/[- ]/g,"");
+    if(us&&y===2017&&/^(XE|XF|XJ|FTYPE|FPACE)/.test(group)){
+      const small=/^2(?:\.0)? L\b/.test(engine),big=/^[35](?:\.0)? L\b/.test(engine);
+      if(small||big&&!kind)return found({visit:[small?10000:16000,12]},"https://topix.jaguar.jlrext.com/topix/service/procedure/656867/PDF/dc96d409-9bf1-438e-bfff-3b0b71490180/en_GB?page=1&uid=dc96d409-9bf1-438e-bfff-3b0b71490180","specific","Jaguar limits the time between services to six months for frequent short trips or severe conditions. Check the engine chart for individual tasks.|經常短途行車或在嚴苛環境下使用時，Jaguar 要求保養相隔不超過六個月。請按引擎型號查閱保養項目。|经常短途行驶或在严苛环境下使用时，捷豹要求保养间隔不超过六个月。请按发动机型号查阅保养项目。");
+    }
+    if(y>=2011&&y<=2015&&/^(XJ|XF|XK)/.test(group)){
+      return found({},y<2013?"https://topix.jaguar.jlrext.com/topix/service/procedure/495471/PDF/ca4cd1db-3c4d-4e5a-9feb-e71cec870f66/en_GB?page=1&uid=ca4cd1db-3c4d-4e5a-9feb-e71cec870f66":"https://topix.jaguar.jlrext.com/topix/service/procedure/216796/PDF/d46b34e6-7586-43ed-920e-e8619438c5db/en_GB?page=1&uid=d46b34e6-7586-43ed-920e-e8619438c5db","monitor","On cars with the service indicator, look for SERVICE REQUIRED at startup. Heavy use may require earlier work than the display shows. Use your local Passport to Service for the timing. The regional charts in this international guide do not apply to your market.|如車款配備保養提示，啟動時留意 SERVICE REQUIRED。嚴苛使用可能需要提早保養。國際指引的地區週期表未涵蓋北美，請以當地 Passport to Service 手冊為準。|如车辆配有保养提醒，启动时留意 SERVICE REQUIRED。严苛使用可能需要提前保养。国际指南的地区周期表未涵盖北美，请以当地 Passport to Service 手册为准。");
+    }
+  }
+
+  if((us||ca||c==="MX")&&b==="Ferrari"&&y>=2015&&y<=2027&&/^(458|488|812|296|F12|F8|SF90|FF|GTC4|CALIFORNIA|PORTOFINO|ROMA|PUROSANGUE|12CILINDRI|AMALFI|849)/.test(s)){
+    return general({visit:[us?12427:20000,12]},"https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf","Ferrari’s worldwide maintenance programme follows this interval for the first seven years. Check your service booklet for the work due at each visit and for subsequent years.|法拉利全球保養計劃首七年採用此週期。各次保養項目及其後的週期請查閱隨車保養手冊。|法拉利全球保养计划前七年采用此周期。各次保养项目和后续周期请查阅随车保养手册。");
+  }
+  if((us||ca||c==="MX")&&b==="Aston Martin"){
+   if(y===2019&&/^DB11/.test(s))return found({visit:[us?10000:16000,12],cool:[0,60]},"https://www.astonmartin.com/guides/KY53-19A321-HA.pdf","specific","Check the service tables in the owner’s guide for additional work by gearbox and equipment.|請查閱車主手冊的保養表，按波箱及配備核對其他保養項目。|请查阅车主手册的保养表，按变速箱和配置核对其他保养项目。");
+   if(y===2021&&/VANTAGE/.test(s)&&/8 cyl/.test(engine))return found({oil:[us?10000:16000,12],brakeFluid:[0,24],cool:[0,72],air:[us?30000:48000,0]},"https://www.astonmartin.com/guides/MY63-19A321-AA.pdf","specific","Check the service tables in the owner’s guide for additional work by gearbox and equipment.|請查閱車主手冊的保養表，按波箱及配備核對其他保養項目。|请查阅车主手册的保养表，按变速箱和配置核对其他保养项目。");
+   if(y===2024&&/^DB12/.test(s))return found({oil:[us?9300:16000,0],air:[us?30000:48000,0],brakeFluid:[0,24],plug:[us?40000:64000,0],rearDiff:[us?40000:64000,0],cool:[0,72]},"https://www.astonmartin.com/guides/RY53-19A321-HB-EnUS-B6.pdf","specific","The oil limit follows the country table in the DB12 handbook. Check the service display and booklet for any earlier time limit.|機油里數按 DB12 手冊的國家列表顯示。如有較早的時間上限，請依照保養提示和手冊安排。|机油里程按 DB12 手册的国家列表显示。如有更早的时间上限，请遵循保养提醒和手册。");
+  }
+  if((us||ca||c==="MX")&&b==="Lamborghini"&&y>=2024&&y<=2027&&/REVUELTO|TEMERARIO|URUS SE\b/.test(s)){
+    return general({visit:[us?9321:15000,12]},"https://www.lamborghini.com/original/DAM/lamborghini/0_facelift_2025/after_sales/defeat_time/brochure/2026/11_04/2026_Brochure_After_Sales_WCAG_ENG.pdf","Lamborghini’s worldwide hybrid service plan shows 15,000 km per year for the first five years. Follow an earlier reminder or booklet limit for your car.|林寶堅尼全球混能車保養計劃首五年列出每年 15,000 公里。如車內提示或手冊列明較早的期限，請提早保養。|兰博基尼全球混动车保养计划前五年列出每年 15,000 公里。如车内提醒或手册列明更早的期限，请提前保养。");
+  }
+
+
+
+  if(c==="MX"&&b==="Seat"&&y===2025&&!kind)
+   return found({visit:[10000,12],oil:[10000,12],cabin:[20000,24],air:[30000,24],brakeFluid:[0,36,0,24]},"https://www.seat.mx/content/dam/countries/mx/seat-website/descargas/Mantenimiento/Programa_Mantenimiento_SEAT_modelo_2025-service-guide-brochure-all-NA-08-2025.pdf#page=8","specific","The 2025 Mexican service book includes additional work by engine and transmission. The first expanded inspection is at 30,000 km or two years, then every 20,000 km or two years.|2025 年墨西哥保養手冊另按引擎和波箱列明保養項目。首次詳細檢查為 30,000 公里或兩年，其後每 20,000 公里或兩年。|2025 年墨西哥保养手册另按发动机和变速箱列明保养项目。首次详细检查为 30,000 公里或两年，其后每 20,000 公里或两年。");
+  if((ca||us)&&b==="Maserati"&&y>=2018&&y<=2026&&!ev&&/^(GHIBLI|LEVANTE|GRECALE|QUATTROPORTE)\b/.test(s))
+   return found({},us?"https://www.maserati.com/us/en/ownership/service-assistance/maintenance/maserati-pre-paid-maintenance-programs":"https://www.maserati.com/ca/en/ownership/service-assistance/maintenance/maserati-pre-paid-maintenance","monitor","Look for the next service reminder on your instrument panel. Check the Scheduled Service Plan in your owner’s manual for the work due by time or distance, whichever comes first.|留意儀錶板的下次保養提示。請按車主手冊中的定期保養表，以時間或里數先到者為準。|留意仪表盘的下次保养提醒。请按车主手册中的定期保养表，以时间或里程先到者为准。");
+
 });
