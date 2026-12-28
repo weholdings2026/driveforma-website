@@ -2020,4 +2020,23 @@
    const can=ca&&/^(XV )?CROSSTREK\b/.test(s)?{"2015":"https://viewer.joomag.com/subaru-crosstrek-manuals-2015-xv-crosstrek-owners-manual/0407216001417557006/p580","2017":"https://viewer.joomag.com/subaru-crosstrek-manuals-2017-crosstrek-owners-manual/0437156001476992594/p548","2023":"https://viewer.joomag.com/subaru-crosstrek-manuals-2023-crosstrek-owners-manual/0780296001658240658/p486"}[y]:null;
    if(usa||can)return found({rotate:[us?7500:y===2023?10000:12000,0]},usa||can,"specific","Only the tire rotation interval has been verified here. Rotating the tires helps them wear evenly. Check the warranty and maintenance booklet for the other services, including oil changes. Follow the rotation pattern for your tires.|這裡只核實了輪胎換位週期。定期換位有助輪胎均勻磨損。請按輪胎規格選用換位方式，並查閱保固及保養手冊，確認更換機油等其他項目。|这里只核实了轮胎换位周期。定期换位有助轮胎均匀磨损。请按轮胎规格选用换位方式，并查看保修及保养手册，确认更换机油等其他项目。");
   }
+
+  if(us&&b==="Honda"){
+    const page=y===2027&&!kind&&s==="ODYSSEY"&&parseFloat(engine)===3.5?"Odyssey":
+      y===2027&&/^CR-V\b/.test(s)&&(kind==="HEV"&&parseFloat(engine)===2||!kind&&parseFloat(engine)===1.5)?"CR-V":
+      y===2026&&!kind&&/^RIDGELINE AWD\b/.test(s)&&parseFloat(engine)===3.5?"Ridgeline":
+      [2026,2027].includes(y)&&kind==="HEV"&&s==="PRELUDE"&&parseFloat(engine)===2?"Prelude":null;
+    if(page){
+      const ref="https://www.hondainfocenter.com/"+y+"/"+page+"/Feature-Guide/Feature-Highlights/";
+      return found({},ref,"monitor","Check the Maintenance Minder on your dash. It uses your driving conditions to time service and can call for work sooner in demanding use. Match its codes to your owner’s manual and follow any earlier calendar limits.|請查看儀錶板的 Maintenance Minder。系統會按行車狀況提示保養時間，嚴苛使用下可能提早提示。請按車主手冊核對代碼，並遵守任何較早的時間上限。|请查看仪表盘上的 Maintenance Minder。系统会根据驾驶情况提示保养时间，严苛使用时可能提前提醒。请按车主手册核对代码，并遵守任何更早的时间上限。",{sources:[ref,"https://www.hondainfocenter.com/Shared-Technologies/Comfort-and-Convenience/Maintenance-Minder-System-All/"]});
+    }
+  }
+  if(us&&b==="Acura"){
+    if(y===2015&&s==="RLX"&&!kind&&parseFloat(engine)===3.5)
+      return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://www.manualslib.com/manual/933267/Acura-2015-Rlx.html?page=417","monitor",minder);
+    if(y===2019&&s==="MDX HYBRID AWD"&&kind==="HEV"&&parseFloat(engine)===3)
+      return found({brakeFluid:[0,36]},"https://www.manualslib.com/manual/1551452/Acura-Mdx-Sport-Hybrid-2019.html?page=67","monitor","Follow the Maintenance Minder for the oil change and other service codes. Change the brake fluid every three years even if there’s no message.|請按 Maintenance Minder 的提示更換機油及進行其他保養。即使沒有提示，也應每三年更換煞車油。|请按 Maintenance Minder 的提示更换机油及进行其他保养。即使没有提示，也应每三年更换制动液。");
+    if(y===2014&&s==="RLX HYBRID"&&kind==="HEV"&&parseFloat(engine)===3.5)
+      return found({},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2014%2FRLX%2F2014_RLX_Hybrid_AcuraLink.pdf","monitor","The U.S. RLX Hybrid guide lists Maintenance Minder messages. Check the service codes in the car and use your hybrid owner’s manual for the work and time limits that apply.|美國版 RLX Hybrid 指南列有 Maintenance Minder 提示。請查看車內保養代碼，按混能版車主手冊確認所需項目及時間上限。|美国版 RLX Hybrid 指南列有 Maintenance Minder 提示。请查看车内保养代码，按混动版车主手册确认所需项目和时间上限。");
+  }
 });

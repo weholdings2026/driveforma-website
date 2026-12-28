@@ -1256,4 +1256,28 @@
     if(y===2017&&/^XF 35T\b/.test(s)&&litres===3)return found({visit:[26000,12,0,0]},"https://autocatalogarchive.com/wp-content/uploads/2017/05/Jaguar-XF-2016-CA.pdf","specific","Jaguar Canada lists the first scheduled visit for the 2017 XF at 26,000 km or 12 months. This is the first visit only. Use the Canadian Passport to Service for later visits.|Jaguar 加拿大列明 2017 年款 XF 在 26,000 公里或 12 個月時首次保養。此處僅列首次保養，後續週期請查閱加拿大版《Passport to Service》。|捷豹加拿大列明 2017 年款 XF 在 26,000 公里或 12 个月时首次保养。此处仅列首次保养，后续周期请查阅加拿大版《Passport to Service》。");
     if(y===2020&&/^XF\b/.test(s)&&[2,3].includes(litres))return found({},"https://www.jaguar.com.tr/uploads/XF_20MY_MB_CA-EN_V4_DX.pdf","monitor","Jaguar Canada confirms that the 2020 XF displays a reminder for its first service. For later service dates and the checks due, follow your Canadian Passport to Service.|Jaguar 加拿大確認 2020 年款 XF 會顯示首次保養提示。後續保養日期和檢查項目請查閱加拿大版《Passport to Service》。|捷豹加拿大确认 2020 年款 XF 会显示首次保养提示。后续保养日期和检查项目请查阅加拿大版《Passport to Service》。");
   }
+  // Jaguar Land Rover Canada, 2018 F-PACE print edition 1X7611810CC0BCAFR01P, p.104.
+  if(ca&&b==="Jaguar"&&y===2018&&!kind&&((s==="F-PACE 25T"&&parseFloat(engine)===2)||(s==="F-PACE 35T"&&parseFloat(engine)===3))){
+   return found({visit:[26000,12]},"https://fr.scribd.com/document/610190450/Jaguar-Fpace-2018","specific","For the 2018 F-PACE, Jaguar Canada lists a service reminder every 26,000 km or 12 months, whichever comes first. Follow any earlier message and use the Canadian Passport to Service for the work due.|Jaguar 加拿大列明 2018 年款 F-PACE 每 26,000 公里或 12 個月會提示保養，以先到者為準。若儀錶提早提示，請依照提示保養，各項工作請查閱加拿大版《Passport to Service》。|捷豹加拿大列明 2018 年款 F-PACE 每 26,000 公里或 12 个月会提示保养，以先到者为准。若仪表提前提示，请按照提示保养，各项工作请查阅加拿大版《Passport to Service》。");
+  }
+  // Fleet-wide service indicator, including North American launch names missing from the earlier model matcher.
+  if((ca||us)&&b==="Land Rover"){
+   const litres=parseFloat(engine);
+   const evoque=us&&litres===2&&((s==="EVOQUE"&&!kind&&[2020,2021].includes(y))||(s==="EVOQUE MHEV"&&kind==="HEV"&&y===2020));
+   const plug=us&&y===2023&&litres===3&&kind==="PHEV"&&/^NEW RANGE ROVER( SPORT)? P440 PHEV$/.test(s);
+   const launch=ca&&y===2022&&!kind&&(litres===3&&/^NEW RANGE ROVER P400( LWB)?$/.test(s)||litres===4.4&&/^NEW RANGE ROVER P530( LWB)?$/.test(s));
+   if(evoque||plug||launch){
+    const service=ca?"https://www.landrover.ca/en/ownership/servicing/index.html":"https://www.landroverusa.com/ownership/servicing/index.html";
+    const doc=evoque?(y===2020?"https://media.jlr.com/jaguar/en-us/news/2018/11/technical-press-kit-2020-range-rover-evoque":"https://media.jlr.com/range-rover/en-us/news/2020/11/land-rover-announces-2021-range-rover-evoque-featuring-enhanced-technology-and"):plug?(s.includes("SPORT")?"https://media.jlr.com/corporate/en-us/news/2022/05/introducing-new-range-rover-sport-1":"https://media.jlr.com/range-rover/en-us/news/2022/01/new-range-rover-orders-open-flagship-sv-model-and-extended-range-plug-hybrid-48-miles"):"https://media.jlr.com/range-rover/news/2021/10/introducing-new-range-rover-breathtaking-modernity-peerless-refinement-and-unmatched";
+    return found({},service,"monitor","Land Rover calculates when to book service from driving conditions and how you use your vehicle. Follow the dashboard service reminder or any earlier limit in the maintenance booklet for your model.|Land Rover 會根據行車狀況和駕駛方式計算保養時間。請依照儀錶上的保養提示或車款保養手冊所列的期限，以較早者為準。|路虎会根据行车状况和驾驶方式计算保养时间。请按照仪表上的保养提示或车型保养手册所列的期限，以较早者为准。",{sources:[service,doc,guide].filter(Boolean)});
+   }
+  }
+  // INEOS publishes the same mileage in both markets, including the English Canadian service FAQ.
+  if(!kind&&parseFloat(engine)===3&&/^GRENADIER(?: |$)/.test(s)&&
+     ((ca&&b==="Ineos"&&r.gear==="A8"&&[2025,2026].includes(y))||
+      (us&&b==="Ineos Automotive"&&r.gear==="Automatic (S8)"&&y>=2024&&y<=2026))){
+    const faq="https://ineosgrenadier.com/en/"+(ca?"ca":"us")+"/servicing-your-grenadier";
+    const release=s.includes("QUARTERMASTER")?"https://media.ineosgrenadier.com/en/news-articles/order-books-open-in-us-and-canada-for-ineos-grenadier-quartermaster-pick-up.html":ca?"https://media.ineosgrenadier.com/en/news-articles/ineos-automotive-names-canadian-dealers-in-preparation-for-first-grenadier-deliveries.html":"https://media.ineosgrenadier.com/en/news-articles/ineos-automotive-begins-production-of-grenadier-4x4s-for-north-america.html";
+    return found({visit:[ca?19312:12000,12]},faq,"specific","INEOS gives the service interval as 12,000 miles (about 19,312 km) or 12 months, whichever comes first. Regular off-road use calls for more frequent checks. Follow any earlier limit in your service booklet.|INEOS 建議每 12,000 英里（約 19,312 公里）或 12 個月保養，以先到者為準。經常越野需更頻密檢查。若保養手冊列明更早的期限，請以手冊為準。|INEOS 建议每 12,000 英里（约 19,312 公里）或 12 个月保养，以先到者为准。经常越野需更频繁检查。若保养手册列明更早的期限，请以手册为准。",{sources:[faq,release]});
+  }
 });

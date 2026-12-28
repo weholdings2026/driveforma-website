@@ -2206,4 +2206,43 @@
    }
   }
 
+
+  if(b==="Hyundai"&&!kind){
+    const L=parseFloat(engine);
+    if(ca&&s==="GENESIS AWD"&&y===2016&&[3.8,5].includes(L))return found({air:[48000,24],oilSevere:[6000,6]},"https://www.notice-facile.com/notice/1274851/hyundai%2Bgenesis-2016","specific","Check front and rear differential oil at 60,000 km or 48 months. Replace it after submersion. The shorter oil and filter interval is for severe driving.|每 60,000 公里或 48 個月檢查前後差速器油，浸水後更換。較短的機油和濾芯週期適用於嚴苛行駛條件。|每 60,000 公里或 48 个月检查前后差速器油，浸水后更换。较短的机油和滤芯周期适用于严苛行驶条件。");
+    if(ca&&/^KONA(?: AWD)?$/.test(s)&&y===2023&&[1.6,2].includes(L))return found({},"https://www.manualslib.com/manual/3759584/Hyundai-Kona-2023.html?page=500","monitor","Follow the engine oil life alert or the maintenance limit in chapter 9, whichever comes first. Use the 1.6 turbo or 2.0 table for your engine even if the alert stays off.|按機油壽命提示或第 9 章保養期限更換機油，以先到者為準。即使沒有提示，仍要按 1.6 渦輪或 2.0 引擎的保養表進行。|按机油寿命提示或第 9 章保养期限更换机油，以先到者为准。即使没有提示，仍要按 1.6 涡轮或 2.0 发动机的保养表进行。");
+    if(us&&y===2027&&s==="VENUE"&&L===1.6)return found({oil:[8000,12]},"https://www.hyundaiusa.com/us/en/vehicles/venue","specific",basic);
+  }
+
+
+  // U.S. manuals and Features & Functions Guides, exact editions only.
+  if(us&&b==="Kia"&&!kind){
+   const turbo=/Turbo/i.test(engine);
+   if(y===2017&&(s==="FORTE"||s==="FORTE 5")){
+    const stem="https://www.easymanua.ls/kia/forte/manual?p=";
+    const rules={oil:turbo?[6500,6]:[7500,12],oilSevere:turbo?[3000,6]:[3750,6],rotate:[7500,12],cabin:[15000,12]};
+    return found(rules,stem+473,"specific","Selected items from the archived U.S. Forte manual, pages 473 and 486. Check the severe-use list before choosing your oil interval.|節錄自第三方存檔的美國 Forte 車主手冊第 473 及 486 頁。請先核對嚴苛使用條件，再選擇換油週期。|节录自第三方存档的美国 Forte 车主手册第 473 及 486 页。请先核对严苛使用条件，再选择换油周期。",{sources:[stem+473,stem+486,"https://ownersmanual.kia.com/full_webhelp/YD/2017/en_US/manual/2017%20Forte%20OM.pdf",guide]});
+   }
+   const sport=y===2017&&/^SPORTAGE\b/.test(s),seltos=y===2021&&/^SELTOS\b/.test(s);
+   if(sport||seltos){
+    const url="https://www.dezosmanuals.com/wp-content/uploads/2021/09/"+(sport?"2017-Kia-Sportage-FFG.pdf#page=42":"2021-Kia-Seltos-FFG.pdf#page="+(turbo?58:62));
+    const rules=sport?{oil:[turbo?6500:7500,0],rotate:[7500,0],cabin:[15000,0],air:[30000,0]}:
+      turbo?{oil:[6000,0],rotate:[6000,0],cabin:[6000,0],air:[24000,0]}:{oil:[7500,0],rotate:[7500,0],cabin:[7500,0],air:[30000,0]};
+    return found(rules,url,"specific","Selected mileage intervals from Kia’s archived U.S. Features & Functions Guide through 60,000 miles. Use the owner’s manual for calendar limits, severe driving and later visits.|以下里程週期節錄自第三方存檔的 Kia 美國功能指南，涵蓋首 60,000 英里。請查閱車主手冊確認時間限制、嚴苛使用及後續保養。|以下里程周期节录自第三方存档的 Kia 美国功能指南，涵盖首 60,000 英里。请查阅车主手册确认时间限制、严苛使用及后续保养。");
+   }
+  }
+
+
+  if(b==="Hyundai"&&(ca||us)){
+    const L=parseFloat(engine), nine=/^IONIQ 9(?: AWD(?: PERFORMANCE)?| RWD)?$/.test(s);
+    if(kind==="BEV"&&((y===2026&&(nine||(ca&&s==="KONA ELECTRIC")||(us&&s==="IONIQ 5 N")))||(us&&y===2024&&/^KONA ELECTRIC (LONG|STANDARD) RANGE$/.test(s)))){
+      const note=nine?"Use the original market. Canada lists tire rotation at 12,000 km or 12 months and first coolant replacement at 192,000 km or 120 months. The US lists 8,000 miles or 12 months and 120,000 miles or 120 months respectively.|按原銷售市場查閱。加拿大每 12,000 公里或 12 個月換位，首次更換冷卻液為 192,000 公里或 120 個月。美國則分別為 8,000 英里或 12 個月，以及 120,000 英里或 120 個月。|按原销售市场查阅。加拿大每 12,000 公里或 12 个月换位，首次更换冷却液为 192,000 公里或 120 个月。美国则分别为 8,000 英里或 12 个月，以及 120,000 英里或 120 个月。":basic;
+      if(ca)return found({visit:[12000,12],rotate:[12000,12],cabin:[24000,24],brakeFluid:[48000,48],cool:nine?[192000,120,36000,24]:[200000,120,40000,24]},nine?"https://ownersmanual.hyundai.com/full_webhelp/ME/2026/en_CA/ide5a68be4678.html":"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2026/en_CA/ide5a68be4678.html","specific",note);
+      return found({rotate:[8000,12],cabin:[16000,24],brakeFluid:[48000,48],cool:[120000,120,24000,24]},nine?"https://ownersmanual.hyundai.com/full_webhelp/MEa/2026/en_US/zbl_t3k_ndc.html":y===2024?"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2024/en_US/idc415036e46f.html":"https://ownersmanual.hyundai.com/full_webhelp/NE1N/2026/en_US/idc415036e46f.html","specific",note);
+    }
+    const dn8=y===2024&&/^SONATA (AWD|FWD)$/.test(s)&&L===2.5;
+    const cn7=y===2026&&/^ELANTRA(?: NON-ISG| W\/STOP-START)?$/.test(s)&&[1.6,2].includes(L);
+    if(us&&!kind&&(dn8||cn7))return found({oil:[8000,12],rotate:[8000,12],cabin:[16000,24],air:[24000,36],plug:[/turbo/i.test(engine)?48000:96000,0],brakeFluid:[48000,48],cool:[120000,120,24000,24],beltCheck:[48000,72,8000,12]},dn8?"https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/en_US/topic_ybb_1yh_lwb.html":"https://ownersmanual.hyundai.com/full_webhelp/CN7/2026/en_US/id65c760da87c.html","specific","These limits assume the specified full synthetic oil. Use the severe schedule for a lower oil grade or severe driving.|以上週期以指定的全合成機油為準。使用較低等級機油或用車環境嚴苛時，請參照嚴苛保養表。|以上周期以指定的全合成机油为准。使用较低等级机油或用车环境严苛时，请参照严苛保养表。");
+  }
+
 });
