@@ -1019,4 +1019,60 @@
     }
   }
 
+  if((ca||us)&&!kind&&y>=2005&&y<=2011&&(b==="Jaguar"||b==="Land Rover")){
+    const miles=(mi,km)=>us?mi:km;
+    const archived=(rules,link,extra={})=>found(rules,link,"specific","These items come from an archived maintenance chart for normal driving. Check your service booklet for other work, shorter severe-use intervals and any earlier date limit.|以下項目取自一般行駛的原廠保養表存檔。其他項目、嚴苛使用所需的較短週期及較早的日期限制請查閱隨車保養手冊。|以下项目取自常规驾驶的原厂保养表存档。其他项目、严苛使用所需的较短周期及较早的日期限制请查阅随车保养手册。",extra);
+    const v6=/^3\.0 L · 6 cyl/.test(engine),v8=/^4\.2 L · 8 cyl/.test(engine),five=/^5\.0 L · 8 cyl/.test(engine);
+    const sc=/^S-TYPE R\b|^XK-?R\b|\bSC\b|SUPERCHARGED/i.test(s+" "+engine);
+    const two={brakeFluid:[0,24]},three={brakeFluid:[0,36]},oil=[miles(10000,16000),0];
+    if(b==="Jaguar"){
+     if(y<=2008&&/^X-TYPE\b/.test(s)&&(v6||y===2005&&/^2\.5 L · 6 cyl/.test(engine))){
+      return archived({oil:[oil[0],12],cabin:[2*oil[0],0],...two},"https://www.jaguarforums.com/forum/attachments/x-type-x400-14/2009-x-type-spark-plug-change-interval-216361/vehiclemaintenancesheetx-typepetrol-217901d1555229239");
+     }
+     if(/^S-TYPE\b/.test(s)){
+      if(y===2005&&(v6||v8)&&us)return archived({visit:[10000,12],...two,cool:[150000,60]},"https://www.scribd.com/document/825540713/stype-maintenancesheet");
+      if(y===2005&&v6)return archived(two,"https://charm.li/Jaguar/2005/S-Type%20%28X200%29%20V6-3.0L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/70000%20MI%20or%20112000%20KM/");
+      if(y===2005&&v8&&sc)return archived(two,"https://charm.li/Jaguar/2005/S-Type%20%28X200%29%20V8-4.2L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/120000%20MI%20or%20192000%20KM/");
+      if(v8&&!sc&&(y===2006||y===2008))return archived({oil,...two},y===2006?"https://charm.li/Jaguar/2006/S-Type%20%28X200%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/10000%20MI%20or%2016000%20KM/":"https://charm.li/Jaguar/2008/S-Type%20%28X200%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/10000%20MI%20or%2016000%20KM/");
+      if(v8&&sc&&y===2006)return archived(us?{...two,cool:[150000,60]}:two,"https://charm.li/Jaguar/2006/S-Type%20%28X200%29%20V8-4.2L%20SC/Parts%20and%20Labor/Maintenance/Labor%20Times/");
+      if(v8&&sc&&y===2007)return archived(two,"https://charm.li/Jaguar/2007/S-Type%20%28X200%29%20V8-4.2L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/30000%20MI%20or%2048000%20KM/");
+     }
+     if(/^XK(?:8|-?R)?\b/.test(s)){
+      if(v8&&!sc&&y===2006)return archived(two,"https://charm.li/Jaguar/2006/XK%20%28X100%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/80000%20MI%20or%20128000%20KM/");
+      if(v8&&sc&&y===2007)return archived(two,"https://charm.li/Jaguar/2007/XK%20%28X150%29%20V8-4.2L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/20000%20MI%20or%2032000%20KM/");
+      if(v8&&!sc&&y===2008)return archived({oil,...two},"https://charm.li/Jaguar/2008/XK%20%28X150%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/10000%20MI%20or%2016000%20KM/");
+      if(v8&&!sc&&y===2009)return archived({oil,cool:[miles(150000,240000),120]},"https://charm.li/Jaguar/2009/XK%20%28X150%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/10000%20MI%20or%2016000%20KM/",{sources:["https://charm.li/Jaguar/2009/XK%20%28X150%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/10000%20MI%20or%2016000%20KM/","https://charm.li/Jaguar/2009/XK%20%28X150%29%20V8-4.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/150000%20MI%20or%20240000%20KM/"]});
+      if(five&&y===2010)return archived(us&&!sc?{...two,cool:[150000,120],fuelFilter:[150000,120]}:two,sc?"https://charm.li/Jaguar/2010/XK%20%28X150%29%20V8-5.0L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Supplemental%20Service%20Items/Supplemental%20Service%20Items%20Based%20on%20Time%20or%20Mileage/Every%202%20Years/":"https://charm.li/Jaguar/2010/XK%20%28X150%29%20V8-5.0L/Parts%20and%20Labor/Maintenance/Labor%20Times/");
+     }
+     if(/^XF\b/.test(s)&&v8&&sc&&y===2009)return archived(three,"https://charm.li/Jaguar/2009/XF%20%28X250%29%20V8-4.2L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Supplemental%20Service%20Items/Supplemental%20Service%20Items%20Based%20on%20Time%20or%20Mileage/Every%203%20Years/");
+     if(us&&s==="XJ"&&five&&y===2010)return archived(sc?two:three,sc?"https://charm.li/Jaguar/2010/XJ%20%28X351%29%20V8-5.0L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Supplemental%20Service%20Items/Supplemental%20Service%20Items%20Based%20on%20Time%20or%20Mileage/Every%202%20Years/":"https://charm.li/Jaguar/2010/XJ%20%28X351%29%20V8-5.0L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Supplemental%20Service%20Items/Supplemental%20Service%20Items%20Based%20on%20Time%20or%20Mileage/Every%203%20Years/");
+    }else{
+     if(y===2009&&/^RANGE ROVER\b/.test(s)&&!/^RANGE ROVER SPORT/.test(s)&&v8&&sc)return archived(three,"https://charm.li/Land%20Rover/2009/Range%20Rover%20%28LM%29%20V8-4.2L%20SC/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/45000%20MI%20or%2072000%20KM/");
+     if(y===2011&&/^LR4\b/.test(s)&&five)return archived({visit:[miles(15000,24000),12],...three,plug:[miles(105000,168000),0],cool:[0,120],fuelFilter:[miles(150000,240000),120],at:[miles(150000,240000),120]},"https://www.jcbritish.com/Content/Service%20Intervals/LR4.pdf");
+    }
+  }
+
+  // The North American smart books describe a countdown. They do not give a
+  // universal oil interval. Keep the electric editions separate from petrol.
+  if((us||ca)&&b==="smart"&&/^FORTWO\b/.test(s)&&(kind==="BEV"||(!kind&&/^(?:0\.9|1\.0) L/.test(engine)))){
+   const book={"G2008":"owners_manual.pdf","G2009":"owners_manual.pdf","G2010":"owners_manual.pdf","G2012":"owners_manual.pdf","G2013":"owners_manual.pdf","G2014":"owners_manual.pdf","G2015":"owners_manual.pdf","G2016":"owners_manual.pdf","G2017":"smart_owners_manual.pdf","E2013":"ev_owners_manual.pdf","E2014":"ev_owners_manual.pdf","E2018":"eq_smart_owners_manual.pdf","E2015":"ev_owners_manual.pdf","E2017":"MY17%20Smart%20Fortwo%20electric.pdf"}[(kind==="BEV"?"E":"G")+y];
+   if(book){
+    const note=kind==="BEV"||y>=2016?"The service display shows when your next visit is due. Check the wrench symbol or the next service entry in the instrument cluster. Use the type of service shown and the maintenance booklet to see what work is due.|儀錶板的扳手符號或下次保養欄會顯示保養時間。請按顯示的保養類別，對照保養手冊查看項目。|仪表盘的扳手符号或下次保养栏会显示保养时间。请按显示的保养类别，对照保养手册查看项目。":"Around a month before service, look for the wrench symbol at start-up. The display counts down to the next visit. Use the maintenance booklet for the work due at that visit.|保養前約一個月，啟動時請留意儀錶板上的扳手符號及保養倒數。對照保養手冊查看該次項目。|保养前约一个月，启动时请留意仪表盘上的扳手符号及保养倒计时。对照保养手册查看该次项目。";
+    return found({},"https://www.mbusa.com/content/dam/mb-nafta/us/smart/manuals/"+y+"/"+book,"monitor",note);
+   }
+  }
+  if(ca&&b==="Volvo"&&!kind&&(y===2005||y===2006)){
+   const series=s.split(" ")[0];
+   if(y===2005&&series==="S80")return found({plug:[96000,0]},"https://www.manualslib.com/manual/533775/Volvo-S80.html?page=176#manual","specific","Volvo lists this spark plug interval for normal use. City traffic or frequent high-speed driving may mean earlier replacement. See page 176 of the archived manual.|Volvo 將此火星塞週期列為一般使用的標準。經常在市區或高速行駛可能需要提早更換。見手冊存檔第 176 頁。|沃尔沃将此火花塞周期列为常规使用的标准。经常在市区或高速行驶可能需要提前更换。见手册存档第 176 页。");
+   const reminder={
+    2005:{S40:"https://www.carmanual.org/OwnersManual/volvo/2005_volvo_s40.pdf",V50:"https://manualzz.com/doc/13389182/volvo-v50-2005-car-user-manual"},
+    2006:{S40:"https://www.carmanual.org/OwnersManual/volvo/2006_volvo_s40.pdf",V50:"https://manuals.plus/m/39027f32241c1be2f096db169f5bc126f1119b7816605933403c8277185a1021.pdf"}
+   }[y][series];
+   if(reminder)return found({},reminder,"monitor","The regular service reminder counts distance, months and engine hours since the last reset. Follow the message when it appears. The warranty booklet lists the work for each visit.|定期保養提示會計算上次重設後的里程、月數及引擎運轉時數。收到提示時請安排保養。每次保養的項目請查閱保固手冊。|定期保养提示会计算上次重置后的里程、月数及发动机运转小时数。收到提示时请安排保养。每次保养的项目请查阅保修手册。");
+   const chart={
+    2005:{V70:"https://manuals.plus/m/f99c3bde46d00735becb675883497afab850cef5d3b03c4c498df8886a51a892.pdf#page=26"},
+    2006:{V70:"https://manuals.plus/m/630b3973265443c648ae677ee74fb45d72dcc46267fb5f39217d3a7f595bb864.pdf#page=23",S60:"https://www.carmanual.org/OwnersManual/volvo/2006_volvo_s60.pdf",XC90:"https://manuals.plus/m/a7dd84c8123a85bde9b5d2d621f406af68e9f8f0aaa4ab2aa891bff75ec7a7a1.pdf",S80:"https://manualzz.com/doc/9169385/volvo-s80-2006-owner-s-manual"}
+   }[y][series];
+   if(chart)return found({visit:[12000,12]},chart,"specific","The reminder also comes on at 750 hours of driving. Book service at the first limit reached. The warranty booklet lists what each visit includes.|行車達 750 小時亦會觸發保養提示。任一上限先到即要安排保養。每次保養的項目請查閱保固手冊。|行车达 750 小时也会触发保养提示。任一上限先到就要安排保养。每次保养的项目请查阅保修手册。");
+  }
 });

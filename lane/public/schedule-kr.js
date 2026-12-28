@@ -1648,4 +1648,75 @@
    }
   }
 
+
+  // Kia owner manuals, additional Canadian and U.S. manuals. Distinguish market, powertrain and model year.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":ev?"E":"";
+   const books={"CABorrego2010":["https://manuals.plus/m/515956cabdcf7658d29e8f2784c060d92c147b087ce1d6da08826719913de956",0],
+    "CASorento2018":["https://manuals.plus/m/ac4f592b4fcbe8275e4748279ffa078c01b8770424f50c17ae389ca2b4f8c806",1],
+    "CAOptima2018":["https://manuals.plus/m/3d3423ac992afec375147d1293581bc684b040fc1e4e9dfe0339975ae47f831d",2,3],
+    "CASoulE2018":["https://manuals.plus/m/14e75f8d124e9eb029568239c3326d19d6a2398dea36d9f3fed08792812e9957",4],
+    "CASoul2018":["https://manuals.plus/m/f5ec86ff2bfbe834d1130e481fffbaaf032580062faa17c65a4e483ade858fd4",5,6],
+    "CAOptima2020":["https://manuals.plus/m/807e3f91f1fbed3a210eeb31c5cba45772e0034b386781d719a3a4b21ab598f8",7],
+    "CAOptimaP2020":["https://manuals.plus/m/6433e673dacd33a6d0b96efb72013275f9a296c0024f7b9378f44382589cf393",7],
+    "USSportage2020":["https://manuals.plus/m/9ef406396ead126671f49ae01afc41b32be60650adbbfd6c1971381274a9259b",8,9],
+    "CASportage2021":["https://manuals.plus/m/c5c7a22a85f66303027ddaacd3f91a603982db2825194509a10da9da8443d4fe",10,11],
+    "USSorento2014":["https://manuals.plus/m/0be3d5627841840da8b205fb3b2b42c48179e591f4ac6416fd07765916c468b6",12],
+    "CASpectra2007":["https://manuals.plus/m/25fd6ef9356060898f268125bc199b6eda99d18f866fd9b1cbc4f1b94a02e969",13],
+    "CASpectra2009":["https://manuals.plus/m/fd8dbbee0767893d42e60c3f6f87c03a1920e8b62a158c27502a983553b971c7",13],
+    "CARio2010":["https://manuals.plus/m/98803b7d8bdf61b2d4d348196f3fe24a35fbf328821a7203cbb521afbb85226d",14],
+    "CARio2011":["https://manuals.plus/m/4293198edebdf8667cfd16dbfab141628f9b613fb62f1033cbba550ecdd62c58",14],
+    "USOptima2017":["https://manuals.plus/m/e9133280aa7f7c1b56e655ac94dbc53f907d0b0f39cb1b6633dd2fa6a5ae28a7",15,16],
+    "USSorento2015":["https://manuals.plus/m/1d6b537566a69a056594d71663ea2a946ebabad06ba411350c1b2ff96cd52700",12],
+    "CASportage2019":["https://manuals.plus/m/678ab9c79664e02e7a03c88d6c462754d5c85fbce05a19b87033fc92a2322516",17,18],
+    "CARio2021":["https://manuals.plus/m/312aae655ccdbf2b6bda0cc7bef9c252178087c712860aecfe8d1636d16f9a53",7],
+    "CAOptima2014":["https://manuals.plus/m/86287cddf16d8bb45cfaea5010efadf6661fd219e8666dc53f0ad0d674c9bce9",19,20],
+    "CACadenza2017":["https://manuals.plus/m/a0fc6395c00026a5f86ad634f4ee73c421963d87d53cea3fa061b515ba2f6605",10],
+    "CACadenza2018":["https://manuals.plus/m/24dd234b1b6d59818b1dac420a406236fab83c11882be09dd2eea1e5f7a90e6e",10],
+    "CAMagentis2009":["https://www.manualzz.com/doc/11230910/kia-magentis-2009-owner-s-manual?lang=el",0],
+    "CAMagentis2010":["https://www.manualzz.com/doc/9053715/kia-magentis-2010-owner-s-manual",0],
+    "CABorrego2009":["https://www.manualzz.com/doc/6602221/kia-borrego-2009-owner-s-manual",14],
+    "CARio2009":["https://www.manualzz.com/doc/14081556/kia-2009-rio-owner-manual?lang=ml",14],
+    "CASoulE2015":["https://www.carmanualsonline.info/kia-soul-ev-2015-2-g-owner-s-manual/28",21],
+    "CASoulE2016":["https://www.carmanualsonline.info/kia-soul-ev-2016-2-g-owner-s-manual/39",21],
+    "CAK9002015":["https://www.carmanualsonline.info/kia-k900-2015-1-g-owner-s-manual/43",22],
+    "CARio2017":["https://www.carmanualsonline.info/kia-rio-2017-owners-manual/35",23],
+    "CASoul2019":["https://www.carmanualsonline.info/kia-soul-2019-owners-manual/46",24]};
+   const book=books[c+family+type+y];
+   if(book){
+    const profiles=[{"oil":[8000,4],"rotate":[12000,0]},
+     {"cool":[100000,60,48000,24],"rotate":[12000,0]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"cool":[200000,60,40000,24],"rotate":[12000,0]},
+     {"oil":[10000,12],"oilSevere":[5000,6],"cool":[200000,60,40000,24],"rotate":[12000,0]},
+     {"coolEV":[192000,0,48000,0],"rotate":[6000,6]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"cool":[192000,120,48000,24],"rotate":[10000,12]},
+     {"oil":[10000,12],"oilSevere":[5000,6],"cool":[192000,120,48000,24],"rotate":[10000,12]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"cool":[192000,120,48000,24],"rotate":[12000,0],"plug":[156000,0]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24]},
+     {"oil":[6000,12],"oilSevere":[3000,6],"plug":[45000,36]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"cool":[192000,120,48000,24],"rotate":[12000,0]},
+     {"oil":[10000,12],"oilSevere":[5000,6],"plug":[72000,36],"cool":[200000,120,50000,24],"rotate":[10000,0]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[60000,60,30000,24],"rotate":[7500,0]},
+     {"oil":[6000,6],"rotate":[12000,0]},
+     {"rotate":[12000,0]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24],"rotate":[7500,0]},
+     {"oil":[6500,6],"oilSevere":[3000,3],"cool":[120000,120,30000,24],"rotate":[7500,0]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,0]},
+     {"oil":[10000,12],"oilSevere":[5000,6],"plug":[70000,0],"rotate":[10000,0],"cool":[200000,120,50000,24]},
+     {"oil":[12000,12],"oilSevere":[6000,6],"cool":[192000,120,48000,24]},
+     {"oil":[5000,6,8000,6],"oilSevere":[5000,3],"cool":[192000,120,48000,24]},
+     {"rotate":[6000,6],"cabin":[12000,6]},
+     {"oil":[12000,12],"rotate":[12000,6]},
+     {"oil":[12000,6],"rotate":[12000,6]},
+     {"rotate":[10000,12],"cool":[192000,120,48000,24]}];
+    const alternate=family==="Soul"?r.gear==="AM7"||/Turbo/i.test(engine):family==="Optima"?[1.6,2].includes(parseFloat(engine)):parseFloat(engine)===2;
+    const id=book[2]!==undefined&&alternate?book[2]:book[1];
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    return found(profiles[id],book[0],"specific",note);
+   }
+  }
+
+  if(us&&b==="Kia"&&ev&&/^EV3 /.test(model)&&y===2027)
+   return found({rotate:[8000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_ev3_ffg.pdf#page=145","specific","Kia’s US EV3 quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 EV3 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 EV3 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+
 });

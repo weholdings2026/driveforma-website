@@ -1794,4 +1794,78 @@
     return found({visit:[10000,12],oil:[10000,12]},link,"specific",note,{sources:[link,brochure]});
    }
   }
+
+  // US workshop schedule extracts. Bind the archive to the engine, drive layout
+  // and aspiration it names, and keep maintenance reminders separate.
+  if(us&&!kind&&y<=2013&&["Mitsubishi","Suzuki","Isuzu","Subaru"].includes(b)){
+   const sheet={
+    "Mitsubishi|2005|Lancer Evolution|2.0|1|AWD":["Lancer Evolution L4-2.0L DOHC Turbo",{"oil":[5000,0]}],
+    "Suzuki|2005|Forenza|2.0|0|FWD":["Forenza L4-2.0L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2005|Forenza Wagon|2.0|0|FWD":["Forenza L4-2.0L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2005|Grand Vitara 4WD|2.5|0|AWD":["Grand Vitara 4WD V6-2.5L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Aerio|2.3|0|FWD":["Aerio L4-2.3L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Aerio AWD|2.3|0|AWD":["Aerio L4-2.3L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Aerio SX|2.3|0|FWD":["Aerio L4-2.3L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Aerio SX AWD|2.3|0|AWD":["Aerio L4-2.3L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Reno|2.0|0|FWD":["Reno L4-2.0L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Grand Vitara|2.7|0|RWD":["Grand Vitara 2WD V6-2.7L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Forenza|2.0|0|FWD":["Forenza L4-2.0L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Forenza Wagon|2.0|0|FWD":["Forenza L4-2.0L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2005|Grand Vitara|2.5|0|RWD":["Grand Vitara 2WD V6-2.5L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Grand Vitara AWD|2.7|0|AWD":["Grand Vitara 4WD V6-2.7L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Suzuki|2006|Verona|2.5|0|FWD":["Verona L6-2.5L",{"oil":[7500,0],"rotate":[7500,7.5]}],
+    "Isuzu|2008|i-370 Crew Cab 4WD|3.7|0|AWD":["i-370 4WD L5-3.7L",{"oilLimit":[7500,12]}],
+    "Isuzu|2008|i-370 Crew Cab 2WD|3.7|0|RWD":["i-370 2WD L5-3.7L",{"oilLimit":[7500,12]}],
+    "Isuzu|2008|i-370 Extended Cab 2WD|3.7|0|RWD":["i-370 2WD L5-3.7L",{"oilLimit":[7500,12]}],
+    "Subaru|2009|Impreza AWD|2.5|0|AWD":["Impreza F4-2.5L SOHC",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Subaru|2009|Impreza Wagon/Outback SPT AWD|2.5|0|AWD":["Impreza F4-2.5L SOHC",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Subaru|2009|Outback Wagon AWD|2.5|0|AWD":["Outback F4-2.5L SOHC",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Subaru|2009|Forester AWD|2.5|1|AWD":["Forester F4-2.5L DOHC Turbo",{"oil":[3750,3.75]}],
+    "Subaru|2009|Legacy AWD|2.5|0|AWD":["Legacy F4-2.5L SOHC",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Subaru|2009|Outback Wagon AWD|3.0|0|AWD":["Outback F6-3.0L DOHC",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2009|Equator 2WD|2.5|0|RWD":["Equator 2WD L4-2.5L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2009|Equator 2WD|4.0|0|RWD":["Equator 2WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Kizashi|2.4|0|FWD":["Kizashi FWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Kizashi S|2.4|0|FWD":["Kizashi FWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Equator 2WD|2.5|0|RWD":["Equator 2WD L4-2.5L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Kizashi AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Kizashi S AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2010|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2010|Equator 2WD|4.0|0|RWD":["Equator 2WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Equator 2WD|4.0|0|RWD":["Equator 2WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Equator 4WD|4.0|0|4WD":["Equator 4WD V6-4.0L",{"oil":[7500,6],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Grand Vitara|2.4|0|RWD":["Grand Vitara 2WD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Kizashi AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Kizashi S AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|Grand Vitara 4WD|2.4|0|4WD":["Grand Vitara 4WD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Grand Vitara 4WD|2.4|0|4WD":["Grand Vitara 4WD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Grand Vitara|2.4|0|RWD":["Grand Vitara 2WD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2010|Grand Vitara 4WD|3.2|0|4WD":["Grand Vitara 4WD V6-3.2L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2010|Grand Vitara|3.2|0|RWD":["Grand Vitara 2WD V6-3.2L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Kizashi|2.4|0|FWD":["Kizashi FWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|Kizashi S|2.4|0|FWD":["Kizashi FWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2013|Kizashi AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2013|Kizashi S AWD|2.4|0|AWD":["Kizashi AWD L4-2.4L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|SX4 AWD|2.0|0|AWD":["SX4 4WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|SX4|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|SX4 Sedan|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2011|SX4 Sport/Anniversary Edition|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|SX4|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|SX4 Sedan|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|SX4 Sport|2.0|0|FWD":["SX4 2WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2012|SX4 AWD|2.0|0|AWD":["SX4 4WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Suzuki|2013|SX4 AWD|2.0|0|AWD":["SX4 4WD L4-2.0L",{"oil":[7500,7.5],"rotate":[7500,7.5]}],
+    "Isuzu|2008|i-290 Extended Cab 2WD|2.9|0|RWD":["i-290 2WD L4-2.9L",{"oilLimit":[7500,12]}]
+   }[[b,y,model,engine.split(" ")[0],Number(/Turbo/.test(engine)),r.drive].join("|")];
+   if(sheet){
+    const [car,rules]=sheet;
+    const miles=(rules.oil||rules.oilLimit)[0];
+    const base="https://charm.li/"+b+"/"+y+"/"+encodeURIComponent(car)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
+    const url=base+miles+"%20MI%20or%20"+(miles*1.6)+"%20KM/";
+    const note="These normal-use items come from the U.S. workshop schedule archived by Operation CHARM. Follow earlier limits in your owner’s booklet or oil reminder. Severe use can shorten the interval.|以上為 Operation CHARM 收錄的美國維修手冊中一般行駛狀況的部分項目。車主手冊或機油提示如有更早期限，請以較早者為準。嚴苛行駛可能需提前保養。|以上为 Operation CHARM 收录的美国维修手册中一般行驶状况的部分项目。车主手册或机油提示如有更早期限，请以较早者为准。严苛行驶可能需提前保养。";
+    return found(rules,url,rules.oilLimit?"monitor":"specific",note);
+   }
+  }
+
 });

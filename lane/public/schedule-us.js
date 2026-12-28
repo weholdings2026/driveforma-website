@@ -1591,4 +1591,30 @@
     }
   }
 
+  // Ford-family onboard service monitors and selected owner tables.
+  if((us||ca)&&!ev&&(b==="Ford"||b==="Lincoln")&&kind!=="Diesel"){
+   const normal=[us?10000:16000,12], monitor="Use the dashboard reminder if it appears sooner. Severe service, equipment and performance supplements can change these limits.|如儀錶板提早提示，請提前保養。嚴苛使用、配備及性能版補充手冊可能影響週期。|如仪表板提早提示，请提前保养。严苛使用、配置及性能版补充手册可能影响周期。";
+   if(b==="Ford"){
+    const truck=y===2027&&/^F-?150\b/.test(s),sport=y===2026&&/^BRONCO SPORT\b/.test(s);
+    if(truck||sport){
+     const q={oil:normal,brakeFluid:[0,36],cabin:[us?20000:32000,0],air:[us?30000:48000,0]};
+     if(!/RAPTOR/.test(s))Object.assign(q,{plug:[us?100000:160000,0],at:[us?150000:240000,0],cool:[us?200000:320000,120,us?100000:160000,60]});
+     return found(q,truck?"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=11294":"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2026_Bronco_Sport_OM_EN-US_v1.pdf","monitor",truck?"Follow earlier oil alerts and the performance supplement. For a pickup bed power outlet with severe use, spark plugs are due at 60,000 mi (96,600 km).|以較早的機油提示及性能版補充手冊為準。配備貨斗電源插座並作嚴苛用途時，火星塞每 96,600 公里（60,000 英里）更換。|以较早的机油提示及性能版补充手册为准。配备货斗电源插座并作严苛用途时，火花塞每 96,600 公里（60,000 英里）更换。":monitor);
+    }
+    if(y===2027&&/^MAVERICK\b/.test(s)){
+     const hybrid=kind==="HEV";
+     return found({oil:hybrid?[0,12]:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2327710&Uid=G2329663&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=11312","monitor",hybrid?"Follow the monitor within one year. A hybrid may go farther than the usual distance limit.|油電車里程可能較長，請按照儀錶提示，最遲一年內更換。|混动车里程可能较长，请按照仪表提示，最迟一年内更换。":monitor);
+    }
+    if(y===2017&&/^TRANSIT CONNECT\b/.test(s)&&engine.startsWith("2.5 L"))
+     return found({air:[us?30000:48000,0]},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1623682&Uid=G1628577&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612531&userMarket=usa&vFilteringEnabled=False&variantid=4218","monitor","Follow the oil-life monitor. Ford’s example places the engine air filter at 30,000 mi (48,000 km). Check it sooner in dust. Only for frequent towing, roof cargo, heavy commercial idling or dusty roads, also change automatic transmission fluid every 30,000 mi (48,000 km).|依機油壽命提示保養。福特範例在 48,000 公里（30,000 英里）更換空氣濾芯，多塵路況請提前檢查。只有經常拖車、使用車頂行李架、商用長時間怠速或在多塵路面行駛，才需每 48,000 公里更換自排油。|依机油寿命提示保养。福特示例在 48,000 公里（30,000 英里）更换空气滤芯，多尘路况请提前检查。只有经常拖车、使用车顶行李架、商用长时间怠速或在多尘路面行驶，才需每 48,000 公里更换自动变速箱油。");
+    if(y===2024&&/^RANGER\b/.test(s))return found({oil:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2066315&Uid=G2328629&buildType=web&countryCode=USA&div=f&languageCode=EN&userMarket=USA&vCode=&vFilteringEnabled=True&variantid=9478","monitor",monitor);
+    if(y===2025&&/^BRONCO RAPTOR\b/.test(s))return found({oil:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2427133&Uid=G2427132&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=CAN&vFilteringEnabled=False&variantid=10129","monitor",monitor);
+    if(ca&&(y===2005||y===2007)){
+     const oilGuide=({"2005FIVE HUNDRED":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05500og2e.pdf#page=68","2005FREESTAR":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05winog2e.pdf#page=85","2005FREESTYLE":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05219og3e.pdf#page=16","2007GRAND MARQUIS":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/07grnog2e.pdf#page=81"})[y+s.replace(/ (?:AWD|FWD|4WD|FFV|VAN|WAGON).*$/,"")];
+     if(oilGuide)return found({oil:[8000,6]},oilGuide,"monitor","The oil monitor uses approximately 8,000 km or 180 days. Follow any earlier alert.|機油監測系統以約 8,000 公里或 180 天為準。較早提示時應提前保養。|机油监测系统以约 8,000 公里或 180 天为准。较早提示时应提前保养。");
+    }
+   }
+   if(b==="Lincoln"&&/^NAVIGATOR\b/.test(s)&&(y===2024||(us&&y===2027)))
+    return found({oil:normal},y===2024?"https://manualzz.com/doc/74016824/lincoln-navigator-2024-owner-manual":"https://carmanuals2.com/lincoln/navigator-2027-owner-s-manual-143297","monitor",monitor);
+  }
 });
