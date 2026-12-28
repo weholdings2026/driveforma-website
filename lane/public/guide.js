@@ -376,6 +376,11 @@
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   set("caption",active==="bs"?["All four wheels","四輪","四轮"][l]:labels[axle][l]);
   set("what",item.what[l]);showBattery(l);
+  set("symptoms-title",["What you might notice","你可能察覺的徵兆","你可能注意到的症状"][l]);
+  set("symptoms",serviceSymptoms[active][l]);
+  get("damper").hidden=active!=="bt";
+  set("damper-title",active==="bt"?damperTitle[l]:"");
+  set("damper-text",active==="bt"?damperText[l]:"");
   for(const key of ["why","benefit","wait"]){
    set(key+"-title",key==="why"?serviceQuestions[active][l]:labels[key][l]);
    set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);

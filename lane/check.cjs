@@ -348,6 +348,10 @@ async function tests(files,origin="https://preview.example"){
    if(!model&&!reason){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
      const text=id=>test.get("ln-"+id).textContent;
+     ok(text("symptoms").length>=(lang?20:60)&&!text("symptoms").includes("undefined"),"symptoms "+c.key+" "+lang);
+     ok(test.get("ln-damper").hidden===(c.key!=="bt"),"hydraulic damper only for tensioner");
+     if(c.key==="bt")ok(text("damper-text").includes(["seal","油封","油封"][lang]),"explain tensioner oil seal");
+     if(["fm","fr","rm","rr","bs"].includes(c.key))ok(/vibrat|震動|振动/.test(text("symptoms")),"brake vibration "+c.key);
      ok(text("why-title").endsWith(lang?"？":"?")&&text("why-title").length>5,"customer question "+c.key);
      for(const id of ["why","benefit","wait"])ok(text(id).length>=(lang?24:105)&&!text(id).includes("undefined"),"detail "+c.key+" "+lang+" "+id);
      if(["fr","rr"].includes(c.key)){
@@ -355,6 +359,11 @@ async function tests(files,origin="https://preview.example"){
       ok(text("benefit").includes(["discard limit","報廢極限","报废极限"][lang]),"discard limit "+c.key);
      }
      ok(art.includes(c.names[lang]),"single art");
+     if(c.key==="me"){
+      ok(art.includes("PFI")&&art.includes("GDI")&&(art.match(/<svg /g)||[]).length===2,"compare both injectors");
+      ok(art.includes("ln-mist")&&art.includes(["Carbon","積碳","积碳"][lang])&&!/undefined|NaN/.test(art),"show fuel path and deposits");
+     }
+     if(c.key==="ma"&&!lang)ok(text("what").includes("too little fuel")&&text("wait").includes("fill-up"),"MAF correction and cost");
      const actors=[...art.matchAll(/class="(ln-[a-z]+)"/g)].map(m=>m[1]).filter(k=>k!=="ln-mechanism"&&k!=="ln-bob");
      ok(actors.length&&actors.every(k=>files["guide.css"].includes("."+k+"{")||files["guide.css"].includes("."+k+",")),"animated parts for "+c.key);
    }

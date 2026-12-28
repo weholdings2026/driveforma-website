@@ -75,6 +75,20 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 @media(pointer:coarse){
  #lane-example .pager button{width:44px}
 }
+#lane-example .ln-fuel-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(110deg,#10233555,#30416533)}
+#lane-example .ln-fuel-panel{padding:20px 14px 16px;text-align:center;line-height:1.44;color:#e3ecff;font-size:15px}
+#lane-example .ln-fuel-panel+ .ln-fuel-panel{border-left:1px solid #ffffff30}
+#lane-example .ln-fuel-panel strong{display:block;font-size:clamp(17px,2cqi,22px);letter-spacing:-.035em;color:#fff}
+#lane-example .ln-fuel-panel svg{width:100%;height:auto;display:block;margin:6px auto;max-width:375px}
+#lane-example .ln-fuel-panel div{max-width:38ch;margin-inline:auto;text-wrap:pretty}
+@container lane (max-width:640px){
+ #lane-example .ln-fuel-compare{grid-template-columns:1fr}
+ #lane-example .ln-fuel-panel{padding:13px 14px;font-size:14px}
+ #lane-example .ln-fuel-panel svg{max-width:252px;margin-block:2px}
+ #lane-example .ln-fuel-panel+ .ln-fuel-panel{border-left:0;border-top:1px solid #ffffff30}
+}
+@keyframes lns-inject{0%,100%{opacity:.45}24%,68%{opacity:1}}
+@keyframes lns-mist{to{stroke-dashoffset:-40}}
 @keyframes lns-spin{to{transform:rotate(360deg)}}
 @keyframes lns-flow{to{stroke-dashoffset:-120}}
 @keyframes lns-bob{50%{transform:translateY(-6px) rotate(-4deg)}}
@@ -89,6 +103,8 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 @keyframes lns-fire{0%,100%{opacity:.08;transform:scale(.7)}36%{opacity:.36;transform:scale(.92)}48%{opacity:1;transform:scale(1.15)}}
 @keyframes lns-shine{0%,100%{opacity:.3}50%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
+ #lane-example .ln-jet{animation:lns-inject 1.75s ease-in-out infinite}
+ #lane-example .ln-mist{animation:lns-mist .8s linear infinite}
  #lane-example .ln-teeth{animation:lns-gears .72s linear infinite}
  #lane-example .ln-turn{animation:lns-spin var(--period,8s) linear infinite}
  #lane-example .ln-flow{animation:lns-flow 2.1s linear infinite}

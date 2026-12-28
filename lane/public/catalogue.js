@@ -372,19 +372,19 @@ const catalog = [
    "发动机积碳清洁保养"
   ],
   "what": [
-   "On gasoline engines with direct injection alone, the injector sprays fuel inside the cylinder. Fuel never washes the backs of the intake valves, so oily vapours can leave deposits there.",
-   "只採用缸內直噴的汽油引擎，會把汽油直接噴入汽缸。汽油沒有流過進氣門背面，油氣便可能在那裏逐漸形成積碳。",
-   "只采用缸内直喷的汽油发动机会把汽油直接喷入气缸。汽油不会流过进气门背面，油气就可能在那里逐渐形成积碳。"
+   "Follow the gold spray. With port injection, fuel passes over the intake valve on its way into the cylinder. Direct injection puts the fuel right inside the cylinder. That precision can improve fuel economy, but the spray misses the back of the valve. Some engines use both systems.",
+   "看看金色的油霧。進氣道噴射的汽油先流過進氣門，再進入汽缸。缸內直噴把汽油直接噴入汽缸，精準控制噴油有助節省燃油，但沖洗不到進氣門背面。有些引擎會同時採用兩種噴射系統。",
+   "看看金色的油雾。进气道喷射的汽油先流过进气门，再进入气缸。缸内直喷把汽油直接喷入气缸，精确控制喷油有助于节省燃油，但冲洗不到进气门背面。有些发动机会同时采用两种喷射系统。"
   ],
   "why": [
-   "A rough cold start or a misfire can have several causes. Before recommending valve cleaning, a technician can use a small camera to look for buildup and check whether it’s interfering with airflow or stopping a valve from closing properly.",
-   "冷車起動時引擎抖動或失火，可能有多種原因。建議清潔進氣門之前，技師可用內窺鏡查看積碳，並檢查積碳有否阻礙進氣或令氣門關不緊。",
-   "冷车启动时发动机抖动或缺火，可能有多种原因。建议清洗进气门之前，技师可以用内窥镜查看积碳，并检查积碳是否阻碍进气或导致气门关不严。"
+   "Each intake valve is a small door that lets air into the engine. Oily vapours can bake onto its back. Thick deposits can narrow the opening or keep the valve from closing tightly. A technician can use a small camera to look for buildup and compare what they see with the engine tests.",
+   "進氣門像一道小門，讓空氣進入引擎。油氣在氣門背面受熱，久而久之會形成積碳。積碳太厚會收窄進氣通道，甚至令氣門關不緊。技師可用內窺鏡查看積碳，再配合引擎測試結果判斷。",
+   "进气门就像一扇小门，让空气进入发动机。油气在气门背面受热，久而久之会形成积碳。积碳过厚会使进气通道变窄，甚至让气门关不严。技师可以用内窥镜查看积碳，再结合发动机测试结果判断。"
   ],
   "benefit": [
-   "When deposits are the cause, cleaning the backs of the valves can help the engine run smoothly again. The treatment has to reach those surfaces. On an engine with direct injection alone, a cleaner poured into the fuel tank won’t reach them.",
-   "若問題源於積碳，直接清潔進氣門背面有助引擎回復平穩。清潔方法要能接觸到積碳的位置。只採用缸內直噴的引擎，即使在油缸加入清潔劑，也洗不到進氣門背面。",
-   "如果问题出在积碳上，直接清洗进气门背面有助于发动机恢复平稳运行。清洁方法必须能接触到积碳的位置。只采用缸内直喷的发动机，即使在油箱里加入清洁剂，也洗不到进气门背面。"
+   "If deposits are restricting airflow, cleaning the valve backs can restore airflow and smooth out a rough idle. The method matters. On a direct-injection-only engine, a fuel-tank additive goes through the injector below the valve. Cleaning the valve backs requires reaching them from the intake side.",
+   "若積碳阻礙進氣，清潔氣門背面可改善進氣，令怠速更平穩。關鍵在於清潔位置。純直噴引擎的油缸添加劑會經氣門下方的噴油嘴進入汽缸。要清除氣門背面的積碳，清潔程序必須從進氣側接觸到該處。",
+   "如果积碳阻碍进气，清洗气门背面可改善进气，让怠速更平稳。关键在于清洗位置。纯直喷发动机的油箱添加剂会经过气门下方的喷油嘴进入气缸。要清除气门背面的积碳，需要从进气侧接触到该部位。"
   ],
   "wait": [
    "Heavy buildup can make a valve stick and the engine misfire repeatedly. Stubborn deposits may require removing the intake manifold to clean the valves by hand or with special tools. That extra labour can raise the repair cost.",
@@ -395,13 +395,13 @@ const catalog = [
   "tags": [
    [
     "Intake valve",
-    "進氣閥",
+    "進氣門",
     "进气门"
    ],
    [
-    "Carbon deposits",
-    "積碳",
-    "积碳"
+    "Fuel injector",
+    "噴油嘴",
+    "喷油嘴"
    ]
   ],
   "cut": [
@@ -525,9 +525,9 @@ const catalog = [
    "发动机加速时，如果张紧器无力导致皮带松弛，即使新皮带也会打滑。一起更换两个磨损的零件，有助于皮带在负荷变化时仍能保持在正确位置并抓紧带轮，减少新皮带边缘过早磨损。"
   ],
   "wait": [
-   "A slipping belt heats up and can shred or come off. If it drives the alternator, charging stops and the engine may stall. You could need another belt and a tow. If the charging warning comes on, pull over safely and get help.",
-   "皮帶打滑會生熱，可能撕裂或脫落。若這條皮帶帶動發電機，充電便會中斷，引擎也可能熄火。你可能要再換一條皮帶，還要付拖車費。若充電警示燈亮起，請在安全地點靠邊停車並求助。",
-   "皮带打滑会发热，可能撕裂或脱落。如果这条皮带带动发电机，充电就会中断，发动机也可能熄火。你可能需要再换一条皮带，还要付拖车费。如果充电警告灯亮起，请安全靠边停车并求助。"
+   "A slipping belt heats up and can shred or come off. If it drives the alternator, charging stops and the engine may stall. If it drives the water pump, the engine can overheat. If the charging or temperature warning comes on, pull over safely and get help.",
+   "皮帶打滑會生熱，可能撕裂或脫落。若這條皮帶帶動發電機，充電便會中斷，引擎也可能熄火。若它帶動水泵，引擎可能過熱。若充電或水溫警示燈亮起，請在安全地點靠邊停車並求助。",
+   "皮带打滑会发热，可能撕裂或脱落。如果这条皮带带动发电机，充电就会中断，发动机也可能熄火。如果它带动水泵，发动机可能过热。如果充电或水温警告灯亮起，请安全靠边停车并求助。"
   ],
   "short": "Drive belt + tensioner",
   "tags": [
@@ -694,9 +694,9 @@ const catalog = [
    "清洁空气流量传感器"
   ],
   "what": [
-   "The mass airflow sensor measures how much air enters the engine. The engine computer uses that reading to decide how much fuel to inject.",
-   "空氣流量感應器量度進入引擎的空氣量，讓引擎電腦計算合適的噴油量。",
-   "空气流量传感器测量进入发动机的空气量，发动机电脑据此计算合适的喷油量。"
+   "The mass airflow sensor (MAF) measures incoming air. On a gasoline engine, a low reading can make the computer inject too little fuel at first. An oxygen sensor in the exhaust can then tell it to add fuel back. A high reading can do the opposite.",
+   "空氣流量感應器（MAF）量度進入引擎的空氣量。汽油引擎的讀數若偏低，電腦起初可能噴油不足。排氣管內的氧氣感應器偵測到後，電腦便可增加噴油量來調整。若讀數偏高，情況則可能相反。",
+   "空气流量传感器（MAF）测量进入发动机的空气量。汽油发动机的读数若偏低，电脑起初可能喷油不足。排气管内的氧传感器检测到后，电脑便可增加喷油量来调整。如果读数偏高，情况则可能相反。"
   ],
   "why": [
    "Dust or oil on the sensor can throw off its readings. A technician can compare the readings at idle and under acceleration with what your engine should show. An air leak or a wiring fault can look similar, so a fault code alone isn’t enough.",
@@ -704,14 +704,14 @@ const catalog = [
    "传感器沾上灰尘或油污，读数可能会失准。技师会对照标准值，检查发动机怠速和加速时的读数。进气系统漏气或线路故障也可能出现类似情况，单靠故障码无法确定原因。"
   ],
   "benefit": [
-   "If the manufacturer permits cleaning, removing residue may restore an accurate reading. A repeat test helps confirm the fix. When readings return to normal, you may avoid the cost of a new sensor.",
-   "若車廠容許清潔，清除污垢後，感應器的讀數有機會恢復正常。技師可再測試一次，確認問題有否解決。如果讀數回復正常，便可能省下更換感應器的費用。",
-   "如果厂家允许清洁，清除污垢后，传感器的读数可能恢复正常。技师可以再次检测，确认问题是否解决。如果读数恢复正常，就有机会省下更换传感器的费用。"
+   "If dirt is causing the error and the manufacturer allows cleaning, removing it can bring fuel use back toward normal. Comparing readings before and after the service shows whether cleaning worked and may save you the cost of a new sensor.",
+   "若污垢令讀數失準，而車廠容許清潔，清除污垢有助油耗回復正常。比較清潔前後的讀數，可確認清潔有否奏效，也可能省下更換感應器的費用。",
+   "如果污垢导致读数失准，且厂家允许清洗，清除污垢有助于油耗恢复正常。比较清洗前后的读数，可以确认清洗是否有效，也可能省下更换传感器的费用。"
   ],
   "wait": [
-   "With the wrong air reading, the engine may hesitate when you press the accelerator or use more fuel than usual. If the reading stays off after cleaning, further testing can identify a damaged sensor or another fault.",
-   "進氣量讀數失準，踩油門時引擎可能反應較慢，耗油量也可能增加。若清潔後讀數仍有偏差，便要進一步檢查感應器有否損壞，或是否另有故障。",
-   "进气量读数失准，踩油门时发动机可能反应迟缓，油耗也可能增加。如果清洁后读数仍有偏差，就需要进一步检查传感器是否损坏，或是否另有故障。"
+   "If the computer can’t fully correct the mixture and the engine burns too much fuel, you pay for that extra fuel at every fill-up. Too little fuel can make the car hesitate when you accelerate. Cleaning a sensor that already reads correctly is unlikely to save fuel.",
+   "若電腦未能完全修正混合比例，引擎持續噴油過多，每次入油便要多花錢。若噴油不足，加速時可能遲疑。讀數本來就準確的感應器，清潔後通常不會更慳油。",
+   "如果电脑无法完全修正混合比例，发动机持续喷油过多，每次加油就要多花钱。喷油不足时，加速可能迟缓。传感器读数本来就准确的话，清洗后通常不会更省油。"
   ],
   "short": "MAF sensor",
   "tags": [
@@ -1149,6 +1149,38 @@ const catalog = [
 ];
 // Routine service covers four wheels. Keep the old axle-specific service
 // entries for previously sent customer links only.
+const serviceSymptoms={
+ ba:["The starter may turn slowly or click, especially after a cold night. The lights can still come on even if the battery lacks the power to start the car.","停了一晚後，尤其天冷時，起動摩打可能轉得很慢，或只聽到咔嗒聲。即使車燈能亮，電池也未必夠力起動引擎。","停了一晚后，尤其天冷时，起动机可能转得很慢，或只能听见咔嗒声。即使车灯能亮，蓄电池也未必有足够的电力启动发动机。"],
+ bf:["Old fluid can feel normal until the brakes get hot. If the pedal goes soft or sinks, pull over safely and call for help. Vibration during a stop can come from the discs or other parts and needs a separate check.","舊煞車油在煞車升溫前可能感覺正常。若腳踏變軟或持續下沉，請立即安全停車求助。煞車時的震動可能來自煞車碟或其他部件，需要另行檢查。","旧刹车油在刹车升温前可能感觉正常。如果踏板变软或不断下沉，请立即安全停车求助。刹车时的振动可能来自刹车盘或其他部件，需另行检查。"],
+ bs:["The car may pull to one side, vibrate as you slow down or smell hot after a short drive. A sticking brake can also wear out the hidden inner pad without making any noise.","減速時車輛可能偏向一邊或震動，開了不遠便有焦味。煞車卡滯也可能無聲無息地磨薄看不見的內側煞車皮。","减速时车辆可能跑偏或振动，开了不远就有焦味。刹车卡滞也可能在没有异响的情况下磨薄看不见的内侧刹车片。"],
+ fm:["You may feel a rhythmic pulse in the pedal or a vibration through the steering wheel during ordinary braking. A quick pulse during an emergency stop can be normal ABS operation. Measurements help tell whether the front discs need work.","平常煞車時，腳踏可能有規律地頂腳，方向盤也可能震動。緊急煞車時快速彈腳則可能是防鎖死系統正常運作。量度後才能判斷前煞車碟是否需要處理。","平时刹车时，踏板可能有规律地顶脚，方向盘也可能振动。紧急刹车时快速弹脚可能是防抱死系统正常工作。测量后才能判断前刹车盘是否需要处理。"],
+ rm:["You may notice vibration through the seat or a pulsing pedal as you brake. A quick pulse during an emergency stop can be normal ABS operation. Where you feel a shake alone can’t identify the axle. The technician measures the discs.","煞車時可能感到座椅震動或腳踏有規律地頂腳。緊急煞車時快速彈腳可能是防鎖死系統正常運作。單憑震動位置無法判斷是哪對車輪出問題，技師需要量度煞車碟。","刹车时可能感到座椅振动或踏板有规律地顶脚。紧急刹车时快速弹脚可能是防抱死系统正常工作。仅凭振动位置无法判断是哪对车轮有问题，技师需要测量刹车盘。"],
+ cf:["The fan sounds busy but little air comes out. The windows may take longer to clear on damp days, even with the fan turned up.","風扇聲很大，出風卻很弱。潮濕天氣即使開大風量，車窗也可能要更久才能除霧。","风扇声音很大，出风却很弱。潮湿天气即使把风量开大，车窗也可能要更久才能除雾。"],
+ ac:["A damp, musty smell may come through the vents for the first few seconds after you switch on the air conditioning. The air can still feel cold.","開冷氣後的頭幾秒，出風口可能帶有潮濕的霉味，即使冷氣仍然夠凍。","打开空调后的头几秒，出风口可能有一股潮湿的霉味，即使制冷仍然正常。"],
+ co:["Coolant can age without any warning. A sweet smell, a coloured puddle or a rising temperature gauge may point to a leak or another cooling problem. Stop safely if it overheats.","冷卻液老化未必有徵兆。甜味、車底有色水漬或水溫上升，可能代表漏液或冷卻系統有問題。若引擎過熱，請安全停車。","冷却液老化可能没有征兆。甜味、车底有色水迹或水温升高，可能提示漏液或冷却系统故障。若发动机过热，请安全停车。"],
+ fd:["You may hear a whine from the front that changes as you press or lift off the accelerator. Tires and wheel bearings can sound similar. The oil can need attention before any noise starts.","踩下或鬆開油門時，車頭的嗡嗡聲可能隨之改變。輪胎和車輪軸承也可能發出類似聲音。即使未有異響，齒輪油也可能需要保養。","踩下或松开油门时，车头的嗡嗡声可能随之变化。轮胎和车轮轴承也可能发出类似的声音。即使没有异响，齿轮油也可能需要保养。"],
+ rd:["A hum or whine from the rear may change when you accelerate or coast. Oil near the rear axle can be a sign of a leak. Water contamination can be silent.","加速或滑行時，車尾的嗡嗡聲可能有變化。後軸附近有油漬可能代表漏油。即使齒輪油入了水，也可能沒有異響。","加速或滑行时，车尾的嗡嗡声可能发生变化。后轴附近的油迹可能表示漏油。齿轮油进水时也可能没有异响。"],
+ db:["A brief squeal when you start the car or turn on the A/C can be a slipping belt. A worn belt may also stay quiet, so the rib and edge inspection matters.","起動引擎或開冷氣時短暫的尖叫聲，可能來自皮帶打滑。皮帶磨損也可以沒有聲音，所以要檢查凸紋和邊緣。","启动发动机或打开空调时短暂的尖叫声，可能来自皮带打滑。皮带磨损也可能没有声音，因此要检查皮带的凸棱和边缘。"],
+ bt:["You may hear a rattle at idle or a squeal as the engine speeds up. A small leak can show up during an inspection before you hear anything.","怠速時可能聽到咯咯聲，加速時可能有尖叫聲。輕微滲漏可能在出現異響前已被技師發現。","怠速时可能听到咯咯声，加速时可能有尖叫声。轻微渗漏可能在出现异响前就被技师发现。"],
+ ef:["A clogged filter can make the engine feel sluggish when you merge or climb a hill. A small tear may let dust through without changing how the car feels.","濾芯堵塞時，上斜或駛入快線加速可能感到無力。細小裂口卻可讓灰塵進入，駕駛時未必察覺。","滤芯堵塞时，上坡或并入快车道加速可能感到无力。小裂口可能让灰尘进入，开车时却未必能察觉。"],
+ of:["Sludge can build up quietly. Dark oil by itself doesn’t tell you the engine needs flushing. An oil pressure warning calls for a safe stop and engine shutdown right away.","油泥可以慢慢積聚而沒有徵兆。單憑機油顏色深無法判斷是否要清洗。若機油壓力警示燈亮起，請立即安全停車並熄匙。","油泥可能悄悄积累。仅凭机油颜色深无法判断是否需要清洗。若机油压力警告灯亮起，请立即安全停车并熄火。"],
+ lb:["One side may look dim against a wall. A turn signal might blink faster than usual, or the dash may show a lamp warning. A failed rear bulb can go unnoticed from inside.","照向牆壁時，一邊車燈可能較暗。方向燈可能閃得特別快，或儀錶出現車燈警示。在車內很難察覺車尾燈泡燒掉。","照向墙壁时，一侧车灯可能较暗。转向灯可能闪得特别快，仪表也可能出现车灯警告。在车内很难察觉车尾灯泡烧坏。"],
+ me:["The engine may shake for a few seconds after a cold start, hesitate or stumble. Worn spark plugs can feel similar, so the symptoms alone can’t confirm carbon buildup.","冷車起動後，引擎可能抖動幾秒，或加速時不順暢。火花塞磨損也會有類似情況，單憑這些徵兆不能確定有積碳。","冷车启动后，发动机可能抖动几秒，或加速时不顺畅。火花塞磨损也会有类似情况，仅凭这些症状不能确定有积碳。"],
+ ma:["The car may hesitate when you accelerate, idle unevenly or use more fuel. A check engine light can appear even when you feel little change.","加速時可能反應遲緩、怠速不穩或耗油量增加。有時即使行車感覺如常，引擎故障燈也會亮起。","加速时可能反应迟缓、怠速不稳或油耗增加。有时即使驾驶感觉正常，发动机故障灯也会亮起。"],
+ sp:["The engine might take longer to start or feel like it skips a beat under acceleration. The plugs can reach their replacement interval before you notice a change.","起動引擎可能要多轉幾下，加速時也可能突然頓一頓。即使駕駛感覺如常，火花塞也可能已到更換週期。","发动机可能要多转几下才能启动，加速时也可能突然顿挫。即使驾驶感觉正常，火花塞也可能已经到了更换周期。"],
+ tb:["As you come to a stop, the engine speed may dip, rise and dip again. You might feel the car shudder even though it runs smoothly at higher speeds.","停車時，引擎轉速可能忽高忽低，車身也會抖動，高速行駛時卻很順暢。","停车时，发动机转速可能忽高忽低，车身也会抖动，高速行驶时却很顺畅。"],
+ tr:["One tire may keep losing air after you inflate it, even if it looks round. A pressure warning can be the first clue. A leaking valve or wheel rim can cause the same problem.","輪胎充氣後看起來仍飽滿，胎壓卻一再下降。胎壓警示可能是第一個徵兆。氣嘴或輪圈漏氣也會有相同情況。","轮胎充气后看起来仍饱满，胎压却反复下降。胎压警告可能是第一个征兆。气门嘴或轮辋漏气也会有同样的情况。"],
+ ti:["You may feel less grip in rain or a vibration that increases with speed. A sudden thump or strong new vibration calls for a safe stop and a tire inspection before going farther.","雨天抓地力可能變差，或車速愈快震動愈明顯。若突然出現拍打聲或劇烈震動，請安全停車，檢查輪胎後才繼續行駛。","雨天抓地力可能变差，或车速越快振动越明显。如果突然出现拍打声或剧烈振动，请安全停车，检查轮胎后再继续行驶。"]
+};
+serviceSymptoms.fr=serviceSymptoms.fm;
+serviceSymptoms.rr=serviceSymptoms.rm;
+serviceSymptoms.fb=serviceSymptoms.rb=serviceSymptoms.bs;
+const damperTitle=["Why would a belt tensioner leak?","皮帶張緊器為甚麼會漏油？","皮带张紧器为什么会漏油？"];
+const damperText=[
+ "Some tensioners have a small oil-filled damper. A spring keeps the belt tight, while the damper acts like a shock absorber to control bounce. Heat and heavy loads can let oil past the seal around the moving rod. As oil escapes, the belt can start to flutter, slip and wear faster. A technician checks for fresh oil at the seal, rules out a leak from above and checks how the arm moves. A stain alone can’t confirm a fault.",
+ "有些張緊器內有一個小型油壓減震器。彈簧負責拉緊皮帶，減震器則控制皮帶彈跳。高溫和重負荷下，油液可能從活動桿的油封滲出。油液流失後，皮帶可能抖動、打滑，加快磨損。技師會檢查油封有否新油滲出，排除上方零件滴油，再檢查張緊臂的活動情況。單憑油漬無法確定故障。",
+ "有些张紧器内有一个小型液压减振器。弹簧负责拉紧皮带，减振器则控制皮带弹跳。高温和重负荷下，油液可能从活动杆的油封渗出。油液流失后，皮带可能抖动、打滑，加快磨损。技师会检查油封是否有新油渗出，排除上方零件滴油，再检查张紧臂的活动情况。仅凭油迹无法确认故障。"
+];
 const serviceQuestions={
  cf:["Why replace the filter if the fan still works?","風扇還在轉，為何要換冷氣濾芯？","风扇还在转，为什么要换空调滤芯？"],
  fd:["Why change the oil if the gears sound fine?","齒輪沒有異響，為何仍要換油？","齿轮没有异响，为什么还要换油？"],
