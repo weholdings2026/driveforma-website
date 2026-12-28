@@ -21,7 +21,11 @@ for(const [market,years] of Object.entries(directory)){
  const seen=new Set(),makes=new Set(),gaps={};
  const families=new Map(),byBrand=new Map();
  // Only government catalogue data. Never reads a driver's selections or service history.
- function missing(make,model,year,kind){
+ const audit=new Map();
+ function missing(make,model,year,kind,engine,gear,drive){
+  const configId=JSON.stringify([make,model,engine,gear,drive,kind]);
+  if(!audit.has(configId))audit.set(configId,[]);
+  audit.get(configId).push(+year-2000);
   gaps[make]=(gaps[make]||0)+1;
   const name=model.toUpperCase().replace(/\b(?:AWD|4WD|2WD|RWD|FWD|4X4|4X2)\b/g,"").replace(/\s+/g," ").trim();
   const id=make+" "+name+(kind?" "+kind:"");
@@ -44,7 +48,7 @@ for(const [market,years] of Object.entries(directory)){
  for(const r of curated){
   if(r.verified){checkComparisons(r);recordIntervals("specific",window.LaneMazda.profiles[r.profile])}
   count[r.verified?"specific":"manual"]++;
-  if(!r.verified)missing("Mazda",r.model,r.year,"");
+  if(!r.verified)missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
  }
  for(const [year,brands] of Object.entries(years))for(const [make,rows] of Object.entries(brands)){
   for(const [model,engine,gear,drive,kind] of rows){
@@ -59,13 +63,24 @@ for(const [market,years] of Object.entries(directory)){
    recordIntervals(scope,rules);
    if(scope!=="manual"){
     makes.add(make);assert(sources.length>0&&(Object.keys(rules).length>0||scope==="monitor"&&result.advice),"Schedule details "+key);
-   }else{assert.equal(Object.keys(rules).length,0);missing(make,model,year,kind)}
+   }else{assert.equal(Object.keys(rules).length,0);missing(make,model,year,kind,engine,gear,drive)}
    assert(sources.every(url=>url.startsWith("https://")),"Source "+key+JSON.stringify(sources));
    if(kind==="BEV"||kind==="FCEV")assert(!rules.oil&&!rules.oilLimit&&!rules.plug&&!rules.air,"Unexpected engine rule "+key);
    for(const pair of Object.values(rules))assert([2,4].includes(pair.length)&&pair.every(n=>Number.isInteger(n)&&n>=0)&&pair.some(Boolean),"Invalid interval "+key+" "+JSON.stringify(pair));
   }
  }
  assert.equal(Object.values(gaps).reduce((a,b)=>a+b,0),count.manual);
+ // Private build audit of the unverified government listings at the v17 baseline.
+ let batch=[],part=0;
+ function emit(){
+  if(batch.length)console.log("Lane baseline",market,part++,JSON.stringify(batch));
+  batch=[];
+ }
+ for(const [id,ys] of audit){
+  batch.push([...JSON.parse(id),ys]);
+  if(JSON.stringify(batch).length>6200)emit();
+ }
+ emit();
  const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
  console.log("Lane outstanding",market,JSON.stringify(sorted));
  for(const [brand,n] of sorted)if(n>=25){
