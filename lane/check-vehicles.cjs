@@ -24,8 +24,19 @@ for(const [market,years] of Object.entries(directory)){
   if(!byBrand.has(make))byBrand.set(make,new Map());
   const byYear=byBrand.get(make);byYear.set(+year,(byYear.get(+year)||0)+1);
  }
+ const pairs={};let paired=0;
+ function checkComparisons(r){
+  const compared=window.LaneMarket.comparisons(r,directory);
+  if(Object.keys(compared).length)paired++;
+  for(const [id,peer] of Object.entries(compared)){
+   assert(market!=="MX"&&peer.market===(market==="CA"?"US":"CA"));
+   assert(peer.source.startsWith("https://")&&peer.rule.some(Boolean));
+   pairs[id]=(pairs[id]||0)+1;
+  }
+ }
  const curated=market==="CA"?window.LaneMazda.rows:[];
  for(const r of curated){
+  if(r.verified)checkComparisons(r);
   count[r.verified?"specific":"manual"]++;
   if(!r.verified)missing("Mazda",r.model,r.year,"");
  }
@@ -36,6 +47,7 @@ for(const [market,years] of Object.entries(directory)){
    if(make==="Mazda"&&curated.some(r=>r.year===+year&&byModel(model.replace(/ (?:4WD|AWD|2WD|FWD|RWD|GT|Turbo|4-Door|5-Door|4DR|5DR|Sport)\b.*$/i,"").replace(/^Mazda(?=\d)/i,""))===byModel(r.model.replace(/^Mazda(?=\d)/i,""))))continue;
    const result=match({market,year:+year,make,model,engine,gear,drive,kind});
    const {rules,sources,scope}=result;
+   if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));
    count[scope]++;
    if(scope!=="manual"){
@@ -56,5 +68,6 @@ for(const [market,years] of Object.entries(directory)){
  for(let i=0,top=[...families].sort((a,b)=>b[1].n-a[1].n).slice(0,120);i<top.length;i+=15){
   console.log("Lane gap groups",market,i,JSON.stringify(top.slice(i,i+15).map(([k,v])=>[k,v.n,[...v.years].sort().map(y=>y%100).join(",")])));
  }
+ console.log("Lane market comparisons",market,paired,JSON.stringify(pairs));
  console.log("Lane planner coverage",market,JSON.stringify(count),Array.from(makes).sort().join("/"));
 }

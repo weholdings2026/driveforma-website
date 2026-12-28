@@ -108,3 +108,7 @@
 #lane-example .mx-timing:empty{display:none}
 
 .lane-input-hint:not([hidden]){display:block;grid-column:1/-1;color:#853e08;font-size:.82rem;font-weight:600;line-height:1.4;margin-top:.3rem;white-space:normal}
+
+#lane-example .mx-regional{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;margin:7px 0 6px;padding:5px 0 5px 12px;border-left:2px solid #c9c3f8;color:#475462;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#lane-example .mx-regional a{font-weight:600;color:#4941b5;text-underline-offset:3px}
+#lane-example .mx-regional small{flex-basis:100%;font-size:13px}

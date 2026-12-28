@@ -1,6 +1,86 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+
+  // Early North American service tables and US Maintenance Minder editions.
+  if((us||ca)&&(b==="Honda"||b==="Acura")&&y>=2005&&y<=2017&&(!kind||kind==="HEV"||kind==="CNG")){
+   const base=(b==="Honda"?/^(?:ACCORD )?(CROSSTOUR)\b|^(CIVIC|ACCORD|CR-V|FIT|PILOT|ODYSSEY|CR-Z)\b/:/^(MDX|RDX|TSX|TL|ZDX)\b/).exec(s);
+   const family=base&&(base[1]||base[2]);
+   const type=family==="CIVIC"||family==="ACCORD";
+   const cng=/\b(GX|CNG)\b|NATURAL GAS/i.test(s+" "+engine+" "+kind);
+   const hybrid=kind==="HEV"||/\bHYBRID\b/.test(s);
+   const coupe=/COUPE|2[ -]?D/.test(s);
+   if(family&&!/HATCH|5[ -]?D|TYPE[ -]?R\b|PLUG[ -]?IN/.test(s)&&(!cng||family==="CIVIC")&&(!hybrid||type||family==="CR-Z")&&(!coupe||!type||!hybrid&&!cng)){
+    const name=family+(type?(cng?" CNG":hybrid?" HEV":coupe?" COUPE":""):"");
+    const root="https://techinfo.honda.com/rjanisis/pubs/";
+    if(y===2005){
+     const path={CIVIC:"OM/AH/ACV0505OM/enu/CV0505OM.PDF#page=150",TSX:"om/ah/bts0505om/enu/ts0505om.pdf#page=194",PILOT:"OM/AH/A9V0505OM/enu/KV0505OM.pdf#page=194","ACCORD HEV":"OM/AH/ADR0505OM/enu/DR0505OM.pdf#page=195"}[name];
+     if(path){
+      const four=name==="CIVIC"||name==="TSX";
+      const spec={oilLimit:four?(ca?[8000,6]:[10000,12]):(ca?[6000,6]:[7500,12]),rotate:[four?(ca?16000:10000):(ca?12000:7500),0],brakeFluid:[0,36],cool:ca?[192000,120,96000,60]:[120000,120,60000,60]};
+      if(four){
+       Object.assign(spec,{oilFilter:[ca?16000:20000,12],plug:[ca?176000:110000,0],air:[ca?48000:30000,0],cabin:[ca?48000:30000,24],beltCheck:[ca?48000:30000,24]});
+       if(/^(M\d|Manual)/i.test(r.gear))spec.mt=ca?[96000,36]:[120000,72];
+       if(/^(A\d|Auto)/i.test(r.gear)&&!/CVT/i.test(r.gear))spec.at=ca?[96000,36,48000,24]:[120000,72,90000,60];
+       if(name==="CIVIC")spec.timingBelt=[ca?176000:110000,84];
+      }else if(name==="ACCORD HEV"){
+       spec.timingBelt=[ca?168000:105000,84];
+       spec.oilFilter=ca?[6000,6]:[15000,12];
+       spec.cabin=[ca?48000:30000,24];
+       spec.beltCheck=[ca?48000:30000,24];
+      }
+      const advice=ca?"The manual directs Canadian owners to the severe schedule. Check the special instructions for dusty roads, extreme temperatures and towing.|手冊指示加拿大車主按嚴苛環境保養。經常行駛塵土路面、氣溫極端或拖車時，請參閱特別指示。|手册要求加拿大车主按严苛工况保养。经常行驶在多尘路面、气温极端或拖车时，请参阅特别说明。":
+       four?"Normal driving. For mainly severe use, change oil every 5,000 miles or 6 months and the oil filter every 10,000 miles or 12 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 5,000 英里或 6 個月換機油，每 10,000 英里或 12 個月換機油濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 5,000 英里或 6 个月换机油，每 10,000 英里或 12 个月换机油滤芯。其他提前保养项目请查阅手册。":
+       "Normal driving. For mainly severe use, change oil and filter every 3,750 miles or 6 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 3,750 英里或 6 個月更換機油及濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 3,750 英里或 6 个月更换机油及滤芯。其他提前保养项目请查阅手册。";
+      return found(spec,root+path,"specific",advice);
+     }
+    }else if(us){
+     const timed={
+      "CIVIC CNG":{"2006":"OM/AH/ANF0606OM/enu/NV0606OM.pdf","2007":"om/CN0707/CN0707OM.pdf","2008":"OM/NF0808/NF0808OM.PDF","2009":"OM/NF0909/NF0909OM.pdf","2010":"OM/NF1010/NF1010OM.pdf","2011":"OM/NF1111/NF1111OM.PDF","2012":"OM/R51212/R51212OM.pdf","2013":"om/r51313/r51313.pdf","2014":"om/ah/ar51414om/enu/r51414om.pdf"},
+      "CIVIC HEV":{"2006":"OM/AH/ANC0606OM/enu/NC0606OM.pdf","2009":"OM/NC0909/NC0909OM.pdf"},
+      "CIVIC COUPE":{"2006":"OM/AH/ANA0606OM/enu/NA0606OM.pdf","2014":"OM/R0142D/R0142DOM.pdf"},
+      "CIVIC":{"2008":"om/acv080/acv0808om.pdf","2010":"om/na1010/na1010om.pdf","2014":"OM/R0144D/R0144DOM.pdf"},
+      "ACCORD HEV":{"2006":"OM/AH/ADR0606OM/enu/DR0606OM.pdf","2014":"OM/3W1414/3W1414OM.PDF"},
+      "ACCORD":{"2006":"OM/AH/AAC0606OM/enu/AC0606OM.pdf","2008":"OM/A50808/A50808OM.pdf","2009":"OM/A50909/A50909OM.pdf","2014":"OM/2A14SE/2A14SEOM.pdf","2016":"OM/AH/AT2A1616OM/enu/AT2A1616OM.pdf","2017":"QS/AH/AT2A1717OG/enu/AT2A1717OG.PDF"},
+      "CROSSTOUR":{"2010":"OM/AH/AP61010OM/enu/AP61010OM.pdf","2012":"OM/AH/AP61212OM/enu/AP61212OM.pdf"},
+      "CR-V":{"2010":"OM/WA1010/WA1010OM.pdf"},
+      "PILOT":{"2009":"OM/ZA0909/ZA0909OM.pdf","2010":"om/ASZA20/ASZA2010OM.pdf","2011":"om/ZA1111/ZA1111OM.pdf"},
+      "ODYSSEY":{"2006":"om/HJ0606/HJ0606.pdf","2007":"om/HH0707/HH0707OM.pdf","2011":"OM/AH/AK81111OM/enu/K81111OM.pdf"},
+      "FIT":{"2008":"OM/AAA080/AAA0808OM.pdf","2012":"OM/TK6121/TK61212OM.PDF","2013":"OM/K61313/K61313OM.pdf"},
+      "MDX":{"2014":"OM/Z51414/Z51414OM.pdf"},
+      "RDX":{"2009":"om/BTK090/BTK0909OM.pdf"},
+      "TL":{"2007":"om/BEQ070/BEQ0707OM.pdf"},
+      "ZDX":{"2011":"OM/ZN1111/ZN1111OM.pdf"}
+     }[name]?.[y];
+     if(timed)return found({oilLimit:[0,12],brakeFluid:[0,36]},root+timed,"monitor",minder,{code:"US"});
+     // Dashboard confirmed, no fixed intervals inferred from a different manual.
+     const display={
+      "CIVIC COUPE":{"2008":"OM/VA0808/VA0808OM.pdf","2010":"OM/VA1010/VA1010OM.PDF","2012":"OM/VA1212/VA1212OM.PDF"},
+      "CIVIC HEV":{"2010":"om/ASNC20/ASNC2010OM.pdf","2013":"OM/R21313/R21313OM.PDF"},
+      "CIVIC":{"2012":"OM/R01212/R01212OM.pdf","2013":"om/r31313/r31313om.pdf"},
+      "ACCORD COUPE":{"2006":"om/ah/aad0606om/enu/ad0606om.pdf","2008":"om/AAD080/AAD0808OM.pdf","2017":"OM/AH/AT3L1717OM/enu/AT3L1717OM.PDF"},
+      "ACCORD":{"2010":"OM/A51010/A51010OM.pdf"},
+      "CR-V":{"2007":"om/AWA070/AWA0707OM.pdf","2008":"OM/WA0808/WA0808OM.PDF","2011":"OM/WA1111/WA1111OM.PDF","2012":"OM/0A1212/0A1212OM.PDF","2013":"OM/0A1313/0A1313OM.PDF"},
+      "PILOT":{"2006":"om/ah/a9v0606om/enu/9v0606om.pdf","2008":"om/ATW080/ATW0808OM.pdf","2012":"om/ZA1212/ZA1212OM.pdf","2013":"OM/ZA1313/ZA1313OM.PDF","2014":"om/za1414/za1414om.pdf"},
+      "ODYSSEY":{"2009":"om/AHH090/AHH0909OM.pdf","2012":"OM/K81212/K81212OM.pdf","2013":"OM/K81313/K81313OM.pdf","2014":"OM/K81414/K81414OM.pdf"},
+      "FIT":{"2009":"OM/K60909/K60909OM.pdf","2015":"OM/AH/A5A1515OM/enu/A5A1515OM.pdf"},
+      "RDX":{"2008":"om/BTK080/BTK0808OM.pdf","2011":"OM/TK1111/TK1111OM.PDF","2012":"OM/TK1212/TK1212OM.PDF","2013":"om/X41313/X41313OM.pdf"},
+      "CR-Z":{"2011":"OM/AH/AZT1111OM/enu/AZT1111OM.pdf","2012":"OM/ZT1212/ZT1212OM.pdf"},
+      "CROSSTOUR":{"2013":"OM/P61313/P61313.pdf"}
+     }[name]?.[y];
+     if(display)return found({},root+display,"monitor","Look for Maintenance Minder in the instrument panel. Check the oil life and match the displayed service codes with the manual. Lane has verified the reminder system for this edition. Check calendar limits in the manual.|請在儀錶板查看保養提示和機油剩餘壽命，按手冊核對保養代碼。Lane 已核實這款車配備提示系統。請查閱手冊確認保養時限。|请在仪表盘查看保养提示和机油剩余寿命，按手册核对保养代码。Lane 已核实这款车配备提示系统。请查阅手册确认保养时限。");
+    }
+   }
+  }
+  // Subaru Canada’s 2012-and-up chart covers the named gasoline families.
+  if(ca&&b==="Subaru"&&!kind&&y>=2012&&y<=2026&&y!==2018&&/^(FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX)\b/.test(s)){
+   const spec={oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]};
+   if(/^M\d/i.test(r.gear))spec.mt=[100000,60];
+   if(/^A\d/i.test(r.gear))spec.at=[100000,60];
+   return general(spec,"https://www.subaru.ca/content/7907/media/general/webimage/500k/2012_maintenanceposter_en.pdf","Subaru Canada’s service D includes transmission and differential fluids. Confirm the fluid service for your gearbox and check your model year booklet for exceptions or earlier work.|加拿大 Subaru 的 D 級保養包括更換變速箱油和差速器油。請按變速箱類型及車款年份查閱手冊，核對適用項目及提早保養要求。|加拿大斯巴鲁的 D 级保养包括更换变速箱油和差速器油。请按变速箱类型及车型年份查阅手册，核对适用项目及提前保养要求。");
+  }
+
+
   // North American Nissan owner manuals, chapter 9. A 5k, B 10k with reminder, C 7.5k (mi).
   // Flags for individual chart entries: b brake fluid, c coolant, f cabin filter, r rotation, s severe oil.
   if((ca||us)&&b==="Nissan"&&y>=2017&&y<=2024&&!/NISMO|TAXI|FLEX|E85|DIESEL/i.test(s+" "+engine)){
@@ -646,6 +726,25 @@
      }
      if(m==="MX-5"&&manualGear&&[2016,2017,2018,2020,2021,2023,2024,2025,2026].includes(y))q.mt=[60000,48];
      if(m==="MX-5"&&y===2005&&/SPEED|TURBO/i.test(s+" "+engine)){q.oil=[5000,5];q.plug=[100000,0]}
+     // US flexible Schedule 1 has its own filter, rotation and inspection rows.
+     const flexBooks={"CX-9-2019":"https://www.mazda.ca/en/digital-owners-manual/2019/cx-9/contents/07020201.html",
+       "CX-5-2019":"https://www.mazda.ca/en/digital-owners-manual/2019/cx-5/contents/07020201.html",
+       "CX-9-2020":"https://www.mazdausa.com/static/manuals/2020/cx-9/contents/07020201.html",
+       "CX-5-2020":"https://www.mazdausa.com/static/manuals/2020/cx-5/contents/07020201.html",
+       "CX-9-2021":"https://www.mazdausa.com/static/manuals/2021/cx-9/contents/07020201.html",
+       "CX-5-2021":"https://www.mazdausa.com/static/manuals/2021/cx-5/contents/07020201.html",
+       "CX-9-2022":"https://www.mazdausa.com/static/manuals/2022/cx-9/contents/07020201.html",
+       "CX-5-2022":"https://www.mazdausa.com/static/manuals/2022/cx-5/contents/07020201.html",
+       "CX-9-2023":"https://www.mazdausa.com/static/manuals/2023/cx-9/contents/07020201.html",
+       "CX-5-2023":"https://www.mazdausa.com/static/manuals/2023/cx-5/contents/07020201.html",
+       "CX-5-2024":"https://www.mazdausa.com/static/manuals/2024/cx-5/contents/07020201.html",
+       "CX-5-2025":"https://www.mazdausa.com/static/manuals/2025/cx-5/contents/07020201.html"};
+     const flex=flexBooks[m+"-"+y];
+     if(flex&&!kind&&/2\.5 L/.test(engine)){
+      Object.assign(q,{oil:[7500,12],rotate:[7500,0],air:[22500,36],cabin:[15000,24],beltCheck:[22500,36]});
+      const info="US Schedule 1 applies to normal driving with flexible oil maintenance. Change the oil when prompted or by the limit shown. Check Schedule 2 for frequent short trips, prolonged cold, heavy idling or dusty roads. Canadian vehicles use the Canada table in Schedule 2.|美國一般行車及彈性換油使用保養表一。按儀錶提示或所列上限換油，以較早者為準。經常短途行駛、長期低溫、長時間怠速或多塵路段請查表二。加拿大車輛按表二的加拿大部分保養。|美国正常驾驶及灵活换油使用保养表一。按仪表提示或所列上限换油，以较早者为准。经常短途行驶、长期低温、长时间怠速或多尘路段请查表二。加拿大车辆按表二的加拿大部分保养。";
+      return found(q,flex,"specific",info,{flexible:true,sources:[...new Set([flex,ref[1],guide].filter(Boolean))]});
+     }
      const notes="Use the U.S. normal driving table. Follow earlier maintenance reminders and check the severe-use table for short trips, cold weather or heavy loads. Confirm coolant type before using its interval.|請參閱美國一般行車保養表。如儀錶提早提示，請按提示保養。經常短途、寒冷或重負荷行車請核對嚴苛條件保養表。先確認冷卻液種類。|请参照美国正常行驶保养表。仪表提前提示时请按提示保养。经常短途、寒冷或重负荷行驶请核对严苛条件保养表。先确认冷却液类型。";
      return found(q,ref[1],"specific",notes,q.oilSevere&&spec!=="-H"?{visits:{air:3}}:{});
     }

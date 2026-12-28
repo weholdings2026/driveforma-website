@@ -400,7 +400,7 @@ window.LanePlanner=(()=>{
  });
  const regions={CA:"Canada|加拿大|加拿大",US:"United States|美國|美国",MX:"Mexico|墨西哥|墨西哥"};
  const state={market:"CA",make:"",manual:{},year:"",model:"",trim:"",engine:"",gear:"",drive:"",km:"",start:"",records:{},flags:{},focus:"",show:false};
- let data,root,lang=0,row,profile,rows,ready=false;
+ let data,root,lang=0,row,profile,rows,ready=false,comparisons={};
  const t=s=>s.split("|")[lang]||s.split("|")[0];
  const el=(tag,txt="",cls="")=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n};
  const note=s=>el("p",s,"mx-copy");
@@ -419,8 +419,8 @@ window.LanePlanner=(()=>{
  const today=()=>{let d=new Date();return d.getFullYear()*12+d.getMonth()};
  const months=x=>x+t(" months| 個月| 个月");
  const or=()=>t(" or | 或 | 或 ");
- const pair=(k,m)=>[k?fmt(k):"",m?months(m):""].filter(Boolean).join(or());
- const interval=([k,m,x,y])=>(x==null?t("Every |每 |每 "):t("First |首次 |首次 "))+pair(k,m)+(x==null?"":t(", then every |，之後每 |，之后每 ")+pair(x,y));
+ const pair=(k,m,u=unit())=>[k?k.toLocaleString("en-CA")+" "+u:"",m?months(m):""].filter(Boolean).join(or());
+ const interval=([k,m,x,y],u=unit())=>(x==null?t("Every |每 |每 "):t("First |首次 |首次 "))+pair(k,m,u)+(x==null?"":t(", then every |，之後每 |，之后每 ")+pair(x,y,u));
  function axis(value,first,repeat){
   if(!first)return {};
   if(value==null||value<first)return {next:first};
@@ -503,6 +503,7 @@ window.LanePlanner=(()=>{
     target.append(el("strong",ttl()));
     for(const x of list){
      target.append(note(terms[x.id][l]+" · "+cadence(x)));
+     showComparison(target,x);
      if(x.id==="plug"&&row.plugReview)target.append(note(plugReview(x)));
     }
     cite(target,refs(row).slice(0,key==="sp"&&row.plugReview?2:1));
@@ -622,7 +623,7 @@ window.LanePlanner=(()=>{
   return t("Short trips can leave fuel and moisture in engine oil. Even if you rarely drive, the calendar can reach a service limit before the odometer does.|經常短途行車，燃油和水分容易留在機油中。即使很少開車，也可能先到保養期限。|经常短途行驶，燃油和水分容易留在机油中。即使很少开车，也可能先到保养期限。");
  }
  function sourceInfo(wrap){
-  const labels={manual:"Intervals from your manual|手冊週期|手册周期",brand:"General guidance from the manufacturer|車廠一般指引|厂家一般指引",specific:"Selected items from the manufacturer’s schedule|原廠保養表部分項目|原厂保养表部分项目",monitor:!["Honda","Acura"].includes(row.make)?"Dashboard service reminders|儀錶保養提示|仪表保养提示":"Maintenance Minder · time limits|保養提示系統 · 時間上限|保养提示系统 · 时间上限"};
+  const labels={manual:"Intervals from your manual|手冊週期|手册周期",brand:"General guidance from the manufacturer|車廠一般指引|厂家一般指引",specific:"Selected items from the manufacturer’s schedule|原廠保養表部分項目|原厂保养表部分项目",monitor:!Object.keys(profile).length||!["Honda","Acura"].includes(row.make)?"Dashboard service reminders|儀錶保養提示|仪表保养提示":"Maintenance Minder · time limits|保養提示系統 · 時間上限|保养提示系统 · 时间上限"};
   wrap.append(el("strong",t(labels[row.scope])));
   if(row.scope==="manual")wrap.append(note(t("Lane hasn’t verified factory intervals for this vehicle. Add a repeating interval from your manual below.|Lane 尚未核實此車的原廠週期，請在下方加入手冊列明的定期保養項目。|Lane 尚未核实此车的原厂周期，请在下方添加手册列明的定期保养项目。")));
   else if(row.advice)wrap.append(note(t(row.advice)));
@@ -718,6 +719,7 @@ window.LanePlanner=(()=>{
   row=pool.length===1?pool[0]:null;
   if(row?.market)Object.assign(row,window.LaneMarket.match(row));
   profile=row?.rules||(row?.verified?data.profiles[row.profile]:null);
+  comparisons=profile?window.LaneMarket.comparisons(row):{};
   const [odo,k]=field(unit()==="mi"?"Odometer · mi|里數 · mi|里程 · mi":"Odometer · km|里數 · km|里程 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
   odo.className="mx-wide";fields.append(odo,roadYear,roadMonth);
   const alert=note("");alert.setAttribute("role","alert");
@@ -806,6 +808,26 @@ window.LanePlanner=(()=>{
  function beltNote(){
   return t("Rubber ages even when the car sits. Have the belt checked for cracks, fraying and worn ribs, even at low mileage. Replace it if inspection shows damage or excessive wear.|即使車輛停放不用，皮帶橡膠仍會老化。里數少也應檢查皮帶有否龜裂、起毛或凸紋磨損。如有損壞或過度磨損，便應更換。|即使车辆停放不用，皮带橡胶仍会老化。里程少也应检查皮带是否开裂、起毛或凸筋磨损。如有损坏或过度磨损，就应更换。");
  }
+ // Comparative values are informational only. Never feed them into calc or history.
+ function comparison(x){
+  if(x.manual||x.visits||profile[x.id]!==x.rule||state.flags[x.id+"Severe"]||
+    x.id==="oil"&&(state.flags.short||state.flags.airSevere||state.flags.oilE85))return;
+  return comparisons[x.id];
+ }
+ function regionLabel(country,flex){
+  return t(regions[country])+(flex?t(" (Schedule 1)|（表一）|（表一）"):"");
+ }
+ function showComparison(parent,x){
+  const other=comparison(x);if(!other)return;
+  const wrap=el("div","","mx-regional");
+  const title=regionLabel(other.market,other.flex);
+  const alt=interval(other.rule,other.market==="US"?"mi":"km");
+  wrap.append(link(title,other.source,true),el("span",alt));
+  if(x.id==="oil"&&(other.flex||row.flexible)){
+   wrap.append(el("small",t("Mazda lists Canada under Schedule 2. In the US, frequent short trips or prolonged cold can also call for Schedule 2. Follow an earlier oil reminder.|Mazda 指定加拿大車輛使用表二。在美國，經常短途行駛或長期處於低溫亦可能需要按表二保養。如換油提示較早出現，請提早換油。|马自达指定加拿大车辆使用表二。在美国，经常短途行驶或长期处于低温也可能需要按表二保养。如果换油提示提前出现，请提前换油。")));
+  }
+  parent.append(wrap);
+ }
  function cadence(x){
   const count=x.visits;
   const info=count?(lang?t("Every |每 |每 ")+count+t(" visits| 次定期保養| 次定期保养"):count===1?"Each scheduled visit":"Every "+(count===2?"second":count===3?"third":"fourth")+" scheduled visit"):"";
@@ -815,7 +837,7 @@ window.LanePlanner=(()=>{
    if(mo&&km)schedule=t("Every |每 |每 ")+months(mo)+or()+fmt(km)+t(", whichever comes first.|，以先到者為準。|，以先到者为准。");
    else if(km&&!row.market)schedule=t("Mazda inspection interval · |Mazda 檢查週期 · |马自达检查周期 · ")+schedule;
   }
-  return [info,x.rule[0]||x.rule[1]?(info?t("Limit · |上限 · |上限 · "):"")+schedule:""].filter(Boolean).join("  ·  ");
+  return (comparison(x)?regionLabel(state.market,row.flexible)+" · ":"")+[info,x.rule[0]||x.rule[1]?(info?t("Limit · |上限 · |上限 · "):"")+schedule:""].filter(Boolean).join("  ·  ");
  }
  const formatted=(km,when)=>[km!=null?fmt(km):"",when!=null?date(when):""].filter(Boolean).join(or());
  function history(x,host){
@@ -841,10 +863,11 @@ window.LanePlanner=(()=>{
   const wrap=el("div","","mx-included"),details=el("details");
   const belt=checks.find(x=>x.id==="beltCheck");
   const title=t("What’s included|保養包括哪些項目|保养包含哪些项目");
-  const groups=new Map();
+  const groups=new Map(),different=[];
   const frequencyOf=x=>x.rule[1]||Infinity;
   for(const x of checks.slice().sort((a,b)=>frequencyOf(a)-frequencyOf(b)||a.rule[0]-b.rule[0])){
    if(x===belt)continue;
+   if(comparison(x)){different.push(x);continue}
    const group=cadence(x);
    if(!groups.has(group))groups.set(group,[]);
    const name=terms[x.id][lang].replace(/^(?:Inspect |Check |檢查|检查)/,"");
@@ -857,6 +880,11 @@ window.LanePlanner=(()=>{
    const block=el("div","","mx-checks");
    block.append(el("strong",frequency),note(names.join(lang?"、":" · ")));details.append(block);
   }
+  for(const x of different){
+   const block=el("div","","mx-checks");
+   block.append(el("strong",terms[x.id][lang]),note(cadence(x)));
+   showComparison(block,x);details.append(block);
+  }
   if(!rotation&&!row.code)details.append(note(t("Tire rotation depends on wear and whether the tire setup allows it.|視乎輪胎磨損及輪胎配置是否適合，決定是否換位。|根据轮胎磨损情况及轮胎配置是否合适，决定是否换位。")));
   if(belt){
    const b=el("div","","mx-checks");b.id="mx-beltCheck";b.tabIndex=-1;
@@ -867,7 +895,8 @@ window.LanePlanner=(()=>{
     belt.due?t("Inspection due|到期檢查|到期检查"):t("Next inspection|下次檢查|下次检查");
    const timing=name+" · "+status+" · "+when;
    if(when&&(belt.review||belt.due||belt.soon))wrap.append(el("p",timing,belt.due?"mx-alert":"mx-reminder"));
-   b.append(el("strong",name+" · "+cadence(belt)),note(beltNote()));
+   b.append(el("strong",name+" · "+cadence(belt)));
+   showComparison(b,belt);b.append(note(beltNote()));
    if(when&&!belt.review&&!belt.due&&!belt.soon)b.append(note(timing));
    if(belt.rule[0]||belt.rule[1])b.append(history(belt,host));
    b.append(link(t("How the belt works|傳動皮帶原理|传动皮带原理"),"#services-"+(state.focus==="bt"?"bt":"db")+suffix(lang)));
@@ -935,6 +964,7 @@ window.LanePlanner=(()=>{
     }
     if(id==="belt")left.append(note(t("Replace a damaged belt earlier, even if the car has covered very little distance.|如皮帶已損壞，即使里數少也應提早更換。|如皮带已损坏，即使里程很少也应提前更换。")));
     left.append(note(cadence(x)));
+    showComparison(left,x);
     if(id==="rotate"&&!row.market)left.append(note(t("Mazda specifies this interval. Tire wear and wheel fitment determine the rotation pattern.|以上為 Mazda 指定的週期，換位方式視乎輪胎磨損及輪圈配置。|以上为马自达指定的周期，换位方式取决于轮胎磨损和轮圈配置。")));
     if(id==="plug"&&row.plugReview)left.append(note(plugReview(x)));
     if(id==="oil"&&p.oilSevere&&x.rule!==p.oilSevere)left.append(note(t("Severe use · |嚴苛使用 · |严苛使用 · ")+interval(p.oilSevere)));

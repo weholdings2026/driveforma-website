@@ -324,4 +324,37 @@
    return general(q,"https://lucidmotors.com/knowledge/ownership/maintenance-and-warranty/service-and-maintenance","Lucid’s general schedule also includes an annual key fob battery change. Check tire sizes before rotation. Some wheel sets have different front and rear sizes.|Lucid 的一般保養包括每年更換車匙電池。前後輪胎尺寸可能不同，換位前請先確認。|Lucid 的一般保养包括每年更换钥匙电池。前后轮胎尺寸可能不同，换位前请先确认。");
   }
 
+  // Exact owner book and oil-life section for each legacy GM nameplate.
+  if((us||ca)&&!kind&&["Pontiac","Saturn","Hummer","Chevrolet"].includes(b)&&!/\b(?:HYBRID|GREEN LINE|Z06|ZR1|ZL1|POLICE)\b/.test(s)){
+   const records={"pontiac g5":{"2007":282,"2008":250,"2009":256},
+     "pontiac g6":{"2005":248,"2006":288,"2007":328,"2008":260,"2009":262,"2010":292},
+     "pontiac g8":{"2009":214},
+     "pontiac g3":{"2009":220},
+     "pontiac solstice":{"2006":208,"2007":252,"2008":215,"2009":221},
+     "pontiac torrent":{"2006":252,"2007":352,"2008":294},
+     "pontiac grand_prix":{"2005":308,"2006":325,"2008":288},
+     "pontiac montana_sv6":{"2005":316},
+     "saturn ion":{"2005":240,"2006":256,"2007":288},
+     "saturn vue":{"2005":261,"2006":283,"2007":323,"2008":272,"2009":264},
+     "saturn aura":{"2007":315,"2008":271,"2009":274},
+     "saturn outlook":{"2007":390,"2008":332,"2009":302,"2010":316},
+     "saturn sky":{"2007":250,"2008":213},
+     "saturn relay":{"2005":316,"2006":332},
+     "saturn astra":{"2008":199},
+     "hummer h2":{"2005":328,"2006":347,"2007":407,"2008":352,"2009":372},
+     "hummer h3":{"2006":282,"2007":326,"2008":276},
+     "chevrolet corvette":{"2010":329,"2013":281},
+     "chevrolet aveo":{"2010":254},
+     "chevrolet cobalt":{"2010":294},
+     "chevrolet colorado":{"2005":284,"2006":292,"2007":336,"2008":284,"2009":268,"2010":284},
+     "chevrolet impala":{"2012":240}};
+   const label=b.toLowerCase()+" "+s.toLowerCase().replace(/ (?:4wd|awd|fwd|rwd|2wd|4x4|4x2|sedan|coupe|convertible|wagon|pickup|crew cab|extended cab|regular cab)\b/g,"").replace(/ +/g,"_").trim();
+   const page=records[label]?.[y];
+   if(page){
+    const [make,car]=label.split(" ");
+    const url="https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/"+y+"/"+make+"/"+car+"/"+y+"_"+make+"_"+car+"_owners.pdf#page="+page;
+    return found({oil:[0,12]},url,"monitor","Follow the oil life system. Even if the reminder stays off, change the oil and filter at least once a year. The date below is the latest limit. Check the maintenance section for other services.|請按機油壽命提示更換機油和濾芯，即使沒有提示，亦最少每年更換一次。下方日期是最遲期限，其他項目請參閱手冊保養章節。|请按机油寿命提示更换机油和滤芯，即使没有提示，也至少每年更换一次。下方日期是最晚期限，其他项目请参阅手册保养章节。");
+   }
+  }
+
 });

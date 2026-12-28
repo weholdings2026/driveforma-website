@@ -204,10 +204,25 @@ window.LaneLights = (() => {
    ["指揮燈及危險警告燈","單邊箭嘴閃爍表示指揮燈已開，兩邊同時閃通常表示危險警告燈已開。若單邊閃得特別快，請安全停車檢查車燈。","箭嘴顯示你選了哪一邊的轉向訊號。快速閃爍可能代表前方或後方的指揮燈燈泡已燒壞。即使車內箭嘴仍在閃，後車司機也可能看不到你準備轉彎的訊號。若車燈故障，請盡快維修。"],
    ["转向灯和双闪灯","单侧箭头闪烁表示转向灯已开启，两侧同时闪通常表示双闪已开启。若单侧闪得特别快，请安全停车检查车灯。","箭头显示你选择了哪一侧的转向信号。快速闪烁可能说明前方或后方的转向灯灯泡已损坏。即使车内箭头仍在闪，后车司机也可能看不到你准备转弯的信号。若车灯故障，请尽快维修。"]
   ]},
-  {id:"cruise",colors:["green","white"],aliases:"cruise control adaptive ACC speedometer dial speed radar 定速 巡航",copy:[
-   ["Cruise control","Cruise control is ready or holding a set speed. Check the display, stay ready to brake and cancel cruise on slippery roads.","White often means standby and green often means the speed is set. Conventional cruise control keeps your set speed even if traffic ahead slows. Adaptive cruise can slow for a detected vehicle, but a sharp bend may put it out of view. Always leave room to stop."],
-   ["定速巡航","巡航系統正待命或維持設定車速。請查看儀錶並隨時準備煞車，路滑時取消巡航。","白色通常代表待命，綠色通常代表已設定車速。使用一般定速巡航時，即使前車減速，你的車仍會維持設定車速。主動巡航偵測到前車時可減速，但急彎可能令前車離開偵測範圍。請始終預留足夠的煞車距離。"],
-   ["定速巡航","巡航系统正在待命或维持设定车速。请查看仪表并随时准备刹车，路滑时取消巡航。","白色通常代表待命，绿色通常代表已设定车速。使用普通定速巡航时，即使前车减速，你的车仍会维持设定车速。自适应巡航检测到前车时可减速，但急弯可能让前车离开检测范围。请始终留出足够的刹车距离。"]
+  {id:"cruise",colors:["green","white"],aliases:"conventional regular standard cruise control set resume cancel speedometer dial speed needle limiter 定速 恆速 恒速 巡航 車速 车速",copy:[
+   ["Cruise control","A white dial usually means cruise is ready. Green usually means a speed is set. Check the speed shown and stay ready to brake.","Regular cruise holds the speed you choose. If the car ahead slows, you need to slow down yourself. Pressing the brake usually puts cruise on standby. Before using RES, check the saved speed because the car may speed up to reach it."],
+   ["定速巡航","白色錶盤通常表示待命，綠色通常表示已設定車速。請留意顯示的車速，隨時準備煞車。","一般定速巡航會維持你設定的車速。前車減速時，你要自行減速。踩煞車通常會令巡航返回待命狀態。按 RES 恢復巡航前，先看清楚之前設定的車速，因為車輛可能會加速至該速度。"],
+   ["定速巡航","白色表盘通常表示待命，绿色通常表示已设定车速。请留意显示的车速，随时准备刹车。","普通定速巡航会维持你设定的车速。前车减速时，你要自行减速。踩刹车通常会让巡航回到待命状态。按 RES 恢复巡航前，先看清之前设定的车速，因为车辆可能会加速到那个速度。"]
+  ]},
+  {id:"adaptive",colors:["green","white"],aliases:"adaptive radar intelligent smart dynamic cruise control speedometer car ACC MRCC ICC DRCC SCC ProPILOT CTS following vehicle headway set speed distance 跟車 跟车 主動 主动 雷達 雷达 智慧 智能 自適應 自适应 巡航",copy:[
+   ["Adaptive cruise control","White often means standby. Green usually means the cruise speed is set. Look for a separate car symbol to see if the system detects a vehicle ahead.","Adaptive cruise can slow down behind a vehicle it detects. When the lane clears, your car may speed back up to the speed you set. A car cutting in or rounding a bend can be hard to detect. Watch traffic and brake whenever needed. Steering assist has its own symbol."],
+   ["主動式巡航控制","白色通常表示待命，綠色通常表示已設定巡航車速。另看前車圖示，確認系統有否偵測到前方車輛。","系統偵測到前車時可跟隨減速。前方暢通後，你的車可能會加速至原先設定的車速。遇到車輛突然切入或轉彎時，系統可能無法及時偵測。請留意路況，必要時自行煞車。轉向輔助另有圖示。"],
+   ["自适应巡航控制","白色通常表示待命，绿色通常表示已设定巡航车速。另看前车图标，确认系统是否检测到前方车辆。","系统检测到前车时可以跟随减速。前方畅通后，你的车可能会加速到原先设定的车速。遇到车辆突然切入或转弯时，系统可能无法及时检测。请留意路况，必要时自行刹车。转向辅助另有图标。"]
+  ]},
+  {id:"distance",colors:["green","white"],aliases:"following distance setting gap spacing interval headway time control adaptive cruise intelligent radar ACC ICC MRCC DRCC car ahead horizontal lines bars stripes dots tailgating 車距 车距 跟車 跟车 距離 距离 設定 设置 橫線 横线 格數 格数 巡航",copy:[
+   ["Following distance","The bars under the car show the gap you selected. More bars usually mean more space. Always leave enough room to stop.","The bars show a target. They don’t measure the space in front of you. The same setting can leave more metres at higher speeds. On some displays, white means adaptive cruise is waiting and green means it’s active. The bars can stay visible even when no car is detected ahead."],
+   ["跟車距離設定","車形下方的橫線代表你選擇的跟車距離。格數越多，通常預留的空間越大。請隨時預留足夠的煞車距離。","橫線顯示設定值，實際車距要靠你留意。相同設定下，車速越高，預留的距離通常越長。部分車款以白色表示巡航待命，綠色表示正在運作。即使系統沒有偵測到前車，橫線仍可能顯示。"],
+   ["跟车距离设置","车形下方的横线代表你选择的跟车距离。格数越多，通常预留的空间越大。请随时留出足够的刹车距离。","横线显示设定值，实际车距要靠你留意。相同设置下，车速越高，预留的距离通常越长。部分车型以白色表示巡航待命，绿色表示正在运行。即使系统没有检测到前车，横线仍可能显示。"]
+  ]},
+  {id:"steering",colors:["green","white"],aliases:"wheel steering assist lane centering centring lane keeping intelligent cruise control adaptive hands driving pilot assist highway HDA LKAS LKA ACC MRCC LTA ICC CTS ProPILOT traffic jam 方向盤 方向盘 轉向 转向 輔助 辅助 車道 车道 居中 置中 巡航 智能",copy:[
+   ["Steering assist","A white or grey steering wheel often means the system is waiting. Green usually means it’s helping you steer. Keep both hands on the wheel and watch the road.","This feature can help keep you near the middle of your lane. Faded lines or tight bends can interrupt it while cruise control still holds your speed. If the wheel turns white or disappears, steer on your own. A wheel with an exclamation mark is a separate power steering warning."],
+   ["轉向輔助","白色或灰色方向盤通常表示待命，綠色表示系統正在輔助轉向。請雙手握緊方向盤，專心看路。","系統可協助車輛靠近行車線中央。路面標線模糊或遇上急彎時，轉向輔助可能暫停，巡航卻仍在控制車速。方向盤圖示轉白或消失時，請自行控制方向。方向盤旁有驚嘆號則是另一個動力轉向警告。"],
+   ["转向辅助","白色或灰色方向盘通常表示待命，绿色表示系统正在辅助转向。请双手握好方向盘，专心看路。","系统可以帮助车辆保持在车道中央附近。路面标线模糊或遇到急弯时，转向辅助可能暂停，巡航却仍在控制车速。方向盘图标变白或消失时，请自行控制方向。方向盘旁有感叹号则是另一个动力转向警告。"]
   ]},
   {id:"glow",colors:["amber"],aliases:"glow plugs coil loop spiral diesel preheat flashing 柴油 預熱 预热 线圈",copy:[
    ["Diesel glow plugs","Before starting, wait for the diesel preheat light to go out. If it stays on or flashes while driving, get prompt service.","The coil symbol shows that glow plugs are heating the engine’s combustion chambers to help fuel ignite in cold weather. A brief light before starting is normal. On some diesels it also warns of an engine control fault while running. If power drops sharply, pull over safely and call for help."],
@@ -296,6 +311,11 @@ window.LaneLights = (() => {
   ready:label('READY',40,39,21)
  };
  // Variants share their base shape but keep the distinct markings a driver sees.
+ // Keep the assistance wheel visually distinct from the EPS warning with a bang.
+ symbols.steering=ring(40,32,25)+ring(40,32,7)+path("M15 29Q24 27 33 30M65 29Q56 27 47 30M36 38L34 55M44 38L46 55");
+ const leadCar='<g transform="translate(13 -3) scale(.675)">'+body+'</g>';
+ symbols.distance=leadCar+path("M30 40H50M24 49H56M17 58H63");
+ symbols.adaptive='<g transform="translate(19 -2) scale(.52)">'+body+'</g>'+path("M12 56A28 23 0 0 1 68 56M40 33V38M21 40L25 44M59 40L55 44M40 55L50 41")+dot(40,55,4);
  const small=(id,x,y,scale)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+symbols[id]+'</g>';
  symbols.level=small("oil",3,-1,.9)+path('M11 54q7-6 14 0t14 0t14 0t14 0');
  symbols.passenger=small("srs",11,0,.7)+label("OFF",40,59,18);

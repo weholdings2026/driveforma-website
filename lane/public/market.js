@@ -226,5 +226,61 @@ window.LaneMarket=(()=>{
   }
   return found({},null,"manual");
  }
- return {sources,manual,match};
+ // Join two independent schedules, never apply the second one to the service clock.
+ // Match catalogue entries only. Do not synthesize the other market by flipping a flag.
+ function comparisons(r,dir=window.LaneVehicles){
+  const here=r.market||"CA",there=here==="CA"?"US":"CA",make=r.make||"Mazda",y=+r.year;
+  const scope=r.market?r.scope:r.verified?"specific":"manual";
+  if(!dir||!["CA","US"].includes(here)||scope==="manual"||!scope)return {};
+  const mazda=window.LaneMazda,profile=r.rules||mazda?.profiles[r.profile];
+  if(!profile||!Object.keys(profile).length)return {};
+  function key(a){
+   const text=a.model.toUpperCase(),motor=a.engine.toUpperCase(),gear=(a.gear||"").toUpperCase();
+   const name=text.replace(/\b(?:FWD|AWD|RWD|4WD|2WD|4X4|4X2)\b/g,"").replace(/^MAZDA[ -]?(?=\d)/,"").replace(/[^A-Z0-9]/g,"");
+   const type=a.kind||(/PHEV/.test(motor)?"PHEV":/HYBRID|MHEV/.test(motor)?"HEV":/DIESEL/.test(motor)?"Diesel":"");
+   const size=motor.match(/(\d+(?:\.\d+)?)\s*L\b/)?.[1],cyl=motor.match(/\b(\d+)\s*CYL\b/)?.[1]||motor.match(/\b[IVH](\d+)\b/)?.[1];
+   const boost=/SUPERCHARG/.test(motor+text)?"S":/TURBO/.test(motor+text)?"T":"";
+   const box=/CVT|VARIABLE|^AV/.test(gear)?"CVT":/DCT|DUAL|^AM\d|AUTO\(AM|AUTOMATED MANUAL/.test(gear)?"D":/^M|MT$/.test(gear)?"M":/^A|AT$/.test(gear)?"A":"";
+   const speeds=box==="CVT"?"":gear.match(/\d+/)?.[0]||"";
+   const drive=a.drive||"";
+   if(!name||!size||!cyl||!box||type==="BEV"||type==="FCEV")return;
+   return {id:[name,type,+size,cyl,box].join(":"),boost,speeds,drive};
+  }
+  const base=key(r);
+  if(!base)return {};
+  const other=(dir[there]?.[y]?.[make]||[]).map(([model,engine,gear,drive,kind])=>({market:there,make,year:y,model,engine,gear,drive,kind}));
+  if(make==="Mazda"&&there==="CA"&&mazda){
+   const local=mazda.rows.filter(a=>a.year===y&&key(a)?.id===base.id);
+   if(local.length)other.splice(0,other.length,...local);
+  }
+  const candidates=[];
+  for(const a of other){
+   const f=key(a);
+   if(!f||f.id!==base.id||f.boost!==base.boost)continue;
+   if(f.speeds&&base.speeds&&f.speeds!==base.speeds)continue;
+   if(f.drive&&base.drive&&f.drive!==base.drive)continue;
+   const peer=a.market?match(a):{rules:mazda.profiles[a.profile],sources:a.sources,scope:a.verified?"specific":"manual",visits:a.visits};
+   if(peer.scope==="manual"||!peer.sources?.[0]||(peer.scope==="brand")!==(scope==="brand"))return {};
+   candidates.push({peer,f});
+  }
+  if(!candidates.length)return {};
+  const result={};
+  for(const [id,rule] of Object.entries(profile)){
+   const {peer}=candidates[0],alt=peer.rules[id];
+   if(!alt||!Array.isArray(rule)||r.visits?.[id]||/Severe$|Load$|Other$|Green$|E85$/.test(id))continue;
+   if(id==="cool"&&(profile.coolGreen||profile.coolOther))continue;
+   if(candidates.some(({peer:p,f})=>p.visits?.[id]||JSON.stringify(alt)!==JSON.stringify(p.rules[id])||
+     id==="cool"&&(p.rules.coolGreen||p.rules.coolOther)||
+     /^(at|mt|cvt|dct|trans)/i.test(id)&&(!f.speeds||!base.speeds)||
+     /diff|transfer/i.test(id)&&(!f.drive||!base.drive)))continue;
+   const km=here==="CA"?rule:alt,mi=here==="CA"?alt:rule;
+   // Printed metric/imperial equivalents are rounded by manufacturers.
+   const same=(k,m)=>k===m*1.6||Math.abs(k-m*1.609344)<=Math.min(500,k*.02);
+   const repeat=v=>v.length===2?[...v,...v]:v;
+   if(repeat(km).every((n,i)=>i%2?n===repeat(mi)[i]:same(n,repeat(mi)[i])))continue;
+   result[id]={market:there,rule:alt,source:peer.sources[0],flex:peer.flexible,scope:peer.scope};
+  }
+  return result;
+ }
+ return {sources,manual,match,comparisons};
 })();
