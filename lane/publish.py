@@ -127,6 +127,9 @@ for folder in (guide, legacy):
 
 from vehicles import build as build_vehicles
 build_vehicles(guide)
+if shutil.which("node"):
+    import subprocess
+    subprocess.run(["node", str(src.parent / "check-vehicles.cjs"), str(guide / "vehicles.js")], check=True)
 
 slug = os.environ.get("LANE_WORKSPACE_SLUG", "")
 if not slug:

@@ -180,8 +180,12 @@ window.LaneMarket=(()=>{
    const id=s.startsWith("CYBERTRUCK")?"cybertruck":"model"+s[6].toLowerCase();
    const folder=({model3:y<=2023?"2017_2023_model3":"model3",modely:y<=2024?"2020_2024_modely":"modely",models:y<=2020?"2012_2020_models":"models",modelx:y<=2020?"2015_2020_modelx":"modelx"})[id]||id;
    const spec={testBrake:[0,48],wipers:[0,12],rotate:[us?6250:10000,0]};
-   if(id==="cybertruck")spec.hepa=[0,24];else spec.cabin=[0,24];
-   const note="Rotate earlier if the tread differs by 1.5 mm (2/32 in). Check that the wheels can swap positions. With salted winter roads, clean and lubricate calipers every year or "+(us?"12,500 mi":"20,000 km")+", whichever comes first. Test the brake fluid sooner under heavy braking.|胎紋深度相差 1.5 毫米便提早換位，先確認輪胎能否互換。冬季常在灑鹽路上行車，每年或 "+(us?"12,500 mi":"20,000 km")+" 清潔及潤滑卡鉗，以先到者為準。經常重煞須提早測試煞車油。|胎纹深度相差 1.5 毫米时需提前换位，先确认轮胎能否互换。冬季常在撒盐路面行车，每年或 "+(us?"12,500 mi":"20,000 km")+" 清洁和润滑卡钳，以先到者为准。经常重刹应提前检测刹车油。";
+   if(id==="cybertruck")Object.assign(spec,{hepa:[0,24],hepaSevere:[0,12]});
+   else{
+    spec.cabin=[0,24];
+    if(id!=="model3")spec.hepa=[0,36];
+   }
+   const note="Rotate earlier if the tread differs by 1.5 mm (2/32 in). Check that the wheels can swap positions. With salted winter roads, service the brake calipers every year or "+(us?"12,500 mi":"20,000 km")+", whichever comes first. Test the brake fluid sooner under heavy braking.|胎紋深度相差 1.5 毫米便提早換位，先確認輪胎能否互換。冬季常在灑鹽路上行車，每年或 "+(us?"12,500 mi":"20,000 km")+" 保養煞車卡鉗，以先到者為準。經常重煞須提早測試煞車油。|胎纹深度相差 1.5 毫米时需提前换位，先确认轮胎能否互换。冬季常在撒盐路面行车，每年或 "+(us?"12,500 mi":"20,000 km")+" 保养制动卡钳，以先到者为准。经常重刹应提前检测刹车油。";
    return found(spec,"https://www.tesla.com/ownersmanual/"+folder+"/en_"+(us||id==="modelx"?"us":"ca")+"/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html","specific",note,{tesla:id});
   }
   if(ca&&b==="Subaru"&&y>=2012&&y<=2026&&!ev&&!kind&&(/^(FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX)\b/.test(s)||y===2018&&/^(BRZ|CROSSTREK)\b/.test(s))){
@@ -198,16 +202,19 @@ window.LaneMarket=(()=>{
     const file=early?y+"_Toyota_"+m+"_WMG"+(["15Camry","14Camry","14RAV4","13RAV4","13Corolla"].includes(key)?"_lr":""):"T-MMS-"+key;
     const spec={oil:y===2008?[5000,6]:[10000,12],rotate:[5000,6],air:[30000,36],cabin:m==="Camry"&&y>=2017?[10000,12]:key==="08Corolla"?[20000,24]:[30000,36],plug:v6?[60000,72]:[120000,144],cool:[100000,120,50000,60]};
     if(y!==2008)spec.oilSevere=[5000,6];
+    if(y===2025)for(const key of ["air","cabin","plug"])spec[key][1]=0;
+    const emissions=m==="Camry"&&y>=2012&&y<=2014&&/4 cyl/.test(engine);
+    if(emissions)delete spec.plug;
     if(hybrid)spec.inverter=[150000,180,50000,60];
-    return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。");
+    return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。",{emissions});
    }
   }
-  if(["Toyota","Lexus"].includes(b)&&!/SUPRA|GR86|FR-S|YARIS IA/.test(s)){
-   const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2020/schedule-service-appointment/":"https://support.toyota.com/s/article/How-often-should-I-ma-10042?language=en_US"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/service");
+  if(["Toyota","Lexus"].includes(b)&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA/.test(s)){
+   const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2026/simple-ways-to-keep-your-car-feeling-new/":"https://www.toyota.com/owners/maintenance-schedule"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/maintenance");
    return general({visit:[us?5000:8000,6]},url);
   }
   if(us&&b==="Volvo"&&y>=2022&&y<=2027)return general({visit:ev?[y===2027&&/^EX60\b/.test(s)?25000:20000,24]:[10000,12]},"https://www.volvocars.com/us/support/topic/10525/");
-  if(us&&["GMC","Chevrolet"].includes(b)&&!ev&&!kind&&!/CORVETTE|2500|3500|HD\b|VOLT|EV\b/.test(s))return general({oil:[7500,0],rotate:[7500,0]},"https://www."+b.toLowerCase()+".com/support/vehicle/maintenance/schedule/about-ice");
+  if(us&&["GMC","Chevrolet"].includes(b)&&!ev&&!kind&&!/CORVETTE|2500|3500|HD\b|VOLT|EV\b/.test(s))return general({visit:[7500,0]},"https://www."+b.toLowerCase()+".com/support/vehicle/maintenance/schedule/about-ice");
   if(us&&b==="Nissan"&&y>=2014&&y<=2016&&!kind&&/^(ALTIMA|MAXIMA|SENTRA|VERSA|370Z|JUKE)\b/.test(s)){
    const spec={oil:[5000,6],cool:[105000,84,75000,60]};
    if(!s.startsWith("370Z"))spec.rotate=[5000,6];

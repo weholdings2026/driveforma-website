@@ -50,3 +50,13 @@ Keep each immediate action visible without expanding the explanation. The expand
 - [Airbags and seat belts](https://www.nhtsa.gov/vehicle-safety/air-bags), [Honda SRS and passenger indicators](https://techinfo.honda.com/rjanisis/pubs/om/ah/a30a2525iom/enu/details/131244047-2979.html), [tire pressure](https://www.nhtsa.gov/vehicle-safety/tires), [driver assistance](https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies).
 - [Mazda warning overview](https://www.mazdausa.com/resource-center/dashboard-lights), [Transport Canada vehicle lights](https://tc.canada.ca/en/road-transportation/safety-standards-vehicles-tires-child-car-seats/using-your-vehicle-lights-see-be-seen), [cold weather](https://tc.canada.ca/en/road-transportation/stay-safe-when-driving/winter-driving/driving-safely-winter).
 - [VW diesel preheat](https://www.volkswagen.co.uk/en/owners-and-services/my-car/warning-light/diesel-engine-management-lamp.html), [VW DEF](https://www.volkswagen.co.uk/en/owners-and-services/my-car/warning-light/adblue-yellow.html), [Nissan EV warnings](https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/leaf/2024/2024-nissan-leaf-owner-manual.pdf#page=197), [Hyundai EV warnings](https://ownersmanual.hyundai.com/full_webhelp/ME/2026/en_CA/warning_indicator_lights.html).
+
+## Vehicle listings and interval coverage
+
+The planner loads vehicle data on demand. The marketing build collects public NRCan, FuelEconomy.gov and CONUEE listings, with a pinned November 2026 EPA data snapshot if the U.S. download is unavailable. These are market-specific vehicle records. They do not establish that a vehicle needs a service. Available years depend on the feed. The initial Mexican listing covers model years 2025 and 2026.
+
+The Canadian Mazda schedule dataset takes priority for matching models. Other manufacturers use market.js, which distinguishes selected factory intervals, dashboard-based limits, general visit guidance and manual entry. Never extend a rule to a different engine or market without checking the source. Use miles for U.S. vehicles and kilometres for Canada and Mexico. User-entered intervals stay separate from published rules. The visitor’s vehicle and service records remain in the current tab.
+
+## Brake repairs
+
+Front and rear each allow one of three choices. General brake service retains its original link code. Brake pads with machining and brake pads with new rotors have distinct codes. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).

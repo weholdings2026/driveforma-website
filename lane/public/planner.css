@@ -98,3 +98,11 @@
 #lane-example .mx-note button{color:#202942}
 #lane-example .mx :is(.mx-top,.mx-report,.mx-note,.mx-more) h2{font-weight:650}
 #lane-example .mx .mx-line h3{margin:0}
+
+#lane-example .mx-manual{background:#eeecf9;padding:16px 22px;margin-top:22px;border-radius:16px}
+#lane-example .mx-manual summary{padding:0;font-weight:650;font-size:16px}
+#lane-example .mx-manual .mx-copy{margin-top:9px;font-size:15px}
+#lane-example .mx-manual .mx-run{margin-top:9px}
+#lane-example .mx .mx-remove{background:none;border:none;text-decoration:underline;font-size:13px;color:var(--violet);margin-left:8px}
+#lane-example .mx-tag,#lane-example .mx-side select,#lane-example .mx-report h2{overflow-wrap:anywhere;min-width:0}
+#lane-example .mx-timing:empty{display:none}

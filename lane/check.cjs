@@ -380,7 +380,7 @@ async function tests(files,origin="https://preview.example"){
  const roadOptions=()=>control("roadYear").children.slice(1).map(x=>x.value);
  ok(control("roadYear").disabled&&control("roadMonth").disabled,"select model year first");
  choose("year","2023");ok(roadOptions().join()==="2022,2023,2024","three years around 2023");
- choose("model","CX-9");choose("trim","GT");choose("roadYear","2023");choose("roadMonth","06");
+ choose("make","Mazda");choose("model","CX-9");choose("trim","GT");choose("roadYear","2023");choose("roadMonth","06");
  const odo=query(n=>n.placeholder==="Enter km");odo.value="1,200";odo.oninput();
  const schedule=()=>query(n=>n.textContent==="See my schedule").onclick();
  schedule();
@@ -410,8 +410,10 @@ async function tests(files,origin="https://preview.example"){
   choose("roadYear",String(currentYear));ok(control("roadMonth").children.length===current.getMonth()+2,"no future months");
  }
  query(n=>n.textContent==="Reset").onclick();
- const example=query(n=>n.textContent==="Try a 2025 CX-5");ok(example,"example");
- example.onclick();ok(tree().some(n=>n.textContent==="2025 CX-5"),"example renders");
+ choose("year","2025");choose("make","Mazda");choose("model","CX-5");choose("engine","2.5L I4 Turbo");
+ const setOdo=(v,u="km")=>{const n=query(n=>n.placeholder==="Enter "+u);n.value=v;n.oninput()};
+ setOdo("61500");choose("roadYear","2025");choose("roadMonth","03");schedule();
+ ok(tree().some(n=>n.textContent==="2025 CX-5"),"CX-5 renders");
  const record=query(n=>n.id==="mx-plug");
  ok(record&&walk(record).some(n=>n.textContent.includes("64,000")),"real service timeline");
  const recInput=walk(record).filter(n=>n.name==="input");
@@ -425,6 +427,37 @@ async function tests(files,origin="https://preview.example"){
  mw.location.hash="#maintenance-sc";mw.hashchange();
  ok(tree().some(n=>n.textContent==="更换火花塞")&&query(n=>n.textContent==="保养包含哪些项目"),"SC plan");
  ok(tree().every(n=>!String(n.textContent).includes("undefined")),"defined labels");
+ planner.get("ln-langs").children[0].onclick();
+ const hasText=s=>walk(query(n=>n.id==="mx-results")).some(n=>n.textContent.includes(s));
+ for(const c of api.catalog)for(const langSuffix of ["","-tc","-sc"]){
+  const detail=run("index.html","#services-"+c.key+langSuffix);
+  ok(!walk(detail.get("ln-timing")).some(n=>n.href?.startsWith("#maintenance")),"no standalone interval link "+c.key+langSuffix);
+ }
+ const startPlan=(market,year,brand,model)=>{
+  query(n=>n.textContent==="Reset").onclick();
+  if(market!=="CA")choose("market",market);
+  choose("year",year);choose("make",brand);choose("model",model);
+ };
+ startPlan("CA","2025","Toyota","Corolla");setOdo("7900");schedule();
+ ok(hasText("General guidance")&&hasText("8,000 km")&&!query(n=>n.id==="mx-oil"),"Canadian visit is not automatically oil");
+ startPlan("CA","2025","Honda","Civic");setOdo("24000");choose("roadYear","2025");choose("roadMonth","04");schedule();
+ ok(hasText("Maintenance Minder")&&hasText("36 months")&&hasText("12 months")&&hasText("2028-04")&&!hasText("Mazda"),"time limits and no Mazda overlay");
+ startPlan("CA","2025","Tesla","Model Y AWD");setOdo("9990");schedule();
+ ok(hasText("Test brake fluid")&&hasText("10,000 km")&&!hasText("engine oil")&&!hasText("Intake valve"),"EV results");
+ startPlan("US","2024","Toyota","Camry");choose("engine","3.5 L · 6 cyl");setOdo("58000","mi");schedule();
+ ok(hasText("60,000 mi")&&hasText("5,000 mi")&&!hasText("60,000 km"),"USA V6 and miles");
+ choose("engine","2.5 L · 4 cyl");schedule();
+ ok(walk(query(n=>n.id==="mx-plug")).some(n=>n.textContent.includes("120,000 mi")),"I4 plug rule");
+ startPlan("MX","2025","Ford","Ranger");setOdo("50900");schedule();
+ ok(hasText("Intervals from your manual")&&!query(n=>n.id==="mx-oil"),"Mexico no assumed schedule");
+ control("extraService").value="oil";control("extraDistance").value="8,000";control("extraMonths").value="6";
+ query(n=>n.textContent==="Add interval").onclick();
+ ok(hasText("Entered by you")&&hasText("48,000 km")&&hasText("56,000 km"),"manual recurring rule");
+ query(n=>n.textContent==="Remove interval").onclick();
+ ok(!hasText("56,000 km")&&!hasText("Entered by you"),"manual recurring rule removed");
+ startPlan("CA","2025","Volkswagen","Golf GTI");setOdo("18000");schedule();
+ ok(query(n=>String(n.href).startsWith("https://maintenance.vw.ca/"))&&!hasText("Mazda"),"brand owner portal");
+ choose("market","US");ok(!control("year").value&&!control("make").value&&!control("model").value,"market resets dependent fields");
  return {checks,roundtrips:n,sample};
 }
 tests(files).then(({checks,roundtrips}) => console.log(checks+' checks passed, including '+roundtrips+' link round trips')).catch(error=>{console.error(error);process.exitCode=1});
