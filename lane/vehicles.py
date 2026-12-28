@@ -139,14 +139,13 @@ def rows_mx(year):
         records = result["records"]
     except Exception:
         records=csv.DictReader(io.StringIO(read("https://www.datos.gob.mx/datastore/dump/"+rid+"?format=csv").decode("utf-8-sig","replace")))
-    seen_columns=False
     for entry in records:
-        if not seen_columns:
-            print("Lane CONUEE columns",year,",".join(norm(key) for key in entry if key))
-            seen_columns=True
         r={norm(key):clean(x) for key,x in entry.items() if key}
         m=r.get("modelo","")
-        k=fuel_type(m,r.get("tipocombustible",""))
+        # Honda México uses PRIME as a City trim. Only the fuel field
+        # identifies propulsion on the trim-only PRIME and PRIME CVT listings.
+        trim_only=r.get("marca","").upper()=="HONDA" and m.upper() in ("PRIME","PRIME CVT")
+        k=fuel_type("" if trim_only else m,r.get("tipocombustible",""))
         cc=r.get("desplazamientocm3","").replace(",","")
         # CONUEE also encodes displacement as "1498.0" and cylinders as "4L".
         size=cyl=""

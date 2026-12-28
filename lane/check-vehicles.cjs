@@ -26,7 +26,6 @@ assert.equal(total,14496);
 assert.deepEqual(["CA","US","MX"].map(m=>pool.get(m).size),[6755,6882,859]);
 for(const m of pool.keys())assert(directory[m],"Missing market "+m);
 for(const [market,years] of Object.entries(directory)){
- const restored=[];
  const pending=new Set(pool.get(market)),outcomes=new Map();
  const progress={specific:0,monitorWithLimit:0,monitorOnly:0,brand:0,manual:0};
  function report(make,model,engine,gear,drive,kind,year,scope,rules){
@@ -38,7 +37,11 @@ for(const [market,years] of Object.entries(directory)){
   }
   // Original CONUEE records omitted numeric engine fields. Require every newly
   // distinguished variant to be covered before retiring the original listing.
-  if(market==="MX")engine=kind;
+  if(market==="MX"){
+   // Only the original snapshot misidentified the Honda PRIME trim as a plug-in.
+   if(make==="Honda"&&/^PRIME(?: CVT)?$/.test(model))kind="PHEV";
+   engine=kind;
+  }
   const id=[make,model,engine,gear,drive,kind,year].join("|");
   if(!pool.get(market).has(id))return;
   pending.delete(id);
@@ -89,7 +92,6 @@ for(const [market,years] of Object.entries(directory)){
    const key=JSON.stringify([year,make,model,engine,gear,drive]);
    assert(!seen.has(key),"Ambiguous configuration "+key);seen.add(key);
    if(make==="Mazda"&&curated.some(r=>r.year===+year&&byModel(model.replace(/ (?:4WD|AWD|2WD|FWD|RWD|GT|Turbo|4-Door|5-Door|4DR|5DR|Sport)\b.*$/i,"").replace(/^Mazda(?=\d)/i,""))===byModel(r.model.replace(/^Mazda(?=\d)/i,""))))continue;
-   if(market==="MX"||market==="CA"&&kind==="PHEV")restored.push([make,model,engine,gear,drive,kind,Number(year)]);
    const result=match({market,year:+year,make,model,engine,gear,drive,kind});
    const {rules,sources,scope}=result;
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
@@ -106,7 +108,6 @@ for(const [market,years] of Object.entries(directory)){
   }
  }
  assert.equal(Object.values(gaps).reduce((a,b)=>a+b,0),count.manual);
- for(let i=0;i<restored.length;i+=28)console.log("Lane corrected fields",market,i,JSON.stringify(restored.slice(i,i+28)));
  const sorted=Object.entries(gaps).sort((a,b)=>b[1]-a[1]);
  for(const type of outcomes.values())progress[type]++;
  assert.equal(Object.values(progress).reduce((a,b)=>a+b,0)+pending.size,pool.get(market).size);

@@ -1767,4 +1767,26 @@
     const book=y===2008?"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2008/tribute-hev/2008-tribute-hybrid-owners-manual.pdf":"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2009/tribute-hev/2009-tribute-hybrid-owners-manual.pdf";
     return found({oilLimit:[10000,12]},book,"monitor","These are approximate limits for the standard oil life setting. Follow the display if it calls for service sooner. Check the shorter schedule for towing and other special conditions.|此為標準機油壽命設定的約略上限。若儀錶提前提示，請儘早保養。拖曳及其他特殊行駛情況請查看較短的保養周期。|这是标准机油寿命设置的大致上限。如仪表提前提示，请及时保养。拖曳及其他特殊工况请查看较短的保养周期。");
   }
+  if(ca&&b==="Scion"&&y===2016&&!kind&&((s==="FR-S"&&/^2\.0 L/.test(engine))||(s==="TC"&&/^2\.5 L/.test(engine))||(s==="IM"&&/^1\.8 L/.test(engine)))){
+   const spec={visit:[8000,6],oil:[16000,12],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:s==="FR-S"?[96000,72]:[192000,144]};
+   if(s==="FR-S"){
+    spec.fuelFilter=[96000,72];
+    if(/^A/.test(r.gear))spec.at=[96000,72];
+   }
+   return found(spec,"https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/2016_scion_manual_fr.pdf?ck=01272017115158","specific","The first visit includes an inspection. Oil and filter changes start with Service 2 under normal conditions. See pages 24–26 of the Canadian guide in French for the full list.|首次保養包括檢查。一般情況下，從第 2 級保養起更換機油和濾芯。詳見加拿大法文手冊第 24 至 26 頁。|首次保养包括检查。一般情况下，从第 2 级保养起更换机油和滤芯。详见加拿大法文手册第 24 至 26 页。");
+  }
+  // CONUEE sometimes lists only the trim. Match a published combination of trim,
+  // engine and CVT. Return only the common schedule if names overlap.
+  if(c==="MX"&&b==="Honda"&&(y===2025||y===2026)&&!kind&&r.gear==="Cvt"){
+   const family=/^1\.5 L/.test(engine)&&/^(?:PRIME(?: CVT)?|SPORT CVT|TOURING CVT)$/.test(s)?"CITY":
+     /^2\.0 L/.test(engine)&&/^(?:SPORT|UNIQ|TOURING)$/.test(s)?"HR-V":
+     /^1\.5 L/.test(engine)&&/^(?:TURBO|TURBO PLUS)$/.test(s)?"CR-V":
+     /^1\.5 L/.test(engine)&&y===2025&&s==="UNIQ"?"BR-V":"";
+   const brochure={"CITY2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CITY_2025.pdf","CITY2026":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CITY_2026.pdf","BR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_BRV_2025.pdf","HR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_HRV_2025.pdf","HR-V2026":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_HRV_2026.pdf","CR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CRV_2025.pdf","CR-V2026":"https://rp.honda.mx/wp-content/documentos/531C_Honda_CR-V_2026_llega_con_mayor_seguridad.pdf"}[family+y];
+   if(brochure){
+    const link="https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf";
+    const note="The vehicle list shows a trim only. Confirm "+family+" in Honda México’s guide. Follow an earlier service message. Severe use adds an oil change at each 5,000 km.|車輛清單只列出版本名稱。請在墨西哥本田手冊核對 "+family+"。若較早收到保養提示，請依提示保養。嚴苛使用時每 5,000 公里加換機油。|车辆清单只列出版本名称。请在墨西哥本田手册核对 "+family+"。如提前收到保养提示，请按提示保养。严苛使用时每 5,000 公里加换机油。";
+    return found({visit:[10000,12],oil:[10000,12]},link,"specific",note,{sources:[link,brochure]});
+   }
+  }
 });

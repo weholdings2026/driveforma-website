@@ -969,4 +969,32 @@
     }
    }
   }
+
+  // Jaguar North America maintenance check sheets, plus Passport to Service.
+  if((ca||us)&&b==="Jaguar"&&!kind){
+    const local=(mi,km)=>us?mi:km;
+    const sheet=(rules,src)=>found(rules,src,"specific","Jaguar recommends service at least every six months for frequent short trips or severe use. See the linked factory chart for the other checks.|經常短途行車或嚴苛使用時，Jaguar 建議最少每半年保養一次。其他檢查請參閱原廠保養表。|经常短途行驶或严苛使用时，捷豹建议至少每半年保养一次。其他检查请参阅原厂保养表。");
+    if(y>=2005&&y<=2009&&/^(?:XJ(?:R|8L?)?|VDP|VANDEN PLAS|SUPER V8)\b/.test(s)&&/^4\.2 L/.test(engine)){
+      const d=local(10000,16000);
+      const spec={oil:[d,12],oilSevere:[d,6]};
+      if(y===2005)return sheet(spec,"https://www.jaguarforums.com/forum/attachments/xj-xj6-xj8-xjr-x350-x358-28/2006-all-model-maintenance-schedule-215016/2005my-xj-217755d1552575977");
+      return sheet({...spec,cabin:[2*d,24],brakeFluid:[0,24],plug:[10*d,0],fuelFilter:[6*d,0],cool:[local(150000,240000),120]},"https://www.jaguarforums.com/forum/attachments/xj-xj6-xj8-xjr-x350-x358-28/2006-all-model-maintenance-schedule-215016/2006-2009my-xj-217756d1552575979");
+    }
+    if(y===2010&&/^XF\b/.test(s)&&/^5\.0 L/.test(engine)){
+      const d=local(15000,24000);
+      return sheet({oil:[d,12],oilSevere:[d,6],brakeFluid:[0,36],plug:[local(105000,168000),0],cool:[local(150000,240000),120]},"https://www.jaguarforums.com/forum/attachments/xf-xfr-x250-44/need-suggestion-reg-maitanence-service-jaguar-xf-149038/xf-maint-check-list-118033d1441076726");
+    }
+    if((y===2014||ca&&[2015,2016].includes(y))&&/^F-TYPE\b/.test(s)&&/^[35]\.0 L/.test(engine)&&!s.includes("PROJECT")){
+      const d=local(16000,26000);
+      const spec={oil:[d,12],oilSevere:[d,6],brakeFluid:[0,36]};
+      if(y!==2016)spec.cool=[10*d,120];
+      if(y!==2014||!/^F-TYPE S\b/.test(s))spec.plug=[6*d,72];
+      return sheet(spec,y===2014?(ca?"https://www.jaguarforums.com/forum/attachments/f-type-x152-72/maint-high-mileage-ftype-221984/f-type-service-schedule-218455d1566056062":"https://topix.jlrext.com/topix/service/procedure/244373/PDF/3cfc4c98-fe78-48ce-8f8f-7ab6b5fc67d6/en_GB?baseUrl=%2Fcontent%2Fdocument%2Fview%3Fid%3D244373&page=1&uid=3cfc4c98-fe78-48ce-8f8f-7ab6b5fc67d6"):(y===2015?"https://topix.jaguar.jlrext.com/topix/service/document/526674#page=22":"https://www.jaguarforums.com/forum/attachments/f-type-x152-72/f-type-maintenance-schedule-245234/16ftypemaint-220983d1618092000"));
+    }
+  }
+
+  if(us&&b==="Mercedes-Benz"&&/^METRIS \(US POSTAL/.test(s)&&[2022,2023].includes(y))
+    return found({brakeFluid:[0,24]},y===2022?"https://www.mbvans.com/content/dam/mb-vans/us/owner-manuals/MY22_OM_Metris_w.pdf":"https://www.mbvans.com/content/dam/mb-vans/us/manuals/2023/metris/owners.pdf","specific","The technical data section sets this brake fluid interval. See ASSYST PLUS for your next maintenance visit.|技術資料列出此煞車油周期。下次保養日期請參閱 ASSYST PLUS。|技术资料列出此制动液周期。下次保养日期请查看 ASSYST PLUS。");
+  if(ca&&b==="Mercedes-Benz"&&y===2013&&/^SLS AMG\b/.test(s)&&!s.includes("BLACK")&&!ev)
+    return found({visit:[15000,12],brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2013/service-booklets/2013_SLS-AMG_Service.pdf","specific","Service A and B alternate. The manual lists brake fluid under Service 4. Track use requires different care.|A 和 B 保養交替進行。手冊將煞車油列在第 4 項。賽道使用另有要求。|A 和 B 保养交替进行。手册将制动液列在第 4 项。赛道使用另有要求。");
 });
