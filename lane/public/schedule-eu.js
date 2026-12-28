@@ -851,6 +851,13 @@
         }
       }
       if(us&&y===2016)return found({brakeFluid:[0,24],cabin:[0,24],plug:[45000,36],fuelFilter:[150000,120]},"https://assets.mbvans.com/Mercedes-Benz-Vans/Manuals/2016/2016-Metris-Maintenance-Booklet.pdf","specific",advice);
+      const metrisBook={2016:"https://www.mbvans.com/content/dam/mb-vans/us/cloudinary/mercedes-benz-vans/manuals/2016/2016-Metris-Owners-Manual.pdf",2017:"https://www.mbvans.com/content/dam/mb-vans/us/cloudinary/mercedes-benz-vans/manuals/2017/2017-Metris-Operators-Manual.pdf",2018:"https://www.mbvans.com/content/dam/mb-vans/us/cloudinary/mercedes-benz-vans/manuals/2018/2018-Metris-Operators-Manual.pdf",2019:"https://www.mbvans.com/content/dam/mb-vans/us/cloudinary/mercedes-benz-vans/manuals/2019/2019-Metris-Operators-Manual.pdf",2020:"https://www.mbvans.com/content/dam/mb-vans/us/cloudinary/mercedes-benz-vans/manuals/2020/2020-Metris-Operators-Manual.pdf",2022:"https://www.mbvans.com/content/dam/mb-vans/us/owner-manuals/MY22_OM_Metris_w.pdf",2023:"https://www.mbvans.com/content/dam/mb-vans/us/manuals/2023/metris/owners.pdf"}[y];
+      if(metrisBook){
+        const brake=y>=2020;
+        const overview=ca?"https://www.mercedes-benz-vans.ca/en/innovations":"https://www.mbvans.com/content/mb-vans/en_us/metris.html";
+        const km=ca?"25,000 km":"15,000 mi";
+        return found(brake?{brakeFluid:[0,24]}:{},metrisBook,"monitor",`With the van parked, use ASSYST PLUS to check the next service date. A time or distance message can bring service forward. Check the maintenance booklet for the work due. Mercedes quotes up to ${km} for the Metris range. Your display takes priority.|停車後在 ASSYST PLUS 查看下次保養日期。儀錶提示可能按時間或里程提前保養。請查閱保養手冊確認當次項目。Metris 車系一般最長里程為 ${km}，請以儀錶提示為準。|停车后在 ASSYST PLUS 查看下次保养日期。仪表提示可能按时间或里程提前保养。请查阅保养手册确认当次项目。Metris 车系一般最长里程为 ${km}，请以仪表提示为准。`,{sources:[metrisBook,overview]});
+      }
       const max="This is the maximum distance between Metris visits. Use the earlier date or distance on the service display. Frequent stops and heavy use may shorten the interval.|這是 Metris 兩次保養之間的最長里程，請依儀錶板上較早的日期或里程保養。頻繁停車或高負荷使用可能縮短週期。|这是 Metris 两次保养之间的最长里程，请按仪表盘上较早的日期或里程保养。频繁停车或高负荷使用可能缩短周期。";
       return general({visit:[ca?25000:15000,0]},ca?"https://www.mercedes-benz-vans.ca/en/innovations":"https://www.mbvans.com/content/mb-vans/en_us/metris.html",max);
     }
@@ -1075,4 +1082,138 @@
    }[y][series];
    if(chart)return found({visit:[12000,12]},chart,"specific","The reminder also comes on at 750 hours of driving. Book service at the first limit reached. The warranty booklet lists what each visit includes.|行車達 750 小時亦會觸發保養提示。任一上限先到即要安排保養。每次保養的項目請查閱保固手冊。|行车达 750 小时也会触发保养提示。任一上限先到就要安排保养。每次保养的项目请查阅保修手册。");
   }
+  if(c==="MX"&&b==="Volvo"&&kind==="BEV"){
+    const version=({EX302025:"24w17",EC402025:"24w46",EX402025:"2025",EC402026:"25w46",EX402026:"25w17",EX902026:"25w46"})[s+y];
+    if(version)return found({},"https://www.volvocars.com/mx/support/car/"+s.toLowerCase()+"/"+version+"/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-78dc049ace167626c0a8b04a76a3614f-8664b2fa77a7e089c0a8296870d1a409/","monitor","Your Volvo tracks the last service and alerts you when the next one is due. Check the vehicle status screen for messages and use the service booklet for the work required.|車輛會記錄上次保養時間並提醒下次保養。請查看車況畫面的訊息，依保養手冊確認所需項目。|车辆会记录上次保养时间并提醒下次保养。请查看车况画面的信息，依保养手册确认所需项目。");
+   }
+
+  if(us&&b==="Saab"&&!kind){
+    if((y===2011||y===2012)&&/^9-3X?\b/.test(s)&&engine.startsWith("2.0 L")){
+      const limits={oil:[0,12],cabin:[20000,24],brakeFluid:[0,48]};
+      if(y===2011){
+        limits.air=[40000,48];
+        limits.plug=[80000,96];
+      }
+      if(r.gear==="Automatic (S6)"||y===2011&&r.gear==="Automatic (S5)")limits.at=[60000,72];
+      return found(limits,"https://saabwisonline.com/9-3-9440/"+y+"/1-service/saab-service-us-ca/service/annual-service","specific","Use Saab’s service message if it comes on before the annual visit. The cabin filter service also includes clearing its drain. See the US and Canada annual checklist for engine-specific items.|如 Saab 提早顯示保養提示，請提前保養。更換車廂濾網時也要清理排水管。引擎專屬項目請查閱美加年度保養表。|如 Saab 提前显示保养提示，请提前保养。更换空调滤芯时也要清理排水管。发动机专属项目请查阅美加年度保养表。");
+    }
+    if(y===2011&&/^9-5 SEDAN/.test(s)&&/^(2\.0|2\.8) L/.test(engine))return found({oil:[10000,12],plug:engine.startsWith("2.8 L")?[80000,96]:[100000,120],...(/^Automatic/.test(r.gear)?{at:[80000,72]}:{})},"https://saabwisonline.com/9-5-9650/2011/1-service/service-us-ca/service/saab-9-5-service-plan-us-ca","specific","This is the maximum time or distance between visits. Follow any earlier oil life message. Use the 9-5 service plan for the work at each visit.|這是兩次保養之間的最長時間或里程。機油壽命提示若提早出現，請依提示保養。各次項目請查閱 9-5 保養表。|这是两次保养之间的最长时间或里程。机油寿命提示若提前出现，请依提示保养。各次项目请查阅 9-5 保养表。",{sources:["https://saabwisonline.com/9-5-9650/2011/1-service/service-us-ca/service/saab-9-5-service-plan-us-ca","https://saabnet.ee/el/Owners_Manual-2011_Saab_9-5.pdf"]});
+  }  if((us||ca)&&b==="Mercedes-Benz"){
+    const indicator="Check the maintenance indicator in the instrument cluster for the next service. The service booklet lists the work for each visit and may set earlier limits for individual items.|在儀錶板查看下次保養提示。請查閱保養手冊列出的工作，部分項目可能有較早的期限。|在仪表盘查看下次保养提示。请查阅保养手册列出的工作，部分项目可能有较早的期限。";
+    const assist="Look for ASSYST PLUS in the Service menu. Use the remaining time or distance displayed for the next visit. Check the service booklet for separate fluid or filter deadlines.|請在保養選單查看 ASSYST PLUS，按顯示的剩餘時間或里程安排下次保養。油液及濾芯的個別期限請查閱保養手冊。|请在保养菜单查看 ASSYST PLUS，按显示的剩余时间或里程安排下次保养。油液及滤芯的单独期限请查阅保养手册。";
+    if(us&&y===2024&&/^EQB\b/.test(s)&&ev)return found({},"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2024/2024-owners-manuals/MY24_EQB%20Owners%20Manual.pdf#page=300","monitor",assist);
+    if(!kind&&((us&&/^ML(350|500)$/.test(s))||(ca&&/^ML (350|500)$/.test(s)))&&y===2005)return found({},"https://www.mbusa.com/vcm/MB/DigitalAssets/pdfmb/ownersmanual/2005_ml350_ml500.pdf","monitor",indicator);
+    if(us&&y===2007&&/^(G500|G55 AMG)$/.test(s))return found({},"https://www.mbusa.com/vcm/MB/DigitalAssets/pdfmb/ownersmanual/2007_gclass.pdf","monitor",indicator);
+    if(!kind&&(us&&/^(?:AMG G6[35]|G63 AMG)$/.test(s)||ca&&y===2018&&/^(?:AMG G 6[35]|G 550)$/.test(s))){
+      const handbook={2014:"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2014/operators/MY14_G-Class_Operator.pdf",2015:"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2015/operators/MY15_G-Class_Operator.pdf",2016:"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2016/operators/MY16_G-Class_Operator.pdf",2017:"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2017/operators/MY17_G-Class_Operator.pdf",2018:"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2018/operators/MY18_G-Class_Operator.pdf"}[y];
+      if(handbook)return found({},handbook,"monitor",indicator);
+    }
+    if(y===2021&&s==="AMG GT BLACK SERIES"&&us)return found({},"https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2021/Operators/MY21_AMG_GT_BS_Copue_Omanual.pdf#page=259","monitor",assist);
+    if(y===2021&&ca&&/^AMG GT (?:BLACK SERIES|C|R) (?:COUPE|ROADSTER)$/.test(s))return found({},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2023/SB_MY21-23_PC%20except%20463_ENG_2135842421_ALL.pdf","monitor",assist);
+  }
+
+  // Porsche Cars North America. 996, 997.2, 981/991.1, E1/E2 and 970.
+  if((ca||us)&&b==="Porsche"&&y>=2005&&y<=2016&&!ev){
+    const source={
+      "gen996": "https://pictures.dealer.com/porscheofarlington/a4593ca00a0e09a7404529c2591a65d1.pdf",
+      "sport15": "https://di-uploads-pod15.s3.us-east-1.amazonaws.com/porschecharleston/uploads/2022/04/WKD-902-05-23-15_GuW15Spo_9X1_23B_low-res.pdf",
+      "sport16": "https://di-uploads-pod15.s3.us-east-1.amazonaws.com/porschecharleston/uploads/2022/04/16_GuW_Sportwagen_9x1_23_B_WKD-902-05-23-16_KW22.15_LowRes.pdf",
+      "pan16": "https://di-uploads-pod15.s3.us-east-1.amazonaws.com/porschecharleston/uploads/2022/04/16_Panamera_970II_GuW_21_WKD-901-01-23-16_KW22.15-44.15_B_LowRes.pdf",
+      "pan14spec": "https://newsroom.porsche.com/dam/jcr%3Aad6534c5-76ae-4458-b2e0-5b8525d22e74/2014_Panamera_Spec_Sheet_All_Variants.pdf.PDF",
+      "gts997": "https://newsroom.porsche.com/dam/jcr%3A928354fb-31e2-4b4c-af93-2c22d6de07b4/US%20911%20Carrera%20and%20Carrera%20GTS%20Press%20Kit.pdf",
+      "trans": "https://newsroom.porsche.com/en_US/2022/products/porsche-classic-restoration-challenge-2022-entries-29805.html",
+      "diesel": "https://pictures.dealer.com/porscheofarlington/a5425ab90a0e09a7404529c2c7546caf.pdf",
+      "gen997": "https://pictures.dealer.com/porscheofarlington/a46fd4420a0e09a7404529c250dcf63c.pdf",
+      "gts991": "https://pictures.dealer.com/porscheofarlington/a4f96c8e0a0e09a7404529c2e23c75d5.pdf",
+      "box981": "https://pictures.dealer.com/porscheofarlington/a492b2460a0e09a7404529c257ec758d.pdf",
+      "cay09": "https://pictures.dealer.com/porscheofarlington/a54c248e0a0e09a7404529c2e503b81a.pdf",
+      "cay10": "https://pictures.dealer.com/porscheofarlington/a545cdc60a0e09a7404529c2f4a423e0.pdf",
+      "pan14": "https://pictures.dealer.com/porscheofarlington/a4de116a0a0e09a7404529c2d51584d4.pdf",
+      "gen997b": "https://pictures.dealer.com/porscheofarlington/a4fd617e0a0e09a7404529c2f6b47d52.pdf",
+      "cay14": "https://houseautogroup.com/wp-content/uploads/2013-958.1-Cayenne-Maintenance-Checklist.pdf",
+      "cay08": "https://houseautogroup.com/wp-content/uploads/2008-957-Cayenne-Minor-Maintenance-Checklist.pdf",
+      "gt07": "https://pictures.dealer.com/porscheofarlington/a53cba4d0a0e09a7404529c2fd74a6c1.pdf",
+      "gt10": "https://pictures.dealer.com/porscheofarlington/a53de24a0a0e09a7404529c20b984644.pdf"
+    };
+    const atLimit=(mi,km,months=0)=>[(us?mi:km)*1000,months];
+    const gearbox=interval=>/^(M\d|Manual )/i.test(r.gear)?{mt:interval}:/^A/i.test(r.gear)?{at:interval}:{};
+    const standard="Selected Porsche maintenance items. Follow any earlier service alert and check the booklet for additional work, especially after track use.|以下為保時捷的部分保養項目。請留意較早的保養提示，並查閱手冊中的額外項目，特別是賽道行駛後。|以下为保时捷的部分保养项目。请留意较早的保养提示，并查阅手册中的额外项目，特别是赛道行驶后。";
+    const list=(id,data,also,note=standard)=>found({brakeFluid:[0,24],...data},source[id],"specific",note,{sources:[source[id],source[also],guide].filter(Boolean)});
+    const l=parseFloat(engine),oil=atLimit(10,15,12),plug=atLimit(40,60,48),short=atLimit(30,45,48),drive=atLimit(120,180,144),long=atLimit(160,240,192),air=atLimit(80,120,48);
+    if(y===2005&&!kind&&l===3.6&&/^(?:CARRERA (?:2|4 ?S?)(?: ?CABRIOLET| ?COUPE)?(?: KIT)?|TARGA(?: KIT)?|911 TURBO(?: CABRIOLET)?(?: S| KIT)?|TURBO 4 911 (?:TURBO(?: CAB S)?|CAB(?: KIT)?|KIT|S))$/.test(s)){
+      // Both US 3.6 RWD body styles can be indistinguishable across the 996/997 transition.
+      if(/^CARRERA 2 (CABRIOLET|COUPE)$/.test(s))return list("gen996",{},"gen997",
+        "Both 996 and 997 Carrera schedules call for a brake fluid change every two years. Check the generation in your booklet for the oil and mileage limits, which differ.|996 和 997 Carrera 均需每兩年更換煞車油。機油及里數週期不同，請查閱手冊確認車型代號。|996 和 997 Carrera 均需每两年更换制动液。机油及里程周期不同，请查阅手册确认车型代号。");
+      const minor=atLimit(15,24),major=atLimit(30,48),gear=atLimit(90,144);
+      return list("gen996",{visit:minor,cabin:minor,air:major,belt:atLimit(60,96),fuelFilter:atLimit(60,96),...gearbox(gear)},null,
+        "For the 996, minor and major visits alternate. Change the oil at both and the oil filter at the major visit. Below 9,000 miles a year, Porsche also lists an annual inspection and a two-year limit for oil and filter.|996 的小保養及大保養交替進行。每次更換機油，大保養時更換油隔。每年少於 9,000 英里亦需每年檢查，機油及油隔最遲每兩年更換。|996 的小保养及大保养交替进行。每次更换机油，大保养时更换机滤。每年少于 9,000 英里也需每年检查，机油及机滤最迟每两年更换。");
+    }
+    if(!kind&&l===4.8&&(s==="CAYENNE TURBO KIT"&&(y===2009||y===2010)||s==="CAYENNE TRANSSIBERIA"&&y===2010)){
+      const kit=s.includes("KIT");
+      return list(y===2009?"cay09":"cay10",{oil,air,plug:kit?short:plug,frontDiff:long,rearDiff:long,transfer:long,...gearbox(long)},kit?null:"trans");
+    }
+    // PCNA's checklist index maps the early printings of FA to MY07–08, FC to MY10–12,
+    // JH to MY13–14 and KJ to MY14–16. The 4.0 GT3 RS has its own FE/FF forms.
+    if(!kind&&/^911 GT3(?: ?RS)?$/.test(s)&&/^(M6|Manual 6-spd)$/.test(r.gear)&&
+      ((y===2007||y===2008)&&l===3.6||(y>=2010&&y<=2011)&&l===3.8)){
+      const gt={plug:atLimit(24,40,48),mt:atLimit(96,160,144)};
+      if(y<=2008)gt.belt=gt.fuelFilter=atLimit(48,80,72);
+      return list(y<=2008?"gt07":"gt10",gt);
+    }
+    if(y===2008&&s==="CAYENNE GTS"&&l===4.8&&!kind){
+      const v8=atLimit(144,240,192);
+      return list("cay08",{air:atLimit(72,120,48),frontDiff:v8,rearDiff:v8,transfer:v8,...gearbox(v8)});
+    }
+    if(y===2014&&(s==="CAYENNE"&&l===3.6&&!kind||/^CAYENNE (?:S|TURBO(?: S)?|GTS)$/.test(s)&&l===4.8&&!kind||s==="CAYENNE S HYBRID"&&l===3&&kind==="HEV"||/^CAYENNE DIESEL(?: \(MODIFIED\))?$/.test(s)&&l===3&&kind==="Diesel")){
+      const q={frontDiff:long,rearDiff:long,...gearbox(long)};
+      if(kind||s==="CAYENNE")q.transfer=long;
+      if(kind==="Diesel"){
+        q.air=atLimit(60,90,72);
+        if(us)q.oil=[5000,12];
+      }else{
+        q.oil=oil;
+        q.air=air;
+        if(s!=="CAYENNE GTS")q.plug=s.includes("TURBO")?short:plug;
+      }
+      return list("cay14",q);
+    }
+    if(ca&&kind==="Diesel"&&(y===2015||y===2016)&&s==="CAYENNE DIESEL (MODIFIED)"&&l===3)
+      return list("diesel",{air:atLimit(60,90,72),frontDiff:long,rearDiff:long,transfer:long,...gearbox(long)},null,
+        "This list covers the air filter, brake fluid and driveline. The diesel oil interval marked USA only does not apply here. Follow your Canadian diesel supplement and any updated instructions for the vehicle.|此清單涵蓋空氣濾芯、煞車油及傳動系統。標明僅適用於美國的柴油引擎換油週期不適用，請依加拿大柴油版補充手冊及車輛最新指示。|此清单涵盖空气滤芯、制动液及传动系统。标明仅适用于美国的柴油发动机换油周期不适用，请依加拿大柴油版补充手册及车辆最新指示。");
+    if(!kind){
+      const gen997=y>=2011&&y<=2012&&/^911 (?:C4 )?GTS(?: 4)?(?: CABRIOLET)?$/.test(s)&&l===3.8;
+      const gen991=y>=2015&&/^911 (?:CARRERA(?: 4)?|TARGA 4) GTS(?: CABRIOLET)?$/.test(s)&&l===3.8;
+      const gen981=y>=2015&&/^(?:BOXSTER|CAYMAN) GTS$/.test(s)&&l===3.4;
+      if(gen997||gen991||gen981){
+        const q={oil,plug,belt:atLimit(60,90,72),...gearbox(drive)};
+        return list(gen997?"gen997b":gen991?"gts991":"box981",q,gen997?"gts997":y===2015?"sport15":"sport16");
+      }
+      if(y===2016&&s==="BOXSTER SPYDER"&&l===3.8&&/^(M6|Manual 6-spd)$/.test(r.gear))
+        return list("box981",{oil,plug,belt:atLimit(60,90,72),mt:drive},"sport16");
+      if(us&&y===2016&&l===3.8&&s==="CAYMAN GT4")
+        return list("sport16",{oil:[12000,12],plug:[40000,48],belt:[48000,72],air:[48000,72]});
+    }
+    if(y>=2014&&/^PANAMERA\b/.test(s)){
+      const base=!kind&&l===3.6&&/^PANAMERA(?: 4)?$/.test(s);
+      const v8=!kind&&l===4.8&&/^PANAMERA (GTS|TURBO(?: S)?(?: EXECUTIVE)?)$/.test(s);
+      const v6t=!kind&&l===3&&/^PANAMERA (?:4?S|4S EXECUTIVE)$/.test(s);
+      const phev=kind==="PHEV"&&l===3&&s==="PANAMERA S E-HYBRID";
+      if(y===2016&&us&&(base||v8||v6t||phev)){
+        const q={air,rearDiff:drive,plug:base||s.endsWith("GTS")||phev?plug:short};
+        if(phev)return list("pan16",{...q,at:long},null,
+          "The S E-Hybrid display tells you when to change engine oil and filter. Its automatic transmission has a separate fluid and filter interval.|S E-Hybrid 的儀表會提示何時更換機油及油隔。自動變速箱油及濾芯另有週期。|S E-Hybrid 的仪表会提示何时更换机油及机滤。自动变速箱油及滤芯另有周期。");
+        return list("pan16",{...q,oil,at:[60000,48]});
+      }
+      // The 970.2 S and 4S use the 3.0 twin turbo. The older 970.1 S interval differs.
+      // The KJ sheet and 2016 booklet differ on PDK timing; use the latter only for its year/market.
+      if(base||v8||v6t||phev){
+        const q={air,rearDiff:drive};
+        if(!phev)q.oil=oil;
+        if(!s.endsWith("GTS"))q.plug=base||phev?plug:short;
+        if(y===2014&&!phev&&!s.endsWith("GTS"))q.at=atLimit(60,90,72);
+        return list("pan14",q,y===2014?"pan14spec":null);
+      }
+    }
+  }
+
 });

@@ -1977,4 +1977,9 @@
     if(y===2014&&kind==="HEV"&&s==="Q70 HYBRID"&&/^3\.5 L · 6 cyl/.test(engine))return tire(8000,"https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/q70_hybrid/2014/2014-infiniti-q70-hybrid-owner-manual.pdf#page=450");
    }
   }
+  if(us&&b==="Acura"&&!kind&&(s==="TL"&&y===2005&&engine.startsWith("3.2 L")||s==="TSX WAGON"&&y===2011&&engine.startsWith("2.4 L"))){
+    return found({oilLimit:[7500,12]},y===2005?"https://charm.li/Acura/2005/TL%20V6-3.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/":"https://charm.li/Acura/2011/TSX%20Sport%20Wagon%20L4-2.4L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/","monitor","Acura’s normal service chart lists oil at 7,500 miles or 12 months. Follow an earlier Maintenance Minder message and its codes for other work.|Acura 一般保養表列明每 7,500 英里或 12 個月更換機油。如保養提示較早出現，請按提示及代碼安排其他項目。|Acura 常规保养表列明每 7,500 英里或 12 个月更换机油。如保养提示较早出现，请按提示及代码安排其他项目。");
+  }
+  if(us&&b==="Honda"&&y===2014&&kind==="PHEV"&&s==="ACCORD PLUG-IN HYBRID")return found({},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V1414OM/enu/3V1414OM.PDF#page=370","monitor","Use the Maintenance Minder menu to check remaining oil life and the service codes for your plug-in hybrid. The maintenance section starts on page 369.|打開保養提示選單，查看插電式混合動力車的機油剩餘壽命和保養代碼。詳見手冊第 369 頁。|打开保养提示菜单，查看插电式混合动力车的机油剩余寿命和保养代码。详见手册第 369 页。");
+  if(us&&b==="Honda"&&kind==="HEV"&&s==="CIVIC 5DR"&&y===2027)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT502727IOM/enu/details/131272047-12935.html","monitor",minder);
 });

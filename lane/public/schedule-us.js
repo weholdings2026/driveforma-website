@@ -1747,4 +1747,44 @@
     if(b==="GMC"&&!kind&&/^(ACADIA|TERRAIN|YUKON)\b/.test(s))return general({visit:[12000,12]},"https://www.gmc.com.mx/suvs","GMC México’s basic SUV visit. Check your own model’s booklet for individual services and follow an earlier oil life message.|墨西哥 GMC 建議的休旅車基本保養週期。請核對車主手冊的各項保養並遵循較早的機油壽命提示。|墨西哥 GMC 建议的 SUV 基本保养周期。请核对车主手册的各项保养并遵循较早的机油寿命提示。");
   }
 
+
+  if(c==="MX"&&(y===2025||y===2026)){
+   if(b==="Jeep"&&y===2025&&/^(COMPASS|GRAND (?:CHEROKEE|WAGONEER)|JT|RENEGADE|WRANGLER)\b/.test(s))return found({oilLimit:[0,12]},"https://www.jeep.com.mx/posventa/servicio-y-mantenimiento.html","monitor","Book the oil service when the maintenance indicator comes on or at 12 months, whichever comes first. Follow any earlier distance or heavy-use limit in your manual.|保養提示亮起或滿 12 個月時安排換油，以先到者為準。若手冊另列較早的里程或嚴苛使用時限，請以手冊為準。|保养提示亮起或满 12 个月时安排换油，以先到者为准。若手册另列较早的里程或严苛使用时限，请以手册为准。");
+   // Changan Auto México national charts, effective March 2026, mirrored by an authorized distributor.
+   if(b==="Changan"||b==="Deepal"){
+    const severeMX="For severe use, Changan Mexico shortens the service visit to 5,000 km or three months. See the manual for the work at each visit.|長安墨西哥把嚴苛使用時的保養週期縮短為每 5,000 公里或 3 個月。各次保養項目請參閱手冊。|长安墨西哥把严苛使用时的保养周期缩短为每 5,000 公里或 3 个月。各次保养项目请参阅手册。";
+    if(b==="Changan"&&/^(HONOR S|NEW STAR TRUCK)\b/.test(s)&&!kind&&/^M/i.test(r.gear))return found({visit:[5000,3,10000,6],mt:[5000,3,20000,6]},"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Comercial.png","specific",severeMX);
+    if((b==="Changan"&&/^(HUNTER E REEV|(?:EADO|CS55) PLUS IDD)\b/.test(s))||(b==="Deepal"&&/^(G318 REEV|S07 (?:BEV|REEV)|S05 REEV)\b/.test(s))){
+     return found({cool:[60000,0]},"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Electricos.jpeg","specific","Changan Mexico lists coolant checks every 10,000 km or six months and electric transmission oil at 60,000 km or three years. Check your booklet for service visit dates because the chart and its footnote differ.|長安墨西哥列明每 10,000 公里或 6 個月檢查冷卻液，每 60,000 公里或 3 年更換電動變速箱油。保養表與註腳的時間不同，請依隨車手冊確認保養日期。|长安墨西哥列明每 10,000 公里或 6 个月检查冷却液，每 60,000 公里或 3 年更换电动变速箱油。保养表与注脚的时间不同，请依随车手册确认保养日期。");
+    }
+    if(b==="Changan"&&/^(ALSVIN|CS35 (?:PLUS|MAX)|CS55 PLUS|CS75 PLUS|EADO PLUS|HUNTER (?:PLUS|WORK)|UNI-K)\b/.test(s)&&!kind&&!/\bIDD\b/.test(s)){
+     const rules={visit:[10000,6],cool:[60000,36]};
+     if(/^M/i.test(r.gear))rules.mt=[60000,36];
+     if(/^(AUTO|DCT)/i.test(r.gear))rules.at=[60000,36];
+     return found(rules,"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Particular.png","specific",severeMX);
+    }
+   }
+  }
+
+
+  // Matching GM México editions: 87855333 A and 85811635 A.
+  if(c==="MX"&&!kind&&r.gear==="Automática"){
+    const L=parseFloat(engine);
+    const pickup=y===2025&&b==="Chevrolet"&&/^SILVERADO\b/.test(s)&&[2.7,5.3].includes(L);
+    const suv=y===2026&&b==="Cadillac"&&/^ESCALADE\b/.test(s)&&L===6.2;
+    if(pickup||suv){
+      const book=pickup?"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-silverado/mov/02-pdf/2025-Silverado-Manual-de-Propietario.pdf#page=483":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2026-escalade-ice/mov/02-pdf/2026-escalade-manual-de-propietario.pdf#page=420";
+      const archive=pickup?"https://manuals.plus/m/baa476334e6f0fea2897d7a1a69a8a52ee59b8daa7ded02c47c0676e35d839f2":"https://manuals.plus/m/f4dac790501f3539a9371fbbadc33350aff58543c98d6145518a8972bafc6925";
+      const rules={oil:[12000,12],rotate:[12000,12],air:[24000,0],cabin:[36000,24],at:[72000,0],brakeFluid:[0,60],cool:[240000,72]};
+      if(pickup)rules.plug=[L===2.7?96000:156000,0];
+      return found(rules,book,"specific","Selected normal-use services from the GM México owner’s manual, verified against an archived copy. Follow earlier oil and air filter messages. The transmission service includes the filter. Use the manual for engine-hour limits and severe use.|依墨西哥 GM 車主手冊及其存檔副本核對的一般保養項目。較早出現的機油及空氣濾芯提示優先。變速箱保養包括更換濾芯。引擎時數上限及嚴苛使用要求請查閱手冊。|依墨西哥 GM 车主手册及其存档副本核对的一般保养项目。较早出现的机油及空气滤芯提示优先。变速箱保养包括更换滤芯。发动机时数上限及严苛使用要求请查阅手册。",{sources:[book,archive]});
+    }
+  }
+
+  if(us&&b==="Ford"&&!kind&&engine.startsWith("5.2 L")&&(s==="SHELBY GT350 MUSTANG"&&[2016,2018,2020].includes(y)||s==="SHELBY GT500 MUSTANG"&&y===2021)){
+    const book={2016:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2015-2016-Mustang-Shelby-GT350-Supplement-version-1_su_EN-US_07_2015.pdf",2018:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Mustang-Shelby-Supplement-version-2_su_EN-US_05_2018.pdf",2020:"https://www.mustang6g.com/forums/attachments/2020-ford-mustang-shelby-gt350-supplement-version-1_su_en-us_07_2019-pdf.403988/",2021:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2021-Ford-Mustang-Shelby-GT500-Supplement-version-1_su_EN-US_01_2021.pdf"}[y];
+    const rules={oilLimit:[y===2018?7500:10000,12],cabin:[20000,0],air:[30000,0],plug:[100000,0]};
+    if(y===2021){ rules.at=[40000,0];rules.fuelFilter=[50000,0]; }
+    return found(rules,book,"monitor",y===2021?"Use the oil life display. The dual-clutch gearbox needs its side filter serviced every 20,000 miles and fluid and filter every 40,000 miles. Track use has separate limits.|按機油壽命提示換油。雙離合器變速箱每 20,000 英里保養側濾芯，每 40,000 英里更換油液和濾芯。賽道使用另有規定。|按机油寿命提示换油。双离合变速箱每 20,000 英里保养侧滤芯，每 40,000 英里更换油液和滤芯。赛道使用另有规定。":"Follow the oil life display if it calls for service earlier. These limits are for normal road use. See the Shelby supplement for track use and special conditions.|如機油壽命提示較早出現，請提前保養。這些週期適用於一般道路行駛，賽道及特殊使用請查閱 Shelby 補充手冊。|如机油寿命提示较早出现，请提前保养。这些周期适用于一般道路行驶，赛道及特殊使用请查阅 Shelby 补充手册。");
+  }
 });

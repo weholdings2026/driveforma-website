@@ -1797,4 +1797,82 @@
    const n=/^IONIQ 5 N\b/.test(s);
    return found(n?{visit:[15000,12]}:{visit:[15000,12],cool:[195000,120,30000,24]},n?"https://www.hyundai.com.mx/resources/images/manual-de-propietario/ioniq5n/manual-de-usuario-ioniq5n.pdf#page=546":"https://www.hyundai.com.mx/resources/images/manual-de-propietario/IONIQ5.pdf#page=620","specific","Selected items from the Mexican EV schedule. Confirm the coolant type in your manual.|以下為墨西哥版電動車的部分保養項目。冷卻液種類請參閱車主手冊。|以下为墨西哥版电动车的部分保养项目。冷却液种类请参阅车主手册。");
   }
+
+  if(ca&&b==="Hyundai"&&!ev&&!kind){
+    const litre=parseFloat(engine);
+    if(y===2011&&/^(ACCENT|ELANTRA|TUCSON|GENESIS|VERACRUZ|SANTA FE|EQUUS)\b/.test(s))return found({oil:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2011/servicepassport/2011-service-passport-fr.pdf"+"#page=18","brand","The 2011 Hyundai Canada Service Passport gives this oil and filter interval in its service log. Check the engine-specific manual for your driving conditions.|此機油和濾芯週期來自加拿大現代 2011 年保養手冊的紀錄表。請依引擎及用車條件核對車主手冊。|此机油和滤芯周期来自加拿大现代 2011 年保养手册的记录表。请依发动机及用车条件核对车主手册。");
+    if(/^TUCSON\b/.test(s)){
+      if(y===2013&&[2,2.4].includes(litre))return found({visit:[12000,6],rotate:[12000,6],oilSevere:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2013/tuscon/lm-can-fre-7.pdf"+"#page=8","specific","The scheduled inspections and tire rotation have their own timing. The shorter oil interval is for severe use only.|定期檢查和輪胎換位有各自的保養時限。較短的換油週期只適用於嚴苛使用條件。|定期检查和轮胎换位有各自的保养时限。较短的换油周期只适用于严苛使用条件。");
+      if(y===2016&&[1.6,2].includes(litre))return found(litre===1.6?{oil:[5000,6,8000,6],oilSevere:[5000,6],rotate:[12000,6]}:{oil:[12000,6],oilSevere:[6000,6],rotate:[12000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2016/tuscon/tl-can-f-7.pdf"+"#page=10","specific",basic);
+      if(y===2021&&[2,2.4].includes(litre))return found({oil:[12000,12],oilSevere:[6000,6],beltCheck:[96000,72,24000,24]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2021/tuscon/tl-can-f-7.pdf"+"#page=8","specific",basic);
+      if(y===2025&&litre===2.5)return found({oil:[8000,6],plug:[160000,0],beltCheck:[96000,72,32000,24]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2025-tucson.pdf"+"#page=530","specific",basic);
+    }
+    if(y===2016&&/^SANTA FE(?: ULTIMATE)?(?: AWD)?$/.test(s)&&litre===3.3)return found({oil:[12000,12],oilSevere:[6000,6],plug:[160000,120]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2016/santa-fe-xl/nc-can-eng-7.pdf"+"#page=8","specific","This is the Canadian 3.3 L Santa Fe XL schedule. The Santa Fe Sport has a separate manual.|適用於加拿大版 3.3 公升 Santa Fe XL。Santa Fe Sport 使用另一本手冊。|适用于加拿大版 3.3 升 Santa Fe XL。Santa Fe Sport 使用另一本手册。");
+  }
+
+
+  // Kia owner manuals, additional Dealer eProcess manual archive. Distinguish market, powertrain and model year.
+  if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   const family=model.split(" ")[0],type=/Plug-in/i.test(model)?"P":/Hybrid|^Niro(?: FE| Touring)?$/i.test(model)?"H":ev?"E":"";
+   const books={"USSedona2020":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2020-sedona.pdf",0],
+    "CASoul2017":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/ca/2017-soul.pdf",1,2],
+    "CANiroH2020":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/ca/2020-niro.pdf",3],
+    "CANiroP2020":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/ca/2020-niro.pdf",3],
+    "USNiroH2019":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2019-niro.pdf",4],
+    "USNiroP2019":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2019-niro.pdf",4],
+    "USOptima2020":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2020-optima.pdf",5,6],
+    "USEV6E2025":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2025-ev6.pdf",7],
+    "USNiroP2020":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2020-nirophev.pdf",8],
+    "USSorento2019":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2019-sorento.pdf",0],
+    "USStinger2019":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2019-stinger.pdf",9]};
+   const book=books[c+family+type+y];
+   if(book){
+    const profiles=[{"oil":[7500,12],"rotate":[7500,0],"air":[30000,48],"cabin":[7500,12],"plug":[97500,0]},
+     {"oil":[12000,12],"rotate":[12000,12]},
+     {"oil":[10000,6],"rotate":[12000,12]},
+     {"oil":[12000,12],"rotate":[12000,0],"air":[48000,48],"cabin":[12000,12],"plug":[150000,120],"oilSevere":[6000,6]},
+     {"oil":[7500,12],"rotate":[7500,0],"air":[30000,48],"cabin":[7500,12],"plug":[100000,120],"oilSevere":[3750,6]},
+     {"oil":[7500,12],"rotate":[7500,0],"air":[30000,48],"cabin":[7500,12],"plug":[97500,0],"oilSevere":[3750,6]},
+     {"oil":[6000,12],"rotate":[6000,0],"plug":[42000,0],"oilSevere":[3000,6]},
+     {"rotate":[8000,0],"cabin":[16000,24],"brakeFluid":[48000,48],"coolEV":[120000,120,24000,24]},
+     {"oil":[7500,12],"rotate":[7500,0],"air":[30000,48],"cabin":[7500,12],"plug":[100000,120]},
+     {"oil":[6000,12],"cabin":[6000,12],"rotate":[6000,0],"plug":[42000,0]}];
+    const alternate=/Turbo/i.test(engine);
+    const id=book[2]!==undefined&&alternate?book[2]:book[1];
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    return found(profiles[id],book[0],"specific",note);
+   }
+  }
+  if(us&&b==="Kia"&&!kind&&/^Sportage /.test(model)&&y===2026)
+   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/nq13/2026/2026_sportage_ffg.pdf#page=119","specific","Kia’s US Sportage quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Sportage 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Sportage 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+
+
+  if(b==="Hyundai"&&(ca||us)){
+    const L=parseFloat(engine);
+    if(ca&&kind==="BEV"){
+     const annualCA={visit:[12000,12],brakeFluid:[48000,48],cabin:[24000,24]},initialCA=[200000,120,40000,24];
+     if(y===2019&&s==="IONIQ ELECTRIC")return found({...annualCA,cool:initialCA},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2019/ioniq-ev/ae-ev-canf-7-19myrev-apr-2023.pdf"+"#page=8","specific",basic);
+     if(s==="KONA ELECTRIC"){
+      const note="Use the coolant specified for the electric drive system. Check the reservoir label before service.|請用電動驅動系統指定的冷卻液。保養前請核對儲液罐上的標籤。|请用电动驱动系统指定的冷却液。保养前请核对储液罐上的标签。";
+      if(y===2020)return found({rotate:[8000,0],cool:[60000,36]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2020/kona-ev/os-ev-can-f-7.pdf"+"#page=8","specific",note);
+      if(y===2021)return found({...annualCA,cool:[60000,36]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2021/kona-ev/os-ev-can-f-7_rev-april-2023.pdf"+"#page=8","specific",note);
+     }
+     if(y===2024&&/^IONIQ 5 LONG RANGE\b/.test(s))return found({visit:[12000,12],cool:initialCA},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2024/ioniq5/009-entretien.pdf"+"#page=7","specific","The interval shown is for standard coolant. The separate low-conductivity coolant is due at 60,000 km or 36 months, whichever comes first.|表內為一般冷卻液的週期。另一套低導電度冷卻液每 60,000 公里或 36 個月更換，以先到者為準。|表内为一般冷却液的周期。另一套低电导率冷却液每 60,000 公里或 36 个月更换，以先到者为准。");
+    }
+    if(ca&&y===2025&&/^KONA(?: AWD)?(?: \(STOP\/START\))?$/.test(s)&&!kind&&[1.6,2].includes(L)){
+     return found({oil:[8000,6],beltCheck:[96000,72,32000,24],cabin:[16000,12],plug:[L===1.6?72000:160000,0],...(L===1.6?{at:[96000,0]}:{})},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2025/kona/009-entretien.pdf"+"#page=10","specific",basic);
+    }
+    if(us){
+     if(y===2007&&s==="TIBURON"&&[2,2.7].includes(L))return found({oil:[7500,6],oilSevere:[3000,3]},"https://www.manualzz.com/doc/53858013/hyundai-2007-tiburon-owner-s-manual","specific",basic);
+     if(y===2005&&s==="XG350"&&L===3.5)return found({oil:[7500,6]},"https://www.manualslib.com/manual/870953/Hyundai-Xg350-2005.html?page=175","specific",basic);
+     if((s==="ACCENT"||s==="ACCENT BLUE")&&L===1.6){
+      if(y===2009)return found({oil:[7500,6]},"https://www.carmanualsonline.info/hyundai-accent-2009-owner-s-manual/?srch=mileage","specific",basic);
+      if(y===2010)return found({oil:[7500,12]},"https://www.manualslib.com/manual/231884/Hyundai-2010-Accent.html?page=201","specific",basic);
+     }
+     if(y===2017&&/^TUCSON\b/.test(s)&&L===1.6&&/Turbo/i.test(engine))return found({oil:[3000,6,5000,6]},"https://www.carmanualsonline.info/hyundai-tucson-limited-2017-owners-manual/?srch=oil+change","specific",basic);
+     if(y===2023&&s==="KONA ELECTRIC"&&kind==="BEV")return found({rotate:[5000,0],cool:[35000,36]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2023-konaelectric.pdf#page=512","specific",basic);
+     if(y===2025&&s==="ELANTRA N"&&L===2)return found({oil:[6000,12],oilSevere:[3000,6],rotate:[6000,12],plug:[42000,0]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantran.pdf#page=418","specific",basic);
+    }
+  }
+
 });
