@@ -11,8 +11,9 @@ function draw(item,lang){
  const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
  const radial=(x,y,n,body,off=0)=>rep(n,i=>group(body,`rotate(${off+i*360/n} ${x} ${y})`));
  const motion=(body,cls,x=0,y=0,extra="")=>group(body,"",`class="ln-${cls}" style="transform-origin:${x}px ${y}px;${extra}"`);
- const spin=(x,y,n,body,rev=false)=>motion(body,rev?'reverse':'turn',x,y,`--angle:${360/n*3}deg;`);
- const flows=(d,col,w=4,cls="flow")=>path(d,none,col,w,`class="ln-${cls}" stroke-dasharray="12 12"`);
+ // Use full revolutions. The bolt patterns don't share the teeth's symmetry.
+ const spin=(x,y,seconds,body,rev=false)=>motion(body,"turn",x,y,`--period:${seconds}s;${rev?"animation-direction:reverse;":""}`);
+ const flows=(d,col,w=4,closed=false)=>path(d,none,col,w,`class="ln-flow" stroke-dasharray="12 12"${closed?' pathLength="744"':""}`);
  const arrow=(x,y,angle,color=ice,size=1)=>group(path('M-9 -6L1 0L-9 6',none,color,4),`translate(${x} ${y}) rotate(${angle}) scale(${size})`);
  const hex=(x,y,r=6,f=metal)=>group(path('M-5 -9H5L10 0L5 9H-5L-10 0Z',f,ink,2)+glint('M-5 -5H4',white,1.6),`translate(${x} ${y}) scale(${r/10})`);
  const star=(x,y,r=8,col=gold)=>group(path("M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12",col,none),`translate(${x} ${y}) scale(${r/10})`);
@@ -23,17 +24,18 @@ function draw(item,lang){
   return glint(d,ink,5)+glint(d,white,2.4)+dot(tx,ty,4.8,color,ink,2)+dot(x,y,16,color,ink,2.8)+`<text x="${x}" y="${y+6.7}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="${ink}">${letter}</text>`;
  };
  const tags=(a,b)=>flag("A",...a)+flag("B",...b);
- const fan=(x,y,r)=>group(dot(0,0,51,rub)+spin(0,0,6,radial(0,0,6,path("M-5 -6Q-26 -43 -2 -44Q6 -46 16 -39Q-1 -30 5 -8Z",metal,ink,2.5)))+dot(0,0,11,violet)+hex(0,0,6),`translate(${x} ${y}) scale(${r/51})`);
+ const fan=(x,y,r)=>group(dot(0,0,51,rub)+spin(0,0,4.4,radial(0,0,6,path("M-5 -6Q-26 -43 -2 -44Q6 -46 16 -39Q-1 -30 5 -8Z",metal,ink,2.5)))+dot(0,0,11,violet)+hex(0,0,6),`translate(${x} ${y}) scale(${r/51})`);
  const car=(front)=>group(path("M3 30V15Q4 10 22 9L40 -5Q47 -10 76 -8L95 7L105 11L106 29Z",metal,ink,3)+path("M32 8L46 -2H57V8ZM64 -2H75L88 8H64Z",dark,ink,2)+box(4,15,12,6,3,gold,ink,1.5)+box(95,13,10,5,2,red,ink,1.5)+[24,84].map((x,i)=>dot(x,30,12,rub)+dot(x,30,6,sil,ink,1.8)+(front===(i===0)?dot(x,30,16,none,gold,4)+arrow(x,4,90,gold,.95):"")).join(""),"translate(16 23) scale(.78)");
  const engine=(x,y,s=1)=>group(box(0,15,95,66,12,metal)+box(10,4,71,17,5,rub)+box(19,-3,20,10,2,oil)+box(15,71,61,18,5,dark)+box(-10,34,16,24,4,sil)+box(90,28,15,38,5,sil)+path("M31 28H68L78 41V60H24V36Z",violet)+rep(3,i=>box(33+i*12,34,7,20,3,metal,ink,1.5)),`translate(${x} ${y}) scale(${s})`);
  const pipe=(d,w=12)=>glint(d,ink,w+6)+glint(d,"#455975",w)+glint(d,sil,w*.45);
- const vanes=(x,y,rx,ry,n,col)=>group(spin(0,0,n,radial(0,0,n,path('M-5 -48L-4 -57H4L5 -48Z',col,ink,1.8))+dot(0,0,49,col,ink,2.6)+dot(0,0,40,rub,ink,2.4)+radial(0,0,8,hex(0,-34,4.1))),`translate(${x} ${y}) scale(${rx/57} ${ry/57})`);
+ const vanes=(x,y,rx,ry,n,col)=>group(spin(0,0,21.6,radial(0,0,n,path('M-5 -48L-4 -57H4L5 -48Z',col,ink,1.8))+dot(0,0,49,col,ink,2.6)+dot(0,0,40,rub,ink,2.4)+radial(0,0,8,hex(0,-34,4.1))),`translate(${x} ${y}) scale(${rx/57} ${ry/57})`);
  const colors={steel:['#fff9f1','#b7cce3','#7385ac','#d8e4f4','#7d8eb6'],rim:['#faf9ff','#a2afd3','#6f82a3','#42537c'],oil:['#fff2a1','#ffcd54','#fb9229','#e87136'],amethyst:['#e1d9ff','#aba2ff','#7664ed','#493caa'],rubber:['#526582','#313c59','#1a283f','#0e182a'],blue:['#ebfcff','#8dd9ff','#589bea','#6860de']};
  const defs=`<defs>${Object.entries(colors).map(([id,arr])=>`<linearGradient id="ln-paint-${id}" x1="0" x2="${id==='steel'?0:.25}" y1="0" y2="1">${arr.map((v,i)=>`<stop offset="${i/(arr.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`).join("")}<radialGradient id="ln-paint-glow"><stop stop-color="#fffade"/><stop offset=".4" stop-color="#ffbb42" stop-opacity=".62"/><stop offset="1" stop-color="#ffab30" stop-opacity="0"/></radialGradient></defs>`;
  let art="";
  
  if(k==='fd'||k==='rd'){
-  const bevel=path("M-16 -9L-26 -27V-41H26V-27L16 -9Z",metal,ink,2.5)+'<g clip-path="url(#ln-bevel)">'+motion(rep(10,i=>glint(`M${-29.75+8.5*i} -33L${-18.55+5.3*i} -13`,dark,3.2)),"teeth")+"</g>"+glint("M-20 -37H19",white,2.5);
+  // The two ends advance one tooth (8.5 and 5.3 units) per bevel cycle.
+  const bevel=path("M-16 -9L-26 -27V-41H26V-27L16 -9Z",metal,ink,2.5)+'<g clip-path="url(#ln-bevel)">'+motion(rep(11,i=>glint(`M${-38.25+8.5*i} -33L${-23.85+5.3*i} -13`,dark,3.2)),"teeth")+"</g>"+glint("M-20 -37H19",white,2.5);
   const housing="M93 99Q108 72 123 60Q157 25 208 24H258Q289 25 328 87L349 104V167L316 185Q296 225 261 231H172Q131 229 102 178L86 165V105Z";
   art='<defs><clipPath id="ln-bevel"><path d="M-16 -9L-26 -27V-41H26V-27L16 -9Z"/></clipPath></defs>'+car(k==='fd')+pal(381,50,.9,true)+
   box(18,119,398,34,10,metal,ink,4)+[20,48,367,396].map(x=>box(x,113,18,46,6,rim)+glint(`M${x+6} 119V131`,white,2.6)).join('')+
@@ -51,7 +53,7 @@ function draw(item,lang){
   glint("M194 82H252M190 186H251",white,3)+
   path("M120 177Q144 188 166 183T224 190T299 185Q285 213 255 215H178Q139 212 120 177Z",oil,"#ffc254",2,'opacity=".9"')+
   motion(glint("M146 191Q161 188 176 191T211 193M247 203Q260 204 274 199","#fff6b9",3),"wave")+
-  rep(4,i=>motion(e(127+i*14,177+(i%2)*9,3.7,6,gold,ink,1.5),"splash",0,0,`animation-delay:${i*.16}s`))+
+  rep(4,i=>motion(e(127+i*14,177+(i%2)*9,3.7,6,gold,ink,1.5),"splash",0,0,`animation-delay:${-i*.325}s`))+
   [[107,103],[129,65],[227,34],[282,42],[329,104],[332,161],[286,214],[217,225],[134,207],[103,160]].map(([x,y])=>hex(x,y,6.1)).join("")+
   tags([66,77,143,92],[359,210,264,199]);
  }else if(k==='fb'||k==='rb'){
@@ -59,8 +61,8 @@ function draw(item,lang){
   art=car(front)+pal(378,59,.8)+
    dot(167,133,100,rub)+dot(161,129,99,metal,ink,4)+
    rep(8,i=>dot(161,129,59+i*5,none,i%2?white:"#53698c",.9))+
-   spin(161,129,16,radial(161,129,16,dot(161,49,3.5,dark,ink,1.3)+dot(156,60,2.8,dark,ink,1.3)))+
-   dot(161,129,48,rim)+dot(161,129,39,rub)+spin(161,129,16,radial(161,129,5,hex(161,100,7)))+
+   spin(161,129,12,radial(161,129,16,dot(161,49,3.5,dark,ink,1.3)+dot(156,60,2.8,dark,ink,1.3)))+
+   dot(161,129,48,rim)+dot(161,129,39,rub)+spin(161,129,12,radial(161,129,5,hex(161,100,7)))+
    dot(161,129,17,metal)+hex(161,129,10)+
    path("M220 44Q267 54 273 116L266 169Q264 186 245 188L223 177Q217 174 221 151Q230 105 205 79Q193 64 205 51Z",violet,ink,4)+glint("M210 57Q254 69 256 112",white,4)+hex(247,102,7)+hex(244,163,7)+
    dot(337,149,66,"#1c2a44",lilac,3)+box(331,101,12,94,3,metal)+
@@ -69,14 +71,15 @@ function draw(item,lang){
    tags([47,82,96,99],[394,211,358,169]);
  }else if(k==='bt'||k==='db'){
   const add=k==='bt';
-  function pulley(x,y,r,c){
-   return group(dot(0,0,46,rub,ink,4)+dot(0,0,40,c)+dot(0,0,32,dark)+spin(0,0,6,radial(0,0,6,box(-5,-33,10,22,4,c,ink,1.8))+dot(0,0,15,c))+hex(0,0,10),`translate(${x} ${y}) scale(${r/46})`);
+  // 31 dashes around the closed belt. All pulleys share its surface speed.
+  function pulley(x,y,r,c,reverse=false){
+   return group(dot(0,0,46,rub,ink,4)+dot(0,0,40,c)+dot(0,0,32,dark)+spin(0,0,(2*Math.PI*r/57.77).toFixed(3),radial(0,0,6,box(-5,-33,10,22,4,c,ink,1.8))+dot(0,0,15,c),reverse)+hex(0,0,10),`translate(${x} ${y}) scale(${r/46})`);
   }
   const belt="M121 78L280 40C341 23 375 111 315 133L263 146Q238 151 236 170L235 181C232 246 139 260 111 202L79 146Q54 92 121 78Z";
-  art=pal(386,59,.82)+path(belt,"#263451",ink,18)+glint(belt,"#ab93ff",11)+flows(belt,"#ece7ff",3)+
+  art=pal(386,59,.82)+path(belt,"#263451",ink,18)+glint(belt,"#ab93ff",11)+flows(belt,"#ece7ff",3,true)+
    pulley(125,129,49,metal)+pulley(173,178,59,metal)+pulley(294,88,46,metal)+
    path("M268 199L304 176Q325 176 328 194L322 215Q316 230 298 222L259 215Z",add?oil:rim,ink,4)+hex(307,202,12)+
-   pulley(267,180,30,add?oil:rim)+
+   pulley(267,180,30,add?oil:rim,true)+
    (add?motion(glint("M243 215Q271 234 294 213",gold,4)+arrow(294,213,-37,gold),"wave"):"")+
    tags([63,49,181,64],[381,180,287,182]);
  } 
@@ -127,7 +130,7 @@ function draw(item,lang){
    glint('M-44 -73H43M55 -67V67',white,3)+
    rep(7,i=>dirt(-46+(i%3)*5,-56+i*20,.43)),"translate(173 126) skewY(-7)");
   art=pal(373,47,.8,false,blue)+[91,133,175].map(y=>wind(28,y,67)+wind(233,y,52)).join("")+
-  rep(10,i=>motion(dirt(40+i%3*21,63+i*14,.39+i%3*.14),"dust",0,0,`animation-delay:${i*.055}s`))+
+  rep(10,i=>motion(dirt(40+i%3*21,63+i*14,.39+i%3*.14),"dust",0,0,`animation-delay:${-i*.13}s`))+
   filter+
   (cabin?box(296,75,107,122,20,rim,ink,4)+box(303,82,93,105,16,rub)+rep(6,i=>box(310,90+i*15,79,9,4,metal,ink,2))+box(336,124,27,12,4,violet)+glint("M318 208H381",lilac,4):engine(296,93,1.01))+
   tags(cabin?[41,36,106,107]:[50,34,168,95],[329,224,268,174]);
@@ -193,7 +196,7 @@ function draw(item,lang){
     path("M142 194H277L245 217H211V232H192V217H168Z",metal,ink,3)+
     rep(3,i=>flows("M113 "+(104+i*25)+"H343q22 0 42 "+(i*18-18),ice,3)+arrow(386,86+i*43,(i-1)*24))+
     rep(6,i=>box(328+i*10,95,5,69,2,sil,ink,1))+
-    rep(4,i=>motion(dot(165+22*i,100+26*(i%3),5,ice,white,1.5),"bob"))+
+    rep(4,i=>motion(dot(165+22*i,100+26*(i%3),5,ice,white,1.5),"bob",165+22*i,100+26*(i%3),`animation-delay:${-i*.46}s`))+
     pal(310,54,.76,true,blue)+star(125,57,8)+star(293,187,7,ice)+
     tags([60,39,178,66],[373,213,355,148]);
  }else if(k==='of'){

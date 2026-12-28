@@ -54,7 +54,8 @@
 <div class="theatre">
 <div class="lane-toolbar">
 <strong id="ln-demo-title" aria-live="polite"></strong>
-<div><button type="button" id="ln-demo-prev" aria-label="Previous example">←</button>
+<div><button type="button" class="ln-motion" id="ln-demo-motion" aria-label="Pause animation" aria-controls="ln-demo-art"></button>
+<button type="button" id="ln-demo-prev" aria-label="Previous example">←</button>
 <button type="button" id="ln-demo-next" aria-label="Next example">→</button></div>
 </div>
 <div id="ln-demo-art"></div>
@@ -87,7 +88,7 @@
 <h1 id="ln-wl-title" tabindex="-1"><span id="ln-wl-question">What’s that</span> <span id="ln-wl-highlight" class="accent">light?</span></h1>
 <p id="ln-wl-intro"></p>
 </div>
-<svg class="wl-dash" aria-hidden="true" viewBox="0 0 286 148" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<div class="wl-dash"><svg id="ln-gauge" aria-hidden="true" viewBox="0 0 286 148" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
 <defs>
 <linearGradient id="wl-plum" x2="0" y2="1"><stop stop-color="#4c5883"/><stop offset="1" stop-color="#122336"/></linearGradient>
 <linearGradient id="wl-car" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#d6dbff"/><stop offset="1" stop-color="#8e84ee"/></linearGradient>
@@ -108,7 +109,7 @@
 <path d="M137 113Q143 121 149 113"/>
 </g>
 <path d="M71 98L60 90M69 108H53M215 98L226 90M217 108H233" class="wl-rays" stroke="#ffce7d"/>
-</svg>
+</svg><button type="button" id="ln-wl-motion" class="ln-motion" aria-label="Pause animation" aria-controls="ln-gauge"></button></div>
 </div>
 <div id="ln-wl-tools">
 <div class="ln-searchbox"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -164,7 +165,7 @@
 <figcaption class="legend"><span class="badge"><strong>A</strong><span id="ln-first"></span></span><span class="badge"><strong>B</strong><span id="ln-second"></span></span></figcaption></div>
 </figure>
 <div class="client-body">
-<div class="spread sub"><span id="ln-caption" class="eyebrow"></span><button type="button" class="quiet cursor-interaction" id="ln-replay">↻ Replay</button></div>
+<div class="spread sub"><span id="ln-caption" class="eyebrow"></span><button type="button" class="quiet ln-motion" id="ln-replay" aria-controls="ln-art">Pause</button></div>
 <p class="what" id="ln-what"></p>
 <section class="reason"><h2 id="ln-why-title"></h2><p id="ln-why"></p></section>
 <section class="reason"><h2 id="ln-benefit-title"></h2><p id="ln-benefit"></p></section>

@@ -94,7 +94,21 @@
  function libraryLink(key,l){
   return "#services"+(key&&key!=="fd"?"-"+key:"")+(l?"-"+labels.langs[l]:"");
  }
+ // Pause the current frame in place, including when changing topics or language.
+ let paused=false;
+ const motionButtons=["demo-motion","replay","wl-motion"].map(get).filter(Boolean);
+ function motionLabels(l){
+  const label=(paused?["Resume animation","繼續播放動畫","继续播放动画"]:["Pause animation","暫停動畫","暂停动画"])[l];
+  get("shell").setAttribute("data-paused",String(paused));
+  for(const btn of motionButtons){
+   btn.setAttribute("aria-label",label);
+   btn.title=label;
+  }
+  set("replay",(paused?["Resume","繼續播放","继续播放"]:["Pause","暫停","暂停"])[l]);
+ }
+ for(const btn of motionButtons)btn.onclick=()=>{paused=!paused;motionLabels(language)};
  function mast(l){
+  motionLabels(l);
   document.documentElement.lang=get("shell").lang=labels.locale[l];
   switchers.forEach((b,x)=>b.setAttribute("aria-pressed",String(l===x)));
   set("powered",labels.powered[l]);set("privacy",privacy[l]);
@@ -327,7 +341,7 @@
   get("heading").replaceChildren(heading.slice(0,at),colored,heading.slice(at+accent.length));
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
   const axle=["fd","fb"].includes(active)?"front":["rd","rb"].includes(active)?"rear":"example";
-  set("caption",labels[axle][l]);set("replay","↻ "+labels.replay[l]);
+  set("caption",labels[axle][l]);
   set("what",item.what[l]);
   for(const key of ["why","benefit","wait"]){
    set(key+"-title",labels[key][l]);set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
@@ -375,5 +389,5 @@
  }
  get("next").onclick=()=>step(1);get("prev").onclick=()=>step(-1);
  get("continue").onclick=()=>step(1,true);
- get("replay").onclick=paint;window.addEventListener("hashchange",load);load();
+ window.addEventListener("hashchange",load);load();
 })();

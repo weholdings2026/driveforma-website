@@ -312,10 +312,6 @@ window.LanePlanner=(()=>{
    [
     "Virginia Tech · Kerley",
     "https://vtechworks.lib.vt.edu/bitstream/handle/10919/64870/Kerley_RA_T_2014.pdf#page=14"
-   ],
-   [
-    "12 V · Technical bulletin",
-    "https://static.nhtsa.gov/odi/tsbs/2025/MC-11024858-0001.pdf#page=2"
    ]
   ]
  ],
@@ -343,42 +339,26 @@ window.LanePlanner=(()=>{
    [
     "Energy · Wang et al. (2026)",
     "https://www.sciencedirect.com/science/article/abs/pii/S0360544226015252"
-   ],
-   [
-    "GM · 04-07-30-013E",
-    "https://static.nhtsa.gov/odi/tsbs/2023/MC-10237846-0001.pdf"
    ]
   ],
   "Mass airflow sensor|空氣流量感應器|空气流量传感器"
  ],
  "tb": [
-  "A deposit near the throttle plate can change the small amount of air the engine needs at idle. When tests confirm a restriction, cleaning may restore airflow without replacing the unit. The Mazda bulletin covers a specific 2010 Mazda5 concern.|節氣門邊緣的沉積物會改變怠速進氣量。確認阻塞後清潔，有機會恢復氣流，省下換件費用。通告針對 2010 Mazda5 的特定問題。|节气门边缘的沉积物会改变怠速进气量。确认堵塞后清洁，有机会恢复气流，省下换件费用。通告针对 2010 Mazda5 的特定问题。",
+  "At idle, air passes through a narrow gap around the throttle plate. Deposits can restrict that gap and make the idle uneven. If an inspection confirms buildup is the cause, cleaning can restore airflow and may save the cost of a new throttle body.|引擎怠速時，空氣會流經節氣門邊緣的狹縫。積垢令縫隙變窄，可能造成怠速不穩。若檢查確認是積垢所致，清潔有助恢復正常進氣，亦可能省下更換節氣門的費用。|发动机怠速时，空气会通过节气门边缘的窄缝。积垢让缝隙变窄，可能导致怠速不稳。如果检查确认是积垢所致，清洁有助于恢复正常进气，还可能省下更换节气门的费用。",
   [
    [
     "International Journal of Engine Research",
     "https://journals.sagepub.com/doi/10.1177/1468087414561273"
-   ],
-   [
-    "Mazda5 · 2010",
-    "https://static.nhtsa.gov/odi/tsbs/2013/SB-10059452-0335.pdf"
    ]
   ],
   "Throttle body|節氣門|节气门"
  ],
  "me": [
-  "On direct-injection petrol engines without port injection, carbon can interfere with valve movement. Confirm the deposits and their location first. Mazda documents one cold-start misfire case on 2012–13 SKYACTIV Mazda3s. Audi’s bulletin illustrates mechanical cleaning on other engines. Neither sets a routine interval for all Mazdas.|只用缸內直噴的汽油引擎，積碳可影響氣門活動。先確認積碳位置。Mazda 曾記錄 2012–13 年 SKYACTIV Mazda3 的冷車失火案例。Audi 通告示範其他引擎的機械清潔方法。兩者都沒有訂出所有 Mazda 通用的清潔週期。|仅用缸内直喷的汽油发动机，积碳可影响气门活动。先确认积碳位置。马自达曾记录 2012–13 年 SKYACTIV Mazda3 的冷启动失火案例。奥迪通告示范其他发动机的机械清洁方式。两者都没有给出所有马自达通用的清洁周期。",
+  "In engines that use direct injection alone, fuel goes straight into the cylinders. It never washes the backs of the intake valves. Carbon can build up there and make a valve stick, causing the engine to run roughly. If an inspection confirms the cause, cleaning the valves can help the engine run smoothly again. Heavy deposits may require mechanical removal. Timing depends on what the inspection shows.|只採用缸內直噴的引擎會將汽油直接噴入汽缸，汽油不會沖洗進氣門背面。積碳可能令氣門卡住，導致引擎運轉不穩。若檢查確認是積碳所致，清潔氣門有助恢復順暢運轉。嚴重積碳可能需要用機械方式清除。清潔時機視乎檢查結果。|只采用缸内直喷的发动机会将汽油直接喷入气缸，汽油不会冲洗进气门背面。积碳可能使气门卡滞，导致发动机运转不稳。如果检查确认是积碳所致，清洁气门有助于恢复平稳运转。严重积碳可能需要用机械方式清除。清洁时机取决于检查结果。",
   [
    [
     "SAE · 2016-01-2252",
     "https://saemobilus.sae.org/articles/formation-intake-valve-deposits-gasoline-direct-injection-engines-2016-01-2252"
-   ],
-   [
-    "Mazda · 01-020/15",
-    "https://static.nhtsa.gov/odi/tsbs/2015/SB-10105463-2532.pdf"
-   ],
-   [
-    "Audi · 2024",
-    "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009928-0001.pdf"
    ]
   ],
   "Intake valve deposits · GDI|直噴引擎進氣門積碳|直喷发动机进气门积碳"
@@ -389,28 +369,16 @@ window.LanePlanner=(()=>{
    [
     "PubMed · 10441727",
     "https://pubmed.ncbi.nlm.nih.gov/10441727/"
-   ],
-   [
-    "Mazda · A/C",
-    "https://static.nhtsa.gov/odi/tsbs/2025/MC-11017699-0001.pdf"
    ]
   ],
   "Climate control service|冷氣系統清潔|空调系统清洁"
  ],
  "of": [
-  "Cold starts and short trips can cause fuel and water to accumulate in oil. Use the specified oil and change it on time. With evidence of sludge, check the oil pickup and flow. Mazda’s U.S. guidance advises against routine engine flushes.|冷車起動及短途行駛容易令燃油和水分積聚在機油中。依時更換指定機油，發現油泥須檢查吸油口和油路。Mazda 美國通告不建議定期清洗引擎油路。|冷启动和短途行驶容易让燃油和水分积聚在机油中。按时更换指定机油，发现油泥应检查吸油口和油路。马自达美国通告不建议定期清洗发动机油路。",
+  "Repeated short trips can leave fuel and moisture in the oil. Change the oil and filter on time, even at low mileage. If there’s sludge, have the oil pickup and oil flow checked before considering any cleaning. Routine engine flushes aren’t recommended.|經常短途行駛，機油中可能積聚燃油和水分。即使里數低，亦要按時更換機油及濾芯。如發現油泥，應先檢查吸油口及機油循環，再決定如何處理。不建議定期沖洗引擎油路。|经常短途行驶，机油中可能积聚燃油和水分。即使里程低，也要按时更换机油和机滤。如果发现油泥，应先检查吸油口和机油循环，再决定如何处理。不建议定期冲洗发动机油路。",
   [
    [
     "SAE · 912387",
     "https://saemobilus.sae.org/papers/observations-a-transparent-oil-pan-cold-start-short-trip-service-912387"
-   ],
-   [
-    "Mazda USA · SA-029/26",
-    "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032103-0001.pdf#page=2"
-   ],
-   [
-    "GM · 16-NA-222",
-    "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163193-9999.pdf#page=3"
    ],
    [
     "Mazda · Oil pressure",

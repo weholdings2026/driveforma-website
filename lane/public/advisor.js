@@ -9,7 +9,7 @@ function validatePerson(d){
  const name=clean(d.name),year=clean(d.year),model=modelText(d.model);
  if(name&&(!/^[\p{L}][\p{L}\p{M} '’·.-]{0,47}$/u.test(name)||/https?|www\./i.test(name)))return "Use a first name of up to 48 characters, without contact details.";
  if(year&&!/^(?:19|20)\d{2}$/.test(year))return "Enter a four-digit model year or leave it blank.";
- if(year&&!model)return "Add the model or clear the year.";
+ if(year&&!model)return "Choose a model for "+year+" or set Year to Any.";
  if(model&&(!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+\-]{0,39}$/u.test(model)||!/\p{L}/u.test(model)||/https?|www\.|[a-z0-9]{17}|\d{5}|(?:\d[\s.-]*){7}/i.test(model)))return "Use a short vehicle model only. Leave out VINs, order numbers and contact details.";
  return "";
 }
@@ -134,6 +134,45 @@ function sms(d,href){
  let d=blank(),rows=[d],revision=0;
  const boxes=new Map(),eligible=new Set(["sp","bf","cf","ef","fd","rd","co","me"]);
  const guideURL="https://driveforma.ai/lane";
+ // The planner groups some body styles and powertrains under their base model.
+ // Use its Canadian vehicle rows for the picker, independently of interval coverage.
+ const allKeys=Object.keys(models).sort((a,b)=>models[a].localeCompare(models[b],"en",{numeric:true}));
+ const byYear=new Map();
+ function include(year,name){
+   if(!byYear.has(year))byYear.set(year,new Set());
+   byYear.get(year).add(name);
+ }
+ for(const {year,model,engine} of window.LaneMazda?.rows||[]){
+   include(year,model);
+   if(model==="Mazda3")include(year,"Mazda3 Sport");
+   if(model==="MX-5"&&year>=2017)include(year,"MX-5 RF");
+   if(/\bPHEV\b/.test(engine))include(year,model+" PHEV");
+   if(/\bHybrid\b/.test(engine))include(year,model+" Hybrid");
+ }
+ const latest=Math.max(0,...byYear.keys());
+ // Preserve the pre-planner years offered by the advisor.
+ for(let year=2000;year<=2004;year++){
+   for(const name of ["B-Series","MPV","MX-5"])include(year,name);
+   if(year>=2001)include(year,"Tribute");
+   if(year>=2003)include(year,"Mazda6");
+   if(year>=2004)for(const name of ["Mazda3","Mazda3 Sport","RX-8"])include(year,name);
+ }
+ function vehicleFields(){
+   const year=Number(d.year),provisional=latest>0&&year>latest;
+   const names=byYear.get(provisional?latest:year);
+   const keys=names?allKeys.filter(k=>names.has(models[k])):allKeys;
+   if(d.model&&!keys.includes(d.model)){
+     d.model="";
+     d.missing=true;
+   }
+   $("year").value=d.year;
+   $("model").replaceChildren(option(d.year?"Select model":"Generic",""),...keys.map(k=>option(models[k],k)));
+   $("model").value=d.model;
+   if($("model-note"))$("model-note").textContent=!year?"Choose a year to filter models, or leave both blank for a generic guide.":
+     provisional?"Showing "+latest+" models as suggestions. Confirm the "+year+" model.":
+     names?"Showing Canadian models for "+year+". Choose Any to see all models.":
+     "Showing all models. Confirm the model year.";
+ }
  function resetCopy(){
    revision++;$("fallback").value="";$("fallback").hidden=true;
  }
@@ -153,11 +192,15 @@ function sms(d,href){
  }
  function select(row){
    d=row;
-   $("name").value=d.name;$("model").value=d.model;$("year").value=d.year;
+   $("name").value=d.name;
+   vehicleFields();
    refresh();
  }
  function add(incoming){
    if(d.state==="manual"&&!d.name&&!d.items.size&&!d.model&&!d.year)rows=rows.filter(r=>r!==d);
+   for(const row of incoming){
+     if(+row.year>lastYear){row.year="";row.missing=true}
+   }
    rows.push(...incoming);select(incoming[0]);
  }
  function picked(){
@@ -178,17 +221,16 @@ function sms(d,href){
  function refresh(rebuild=true){
    resetCopy();queue();
    for(const [key,input] of boxes)input.checked=d.items.has(key);
-   $("year").disabled=!d.model;
    $("total").textContent=String(d.items.size);
    $("clear").disabled=!d.items.size;
    $("language").textContent=labels.buttons[d.lang];
-   $("subject").textContent=vehicleHeading(d,d.lang)||labels.guide[d.lang];
+   $("subject").textContent=d.model?vehicleHeading(d,d.lang):labels.guide[d.lang];
    $("subject").lang=labels.locale[d.lang];
    $("empty").hidden=!!d.items.size;
    lbuttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===d.lang)));
    if(rebuild)picked();
    const warn=[];
-   if(d.missing)warn.push("Vehicle not recognized. Choose the model or use a generic guide.");
+   if(d.missing)warn.push(d.year?"The previous model isn’t listed for "+d.year+". Choose a model or set Year to Any.":"Vehicle not recognized. Choose a model or use a generic guide.");
    if(d.missed)warn.push(`${d.missed} unmatched or conflicting item${d.missed===1?"":"s"} omitted. Compare with the original list before copying.`);
    $("matching").hidden=!warn.length;$("matching").textContent=warn.join(" ");
    $("review").hidden=d.state==="manual";$("status").value=d.state;
@@ -215,9 +257,8 @@ function sms(d,href){
    }
  }
  $("year").append(option("Any",""));
- for(let y=new Date().getFullYear()+2;y>=2000;y--)$("year").append(option(String(y),String(y)));
- $("model").append(option("Generic",""));
- for(const key of Object.keys(models).sort((a,b)=>models[a].localeCompare(models[b],"en",{numeric:true})))$("model").append(option(models[key],key));
+ const lastYear=Math.max(latest,new Date().getFullYear()+2);
+ for(let y=lastYear;y>=2000;y--)$("year").append(option(String(y),String(y)));
  const lbuttons=labels.buttons.map((name,i)=>{
    const b=button(name,()=>{d.lang=i;refresh(false)});b.lang=labels.locale[i];$("langs").append(b);return b;
  });
@@ -241,14 +282,13 @@ function sms(d,href){
  $("copy").onclick=()=>copy(false);$("link").onclick=()=>copy(true);
  $("status").onchange=()=>{d.state=$("status").value;refresh(false)};
  $("name").oninput=()=>{d.name=$("name").value;refresh(false)};
- $("model").onchange=()=>{d.model=$("model").value;if(!d.model)d.year=$("year").value="";d.missing=false;dirty();refresh(false)};
- $("year").onchange=()=>{d.year=$("year").value;dirty();refresh(false)};
+ $("model").onchange=()=>{d.model=$("model").value;d.missing=false;dirty();refresh(false)};
+ $("year").onchange=()=>{d.year=$("year").value;d.missing=false;vehicleFields();dirty();refresh(false)};
  $("clear").onclick=()=>{d.items.clear();dirty();refresh()};
  $("reset").onclick=()=>{d.model=d.name=d.year="";d.missing=false;dirty();select(d)};
  const pasteClose=()=>{$("paste-box").hidden=true;$("paste").value="";$("notice").textContent=""};
  $("new").onclick=()=>{pasteClose();add([blank()]);$("name").focus()};
  $("remove").onclick=()=>{rows=rows.filter(r=>r!==d);if(!rows.length)rows=[blank()];select(rows[0])};
- $("example").onclick=()=>{pasteClose();add([{...blank(),model:"M9",year:"2025",items:new Map([["fd",""],["rd",""],["cf",""]])}])};
  $("paste-open").onclick=()=>{$("paste-box").hidden=false;$("paste").focus()};
  $("paste-close").onclick=pasteClose;
  $("two").onclick=()=>{$("paste").value="Sam | 2025 | CX-90 | Front diff, rear diff, cabin filter\nAlex | 2023 | CX-5 | Brake fluid, spark plugs";$("notice").textContent=""};

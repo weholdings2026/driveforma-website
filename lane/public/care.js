@@ -17,7 +17,7 @@ const laneCare = (() => {
   ["honey","#ffeeb3","#ffbd50","#fa7930"],["shade","#726bee","#4c48bf","#2a2968"],["sky","#ffa76c","#ffd57f","#fff2b3"]
  ].map(([id,...a])=>'<linearGradient id="lc-'+id+'" x2="0" y2="1">'+a.map((c,i)=>'<stop offset="'+i/(a.length-1)+'" stop-color="'+c+'"/>').join("")+'</linearGradient>').join("")+'</defs>';
  const group=(body,t="",c="")=>'<g transform="'+t+'" class="'+c+'">'+body+'</g>';
- const star=(x,y,s)=>group('<path fill="#ffe197" stroke="none" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>','translate('+x+' '+y+') scale('+s+')','lc-star');
+ const star=(x,y,s)=>group('<path class="lc-star" fill="#ffe197" stroke="none" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>','translate('+x+' '+y+') scale('+s+')');
  const face=(x,y,s)=>group('<g fill="#101931" stroke="none"><ellipse cx="-11" cy="0" rx="3.5" ry="5.5"/><ellipse cx="11" cy="0" rx="3.5" ry="5.5"/><circle cx="-12" cy="-2" r="1.4" fill="#fff"/><circle cx="10" cy="-2" r="1.4" fill="#fff"/></g><path d="M-4 5Q0 11 4 5" fill="none" stroke-width="2.2"/>','translate('+x+' '+y+') scale('+s+')');
  const wheel=x=>group('<circle r="26" fill="#1a2640"/><circle r="21" fill="none" stroke="#384767" stroke-width="1.7"/><circle r="17" fill="url(#lc-rim)"/>'+group(Array.from({length:5},(_,i)=>'<path transform="rotate('+i*72+')" d="M-2-6L-4-13Q0-15 4-13L2-6Z" fill="#283a57" stroke-width="1"/>').join('')+'<circle r="5" fill="#ffcf6e" stroke-width="2"/>',"","lc-wheel"),'translate('+x+' 95)');
  function car(){
@@ -63,7 +63,7 @@ const laneCare = (() => {
    star(362,53,1)+star(399,132,.7)+star(239,168,.8);
  }
  function drive(){
-  const trees=[0,1,2,3,4,5,6].map(i=>group('<path d="M0 0L-19 45H-10L-26 73H26L10 45H19Z" fill="#343c70" stroke="#212b4b" stroke-width="2"/>','translate('+(i*116)+' '+(85+(i%3)*11)+')')).join("");
+  const trees=[0,1,2,3,4,5,6,7].map(i=>group('<path d="M0 0L-19 45H-10L-26 73H26L10 45H19Z" fill="#343c70" stroke="#212b4b" stroke-width="2"/>','translate('+(i*116)+' '+(85+(i%3)*11)+')')).join("");
   return '<circle cx="320" cy="73" r="54" fill="url(#lc-sky)" stroke="none"/>'+
    '<path d="M-20 149L61 79L99 110L192 28L302 132L360 86L460 158V197H-20Z" fill="#666aa4"/><path d="M152 63L192 28L237 71L205 60L192 76L181 57Z" fill="#e8eaff" stroke="none"/>'+
    '<path d="M-20 99L64 121L120 92L181 138L260 94L331 113L461 64V191H-20Z" fill="#414f80" stroke="#263956"/>'+

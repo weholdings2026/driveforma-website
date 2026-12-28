@@ -14,7 +14,9 @@
 #lane-example .wl-top{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:clamp(32px,4vw,56px) 0 27px}
 #lane-example .wl-top h1{font-size:clamp(42px,5.1vw,65px);letter-spacing:-.062em;line-height:1.08;margin:13px 0 15px}
 #lane-example #ln-wl-intro{font-size:clamp(16px,1.45vw,19px);line-height:1.5;letter-spacing:-.015em;color:#40515d;max-width:60ch}
-#lane-example .wl-dash{width:27%;flex:none;margin-right:2%;max-width:279px}
+#lane-example .wl-dash{position:relative;width:27%;flex:none;margin-right:2%;max-width:279px}
+#lane-example .wl-dash svg{display:block;width:100%}
+#lane-example #ln-wl-motion{position:absolute;top:-10px;right:-10px;width:34px;min-height:34px;padding:0;border-radius:50%;color:var(--violet);background:var(--ivory)}
 #lane-example #ln-wl-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px;border-block:1px solid #d9d9d3}
 #lane-example #ln-wl-tools .ln-searchbox{flex:1 1 280px;min-height:50px}
 #lane-example #ln-wl-query{appearance:none;border:none;outline:0;min-height:44px;width:100%;flex:1;padding:0;font:inherit;font-size:16px;background:transparent;color:var(--night)}
@@ -92,41 +94,44 @@
  #lane-example .lc-dots{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
- #lane-example .lc-lift{animation:lc-lift 4.6s ease-in-out}
- #lane-example .lc-lens{animation:lc-lens 4.6s ease-in-out}
- #lane-example .lc-check{animation:lc-pop .36s ease-out backwards}
- #lane-example .lc-check-0{animation-delay:.8s}
- #lane-example .lc-check-1{animation-delay:1.65s}
- #lane-example .lc-check-2{animation-delay:2.5s}
- #lane-example .lc-star{animation:lc-twinkle 1.5s ease-in-out 3}
- #lane-example .lc-flow{animation:lc-flow 2.2s linear 2}
- #lane-example .lc-grit{animation:lc-sift 1.1s ease-out 4}
- #lane-example .lc-drop{animation:lc-float 2.2s ease-in-out 2}
- #lane-example .lc-piston{animation:lc-pump 1.1s ease-in-out 4}
- #lane-example .lc-car{animation:lc-bob .75s ease-in-out 6}
- #lane-example .lc-car .lc-wheel{animation:lc-wheel 1s linear 4}
- #lane-example .lc-trees{animation:lc-trees 4.5s linear}
- #lane-example .lc-sign{animation:lc-sign 4.5s ease-in-out}
- #lane-example .lc-road{animation:lc-road 1.5s linear 3}
- #lane-example .wl-needle{transform-origin:143px 116px;animation:wl-start 2.2s ease-in-out}
- #lane-example .wl-eyes{transform-origin:143px 105px;animation:wl-blink 2s ease 2}
- #lane-example .wl-rays{animation:lc-pop .45s .55s ease-out backwards}
+ #lane-example .lc-lift{animation:lc-lift 6s ease-in-out infinite}
+ #lane-example .lc-lens{animation:lc-lens 6s ease-in-out infinite}
+ #lane-example .lc-check{animation:lc-pop 6s ease-in-out infinite backwards}
+ #lane-example .lc-check-1{animation-delay:.5s}
+ #lane-example .lc-check-2{animation-delay:1s}
+ #lane-example .lc-star{animation:lc-twinkle 2.4s ease-in-out infinite}
+ #lane-example .lc-flow{animation:lc-flow 2.2s linear infinite}
+ #lane-example .lc-flow[stroke-dasharray="9 21"]{--travel:-180}
+ #lane-example .lc-grit{animation:lc-sift 1.35s linear infinite}
+ #lane-example .lc-drop{animation:lc-float 2.2s ease-in-out infinite}
+ #lane-example .lc-piston{animation:lc-pump 1.1s ease-in-out infinite}
+ #lane-example .lc-car{animation:lc-bob .85s ease-in-out infinite}
+ #lane-example .lc-car .lc-wheel{animation:lc-wheel 1s linear infinite}
+ #lane-example .lc-trees{animation:lc-trees 6s linear infinite}
+ #lane-example .lc-sign{animation:lc-sign 6s linear -4.67s infinite}
+ #lane-example .lc-road{animation:lc-road 4s linear infinite}
+ #lane-example .wl-needle{transform-origin:143px 116px;animation:wl-start 5.6s ease-in-out infinite}
+ #lane-example .wl-eyes{transform-origin:143px 105px;animation:wl-blink 3.6s ease-in-out infinite}
+ #lane-example .wl-rays{animation:wl-glow 2.8s ease-in-out infinite}
 }
-@keyframes lc-lift{0%{transform:translateY(36px)}30%,85%{transform:translateY(-7px)}}
-@keyframes lc-lens{0%,27%{opacity:0;translate:38px 36px}40%{opacity:1;translate:-12px -2px}67%{translate:8px -18px}85%{translate:-5px -8px}}
-@keyframes lc-pop{0%{opacity:0;translate:0 6px}100%{opacity:1;translate:0 0}}
-@keyframes lc-twinkle{50%{opacity:.25;scale:.6}}
-@keyframes lc-flow{to{stroke-dashoffset:-180}}
-@keyframes lc-sift{0%{opacity:0;transform:translateX(-9px)}30%{opacity:1}100%{transform:translateX(6px)}}
+@keyframes lc-lift{0%,100%{transform:translateY(36px)}26%,74%{transform:translateY(-7px)}}
+@keyframes lc-lens{0%,19%,86%,100%{opacity:0;translate:32px 20px}32%{opacity:1;translate:-12px -2px}53%{translate:8px -18px}71%{opacity:1;translate:-5px -8px}}
+@keyframes lc-pop{0%,21%,72%,100%{opacity:0;translate:0 5px}27%,64%{opacity:1;translate:0 0}}
+@keyframes lc-twinkle{50%{opacity:.3;scale:.68}}
+/* Move oil by six complete dash periods, either 28 or 30 units. */
+@keyframes lc-flow{to{stroke-dashoffset:var(--travel,-168)}}
+@keyframes lc-sift{0%{opacity:0;transform:translateX(-9px)}28%,70%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
 @keyframes lc-float{50%{translate:0 -9px}}
 @keyframes lc-pump{50%{transform:translateY(-19px)}}
 @keyframes lc-bob{50%{transform:translateY(-2px)}}
 @keyframes lc-wheel{to{transform:rotate(360deg)}}
-@keyframes lc-trees{to{transform:translateX(-232px)}}
-@keyframes lc-sign{0%{transform:translateX(41px)}}
-@keyframes lc-road{to{stroke-dashoffset:-576}}
-@keyframes wl-start{0%{transform:rotate(-114deg)}52%{transform:rotate(23deg)}76%{transform:rotate(-13deg)}}
-@keyframes wl-blink{0%,55%,85%,100%{transform:scaleY(1)}66%{transform:scaleY(.12)}}
+/* The skyline repeats every three trees. The sign wraps outside the clipped scene. */
+@keyframes lc-trees{to{transform:translateX(-348px)}}
+@keyframes lc-sign{from{transform:translateX(430px)}to{transform:translateX(-122px)}}
+@keyframes lc-road{to{stroke-dashoffset:576}}
+@keyframes wl-start{0%,100%{transform:rotate(-92deg)}43%{transform:rotate(14deg)}63%{transform:rotate(-15deg)}75%{transform:rotate(-9deg)}}
+@keyframes wl-blink{0%,55%,61%,100%{transform:scaleY(1)}58%{transform:scaleY(.12)}}
+@keyframes wl-glow{0%,100%{opacity:.42}50%{opacity:1}}
 #lane-example #ln-lights:has(.wl-single) .wl-top{max-width:720px;margin-inline:auto;padding-bottom:22px}
 #lane-example #ln-lights:lang(zh) #ln-wl-question{margin-right:-.23em}
 #lane-example #ln-lights:lang(zh) #ln-wl-title{letter-spacing:-.025em}

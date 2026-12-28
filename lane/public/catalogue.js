@@ -1082,9 +1082,9 @@ const catalog = [
   "按规格换上新机油和滤芯，有助于保护轴承和其他运动部件。若发现油泥，技师可先检查油路及成因，再决定如何处理。"
  ],
  "wait": [
-  "Heavy sludge can block the oil pickup and starve bearings of lubrication. Mazda’s U.S. service alert advises against routine oil flushes and warns that contaminated flushing equipment can damage the engine. An oil pressure warning calls for a safe stop and engine shutdown.",
-  "大量油泥可能堵塞吸油口，令軸承缺油。Mazda 美國技術通告不建議定期清洗油路，並提醒清洗設備若受污染可能損壞引擎。油壓警示燈亮起時請安全停車並關掉引擎。",
-  "大量油泥可能堵塞吸油口，导致轴承缺油。马自达美国技术通告不建议定期清洗油路，并提醒清洗设备若受污染可能损坏发动机。油压警示灯亮起时请安全停车并关闭发动机。"
+  "Heavy sludge can block the oil pickup and starve bearings of lubrication. Routine engine flushes aren’t recommended. Contaminated flushing equipment can damage an engine. If the oil pressure light comes on while driving, pull over safely and switch off the engine.",
+  "大量油泥可能堵塞吸油口，令軸承缺油。不建議定期沖洗引擎油路。受污染的清洗設備可能損壞引擎。油壓警示燈亮起時請安全停車並關掉引擎。",
+  "大量油泥可能堵塞吸油口，导致轴承缺油。不建议定期冲洗发动机油路。受污染的清洗设备可能损坏发动机。油压警示灯亮起时请安全停车并关闭发动机。"
  ]
 }
 ];

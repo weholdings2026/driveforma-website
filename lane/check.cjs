@@ -42,6 +42,18 @@ async function tests(files,origin="https://preview.example"){
  ok(!home.window.LaneLights,"landing avoids loading the warning catalogue");
  ok(!footer.includes("ln-privacy-top")&&footer.split('href="/privacy.html#lane"').length===2,"one legal link");
  ok(h("a2").textContent.includes("caliper slide pin"),"brake servicing benefit");
+ const motionFiles=["guide.css","care.css"].map(f=>files[f]);
+ for(const css of motionFiles){
+  const declarations=[...css.matchAll(/\banimation:\s*([^;}]+)/g)];
+  ok(css.includes("@media(prefers-reduced-motion:no-preference)")&&declarations.length,"motion preference");
+  for(const [,value] of declarations){
+   ok(/\binfinite\b/.test(value)&&css.includes("@keyframes "+value.split(" ")[0]+"{"),"continuous motion "+value);
+  }
+ }
+ ok(files["guide.css"].includes("animation-play-state:paused")&&files["guide.css"].includes("prefers-reduced-motion:reduce"),"motion controls");
+ home.click("ln-demo-motion");
+ ok(h("shell").attrs["data-paused"]==="true"&&h("demo-motion").attrs["aria-label"]==="Resume animation","pause story");
+ home.click("ln-demo-motion");
  const stories=[["Catch wear early","及早發現磨損","及早发现磨损"],["Keep grit out","隔走油中雜質","滤掉油中杂质"],["Go the distance","讓愛車走得更遠","让爱车跑得更远"]];
  for(let l=0;l<3;l++){
   h("langs").children[l].onclick();
@@ -69,6 +81,8 @@ async function tests(files,origin="https://preview.example"){
  }
  home.click("ln-demo-prev");ok(h("demo-title").textContent===stories[2][2],"carousel wraps");
  const go=hash=>{home.window.location.hash=hash;home.window.hashchange()};
+ home.click("ln-wl-motion");ok(h("shell").attrs["data-paused"]==="true","pause gauge");
+ home.click("ln-wl-motion");
  const cards=()=>h("wl-grid").children;
  const lightSearch=q=>{h("wl-query").value=q;h("wl-query").oninput();return cards().map(c=>c.attrs["data-light"])};
  for(const [l,suffix] of ["","-tc","-sc"].entries()){
@@ -163,7 +177,37 @@ async function tests(files,origin="https://preview.example"){
  ok(files["index.html"].includes('href="https://driveforma.ai/"')&&files["index.html"].includes('class="ln-product"')&&files["index.html"].includes('href="/terms.html"'),"Drive and legal links");
  const {get:g,nav,click,sel,window:win}=run("advisor.html");
  ok(g("copy").disabled,"empty");
- click("example");await click("copy");
+ ok(!files["advisor.html"].includes('id="example"')&&!g("year").disabled,"year available before model");
+ const options=()=>g("model").children.map(o=>o.value);
+ const full=options();
+ ok(full.includes("R7")&&full.includes("M9")&&full[0]==="","all models on Any");
+ for(const year of g("year").children.slice(1)){
+   sel("year",year.value);
+   const values=options();
+   ok(values.length>1&&values.length<full.length&&new Set(values).size===values.length,"year shortlist "+year.value);
+ }
+ sel("year","2006");
+ ok(options().includes("S6")&&!options().includes("S3")&&!options().includes("M9"),"2006 model filter");
+ sel("year","2017");
+ ok(options().includes("X5")&&options().includes("AS"),"older grouped body styles");
+ sel("year","2024");
+ ok(options().includes("P9")&&!options().includes("P7")&&!options().includes("H5"),"2024 powertrains");
+ sel("year","2025");
+ ok(options().includes("P7")&&options().includes("H5")&&!options().includes("G9"),"2025 model variants");
+ const check=key=>{
+   const pick=g("choices").children.flatMap(group=>group.children[1].children).map(l=>l.children[0]).find(b=>b.value===key);
+   pick.checked=true;pick.onchange();
+ };
+ for(const k of ["fd","rd","cf"])check(k);
+ ok(g("copy").disabled&&g("preview").hidden&&g("subject").textContent==="Service guide","no year-only links");
+ sel("model","M9");
+ sel("year","2024");
+ ok(g("model").value==="M9"&&g("preview").href.endsWith("24M9FRK3"),"compatible model retained");
+ sel("year","2023");
+ ok(!g("model").value&&!options().includes("M9")&&g("link").disabled&&g("preview").hidden&&g("total").textContent==="3","clear invalid model only");
+ sel("year","");
+ ok(options().join()===full.join()&&g("preview").href.endsWith("XXXXFRK3"),"Any restores generic guide");
+ sel("year","2025");sel("model","M9");await click("copy");
  const live=nav.text.split('\n').pop();ok(live===guideURL+"#2E25M9FRK3","example "+live);
  const sample=nav.text;
  ok(!files["index.html"].includes("__WORKSPACE__")&&!files["index.html"].includes("advisor.js"),"public guide isolation");
@@ -172,23 +216,33 @@ async function tests(files,origin="https://preview.example"){
  const c=run("index.html",live.slice(guideURL.length)),el=id=>c.get('ln-'+id);
  ok(!el("client").hidden&&el("person").textContent==="Your 2025 CX-90","vehicle");
  ok(el("art").innerHTML.includes("Front differential")&&el("services").children.length===3,"art");
+ const frontArt=el("art").innerHTML;
+ c.click("ln-replay");
+ ok(el("shell").attrs["data-paused"]==="true"&&el("replay").textContent==="Resume"&&el("art").innerHTML===frontArt,"pause without repaint");
  c.click("ln-next");ok(el("art").innerHTML.includes("Rear differential"),"next");
+ ok(el("shell").attrs["data-paused"]==="true","respect pause on next topic");
+ c.click("ln-replay");ok(el("shell").attrs["data-paused"]==="false"&&el("replay").textContent==="Pause","resume");
  el("langs").children[1].onclick();ok(el("art").innerHTML.includes("後差速器"),"TC");
  el("langs").children[2].onclick();ok(el("art").innerHTML.includes("后差速器"),"SC");
  c.click("ln-continue");ok(el("art").innerHTML.includes("空调滤芯"),"next3");
  c.window.location.hash="#2E25M9FRK";c.window.hashchange();ok(el("client").hidden&&!el("incomplete").hidden,"truncated");
  click("new");ok(g("name").value===""&&g("year").value===""&&!g("text").value&&g("copy").disabled,"reset");
- const boxes={};for(const group of g("choices").children)for(const label of group.children[1].children)boxes[label.children[0].value]=label.children[0];
- const check=id=>{boxes[id].checked=true;boxes[id].onchange()};
- check("db");check("bt");ok(!boxes.db.checked,"conflicting belts");
+ check("db");check("bt");ok(g("total").textContent==="1"&&g("preview").href.endsWith("XXT1"),"conflicting belts");
  g("name").value="Alan";g("name").oninput();sel("model","M5");sel("year","2023");check("cf");g("langs").children[1].onclick();await click("link");ok(nav.text===guideURL+"#2T23M5KT2",nav.text);await click("copy");ok(nav.text.startsWith("Alan")&&nav.text.endsWith("M5KT2"),"greeting");
  click("paste-open");click("two");click("import");ok(!g("review").hidden&&g("copy").disabled&&g("preview").href===live,"review first");
  sel("status","ready");await click("link");ok(nav.text===live,"first");
  g("rows").children.at(-1).onclick();ok(g("copy").disabled&&g("name").value==="Alex","batch");
+ ok(!options().includes("M9")&&g("model").value==="M5"&&g("year").value==="2023","batch uses draft year");
+ g("rows").children.at(-2).onclick();
+ ok(options().includes("M9")&&g("model").value==="M9"&&g("year").value==="2025","restore draft filter");
+ g("rows").children.at(-1).onclick();
  sel("status","waiting");ok(g("copy").disabled,"waiting");
  click("excerpt");click("import");ok(g("total").textContent==="3","excerpt");
  g("paste").value="front diff\nrear diff, cabin filter\nunmatched text";click("import");ok(g("total").textContent==="3"&&!g("matching").hidden,"list");
  sel("status","ready");nav.clipboard=null;await click("copy");ok(!g("fallback").hidden&&g("fallback").value.endsWith('XXFRK3'),"fallback");
+ g("paste").value="Lee | 2014 | CX-90 | cabin filter";click("import");
+ ok(!g("model").value&&!g("matching").hidden&&g("preview").hidden&&g("link").disabled,"invalid year/model never carried into link");
+ click("reset");ok(!g("year").value&&options().join()===full.join()&&g("total").textContent==="1","reset restores options and keeps services");
  win.pagehide();ok(g("fallback").hidden&&!g("fallback").value&&!g("text").value,"tab clear");
  const api=new Function(files["catalogue.js"]+";return {decodeGuide,encodeGuide,models,catalog}")();
  let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
@@ -197,7 +251,12 @@ async function tests(files,origin="https://preview.example"){
    const output=api.decodeGuide(hash);
    ok(output&&output.lang===lang&&output.model===model&&output.year===input.year&&output.items.get(c.key)===reason,"roundtrip "+hash);
    ok(!api.decodeGuide(hash.slice(0,-1)),"reject truncated");n++;
-   if(!model&&!reason){const test=run("index.html",hash);ok(test.get("ln-art").innerHTML.includes(c.names[lang]),"single art")}
+   if(!model&&!reason){
+     const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
+     ok(art.includes(c.names[lang]),"single art");
+     const actors=[...art.matchAll(/class="(ln-[a-z]+)"/g)].map(m=>m[1]).filter(k=>k!=="ln-mechanism"&&k!=="ln-bob");
+     ok(actors.length&&actors.every(k=>files["guide.css"].includes("."+k+"{")||files["guide.css"].includes("."+k+",")),"animated parts for "+c.key);
+   }
  }
  for(const i of ["","#2E25M9ZZ1","#2E25M9FF2","#2E25M9FRK4","#2E25M9DT2","#1-en-fd","#2E25M9F~Alan","#2E25M9F1?name=X"])ok(!api.decodeGuide(i),"bad "+i);
  for(const page of ["index.html","advisor.html"]){
@@ -210,6 +269,9 @@ async function tests(files,origin="https://preview.example"){
  }
  for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
  // Canadian maintenance catalogue, calculations and language routing.
+ const guidance=files["planner.js"]+files["catalogue.js"];
+ ok(!/\/tsbs\/|\bbulletin\b|service alert|技術通告|技术通告|01-020\/15/i.test(guidance),"customer guidance excludes bulletin links and case notes");
+ ok(guidance.includes("2016-01-2252")&&guidance.includes("1468087414561273")&&guidance.includes("Routine engine flushes aren’t recommended."),"independent studies and flush caution");
  const planner=run("index.html","#maintenance");
  const mw=planner.window,mp=mw.LanePlanner,db=mw.LaneMazda;
  const month0=2020*12;
