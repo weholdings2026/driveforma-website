@@ -11,7 +11,6 @@ import unicodedata
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
 from datetime import date
 
 CA = [
@@ -75,12 +74,25 @@ def engine(litres, cylinders, kind, boost=""):
     cyl = clean(cylinders)
     return " · ".join(v for v in [size,cyl+" cyl" if cyl.isdigit() and int(cyl)>0 else "",boost,kind] if v)
 
+def us_table():
+    for url in (US, US.replace("www.",""), US[:-4], US[:-4].replace("www.","")):
+        try:
+            raw=read(url)
+            if raw[:2]==b"PK":
+                with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                    item = archive.getinfo("vehicles.csv")
+                    if item.file_size>96*1024**2:raise ValueError("zip size")
+                    raw=archive.read(item)
+            table=reader(raw)
+            keys=next(table)
+            if {"make","model","year","trany","fuelType1"}.issubset(keys):
+                return keys,table
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile, StopIteration):
+            continue
+    raise ValueError("No complete EPA table")
+
 def rows_us():
-    with zipfile.ZipFile(io.BytesIO(read(US))) as archive:
-        item = archive.getinfo("vehicles.csv")
-        if item.file_size>96*1024**2:raise ValueError("zip size")
-        table=reader(archive.read(item))
-    keys = next(table)
+    keys,table=us_table()
     for entry in table:
         r = dict(zip(keys,entry))
         m = r.get("model","")
@@ -143,6 +155,25 @@ def build(directory):
     fleet={}
     for region,y,brand,name,*spec in sorted(records):
         fleet.setdefault(region,{}).setdefault(str(y),{}).setdefault(brand,[]).append([name,*spec])
+    # Keep the last public data for a missing market/year if a source is temporarily down.
+    # Re-serialize data only. No code is imported or evaluated from the website.
+    if any(region not in fleet or len(fleet[region])<minimum for region,minimum in (("CA",23),("US",23),("MX",2))):
+        try:
+            old=read("https://driveforma.ai/lane/vehicles.js").decode("utf-8")
+            prefix="window.LaneVehicles="
+            if old.startswith(prefix):
+                previous=json.loads(old[len(prefix):].rstrip(";\n "))
+                for market,years in previous.items():
+                    if market not in ("CA","US","MX"):continue
+                    for year,makes in years.items():
+                        if year in fleet.get(market,{}) or not year.isdigit() or not 2005<=int(year)<=MAX_YEAR:continue
+                        if isinstance(makes,dict) and all(re.fullmatch(r"[\w .&'-]{1,80}",make) and not make.startswith("_") and
+                              isinstance(values,list) and all(isinstance(v,list) and len(v)==5 and all(isinstance(p,str) and len(p)<=140 for p in v) for v in values)
+                              for make,values in makes.items()):
+                            fleet.setdefault(market,{})[year]=makes
+                            print("Lane catalogue retained year", market,year)
+        except Exception as err:
+            print("Previous vehicle directory unavailable",type(err).__name__)
     for region,years in fleet.items():
         brands={make for makes in years.values() for make in makes}
         count=sum(len(models) for makes in years.values() for models in makes.values())

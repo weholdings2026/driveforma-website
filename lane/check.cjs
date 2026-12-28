@@ -27,8 +27,8 @@ async function tests(files,origin="https://preview.example"){
  }
  ok(files["index.html"].includes('href="/lane/footer.css"')&&files["footer.css"].includes(".ln-fgrid"),"shared product footer");
  const footer=files["index.html"].split('<footer class="ln-footer" id="site-footer">')[1].split("</footer>")[0];
- const slots=["ln-fbrand","ln-explore","ln-sibling","ln-bottom"].map(n=>footer.indexOf('class="'+n+'"'));
- ok(slots.every((idx,i)=>idx>=0&&(!i||idx>slots[i-1])),"product, navigation, companion, legal");
+ const slots=["ln-fbrand","ln-sibling","ln-explore","ln-bottom"].map(n=>footer.indexOf('class="'+n+'"'));
+ ok(slots.every((idx,i)=>idx>=0&&(!i||idx>slots[i-1])),"brand, companion in same column, navigation, legal");
  const home=run("index.html"),h=id=>home.get("ln-"+id);
  const active=()=>h("list").children.find(b=>b.attrs["aria-current"]==="true")?.value;
  const filter=q=>{h("search").value=q;h("search").oninput();return h("list").children.map(b=>b.value).join(",")};
@@ -109,6 +109,7 @@ async function tests(files,origin="https://preview.example"){
    ok(cards().length===1&&cards()[0].attrs["data-light"]===id&&cards()[0].children[2].open,"individual light "+route);
    ok(cards()[0].children[0].children[1].children[0].textContent===title&&h("wl-all").href==="#lights"+suffix,"shared locale "+id);
   }
+  for(const card of all)ok(card.children[2].children[1].textContent.length>=(l?25:95),"plain-language detail "+card.attrs["data-light"]);
   ok(artwork.size===all.length,"distinct artwork");
  }
  go("#lights");
@@ -133,6 +134,7 @@ async function tests(files,origin="https://preview.example"){
  ok(cards()[0].children[1].textContent.includes("Flashing")&&cards()[0].children[2].children[1].textContent.includes("catalytic converter"),"flashing CEL is actionable");
  go("#lights-tpms");
  ok(cards()[0].children[2].children[1].textContent.includes("monitor fault"),"TPMS states");
+ go("#lights-srs");ok(/pretensioner/i.test(cards()[0].children[2].children[1].textContent)&&/airbag OFF/i.test(cards()[0].children[2].children[1].textContent),"SRS system, startup and OFF explained");
  go("#lights-unknown");ok(h("shell").hidden&&!h("incomplete").hidden,"unknown light");
  go("");ok(!h("home").hidden&&h("lights").hidden,"leave dashboard");
  const direct=run("index.html","#2E25M9FRK3");
