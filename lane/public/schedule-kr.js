@@ -2345,4 +2345,6 @@
    }
   }
 
+  if(us&&b==="Hyundai"&&y===2024&&s==="VENUE"&&parseFloat(engine)===1.6&&!kind)return found({oil:[8000,12],oilSevere:[5000,6],air:[32000,48],beltCheck:[48000,72,8000,12],plug:[96000,0],cool:[120000,120,24000,24],rotate:[8000,12],brakeFluid:[60000,48]},"https://ownersmanual.hyundai.com/full_pdf/QX/2024/en_US#page=332","specific","Replace IVT fluid at 60,000-mile intervals under the listed severe conditions, including towing. See the severe-use table in the manual.|在指定的嚴苛條件下（包括拖曳），每 60,000 英里更換一次 IVT 變速箱油。請參閱車主手冊的嚴苛使用表。|在指定的严苛条件下（包括拖曳），每 60,000 英里更换一次 IVT 变速箱油。请参阅车主手册的严苛使用表。");
+
 });

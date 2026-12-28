@@ -9,6 +9,20 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"CA","make":"Toyota","model":"86","engine":"2.0 L · 4 cyl","gear":"M6","drive":"","kind":"","year":2020},"rules":{"visit":[8000,6]}},
+
+ {"row":{"market":"US","make":"Subaru","model":"XV Crosstrek Hybrid AWD","engine":"2.0 L · 4 cyl · HEV","gear":"Automatic (variable gear ratios)","drive":"AWD","kind":"HEV","year":2014},"rules":{"oil":[7500,7.5],"rotate":[7500,7.5],"cabin":[7500,12],"brakeFluid":[30000,30]}},
+ {"row":{"market":"CA","make":"Honda","model":"Prelude","engine":"2.0 L · 4 cyl","gear":"AV","drive":"","kind":"","year":2027},"rules":{}},
+ {"row":{"market":"US","make":"Acura","model":"RDX AWD A-SPEC","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic (S10)","drive":"AWD","kind":"","year":2026},"rules":{}},
+
+ {"row":{"market":"US","make":"Hyundai","model":"Venue","engine":"1.6 L · 4 cyl","gear":"Automatic (AV-S1)","drive":"FWD","kind":"","year":2024},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"air":[32000,48],"beltCheck":[48000,72,8000,12],"plug":[96000,0],"cool":[120000,120,24000,24],"rotate":[8000,12],"brakeFluid":[60000,48]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Raider Pickup 2WD","engine":"3.7 L · 6 cyl","gear":"Automatic 4-spd","drive":"RWD","kind":"","year":2006},"rules":{"oilSevere":[3000,0]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Raider Pickup 4WD","engine":"4.7 L · 8 cyl","gear":"Automatic 5-spd","drive":"AWD","kind":"","year":2006},"rules":{"airCheck":[30000,0]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Raider Pickup 2WD","engine":"3.7 L · 6 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2008},"rules":{"air":[30000,0]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Raider Pickup 4WD","engine":"3.7 L · 6 cyl","gear":"Automatic 4-spd","drive":"AWD","kind":"","year":2008},"rules":{"plug":[30000,0]}},
+ {"row":{"market":"CA","make":"Scion","model":"FR-S","engine":"2.0 L · 4 cyl","gear":"AS6","drive":"","kind":"","year":2013},"rules":{"oil":[8000,6],"plug":[96000,72],"at":[96000,72]}},
+ {"row":{"market":"CA","make":"Scion","model":"tC","engine":"2.5 L · 4 cyl","gear":"AS6","drive":"","kind":"","year":2013},"rules":{"cabin":[16000,12],"plug":[192000,144]}},
+ {"row":{"market":"CA","make":"Scion","model":"iQ","engine":"1.3 L · 4 cyl","gear":"AV","drive":"","kind":"","year":2013},"rules":{"brakeService":[32000,24],"brakeFluid":[48000,36]}},
  {"row":{"market":"CA","make":"Genesis","model":"Electrified GV70","engine":"BEV · 320 kW","gear":"A1","drive":"","kind":"BEV","year":2027},"rules":{"visit":[12000,12],"rotate":[12000,12],"brakeService":[24000,24],"brakeFluid":[48000,48],"coolEV":[200000,120,40000,24]},"scope":"brand"},
  {"row":{"market":"CA","make":"Genesis","model":"G80 AWD","engine":"2.5 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2027},"rules":{"oil":[10000,12],"rotate":[10000,12],"air":[40000,48],"brakeService":[40000,48],"plug":[70000,84],"cabin":[10000,12]},"scope":"brand"},
  {"row":{"market":"CA","make":"Genesis","model":"GV70 AWD","engine":"2.5 L · 4 cyl","gear":"AS8","drive":"AWD","kind":"","year":2027},"rules":{"oil":[10000,12],"rotate":[10000,12],"air":[40000,48],"brakeService":[40000,48],"plug":[70000,84]},"scope":"brand"},

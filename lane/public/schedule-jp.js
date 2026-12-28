@@ -2095,4 +2095,62 @@
     return found({rotate:[7500,6],brakeFluid:[30000,24],brakeFluidSevere:[15000,12],cabin:[15000,12],coolEV:[125000,180,75000,60],brakes:[15000,12],brakeLines:[15000,12],boots:[15000,12],cooling:[15000,12],steering:[30000,24],suspension:[30000,24]},doc,"specific","For the YM52 electric motor, inspect the charge port and rubber cap at each tire rotation. Under severe use such as frequent short trips, salt or rough roads, follow the shorter brake fluid interval and inspect brakes, suspension, steering and axle boots at each rotation. The key battery is a 24-month recommendation.|YM52 電動車每次輪胎換位時請檢查充電口和橡膠蓋。經常短途行車、在撒鹽或崎嶇路面行駛，應依較短週期換煞車油，每次輪胎換位時檢查煞車、懸掛、轉向及傳動軸防塵套。建議每 24 個月換遙控鑰匙電池。|YM52 电动车每次轮胎换位时请检查充电口和橡胶盖。经常短途行车、在撒盐或崎岖路面行驶，应依较短周期换制动液，每次轮胎换位时检查制动、悬架、转向及传动轴防尘套。建议每 24 个月换遥控钥匙电池。",{sources:[doc,"https://www.mitsubishicars.com/cars-and-suvs/eclipse-sportback-ev/specs",guide].filter(Boolean)});
    }
   }
+
+  // Scion Canada C0TCI-WMR13-01, pp. 25–26. Both alternating visits include oil and filter.
+  if(ca&&b==="Scion"&&y===2013&&!kind&&({TC:"2.5",XB:"2.4",XD:"1.8",IQ:"1.3","FR-S":"2.0"})[s]===engine.split(" ")[0]){
+   const fr=s==="FR-S",spec={oil:[8000,6],brakeService:[32000,24],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:fr?[96000,72]:[192000,144]};
+   if(s!=="IQ")spec.cabin=[16000,12];
+   if(fr){
+    spec.fuelFilter=[96000,72];
+    if(r.gear==="AS6")spec.at=[96000,72];
+   }
+   const note=s==="IQ"?"Clean the cabin filter mesh every 16,000 km or 12 months. Scion Canada includes oil and filter changes in both types of visit. See pages 25–26 for special driving conditions.|每 16,000 公里或 12 個月清潔車廂濾網。加拿大 Scion 的兩種保養均包括更換機油和濾芯。特殊駕駛情況請參閱第 25 至 26 頁。|每 16,000 公里或 12 个月清洁座舱滤网。加拿大 Scion 的两种保养均包括更换机油和滤芯。特殊驾驶情况请参阅第 25 至 26 页。":"Scion Canada includes oil and filter changes in both types of visit. The more extensive service starts at 32,000 km or 24 months and repeats every 16,000 km or 12 months. See pages 25–26 for special driving conditions.|加拿大 Scion 的兩種保養均包括更換機油和濾芯。較全面的保養從 32,000 公里或 24 個月開始，之後每 16,000 公里或 12 個月一次。特殊駕駛情況請參閱第 25 至 26 頁。|加拿大 Scion 的两种保养均包括更换机油和滤芯。较全面的保养从 32,000 公里或 24 个月开始，之后每 16,000 公里或 12 个月一次。特殊驾驶情况请参阅第 25 至 26 页。";
+   return found(spec,"https://s3.amazonaws.com/toyota.site.p01/toyota/manuals/OMS3013U/OMS3013U.pdf#page=27","specific",note);
+  }
+
+  // Raider. CHARM's North American factory tables by engine, drivetrain and year.
+  if(us&&b==="Mitsubishi"&&!kind&&/^RAIDER PICKUP (2WD|4WD)$/.test(s)){
+   const v6=parseFloat(engine)===3.7,early=y===2006;
+   if(early&&(v6||parseFloat(engine)===4.7)||y===2008&&v6){
+    const car=early?(v6?"Raider V6-3.7L SOHC":"Raider V8-4.7L SOHC"):"Raider "+s.slice(-3)+" V6-3.7L";
+    const root="https://charm.li/Mitsubishi/"+y+"/"+encodeURIComponent(car)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/";
+    const normal=root+"Normal%20Service/";
+    const first=normal+"6000%20MI%20or%209600%20KM/";
+    const links=[first,normal+"30000%20MI%20or%2048000%20KM/",normal+"60000%20MI%20or%2096000%20KM/"];
+    const schedule={oil:[6000,0],rotate:[6000,0],plug:[30000,0]};
+    if(early){
+     links.push(root+"Severe%20Service/3000%20MI%20or%204800%20KM/");
+     Object.assign(schedule,{oilSevere:[3000,0],airCheck:[30000,0],suspension:[6000,0],brakeLines:[6000,0],cooling:[6000,0],boots:[6000,0],exhaust:[6000,0]});
+    }else schedule.air=[30000,0];
+    return found(schedule,first,"specific","These are mileage checkpoints from the "+y+" Raider service tables. Follow any earlier calendar limit or oil warning in your booklet. Check the severe-use schedule for extra inspections and fluid changes.|以下為 "+y+" 年款 Raider 保養表的里程節點。若手冊列出的時間限制或換油提示較早，請以較早者為準。嚴苛行駛的額外檢查及換油項目請查閱手冊。|以下为 "+y+" 年款 Raider 保养表的里程节点。若手册列出的时间限制或换油提示较早，请以较早者为准。严苛行驶的额外检查及换油项目请查阅手册。",{sources:links});
+   }
+  }
+  // Acura's service-plan expiry is a benefit limit, not an oil change interval.
+  if(us&&b==="Acura"&&!kind&&r.gear==="Automatic (S10)"){
+   const mdx=y===2023&&(/^MDX (AWD|FWD)$/.test(s)&&engine.startsWith("3.5 L")||s==="MDX AWD TYPE-S"&&engine.startsWith("3.0 L")&&engine.includes("Turbo"));
+   const rdx=y===2026&&/^RDX AWD(?: A-SPEC)?$/.test(s)&&engine.startsWith("2.0 L")&&engine.includes("Turbo");
+   if(mdx||rdx){
+    const page=mdx?"https://acuranews.com/en-US/releases/release-db2492147c55da663fd32edfea1c288a-award-winning-acura-mdx-adds-complimentary-services-for-2023-model-year":"https://www.acurainfocenter.com/2026/RDX/Feature-Guide/Acura-Maintenance-Program/";
+    const book=mdx?"https://www.manua.ls/acura/mdx-2023/manual?p=601":"https://www.usermanuals.au/acura/rdx-2026/manual?p=584";
+    return found({},page,"monitor","Use the Maintenance Minder codes to plan your visit. They identify which jobs are due based on how you drive. Check time limits in your manual separately. Acura’s complimentary service period only tells you how long the plan covers eligible work.|請按儀錶板上的 Maintenance Minder 代碼安排保養。系統會根據行駛情況提示到期項目，另請核對手冊中的時間上限。Acura 免費保養期只代表合資格項目的保障期限。|请按仪表上的 Maintenance Minder 代码安排保养。系统会根据行驶情况提示到期项目，另请核对手册中的时间上限。Acura 免费保养期仅代表符合条件项目的保障期限。",{sources:[page,book,guide].filter(Boolean)});
+   }
+  }
+  if(ca&&b==="Honda"&&y===2027&&s==="PRELUDE"&&engine.startsWith("2.0 L")&&(!kind||kind==="HEV")&&r.gear==="AV"){
+   const page="https://www.manuals.co.uk/honda/prelude-2027/manual?p=326";
+   return found({},page,"monitor","The Prelude hybrid displays a Maintenance Minder message when the estimated oil life falls below 15%. Check its codes for the work due and use the Canadian section of the manual for calendar limits.|Prelude 油電車估計的機油壽命低於 15% 時，儀錶會顯示 Maintenance Minder 提示。請按代碼核對到期項目，另查手冊加拿大版的時間上限。|Prelude 混动车估计的机油寿命低于 15% 时，仪表会显示 Maintenance Minder 提示。请按代码核对到期项目，另查手册加拿大版的时间上限。",{sources:[page,"https://www.honda.ca/en/prelude/2027","https://www.honda.ca/en/service-parts/maintenance-schedules"]});
+  }
+
+  if(us&&b==="Subaru"&&y===2014&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&/^2\.0 L/.test(engine)&&/variable/i.test(r.gear)){
+   // The 2014 U.S. booklet covers the HEV on pp. 10, 12 and 16. The XV schedule on p. 36 is shared.
+   const spec={oil:[7500,7.5],oilSevere:[3750,3.75],plug:[60000,60],air:[30000,30],rotate:[7500,7.5],fuelFilter:[75000,75],brakeFluid:[30000,30],brakeFluidSevere:[15000,15],cabin:[7500,12],brakes:[15000,15],cool:[137500,132,75000,72]};
+   return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2014_war_and_maint.pdf#page=36","specific","The U.S. XV Crosstrek chart covers both powertrains. Repeated short trips or extreme cold shorten oil service. High humidity or mountain driving shortens the brake fluid interval. See pages 36–37 for severe-use CVT and differential fluid requirements.|美國 XV Crosstrek 保養表涵蓋兩種動力。經常短途或嚴寒行車須提早換機油。高濕度或山區行車須提早換煞車油。嚴苛使用時的無段變速箱油及差速器油要求請參閱第 36 至 37 頁。|美国 XV Crosstrek 保养表涵盖两种动力。经常短途或严寒行车须提早换机油。高湿度或山区行车须提早换制动液。严苛使用时的无级变速箱油及差速器油要求请参阅第 36 至 37 页。");
+  }
+
+  // The all-model Canadian supplements specify visits. The US FR-S or
+  // Subaru BRZ parts schedule is not evidence for a Canadian 86.
+  if(ca&&b==="Toyota"&&s==="86"&&!kind&&engine.startsWith("2.0 L")&&["AS6","M6"].includes(r.gear)&&[2017,2018,2020].includes(y)){
+   const book="https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/"+y+"_owners_supplement_en.pdf#page="+(y===2020?11:26);
+   const modelInfo={2017:"https://media.toyota.ca/content/dam/media-toyota/general/specifications/17-toyota-86-brochure_EN.pdf",2018:"https://media.toyota.ca/en/releases/2018/the-true-sports-car-the-2018-toyota-86.html",2020:"https://media.toyota.ca/content/dam/media-toyota/general/unassigned/20145/20-toyota-86-brochure-en.pdf"};
+   return found({visit:[8000,6]},book,"specific","Toyota Canada’s supplement for this model year sets the service visit interval. The work varies by visit. Use the maintenance menu for your 86 to check oil, filters and transmission service. Severe use may call for extra work.|加拿大 Toyota 本年款手冊附錄列明回廠保養週期。每次項目不同，請依 86 的保養表核對機油、濾芯和變速箱保養。嚴苛使用時可能需要額外項目。|加拿大 Toyota 本年款手册附录列明到店保养周期。每次项目不同，请按 86 的保养表核对机油、滤芯和变速箱保养。严苛使用时可能需要额外项目。",{sources:[book,modelInfo[y],guide].filter(Boolean)});
+  }
 });
