@@ -9,6 +9,25 @@
    const name=s.replace(/[^A-Z0-9]/g,"");
    const modelKey=name.match(/^(?:MUSTANGMACHE|MUSTANG|F150|TRANSITCONNECT|TRANSIT|ESCAPE|EXPEDITION|EXPLORER|RANGER|FUSION|FOCUS|FIESTA|BRONCOSPORT|BRONCO|ECOSPORT|FLEX|TAURUS|EDGE|MAVERICK|CMAX|MKZ|MKT|MKS|MKX|MKC|NAVIGATOR|NAUTILUS|AVIATOR|CORSAIR|TOWNCAR|MILAN|MARINER)/)?.[0];
    const gas=!hybrid&&!ev&&!kind;
+   // The Canadian booklets separate car and truck publications before 2007.
+   if(ca&&gas&&y>=2005&&y<=2010&&(b==="Lincoln"||b==="Ford")){
+    const truck=/^(?:F150|ESCAPE|EXPEDITION|EXPLORER|RANGER|FREESTAR|FREESTYLE|E150|E250|E350)/.test(name);
+    const car=/^(?:MUSTANG|CROWNVIC|FIVEHUNDRED|FOCUS|FUSION|TAURUS|THUNDERBIRD)/.test(name);
+    const file=b==="Lincoln"?["05lciig1e","06lciig1e","07lciig1e","08lciig2e","09lciig1e","10lciig2e"][y-2005]:
+      y===2005?(truck?"05tciig3e":null):y===2006?(truck?"06tciig2e":car?"06cciig1e":null):
+      truck||car||/^(?:EDGE|FLEX|TRANSITCONNECT)/.test(name)?["07fciig2e","08fciig4e","09fciig2e","10fciig2e"][y-2007]:null;
+    if(file&&!/^E[123]50/.test(name)&&(y>=2007||!/^FREE(?:STAR|STYLE)/.test(name))){
+     const prior=y<=2007;
+     const q={oil:prior?[10000,6]:[12000,6]};
+     if(!(y===2006&&(truck||b==="Lincoln")))q.oilSevere=prior?[5000,3]:[8000,6];
+     if(/FFV/.test(name)&&q.oilSevere)q.oilE85=q.oilSevere;
+     if(y===2008&&b==="Ford"){
+      q.cabin=[24000,0];q.plug=[144000,0];
+      if(!name.startsWith("FOCUS"))q.air=[48000,0];
+     }
+     return found(q,classic+file+".pdf","specific","Canadian gasoline schedule. Check the special operating conditions in the booklet for frequent towing, idling, heavy loads or E85 use. Filters apply where fitted.|加拿大汽油車保養表。經常拖車、怠速、重載或使用 E85 時，請查看手冊的特殊用車條件。濾芯項目只適用於裝有該配備的車輛。|加拿大汽油车保养表。经常拖车、怠速、重载或使用 E85 时，请查看手册的特殊用车条件。滤芯项目仅适用于配备该部件的车辆。");
+    }
+   }
    if(us&&gas&&y>=2005&&y<=2010&&/^(?:F150|ESCAPE|EXPEDITION|EXPLORER|RANGER|MUSTANG|CROWNVIC|FIVEHUNDRED|FOCUS|FREESTAR|FREESTYLE|FUSION|TAURUS|THUNDERBIRD|MILAN|GRANDMARQUIS|MONTEGO|MONTEREY|MARINER|MOUNTAINEER|MARKLT|NAVIGATOR|LS|TOWNCAR|ZEPHYR|SABLE|FLEX|EDGE|MKZ|MKX|MKS|MKT|TRANSITCONNECT)/.test(name)&&!(y===2007&&/^(?:EDGE|MKX|MKZ)/.test(name))){
     const file=["05frdmg4e","06frdmg3e","07linmg1e","08frdmg3e","09frdmg1e","10frdmg2e"][y-2005],early=y<=2007;
     const rules={oil:early?[5000,6]:[7500,6],oilSevere:early?[3000,3]:[5000,6],rotate:[early?5000:7500,0],plug:[early?100000:90000,0],cabin:[15000,0]};
@@ -272,7 +291,10 @@
    }
    const key=brand+String(y).slice(-2)+v+trim,p=pubs[key];
    const plugInPlan=["J25WRANGLER","J26WRANGLER","J24GRANDCHEROKEEL","J25GRANDCHEROKEE","D25HORNET","A26TONALE"].includes(key);
-   if(y>=2008&&y<=2027&&p&&(us||p[3].includes("C"))&&(!ph||plugInPlan)&&!(key==="J22GRANDCHEROKEEL"&&!/\bL\b|\bWL\b/.test(s))){
+   // Shared US/Canadian editions. The front matter explicitly covers Canada.
+   // Only the published metric oil limit was checked for this subset.
+   const crossBorder=ca&&["C19300","J09GRANDCHEROKEESRT","J12COMPASS","J12GRANDCHEROKEE","J12LIBERTY","J11GRANDCHEROKEE","J11WRANGLER","J11PATRIOT","J13COMPASS","J13GRANDCHEROKEE","J13GRANDCHEROKEESRT","J19GRANDCHEROKEESRT","J18CHEROKEE","J18GRANDCHEROKEESRT","J17CHEROKEE","J14COMPASS","J14CHEROKEE","J15CHEROKEE","J15COMPASS","R111500","D11CALIBER","D11NITRO","D11GRANDCARAVAN","D10CHALLENGER","D09CHALLENGER","D09CHARGERSRT","D09AVENGER","D16CHALLENGERSRT","D16CHALLENGER","D13CHALLENGER","D13GRANDCARAVAN","D13DART","D14CHALLENGER","D14AVENGER","D14DART","D14GRANDCARAVAN","D14CHARGERSRT","D14CHARGER","D12CHALLENGER","D12AVENGER","D12DURANGO","D15CHALLENGERSRT","D15CHALLENGER","D15GRANDCARAVAN","D17CHALLENGERSRT","D17CHALLENGER","D17CHARGERSRT","D17CHARGER","D18CHALLENGERSRT","D18CHARGERSRT","D18CHARGER","F13500","F14500","F14500L","F15500","F15500ABARTH","F14500ABARTH","F19500L","F18500L","F16500","F16500X","F16ABARTH","F17500","F17500X","F17ABARTH","C09300","C09TOWNCOUNTRY","D09CHALLENGERSRT","C08TOWNCOUNTRY","C12300SRT","C13300","C11200","C13200","C13TOWNCOUNTRY","C14300","C15300","C15200","C15TOWNCOUNTRY","C14200","C16300","C11TOWNCOUNTRY","C17300","C17200","C16200","C26VOYAGER","J15WRANGLER","J16WRANGLER","J13WRANGLER","J14WRANGLER","J18WRANGLERJK","J16COMPASS","J15RENEGADE","J13PATRIOT","J15PATRIOT","J16PATRIOT","J14PATRIOT","J17PATRIOT","D16GRANDCARAVAN","D17GRANDCARAVAN","D17JOURNEY","D16JOURNEY","D15JOURNEY","D14JOURNEY","D13JOURNEY","D19JOURNEY","D16DURANGO","D15DURANGO","D13DURANGO","D14DURANGO","D17DURANGO","D16CHARGERSRT","D15CHARGER","F15500L","F16500L","F17500L","R16PROMASTERCITY","R16PROMASTER","R17PROMASTER","R15PROMASTER","R15PROMASTERCITY"].includes(key);
+   if(y>=2008&&y<=2027&&p&&(us||p[3].includes("C")||crossBorder)&&(!ph||plugInPlan)&&!(key==="J22GRANDCHEROKEEL"&&!/\bL\b|\bWL\b/.test(s))){
     const [mi,km,months,f,path]=p,q={oil:[1000*(us?mi:km),months]};
     if(f.includes("F"))q.cabin=[us?12000:19000,0];
     if(f.includes("L")&&!ph)q.cool=[us?150000:240000,120];
@@ -282,8 +304,24 @@
     if(f.includes("T")&&!ph&&(brand==="R"||/3\.6 L/.test(engine)))q.plug=[us?100000:160000,0];
     const hours=f.includes("H")?[" The 350 engine-hour limit includes idling."," 引擎運轉上限為 350 小時，包括怠速時間。"," 发动机运行上限为 350 小时，包括怠速时间。"]:["","",""];
     const note=["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter intervals in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"].map((t,i)=>t+hours[i]).join("|");
-    return found(q,"https://vehicleinfo.mopar.com/assets/publications/"+path,"specific",note);
+    const direct="https://vehicleinfo.mopar.com/assets/publications/"+path;
+    if(crossBorder)return found({oil:q.oil},direct,"specific",note);
+    return found(q,direct,"specific",note);
    }
+  }
+
+  if(c==="MX"&&b==="Ford"&&y>=2025&&y<=2026&&!ev&&!/RAPTOR|SHELBY|SUPER DUTY/.test(s)){
+   return general({visit:[0,12]},"https://www.ford.mx/propietarios/programa-mantenimiento/2020-posteriores/","Ford México gives a twelve-month limit. Use the earlier mileage limit from your model’s service table. The distance varies by vehicle.|福特墨西哥列出的時間上限為十二個月。各車款里程上限不同，若提前達到手冊列出的里程，請提早保養。|福特墨西哥列出的时间上限为十二个月。各车型里程上限不同，如提前达到手册列出的里程，请提早保养。");
+  }
+  if((ca||us)&&b==="Rivian"&&y>=2022&&y<=2027&&/^R(?:1[ST]|2)/.test(s)){
+   const q={brakeFluid:[0,36]},common="https://rivian.com/stories/do-electric-cars-need-oil-changes",tires="https://assets.rivian.com/2md5qhoeajym/5HOJlFn8au2jEOws2LDCtu/c87fa20deb700e11d0403b1c3dcd9a24/R1-tire-service-guide-en-us-20240304.pdf#page=27";
+   if(/^R1[ST]/.test(s))q.rotate=[us?7500:12000,0];
+   const sources=q.rotate?[tires,common]:[common];
+   return found(q,sources[0],q.rotate?"specific":"brand","Check that your wheel and tire sizes allow rotation. The 2022–2024 R1 Quad also has a drive unit fluid service. Check the motor configuration in your guide.|先確認輪圈及輪胎尺寸是否適合換位。2022 至 2024 年 R1 四摩打版另有驅動單元換油項目，請按手冊核對摩打配置。|先确认轮毂和轮胎尺寸是否适合换位。2022 至 2024 年 R1 四电机版另有驱动单元换油项目，请按手册核对电机配置。",{sources});
+  }
+  if((ca||us)&&b==="Lucid"&&/^(AIR|GRAVITY)/.test(s)&&y>=2022&&y<=2027){
+   const annual=[us?12000:19300,12],q={visit:annual,cabin:annual,wipers:annual,brakeFluid:[us?24000:38600,24]};
+   return general(q,"https://lucidmotors.com/knowledge/ownership/maintenance-and-warranty/service-and-maintenance","Lucid’s general schedule also includes an annual key fob battery change. Check tire sizes before rotation. Some wheel sets have different front and rear sizes.|Lucid 的一般保養包括每年更換車匙電池。前後輪胎尺寸可能不同，換位前請先確認。|Lucid 的一般保养包括每年更换钥匙电池。前后轮胎尺寸可能不同，换位前请先确认。");
   }
 
 });

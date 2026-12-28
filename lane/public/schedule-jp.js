@@ -1,6 +1,34 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  // North American Nissan owner manuals, chapter 9. A 5k, B 10k with reminder, C 7.5k (mi).
+  // Flags for individual chart entries: b brake fluid, c coolant, f cabin filter, r rotation, s severe oil.
+  if((ca||us)&&b==="Nissan"&&y>=2017&&y<=2024&&!/NISMO|TAXI|FLEX|E85|DIESEL/i.test(s+" "+engine)){
+   const m=s.match(/^(370Z (?:COUPE|ROADSTER)|ROGUE SPORT|ROGUE HYBRID|ROGUE|VERSA NOTE|VERSA|FRONTIER|PATHFINDER|SENTRA|ALTIMA|QASHQAI|KICKS|MAXIMA|MURANO|ARMADA|LEAF)\b/)?.[1];
+   const ok=m==="LEAF"?kind==="BEV":m==="ROGUE HYBRID"?kind==="HEV":!kind&&!/HYBRID|PHEV|PLUG.IN/.test(s);
+   const rec=ok&&{"CA2018 SENTRA":["Abf","manuals-and-guides/sentra/2018/2018-Nissan-Sentra.pdf"],"CA2017 ROGUE":["Abf","manuals-and-guides/rogue/2017/2017-Nissan-Rogue.pdf"],"CA2020 ROGUE":["Ccfrbs","manuals-and-guides/rogue/2020/2020-Nissan-Rogue-en.pdf"],"CA2020 PATHFINDER":["Ccfrbs","manuals-and-guides/pathfinder/2020/2020-Nissan-Pathfinder-en.pdf"],"CA2020 MURANO":["Ccfrbs","manuals-and-guides/murano/2020/2020-Nissan-Murano-en.pdf"],"CA2019 MURANO":["Abfr","manuals-and-guides/murano/2019/2019-Nissan-Murano-en.pdf"],"CA2020 KICKS":["Ccfrbs","manuals-and-guides/kicks/2020/2020-Nissan-Kicks-en.pdf"],"CA2018 KICKS":["Abf","manuals-and-guides/kicks/2018/2018-Nissan-Kicks.pdf"],"CA2018 QASHQAI":["Abfr","manuals-and-guides/qashqai/2018/2018-Nissan-Qashqai.pdf"],"US2019 SENTRA":["Abfr","manuals-and-guides/sentra/2019/2019-Nissan-Sentra-owner-manual.pdf"],"US2019 ROGUE":["Abf","manuals-and-guides/rogue/2019/2019-nissan-rogue-owner-manual.pdf"],"US2020 ROGUE":["Cfrbs","manuals-and-guides/rogue/2020/2020-nissan-rogue-owner-manual.pdf"],"US2017 ROGUE":["Abfr","manuals-and-guides/rogue/2017/2017-Nissan-Rogue-owner-manual.pdf"],"US2018 ROGUE SPORT":["Abfr","manuals-and-guides/rogue_sport/2018/2018-Nissan-RogueSport-owner-manual.pdf"],"US2019 PATHFINDER":["Abfr","manuals-and-guides/pathfinder/2019/2019-nissan-pathfinder-owner-manual.pdf"],"US2017 PATHFINDER":["Abf","manuals-and-guides/pathfinder/2017/2017-Nissan-Pathfinder-owner-manual.pdf"],"US2018 PATHFINDER":["Abfr","manuals-and-guides/pathfinder/2018/2018-Nissan-Pathfinder-owner-manual.pdf"],"US2018 FRONTIER":["Abfr","manuals-and-guides/frontier/2018/2018-Nissan-Frontier-owner-manual.pdf"],"US2019 FRONTIER":["Abfr","Nissan_Commercial_Vehicles/ncv_owners/manuals-guides/pdfs/2019/2019-Frontier-owner-manual.pdf"],"US2017 FRONTIER":["Abfr","Nissan_Commercial_Vehicles/shopping-tools/warranty/pdfs/2017-Frontier-owner-manual.pdf"],"US2018 VERSA":["Ab","manuals-and-guides/versasedan/2018/2018-Nissan-VersaSedan-owner-manual.pdf"],"US2020 VERSA":["Ccfrbs","manuals-and-guides/versasedan/2020/2020-nissan-VersaSedan-owner-manual.pdf"],"US2019 VERSA":["Abr","manuals-and-guides/versasedan/2019/2019-Nissan-VersaSedan-owner-manual.pdf"],"US2019 VERSA NOTE":["Ab","manuals-and-guides/versanote/2019/2019-Nissan-VersaNote-owner-manual.pdf"],"US2019 MURANO":["Abfr","manuals-and-guides/murano/2019/2019-nissan-murano-owner-manual.pdf"],"US2017 MURANO":["Abf","manuals-and-guides/murano/2017/2017-Nissan-Murano-owner-manual.pdf"],"US2018 MAXIMA":["Abf","manuals-and-guides/maxima/2018/2018-Nissan-Maxima-owner-manual.pdf"],"US2020 MAXIMA":["Ccfrbs","manuals-and-guides/maxima/2020/2020-nissan-maxima-owner-manual.pdf"],"US2017 MAXIMA":["Abr","manuals-and-guides/maxima/2017/2017-Nissan-Maxima-owner-manual.pdf"],"US2019 MAXIMA":["Abfr","manuals-and-guides/maxima/2019/2019-nissan-maxima-owner-manual.pdf"],"US2018 ARMADA":["Abfr","manuals-and-guides/armada/2018/2018-Nissan-Armada-owner-manual.pdf"],"US2020 ARMADA":["Ccfrbs","manuals-and-guides/armada/2020/2020-Nissan-Armada-owner-manual.pdf"],"US2018 KICKS":["Abfr","manuals-and-guides/kicks/2018/2018-Nissan-Kicks-owner-manual.pdf"],"US2020 ROGUE SPORT":["Ccrbs","manuals-and-guides/rogue_sport/2020/2020-nissan-rogue-sport-owner-manual.pdf"],"US2018 370Z COUPE":["Abf","manuals-and-guides/zcoupe/2018/2018-Nissan-ZCoupe-owner-manual.pdf"],"US2017 370Z ROADSTER":["Abf","manuals-and-guides/zroadster/2017/2017-Nissan-ZRoadster-owner-manual.pdf"],"US2020 370Z COUPE":["Ccfbs","manuals-and-guides/zcoupe/2020/2020-nissan-z-coupe-owner-manual.pdf"],"CA2019 SENTRA":["Abf","manuals-and-guides/sentra/2019/2019-Nissan-Sentra-en.pdf"],"CA2018 ROGUE":["Abf","manuals-and-guides/rogue/2018/2018-Nissan-Rogue-en.pdf"],"CA2019 ROGUE":["Abf","manuals-and-guides/rogue/2019/2019-Nissan-Rogue-en.pdf"],"CA2019 KICKS":["Abfr","manuals-and-guides/kicks/2019/2019-Nissan-Kicks-en.pdf"],"US2018 SENTRA":["Abf","manuals-and-guides/sentra/2018/2018-Nissan-Sentra-owner-manual.pdf"],"US2017 SENTRA":["Abf","manuals-and-guides/sentra/2017/2017-Nissan-Sentra-owner-manual.pdf"],"US2018 ROGUE":["Abf","manuals-and-guides/rogue/2018/2018-Nissan-Rogue-owner-manual.pdf"],"US2019 ROGUE SPORT":["Abfr","manuals-and-guides/rogue_sport/2019/2019-Nissan-RogueSport-owner-manual.pdf"],"US2019 ROGUE HYBRID":["Abf","manuals-and-guides/rogue_hybrid/2019/2019-Nissan-RogueHybrid-owner-manual.pdf"],"US2017 VERSA":["Abfr","manuals-and-guides/versasedan/2017/2017-Nissan-VersaSedan-owner-manual.pdf"],"US2017 VERSA NOTE":["Abf","manuals-and-guides/versanote/2017/2017-Nissan-VersaNote-owner-manual.pdf"],"US2018 VERSA NOTE":["Ab","manuals-and-guides/versanote/2018/2018-Nissan-VersaNote-owner-manual.pdf"],"US2018 MURANO":["Abf","manuals-and-guides/murano/2018/2018-Nissan-Murano-owner-manual.pdf"],"US2019 ARMADA":["Abfr","manuals-and-guides/armada/2019/2019-nissan-armada-owner-manual.pdf"],"US2017 ARMADA":["Abfr","manuals-and-guides/armada/2017/2017-Nissan-Armada-owner-manual.pdf"],"US2017 ROGUE SPORT":["Abfr","manuals-and-guides/rogue_sport/2017/2017-Nissan-RogueSport-owner-manual.pdf"],"CA2021 SENTRA":["B","manuals-and-guides/sentra/2021/2021-nissan-Sentra-en.pdf"],"CA2022 PATHFINDER":["B","manuals-and-guides/pathfinder/2022/2022-Nissan-Pathfinder.pdf"],"CA2022 FRONTIER":["C","manuals-and-guides/frontier/2022/2022-Nissan-Frontier-en.pdf"],"CA2022 VERSA":["C","manuals-and-guides/versa/2022/2022-nissan-versa-en.pdf"],"CA2024 MURANO":["C","manuals-and-guides/murano/2024/2024-Nissan-Murano.pdf"],"CA2021 KICKS":["C","manuals-and-guides/kicks/2021/2021-nissan-Kicks-en.pdf"],"CA2022 KICKS":["C","manuals-and-guides/kicks/2022/2022-Nissan-Kicks-en.pdf"],"CA2021 QASHQAI":["C","manuals-and-guides/qashqai/2021/2021-nissan-Qashqai-en.pdf"],"US2021 LEAF":["EV","manuals-and-guides/leaf/2021/2021-nissan-leaf-owner-manual.pdf"],"CA2023 PATHFINDER":["B","manuals-and-guides/pathfinder/2023/2023-Nissan-Pathfinder-Owners%20Manual.pdf"],"CA2023 FRONTIER":["C","manuals-and-guides/frontier/2023/2023-Nissan-Frontier-en.pdf"],"CA2023 ALTIMA":["B","manuals-and-guides/altima/2023/2023-nissan-altima-en.pdf"]}[c+y+" "+m];
+   if(rec&&(m!=="ALTIMA"||parseFloat(engine)===2.5)){
+    const [p,path]=rec,dist=n=>ca?n*1.6:n;
+    let q;
+    if(p==="EV")q={rotate:[7500,6],cabin:[15000,12],brakeFluid:[30000,24]};
+    else if(p[0]==="B"){
+     const alt=m==="ALTIMA";
+     q={oil:[16000,12],brakeFluid:[32000,24],cabin:alt?[16000,12]:[24000,18],air:[48000,36],rotate:m==="PATHFINDER"?[16000,12]:[8000,6]};
+    }else{
+     const first=p[0]==="A";
+     q={oil:[dist(first?5000:7500),6],air:[dist(30000),first?36:24]};
+     if(y<=2020)q.plug=[dist(105000),0];
+     if(first||p.includes("c"))q.cool=[dist(105000),84,dist(75000),60];
+     if(y>2020||p.includes("b"))q.brakeFluid=[dist(first?20000:30000),24];
+     if(y>2020||p.includes("f"))q.cabin=[dist(15000),first?18:12];
+     if(y>2020||p.includes("s"))q.oilSevere=[dist(5000),6];
+     if(y>2020||p.includes("r"))q.rotate=[q.oil[0],y>2020?6:0];
+    }
+    const link=(ca?"https://www.nissan.ca/content/dam/Nissan/Canada/":"https://www.nissanusa.com/content/dam/Nissan/us/")+path;
+    return found(q,link,"specific","Use the standard schedule unless the manual calls for more frequent service. Follow an earlier dashboard reminder. Check the severe-use table if you tow, drive on dusty roads or make frequent short trips.|一般行車按標準保養表安排，如儀錶提早提示，請提早保養。經常拖車、行駛多塵道路或短途行車時，請核對手冊的嚴苛使用保養表。|日常驾驶按标准保养表安排，如仪表提前提醒，请提前保养。经常拖车、在多尘道路行驶或频繁短途驾驶时，请核对手册中的严苛使用保养表。");
+   }
+  }
+
 
   if(ca&&(b==="Toyota"||b==="Lexus")){
    const ux=b==="Lexus"&&y===2025&&/^UX\s*300H\b/.test(s),van=b==="Toyota"&&y===2026&&/^SIENNA\b/.test(s)&&/LIMITED/.test(s)&&/AWD/.test(s+" "+r.drive)&&/7[ -]?PASS/.test(s);
@@ -623,4 +651,12 @@
     }
    }
   }
+  if(c==="MX"&&b==="Mazda"&&!ev&&y>=2025&&y<=2026)return general({visit:[10000,12]},"https://www.mazda.mx/servicio-mazda/mantenimiento-mazda/mantenimiento");
+  if(ca&&b==="Mazda"&&y>=2005&&y<=2010&&!kind&&/^B[- ]?(?:2300|3000|4000)\b/.test(s)){
+   const code=s.replace(/[- ]/g,"").slice(0,5);
+   const a=window.LaneMazda,record=a?.rows.find(x=>x.year===y&&x.trim===code&&x.verified&&x.model==="B-Series"&&/^[AM]/.test(r.gear)&&x.gear.endsWith(/^M/.test(r.gear)?"MT":"AT")&&x.drive===r.drive);
+   if(record)return found(a.profiles[record.profile],record.sources[0],"specific");
+   return found({oil:[8000,4],oilSevere:[4800,3]},"https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/b-series/"+y+"_b-series_manual_en_optimized.pdf#page="+[194,204,208,213,228,239][y-2005],"specific");
+  }
+
 });

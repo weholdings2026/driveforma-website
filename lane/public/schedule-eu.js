@@ -297,7 +297,7 @@
      return found(q,src,"specific","Replace the cabin filter sooner in heavy traffic or dust. Check the chart for additional work on your electric drive unit.|經常在繁忙或多塵路段行車，可提早更換冷氣隔塵網。請查閱保養表，確認電驅動系統的額外保養項目。|经常在拥堵或多尘路段行驶，可提前更换空调滤芯。请查阅保养表，确认电驱动系统的额外保养项目。");
     }
    }else if(kind!=="Diesel"){
-    const src=older[y]||(us?{2022:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltb47d7a5aea734683/6a29cb631bba922d61aadaa4/2022_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26.pdf",2023:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blt81f15f82d8a8280f/6a29cb5edcb18dc4dbce664b/2023_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26_%281%29.pdf ; rewritten summary of https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blt81f15f82d8a8280f/6a29cb5edcb18dc4dbce664b/2023_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26_(1).pdf",2024:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blte903c4602d5671e9/6a29cb536b589f3053b06110/2024_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26.pdf",2025:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blt1f1676a16c88494e/6a29cb4fc1351a105b5ed89d/2025_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf",2026:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltba75f77fb5bd8706/6a29cb47b9a3ec74c61288bc/2026_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf",2027:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltc8bc9110f1a915ec/6a29ca706b589f6324b0610c/2027_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf"}:{2023:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt9457ec6b00ce52fa/68418a2bf08427878c2c38ac/Volvo_MY2023_Wty_Manual_WTY570_WEB_06-02-22.pdf?branch=prod_alias",2024:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/bltc4b32369182e59fc/68418a38bbad493e1af90f8d/WTY570.04.23_Volvo_Warranty_Manual_2024_CC_02-16-23.pdf?branch=prod_alias",2025:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/bltb96fb3caac38ca35/68418a43c0bac265288bb708/Volvo_Wty_Manual_2025.pdf?branch=prod_alias",2026:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt64f63922801365b3/68befcff77695bc622621aea/MY2026_WTY570.02.25_Hybrid_Wty_Manual_WEB_03-04-25.pdf?branch=prod_alias"})[y];
+    const src=older[y]||(us?{2022:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltb47d7a5aea734683/6a29cb631bba922d61aadaa4/2022_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26.pdf",2023:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blt81f15f82d8a8280f/6a29cb5edcb18dc4dbce664b/2023_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26_%281%29.pdf",2024:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blte903c4602d5671e9/6a29cb536b589f3053b06110/2024_FSM_Maintenance_Sheets_ICE_PHEV_MHEV_6.8.26.pdf",2025:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/blt1f1676a16c88494e/6a29cb4fc1351a105b5ed89d/2025_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf",2026:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltba75f77fb5bd8706/6a29cb47b9a3ec74c61288bc/2026_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf",2027:"https://azure-eu-assets.contentstack.com/v3/assets/bltccbab8edae0354cd/bltc8bc9110f1a915ec/6a29ca706b589f6324b0610c/2027_FSM_Maintenance_Sheets_PHEV_MHEV_6.8.26.pdf"}:{2023:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt9457ec6b00ce52fa/68418a2bf08427878c2c38ac/Volvo_MY2023_Wty_Manual_WTY570_WEB_06-02-22.pdf?branch=prod_alias",2024:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/bltc4b32369182e59fc/68418a38bbad493e1af90f8d/WTY570.04.23_Volvo_Warranty_Manual_2024_CC_02-16-23.pdf?branch=prod_alias",2025:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/bltb96fb3caac38ca35/68418a43c0bac265288bb708/Volvo_Wty_Manual_2025.pdf?branch=prod_alias",2026:"https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt64f63922801365b3/68befcff77695bc622621aea/MY2026_WTY570.02.25_Hybrid_Wty_Manual_WEB_03-04-25.pdf?branch=prod_alias"})[y];
     if(src){
      const q={oil:[us?10000:16000,12],cabin:[us?20000:32000,12],air:[us?40000:64000,0],plug:[us?60000:96000,0]};
      if(y<=2021)q.brakeFluid=[us?40000:64000,36];
@@ -415,4 +415,67 @@
   if((us||ca)&&b==="Ferrari"&&y>=2020&&y<=2026&&/ROMA|F8|296|SF90|12CILINDRI|PUROSANGUE|812|PORTOFINO/.test(s)){
    return general({visit:[us?12427:20000,12]},"https://cdn.ferrari.com/cms/network/media/pdf/CS_Ferrari_12Cilindri_Spider_def_gbr.pdf#page=10","Ferrari’s seven-year maintenance programme describes a visit every year or 20,000 km (about 12,427 mi). Confirm the actual work and coverage for your car in its service booklet.|法拉利七年保養計劃列明每年或每 20,000 公里（約 12,427 英里）保養一次。請核對該車手冊的保養項目及保障範圍。|法拉利七年保养计划列出每年或每 20,000 公里（约 12,427 英里）保养一次。请核对该车手册中的保养项目和保障范围。");
   }
+
+  if((us||ca)&&y>=2005&&y<=2027&&(b==="BMW"||b==="MINI")){
+    const mini=b==="MINI", tech="https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST1451%20Maintenance%20Technician.pdf";
+    if(mini&&(y<=2006||y<=2008&&/CONVERTIBLE|CABRIO/.test(s))&&!kind){
+      const book=({2005:"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf",2006:"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2006_Owners_Manual_All_Models.pdf",2007:"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2007_Owners_Manual_Convertible.pdf",2008:"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY08/01410014845_r505253_0907_ue_0907__2008.pdf"})[y];
+      return found(y===2005?{brakeFluid:[0,24]}:{},book,"monitor","Check the service interval display for your next oil service or inspection. If you drive much less than 6,000 mi (10,000 km) a year, MINI says to change the oil at least every two years. Follow an earlier reminder.|請查看儀錶板的保養提示，了解下次換機油或檢查的時間。如每年行駛遠少於 10,000 公里（6,000 英里），MINI 建議最少每兩年換一次機油。如提示較早，請提早保養。|请查看仪表盘的保养提示，了解下次换机油或检查的时间。如果每年行驶远少于 10,000 公里（6,000 英里），MINI 建议至少每两年换一次机油。如有更早的提醒，请提前保养。");
+    }
+    if(mini&&y>=2007&&kind!=="Diesel"){
+      const book=ca&&y>=2014?"https://mini.ca/Public/pdf/2014_MINI_SIEW_Brochure_EN_Low.pdf":y===2007?"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2007_Owners_Manual_Hardtop.pdf":y===2008?"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY08/01410014701_basis_r5556_1207_ue_1107__2008.pdf":y===2009?(/CLUBMAN/.test(s)?"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY09/01412602066_navi_r55_0309_ue_0209__2009.pdf":"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY09/01412602030_basis_r5657_0309_ue_0209__2009.pdf"):tech;
+      return found({},book,"monitor","Open the service requirements display in your MINI. Condition Based Service shows the date or distance for each item. Check the brake fluid and vehicle inspection entries separately, even if you drive very little.|請打開 MINI 的保養需求畫面。車況保養系統會按項目列出日期或剩餘里數。即使平時少開車，也要分別查看煞車油及車輛檢查的到期日。|请打开 MINI 的保养需求界面。车况保养系统会分别列出各个项目的日期或剩余里程。即使平时很少开车，也要分别查看制动液和车辆检查的到期日。");
+    }
+    if(!mini&&!ev){
+      return found({},tech,"monitor","Check the service display at startup. Older BMW indicators use fuel consumption to estimate the next oil service. With Condition Based Service, open the service requirements list and check oil, brake fluid and vehicle checks separately.|啟動車輛時請查看保養提示。較早期的 BMW 會按耗油量估算換機油時間。配備車況保養系統的車款可打開保養需求清單，分別查看機油、煞車油及車輛檢查的剩餘里數和日期。|启动车辆时请查看保养提示。较早期的宝马会按耗油量估算换机油时间。配备车况保养系统的车型可打开保养需求清单，分别查看机油、制动液和车辆检查的剩余里程及日期。");
+    }
+    if(!mini&&ev&&kind==="BEV"&&/^I[347X]/.test(s)){
+      return found({},ca?"https://www.bmw.ca/en/shop/ls/dp/Service_Inclusive_ca":tech,"monitor","Open the service requirements list and check the brake fluid and vehicle inspection dates. These can come due even with very low mileage. Check the electric model’s booklet for filter service.|請打開保養需求清單，查看煞車油及車輛檢查的到期日。即使行車里數很少，也可能已到期。濾芯保養請參閱電動版車主手冊。|请打开保养需求清单，查看制动液和车辆检查的到期日。即使行驶里程很少，也可能已经到期。滤芯保养请参阅电动版车主手册。");
+    }
+  }
+
+  if((us||ca)&&b==="Mercedes-Benz"&&y>=2005&&y<=2027&&!ev&&!/SPRINTER|METRIS|VITO|SLR|BLACK SERIES|BLACK-SERIES|ELECTRIC|F-CELL|HYDROGEN/.test(s)){
+    const name=s.replace(/^MERCEDES[- ](?:BENZ|AMG)\s+/,"").replace(/^(?:AMG|MAYBACH)[ -]+/,"");
+    const family=(name.match(/^(CLK|CLA|CLE|CLS|SLC|SLK|SLS|GL[ABCEKS]?|ML|SL|CL|GT|[ABCESGR])(?=[- \d]|$)/)||[])[1];
+    const note="Services A and B alternate. Check the service display for an earlier visit and your booklet for model-specific work, including any running-in service.|A、B 保養交替進行。請留意車上是否提示提早保養，並查閱手冊，核對個別車型的項目，包括磨合期保養。|A、B 保养交替进行。请留意车辆是否提示提前保养，并查阅手册，核对具体车型的项目，包括磨合期保养。";
+    const fluid="Check the next service on the dashboard and the brake fluid date in your service records. Brake fluid can come due even if you drive very little.|請查看儀錶板上的保養提示及保養紀錄中的煞車油更換日期。即使平日少開車，煞車油也可能已到期。|请查看仪表盘上的保养提示和保养记录中的制动液更换日期。即使平时很少开车，制动液也可能已到期。";
+    if(us&&y===2005&&family==="SL"&&/^SL[ -]?(500|600|55|65)\b/.test(name))return found({brakeFluid:[0,24]},"https://www.mbusa.com/vcm/MB/DigitalAssets/pdfmb/ownersmanual/2005_sl500_sl600_sl5565amg.pdf","specific",fluid);
+    if(ca&&y===2012&&family==="SLS")return found({brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2012/service-booklets/MY2012SERVICESLS-LZP-3101-2012-197-B05-11EdA-GUTS-ENG.pdf","specific",fluid);
+    if(ca&&y===2013&&family==="G")return found({brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2013/service-booklets/2013_G-Class_Service.pdf","specific",fluid);
+    if(family&&family!=="SLS"){
+      if(us&&y>=2009&&family!=="G"){
+        return general({oil:[10000,12],cabin:[20000,24],brakeFluid:[20000,24]},y>=2021?"https://www.mbusa.com/content/dam/mb-nafta/us/mbfs/brochures/24_MBFS%20PPM%200306.pdf":"https://www.mbusa.com/content/dam/mb-nafta/us/shop/warranty-maintenance/20_MBFS.STAR.PPM.11.30_FINAL.pdf",note);
+      }
+      if(ca&&y>=2012){
+        const older="https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/maintenance-landing/Prepaid_Maintenance_Select_2019_EN.pdf",recent="https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/prepaid-maintenance/MBCAN-PPM-Brochure-EN.pdf",light="https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/prepaid-maintenance/MBCAN_PPM_LIGHT_Brochure_EN.pdf";
+        const diesel=kind==="Diesel"||/BLUETEC|CDI/.test(s);
+        const badge=(name.match(/^[A-Z]+[- ]?(\d{2,3})/)||[])[1];
+        if(diesel&&family!=="G"&&/[46] cyl/.test(engine))return general({oil:[15000,12],brakeFluid:[0,24],cabin:[30000,24],fuelFilter:[45000,36],air:[60000,48]},older,note);
+        if(!diesel&&family==="G"&&y>=2019)return general({oil:[15000,12],brakeFluid:[0,24]},y>=2025?recent:light,note);
+        if(!diesel&&family!=="G"&&badge){
+          if(badge==="43")return general({brakeFluid:[0,24]},y>=2025?recent:light,fluid);
+          const perf=/^(45|55|63|65|600|650)$/.test(badge)||/12 cyl/i.test(engine);
+          const std=/^(35|53)$/.test(badge)||badge.length===3&&!/AMG/.test(s);
+          if(perf||std)return general({oil:[perf?15000:20000,12],brakeFluid:[0,24]},y>=2025?recent:y>=2018?light:older,note);
+        }
+      }
+      if(y<=2011&&(/^(B|C|CLK|E|CLS|SL|SLK)$/.test(family)||y>=2006&&/^(ML|R)$/.test(family)||y>=2007&&/^(GL|S|CL)$/.test(family)||y>=2010&&family==="GLK")){
+        return found({},us&&y===2008&&family==="CLK"?"https://www.mbusa.com/vcm/MB/DigitalAssets/pdfmb/ownersmanual/2008_clk350_clk550_clk63amg.pdf":"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/technical-information/Reset_Service_Indicator_08_2012.pdf","monitor","Check the maintenance indicator in the instrument cluster while parked. Read the next service message in the service menu or ASSYST PLUS, where fitted. Match it to your car’s maintenance booklet. Leave the indicator unchanged until the work is complete.|停車後查看儀錶板的保養提示，從保養選單或 ASSYST PLUS（如配備）讀取下次保養訊息，再對照隨車保養手冊。完成保養前請勿重設提示。|停车后查看仪表盘的保养提示，从保养菜单或 ASSYST PLUS（如配备）读取下次保养信息，再对照随车保养手册。完成保养前请勿重置提示。");
+      }
+    }
+  }
+
+  if((us||ca)&&b==="Porsche"&&y>=2017&&y<=2027){
+    if(us&&!kind&&y>=2018&&y<=2019&&/^911\s+GT(?:3|2 RS)\b/.test(s))return found({oil:[12000,12]},"https://files.porsche.com/filestore/download/usa/none/porscheservice-911-gt3oilmaintenance/default/62b67e72-263c-11e9-80c4-005056bbdc38/GT3-Oil-Maintenance.pdf","specific","This is the oil and filter limit for the listed GT models. Follow an earlier service indication. Track use can require additional work.|這是指定 GT 型號更換機油和油隔的上限。如車上較早提示，請提早保養。賽道行駛可能需要額外檢查。|这是指定 GT 车型更换机油和机滤的上限。如有更早的保养提醒，请提前保养。赛道驾驶可能需要额外检查。");
+    if(ca&&!ev&&kind!=="Diesel"&&/^CAYENNE(?: S| TURBO| S E-HYBRID| E-HYBRID)?(?: AWD)?$/.test(s)&&y>=2019&&y<=2023)
+      return found({oil:[15000,12]},"https://files.porsche.com/filestore/download/canada/fr/porscheservice-cayenne-oilmaintenance2018-bmarkets/default/1c03de3e-af46-11e8-8f14-0019999cd470/Vidange-d%E2%80%99huile-Cayenne-S-Turbo-S-E-Hybrid-%C3%A0-partir-des-mod%C3%A8les-2018.pdf","specific","Porsche Canada’s oil service sheet gives the maximum time and distance for these Cayenne models. Follow the oil reminder sooner if it appears.|保時捷加拿大的保養表列出這些 Cayenne 車型換機油的最長時間及里數。如提示較早，請提早更換。|保时捷加拿大的保养表列出这些 Cayenne 车型换机油的最长时间和里程。如有更早的提醒，请提前更换。");
+    const gen991=y<=2019&&/^911 (?:CARRERA|TURBO)(?: S)?(?: CABRIOLET| COUPE)?$/.test(s),gen982=y<=2025&&/^718 (?:BOXSTER|CAYMAN)(?: S)?$/.test(s);
+    if(ca&&!kind&&(gen991||gen982)){
+      const inspection="https://files.porsche.com/filestore/download/canada/fr/revision911carrera-s-911turbo-s-apartirdesmodeles2017/default/fc147126-20ea-11e6-9225-0019999cd470/R%C3%A9vision-911-Carrera-S-911-Turbo-S-%28%C3%A0-partir-des-mod%C3%A8les-2017%29.pdf",oil="https://files.porsche.com/filestore/download/middle-east/none/porscheservice-oilmaintenance-bmarkets-911-991-718boxster-cayman-982-2017/default/f2a3e2c6-fc35-11e7-bbc5-0019999cd470/Oil-maintenance-%28B-markets-%29-911-%28991%29-718-Boxster-Cayman-%28982%29-as-of-2017-model.pdf";
+      return found({oil:[15000,12],visit:[30000,24],brakeFluid:[0,24]},inspection,"specific","The inspection and brake fluid change have a separate schedule from the oil and filter change. Check your service reminder for any earlier work.|車輛檢查和更換煞車油的週期與機油及油隔不同。請留意車內是否有較早的保養提示。|车辆检查和制动液更换的周期与机油和机滤不同。请留意车内是否有更早的保养提醒。",{sources:[inspection,oil,guide].filter(Boolean)});
+    }
+    if(y>=2022&&/^(911|PANAMERA|CAYENNE)\b/.test(s)&&!ev||ev&&(y>=2021&&/^TAYCAN\b/.test(s)||y>=2024&&/^MACAN\b/.test(s)||y>=2026&&/^CAYENNE\b/.test(s)))
+      return found({},us?"https://ask.porsche.com/us/en-US/smart-service/":"https://ask.porsche.com/ca/en-CA/smart-service/","monitor","If Porsche Connect includes Smart Service and it is active, select Smart Service on the car’s home screen or in My Porsche under Vehicle details. It shows selected components. Check your booklet for the full schedule, especially if the feature is inactive.|如 Porsche Connect 已啟用 Smart Service，可在車內主畫面或 My Porsche 的車輛詳情選取 Smart Service，查看部分零件的保養提示。完整週期請查閱隨車手冊，尤其在功能未啟用時。|如果 Porsche Connect 已启用 Smart Service，可在车内主屏幕或 My Porsche 的车辆详情中选择 Smart Service，查看部分零件的保养提醒。完整周期请查阅随车手册，尤其在功能未启用时。");
+  }
+
 });

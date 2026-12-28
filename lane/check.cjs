@@ -9,6 +9,95 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of [...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules} of [
+ {"row":{"market":"CA","make":"BMW","year":2012,"model":"328i","engine":"2.0 L · 4 cyl","kind":"","gear":"AS8","drive":"RWD"},"rules":{}},
+ {"row":{"market":"CA","make":"MINI","year":2005,"model":"Cooper","engine":"1.6 L · 4 cyl","kind":"","gear":"M5","drive":"FWD"},"rules":{"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"MINI","year":2008,"model":"Cooper Convertible","engine":"1.6 L · 4 cyl","kind":"","gear":"M5","drive":"FWD"},"rules":{}},
+ {"row":{"market":"CA","make":"MINI","year":2016,"model":"Cooper S","engine":"2.0 L · 4 cyl","kind":"","gear":"M6","drive":"FWD"},"rules":{}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","year":2011,"model":"C 300 4MATIC","engine":"3.0 L · 6 cyl","kind":"","gear":"AS7","drive":"AWD"},"rules":{}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","year":2013,"model":"ML 350 Bluetec 4MATIC","engine":"3.0 L · 6 cyl","kind":"Diesel","gear":"AS7","drive":"AWD"},"rules":{"oil":[15000,12],"brakeFluid":[0,24],"fuelFilter":[45000,36]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","year":2019,"model":"AMG C 63 S","engine":"4.0 L · 8 cyl","kind":"","gear":"AS9","drive":"RWD"},"rules":{"oil":[15000,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","year":2014,"model":"E350 4matic (wagon)","engine":"3.5 L · 6 cyl","kind":"","gear":"Automatic (S7)","drive":"AWD"},"rules":{"oil":[10000,12]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","year":2015,"model":"E250 BlueTEC","engine":"2.1 L · 4 cyl","kind":"Diesel","gear":"Automatic (S7)","drive":"RWD"},"rules":{"oil":[10000,12],"brakeFluid":[20000,24]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","year":2005,"model":"SL600","engine":"5.5 L · 12 cyl","kind":"","gear":"Automatic (S5)","drive":"RWD"},"rules":{"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Porsche","year":2018,"model":"911 GT3","engine":"4.0 L · 6 cyl","kind":"","gear":"Manual 6-spd","drive":"RWD"},"rules":{"oil":[12000,12]}},
+ {"row":{"market":"CA","make":"Porsche","year":2020,"model":"Cayenne S","engine":"2.9 L · 6 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"oil":[15000,12]}},
+ {"row":{"market":"CA","make":"Porsche","year":2017,"model":"911 Carrera S","engine":"3.0 L · 6 cyl","kind":"","gear":"M7","drive":"RWD"},"rules":{"oil":[15000,12],"visit":[30000,24],"brakeFluid":[0,24]}},
+ {"row":{"market":"CA","make":"Porsche","year":2022,"model":"718 Cayman","engine":"2.0 L · 4 cyl","kind":"","gear":"M6","drive":"RWD"},"rules":{"oil":[15000,12],"visit":[30000,24],"brakeFluid":[0,24]}},
+ {"row":{"market":"CA","make":"Porsche","year":2022,"model":"Taycan 4S","engine":"Electric","kind":"BEV","gear":"A2","drive":"AWD"},"rules":{}},
+ {"row":{"market":"CA","make":"Nissan","year":2018,"model":"SENTRA","engine":"1.8 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2017,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2020,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2020,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2020,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2019,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2020,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2018,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2018,"model":"QASHQAI","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"SENTRA","engine":"1.8 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"ROGUE SPORT","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"FRONTIER","engine":"4.0 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"FRONTIER","engine":"4.0 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"FRONTIER","engine":"4.0 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"VERSA","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"VERSA","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"VERSA","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"VERSA NOTE","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"MAXIMA","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"MAXIMA","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"MAXIMA","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"MAXIMA","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"ARMADA","engine":"5.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"ARMADA","engine":"5.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"ROGUE SPORT","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"370Z COUPE","engine":"3.7 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"370Z ROADSTER","engine":"3.7 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2020,"model":"370Z COUPE","engine":"3.7 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[7500,6],"air":[30000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2019,"model":"SENTRA","engine":"1.8 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2018,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2019,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2019,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6],"plug":[168000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"SENTRA","engine":"1.8 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"SENTRA","engine":"1.8 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"ROGUE","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"ROGUE SPORT","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"ROGUE HYBRID","engine":"2.0 L · 4 cyl","kind":"HEV","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"VERSA","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"VERSA NOTE","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"VERSA NOTE","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2018,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2019,"model":"ARMADA","engine":"5.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"ARMADA","engine":"5.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"US","make":"Nissan","year":2017,"model":"ROGUE SPORT","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[105000,0]}},
+ {"row":{"market":"CA","make":"Nissan","year":2021,"model":"SENTRA","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2022,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2022,"model":"FRONTIER","engine":"3.8 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2022,"model":"VERSA","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2024,"model":"MURANO","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2021,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2022,"model":"KICKS","engine":"1.6 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2021,"model":"QASHQAI","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"US","make":"Nissan","year":2021,"model":"LEAF","engine":"Electric","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"rotate":[7500,6],"brakeFluid":[30000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2023,"model":"PATHFINDER","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2023,"model":"FRONTIER","engine":"3.8 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[12000,6],"air":[48000,24]}},
+ {"row":{"market":"CA","make":"Nissan","year":2023,"model":"ALTIMA","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[16000,12],"brakeFluid":[32000,24]}},
+ {"row":{"market":"CA","make":"Ford","year":2008,"model":"Escape","engine":"3.0 L · 6 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[12000,6],"air":[48000,0]}},
+ {"row":{"market":"CA","make":"Ford","year":2005,"model":"F-150 4WD","engine":"5.4 L · 8 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[10000,6],"oilSevere":[5000,3]}},
+ {"row":{"market":"CA","make":"Lincoln","year":2009,"model":"Navigator","engine":"5.4 L · 8 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[12000,6]}},
+ {"row":{"market":"CA","make":"Dodge","year":2017,"model":"Charger","engine":"3.6 L · 6 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[16000,12]}},
+ {"row":{"market":"CA","make":"Jeep","year":2011,"model":"Grand Cherokee 4WD","engine":"3.6 L · 6 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[13000,6]}},
+ {"row":{"market":"CA","make":"Mazda","year":2009,"model":"B4000 4WD","engine":"4.0 L · 6 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[8000,4]}},
+ {"row":{"market":"CA","make":"Rivian","year":2024,"model":"R1T","engine":"BEV","gear":"A1","drive":"AWD","kind":"BEV"},"rules":{"rotate":[12000,0],"brakeFluid":[0,36]}},
+ {"row":{"market":"US","make":"Lucid","year":2025,"model":"Air Touring","engine":"BEV","gear":"A1","drive":"AWD","kind":"BEV"},"rules":{"visit":[12000,12]}},
+ {"row":{"market":"MX","make":"Mazda","year":2026,"model":"CX-5","engine":"2.5 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"visit":[10000,12]}},
  {"row":{"market":"CA","make":"Nissan","model":"Frontier 4WD","year":2016,"engine":"4.0 L · 6 cyl","gear":"M6","drive":"4WD","kind":""},"rules":{"mt":[64000,48],"cool":[168000,84,120000,60],"brakeFluid":[16000,12]}},
  {"row":{"market":"CA","make":"Nissan","model":"Sentra","year":2016,"engine":"1.8 L · 4 cyl","gear":"AV","drive":"FWD","kind":""},"rules":{"oil":[8000,6],"air":[48000,36],"cabin":[24000,18],"plug":[168000,126]}},
  {"row":{"market":"CA","make":"Porsche","model":"Macan S","year":2026,"engine":"2.9 L · 6 cyl","gear":"AM7","drive":"AWD","kind":""},"rules":{"visit":[15000,12]}},
@@ -206,7 +295,7 @@ async function tests(files,origin="https://preview.example"){
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]]}}};script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -724,6 +813,8 @@ async function tests(files,origin="https://preview.example"){
  choose("engine","2.5 L · 4 cyl");schedule();
  ok(walk(query(n=>n.id==="mx-plug")).some(n=>n.textContent.includes("120,000 mi")),"I4 plug rule");
  startPlan("MX","2025","Ford","Ranger");setOdo("50900");schedule();
+ ok(hasText("12 months")&&!query(n=>n.id==="mx-oil"),"Mexico Ford time limit only");
+ startPlan("MX","2025","Test make","No schedule");setOdo("50900");schedule();
  ok(hasText("Intervals from your manual")&&!query(n=>n.id==="mx-oil"),"Mexico no assumed schedule");
  rejectInvalid(control("extraDistance"),7);rejectInvalid(control("extraMonths"),3);
  control("extraService").value="oil";control("extraDistance").value="8,000";control("extraDistance").oninput();control("extraMonths").value="6";
