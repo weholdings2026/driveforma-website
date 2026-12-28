@@ -29,12 +29,13 @@
 #site-footer .ln-product :is(svg,img){display:block;height:21px;width:auto;flex:none}
 #site-footer .ln-product span{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.015em}
 #site-footer.ln-footer .lane-note{margin:32px 0 0;max-width:82ch;color:#56646b;font-size:12px;line-height:1.65;letter-spacing:0}
+#site-footer.ln-footer .lane-note p{font:inherit;letter-spacing:inherit}
 #site-footer.ln-footer .lane-note p+p{margin-top:6px}
 #site-footer .ln-bottom{margin-top:24px;border-top:1px solid #d6d8d4;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 #site-footer .ln-bottom img{display:block;width:224px;max-width:100%;height:auto}
 #site-footer.ln-footer .lane-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 26px}
 #site-footer.ln-footer .lane-legal a{display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;line-height:1.4}
-#site-footer.ln-footer #ln-copyright{color:#56646b;text-align:right;font-size:12px;margin-top:7px;line-height:1.55}
+#site-footer.ln-footer #ln-copyright{color:#56646b;text-align:right;font-size:12px;margin-top:7px;line-height:1.55;letter-spacing:0}
 @container df-footer (max-width:1080px){
  #site-footer.ln-footer .ln-product{flex-direction:column;align-items:flex-start;gap:8px}
 }

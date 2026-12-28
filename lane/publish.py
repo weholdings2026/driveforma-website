@@ -4,6 +4,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from datetime import datetime, timezone
 
 src = Path(__file__).resolve().parent / "public"
 root = Path(sys.argv[1])
@@ -46,7 +47,10 @@ policy.write_text(page, encoding="utf-8")
 
 # Reuse the public footer markup and stylesheet on all Drive pages. Preserve
 # page-specific destinations, active-page markers, legal text and account links.
+# Give both product footers the same release year without another script.
+year = datetime.now(timezone.utc).year
 lane_html = (src / "index.html").read_text(encoding="utf-8")
+lane_html = lane_html.replace('<p id="ln-copyright">© DriveForma.', f'<p id="ln-copyright" data-year="{year}">© {year} DriveForma.', 1)
 footer_pattern = re.compile(r'<footer\b[^>]*\bid="site-footer"[^>]*>.*?</footer>', re.S)
 
 def single(pattern, html):
@@ -63,7 +67,6 @@ secondary = single(r'<a class="ln-product".*?</a>', template)
 nav_slot = single(r'<nav class="ln-explore".*?</nav>', template)
 note_slot = single(r'<div id="ln-note".*?</div>', template)
 legal_slot = single(r'<nav class="lane-legal".*?</nav>', template)
-copyright_slot = single(r'<p id="ln-copyright">.*?</p>', template)
 profiles = ('https://www.instagram.com/drive.bydriveforma/', 'https://www.facebook.com/1527896543720871/')
 stylesheet = '<link rel="stylesheet" href="/lane/footer.css">'
 
@@ -74,7 +77,6 @@ def drive_footer(original):
     menu = single(r'<nav class="footer-navigation".*?</nav>', original)
     links = re.findall(r'<a\b[^>]*>.*?</a>', menu, re.S)
     legal = single(r'<nav class="footer-legal-v116".*?</nav>', original)
-    copyright_text = single(r'<p class="footer-copyright">(.*?)</p>', original)
     notices = re.findall(r'<p class="footer-illustration-note-v38">(.*?)</p>', original, re.S)
     note = '<div class="lane-note">' + ''.join(f'<p>{item}</p>' for item in notices) + '</div>' if notices else ''
     if not links or 'data-app-login' not in menu:
@@ -84,7 +86,6 @@ def drive_footer(original):
     result = result.replace(nav_slot, '<nav class="ln-explore" aria-labelledby="ln-explore">\n<h2 id="ln-explore">Explore</h2>\n' + '\n'.join(links) + '\n</nav>')
     result = result.replace(note_slot, note)
     result = result.replace(legal_slot, legal.replace('class="footer-legal-v116"', 'class="lane-legal"'))
-    result = result.replace(copyright_slot, f'<p id="ln-copyright">{copyright_text}</p>')
     result = result.replace('href="https://driveforma.ai/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer"', 'href="/" aria-label="DriveForma"')
     if any(result.count(f'href="{url}"') != 1 for url in ('/lane', *profiles)):
         raise SystemExit("Expected exactly one product link and each social network")
@@ -119,9 +120,10 @@ for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wor
         raise SystemExit("Missing Lane footer asset " + name)
 
 # No directory listing, advisor files or private link in the public guide.
-for name in ("index.html", "catalogue.js", "guide.js", "illustrations.js", "guide.css", "footer.css", "mark.svg"):
+for name in ("catalogue.js", "guide.js", "illustrations.js", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
-copy("index.html", legacy / "index.html")
+for folder in (guide, legacy):
+    (folder / "index.html").write_text(lane_html, encoding="utf-8")
 
 slug = os.environ.get("LANE_WORKSPACE_SLUG", "")
 if not slug:

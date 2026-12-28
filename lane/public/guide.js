@@ -117,7 +117,7 @@
   set("more",["Also by DriveForma","DriveForma 其他產品","DriveForma 其他产品"][l]);
   set("sales",["The automotive sales workspace.","汽車銷售工作平台。","汽车销售工作平台。"][l]);
   set("terms",["Terms of Service","服務條款（英文）","服务条款（英文）"][l]);
-  set("copyright","© "+new Date().getFullYear()+" DriveForma. "+["All rights reserved.","版權所有。","版权所有。"][l]);
+  set("copyright","© "+(get("copyright").dataset?.year||new Date().getFullYear())+" DriveForma. "+["All rights reserved.","版權所有。","版权所有。"][l]);
   set("home-link",["About Lane","關於 Lane","关于 Lane"][l]);
  }
  function showExample(){
