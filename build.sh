@@ -69,6 +69,12 @@ python3 apply_website_update.py --source "$previous" --output "$final" --release
 previous="$final"
 final="$release_tmp/v191"
 python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v191
+previous="$final"
+final="$release_tmp/v192"
+python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v192
+test -s "$final/plans-v192.css"
+test -s "$final/revision-assets-v22/inventory-cls53-interior.webp"
+test -s "$final/brand-assets/drive-product-dark.svg"
 test -s "$final/plans-v191.css"
 test -s "$final/plans-v190.css"
 test -s "$final/plans-v188.css"
@@ -90,4 +96,4 @@ test -s "$final/luxury-examples-v177/bmw-m5.webp"
 python3 lane/publish.py "$final"
 rm -rf -- public
 mv "$final" public
-printf 'DriveForma marketing website v191 ready.\n'
+printf 'DriveForma marketing website v192 ready.\n'
