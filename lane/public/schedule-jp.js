@@ -1566,7 +1566,6 @@
   if((ca||us)&&b==="Mazda"&&y===2026&&/^CX-50 4WD$|^CX-50 (?:TURBO|HYBRID) 4WD$/.test(s)&&/^2\.5 L · 4 cyl/.test(engine)){
    const k=ca?16000:10000;
    const note="Follow the wrench if it comes on sooner. The shorter oil interval applies to extended idling or low speeds, driving mainly on unpaved roads or frequent mountain driving.|扳手提示較早出現時，請提前保養。經常長時間怠速、低速行駛，或主要行駛於未鋪裝道路或山路，應採用較短的換油週期。|扳手提示较早出现时，请提前保养。经常长时间怠速、低速行驶，或主要行驶于未铺装道路或山路，应采用较短的换油周期。";
-   if(kind==="HEV"&&/variable|^AV/i.test(r.gear))return found({oil:[k,12],oilSevere:[k/2,6]},"https://www.mazdausa.com/static/manuals/2026/cx-50-hev/contents/69031100.html","specific",note,{flexible:true});
    if(!kind&&/^(?:AS6|Automatic \(S6\))$/.test(r.gear)){
     const turbo=/TURBO/i.test(s+" "+engine);
     return found({oil:[k,12],oilSevere:[k/2,6],plug:turbo?[4*k,0]:[ca?120000:75000,0],cool:[12*k,120,6*k,60],cabin:[3*k,24],rotate:[k,0]},
@@ -1704,6 +1703,62 @@
      note[2]+=" 赛道驾驶或油液温度过高时，请参考 GT-R 高性能驾驶的额外保养要求。";
     }
     return found(q,link,"specific",note.join("|"));
+   }
+  }
+
+
+  if((ca||us)&&(b==="Acura"||b==="Honda")){
+   const archive=note=>note.split("|").map((t,i)=>t+" "+["Source includes an archived owner’s manual.","資料包括車主手冊存檔。","资料包括车主手册存档。"][i]).join("|");
+   if(kind==="BEV"){
+    const document=b==="Acura"&&/^ZDX\b/.test(s)&&y===2024?"https://carmanuals2.com/acura/zdx-2024-owner-s-manual-125370/page-315/":b==="Honda"&&/^PROLOGUE\b/.test(s)?{"2024":"https://www.manual.nz/honda/prologue-2024/manual?p=290","2025":"https://carmanuals2.com/honda/prologue-2025-owner-s-manual-133113/page-293/","2026":"https://www.hmanuals.com/wp-content/uploads/pdf/2026-prologue.pdf#page=292"}[y]:null;
+    if(document)return found({rotate:[ca?12000:7500,0],cabin:[ca?36000:22500,24],coolEV:[ca?240000:150000,60],brakeFluid:[0,60]},document,"specific",archive("In severe use, such as frequent towing or mostly driving in the mountains, the electric drive unit needs fresh fluid every 72,000 km (45,000 mi). See the manual for all conditions.|如經常拖載或主要在山區行駛，電動驅動單元油液每 72,000 公里（45,000 英里）更換一次。其他嚴苛條件請參閱手冊。|如经常拖载或主要在山区行驶，电动驱动单元油液每 72,000 公里（45,000 英里）更换一次。其他严苛条件请参阅手册。"));
+   }
+   // Canada describes these A/0 model families with an open-ended “Current” range.
+   if(ca&&y===2027&&(!kind||kind==="HEV")&&(b==="Honda"?/^(CIVIC|CR-V|PILOT|PASSPORT|HR-V|ODYSSEY)\b/:/^INTEGRA\b/).test(s))
+    return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://www."+b.toLowerCase()+".ca/-/media/Brands/"+b+"/Maintenance-Schedule/PDF/Maintenance-Minder-A0-Schedule---ENG.pdf","monitor",minder,{code:"A0"});
+   if(us&&!kind){
+    const link=b==="Honda"?(/^PILOT\b/.test(s)&&y===2024?"https://serra-honda-grandville.s3.amazonaws.com/brochures/2024/2024_pilot_owners_manual.pdf#page=691":/^PASSPORT\b/.test(s)&&y===2025?"https://serra-honda-grandville.s3.amazonaws.com/brochures/2025/2025_honda_passport_owners_manual.pdf#page=500":s==="CIVIC 5DR"?{2023:"https://cdn.dealereprocess.org/cdn/servicemanuals/honda/2023-civichatchback.pdf#page=704",2024:"https://device.report/m/e341cdc500d3d6771e4d7f5378f1749cc8605e0e4ed8095ef221c896b033a791"}[y]:null)
+     :(/^RDX\b/.test(s)&&y===2024?"https://cdn.dealereprocess.org/cdn/servicemanuals/acura/2024-rdx.pdf#page=585":s==="TSX WAGON"?{2012:"https://manualzz.com/doc/52179543/acura-2012-tsx-sport-wagon-owner-s-manual",2013:"https://www.manualzz.com/doc/o/1x8pga/acura-tsx-2013-owner-s-manual-maintenance"}[y]:null);
+    if(link)return found({oilLimit:[0,12],brakeFluid:[0,36]},link,"monitor",archive(minder),{code:"US"});
+   }
+   if(b==="Acura"){
+    if(us&&s==="RLX HYBRID"&&kind==="HEV"){
+     const ref={2016:"https://www.notice-facile.com/en/manual/1532686/acura%2Brlx-sport-hybrid-2016",2017:"https://www.manualslib.com/manual/3183883/Acura-Rlx-Sport-Hybrid-2017.html",2020:"https://www.manualslib.com/manual/1638775/Acura-Rlx-Sport-Hybrid-2020.html?page=70"}[y];
+     if(ref)return found({brakeFluid:[0,36]},ref,"monitor",archive("Follow the dashboard for oil and other services. The interval below applies to brake fluid only.|機油及其他保養請按儀錶提示。以下期限只適用於煞車油。|机油及其他保养请按仪表提示。以下期限只适用于刹车油。"));
+    }
+    if(!kind&&((s==="NSX"&&y===2005&&/^3\.[02] L/.test(engine))||(s==="RSX"&&[2005,2006].includes(y)&&/^2\.0 L/.test(engine)))){
+     const nsx=s==="NSX",ref=nsx?"https://techinfo.honda.com/rjanisis/pubs/OM/AH/BNS0505OM/enu/NS0505OM.pdf#page=145":y===2005?"https://techinfo.honda.com/rjanisis/pubs/OM/AH/BRS0505OM/enu/RS0505OM.pdf#page=158":"https://owners.honda.com/assets/ownerlink/model/own_man/acura/2006_RSX.pdf#page=173";
+     const spec={oilLimit:ca?[nsx?6000:8000,6]:[nsx?7500:10000,12],brakeFluid:[0,36],cool:ca?[192000,120,96000,60]:[120000,120,60000,60]};
+     if(!nsx)spec.rotate=[ca?16000:10000,0];
+     if(/^M/.test(r.gear))spec.mt=ca?[96000,36]:[120000,72];
+     if(/^A/.test(r.gear))spec.at=ca?[96000,36,48000,24]:[120000,72,90000,60];
+     return found(spec,ref,"specific",ca?"Canada uses the severe schedule. See the manual for filter changes and special operating conditions.|加拿大採用嚴苛使用保養表。濾芯和特殊用車條件請參閱手冊。|加拿大采用严苛使用保养表。滤芯和特殊用车条件请参阅手册。":"These are normal U.S. intervals. Use the severe schedule for frequent short trips or other demanding conditions.|以下為美國正常使用週期。經常短途行車或其他嚴苛情況請按嚴苛使用表。|以下为美国正常使用周期。经常短途行车或其他严苛情况请按严苛使用表。");
+    }
+    if(ca&&y===2005&&s==="1.7EL"&&!kind)return found({oilLimit:[8000,6],rotate:[16000,0]},"https://www.manualzz.com/doc/38817301/acura-el-2005-car-owner%E2%80%99s-manual?lang=pt","specific",archive("Canadian service schedule. Check your booklet for the separate filter and fluid limits.|加拿大保養表。其他濾芯及油液週期請查看手冊。|加拿大保养表。其他滤芯及油液周期请查看手册。"));
+   }
+  }
+  if(b==="Subaru"){
+   if(ca){
+    const ref=y===2022&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)&&(!kind||kind==="PHEV")?"https://viewer.joomag.com/2022-warranty-maintenance-roadside-assistance/0711234001636407405/p25":y===2026&&!kind&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)?"https://viewer.joomag.com/2026-subaru-warranty-maintenance-roadside-assistance/0253326001761239794/p26":y===2025&&s==="FORESTER E-BOXER HYBRID AWD"&&kind==="HEV"?"https://viewer.joomag.com/2025-subaru-hybrid-warranty-maintenance-roadside-assistance/0579410001761233453/p26":y===2024&&s==="SOLTERRA AWD"&&kind==="BEV"?"https://viewer.joomag.com/2024-solterra-warranty-maintenance-warranty-maintenance-roadside-assistance/0613080001712947337/p24":null;
+    if(ref){
+     const note="Subaru Canada’s warranty booklet sets this visit schedule. The work varies by visit. Check the booklet for extra work in severe use.|加拿大 Subaru 保養手冊訂明此週期。每次項目不同，嚴苛使用時請查看額外要求。|加拿大斯巴鲁保养手册规定此周期。每次项目不同，严苛使用时请查看额外要求。";
+     if(y===2026&&s==="BRZ"){
+      const spec={visit:[10000,6],cool:[220000,132,120000,72],rearDiff:[96000,48]};
+      if(/^M/.test(r.gear))spec.mt=[96000,48];
+      if(/^A/.test(r.gear))spec.at=[110000,66];
+      return found(spec,ref,"specific",note,{sources:[ref,"https://www.subaru.ca/WebPage.aspx?WebPageID=23036&WebSiteID=282",guide]});
+     }
+     return general({visit:[10000,6]},ref,note);
+    }
+   }
+   if(us&&/^SOLTERRA\b/.test(s)&&kind==="BEV"&&(y===2023||y===2024)){
+    const spec={rotate:[5000,6],brakes:[5000,6],cabin:[30000,36]};
+    if(y===2023)spec.coolEV=[120000,0,50000,0];
+    return found(spec,y===2023?"https://techinfo.subaru.com/stis/doc/warrantyBooklet/5125115-Subaru_MSA5M2301M-text.PDF#page=17":"https://manuals.plus/m/da0ad45097f7faa02c54fca428f3617ec32408beb165887ad94d46f1e3c63f2a","specific","Subaru’s U.S. battery electric service chart shows routine visits through 60,000 miles. Check the booklet for dusty roads and heavy loads.|美國 Subaru 純電車保養表列出首 60,000 英里定期項目。多塵路面或重載請查閱手冊。|美国斯巴鲁纯电车保养表列出前 60,000 英里定期项目。多尘路面或重载请查阅手册。");
+   }
+   if(us&&((s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&[2015,2016].includes(y))||(s==="CROSSTREK HYBRID AWD"&&kind==="PHEV"&&[2019,2020,2021,2023].includes(y)))){
+    const ref={"2015":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2015_war_and_maint.pdf","2016":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2016_war_and_maint_101915.pdf","2019":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2019_war_and_maint_032019_S209_wHybridSup-2.pdf","2020":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2020_war_and_maint__020720.pdf","2021":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2021_war_and_maint__081120.pdf","2023":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2023_war_and_maint_060822.PDF"};
+    return found({oil:[6000,6],oilSevere:[3000,3],rotate:[6000,6],brakes:[12000,12],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],cabin:[12000,12],fuelFilter:[72000,72],cool:[137500,132,75000,72],beltCheck:[30000,30]},ref[y],"specific","For mountain driving or high humidity, Subaru shortens the brake fluid interval to 15,000 miles or 15 months. See the notes on severe use and transmission fluid.|山區行駛或濕度高時，煞車油週期縮短至 15,000 英里或 15 個月。請參閱手冊的嚴苛使用及變速箱油註釋。|山区行驶或湿度高时，刹车油周期缩短至 15,000 英里或 15 个月。请参阅手册的严苛使用及变速箱油注释。");
    }
   }
 

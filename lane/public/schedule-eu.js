@@ -313,6 +313,116 @@
    const n=s.match(/^(?:POLESTAR\s*)?([234])\b/)?.[1];
    if(n)return general({visit:[us?20000:30000,24]},"https://www.polestar.com/"+(us?"us":"en-ca")+"/polestar-"+(n==="4"?"4-models/polestar-4-coupe":n)+"/specifications"+(n==="3"?"":"/"),"Polestar gives this as a general service limit for the model. Follow an earlier in-car alert or the schedule in your vehicle’s booklet.|這是 Polestar 公布的車款一般保養上限。請按車內較早的提示或隨車手冊安排保養。|这是极星公布的车型一般保养上限。请按车内较早的提示或随车手册安排保养。");
   }
+  
+  // Porsche Cars North America checklists. Select by generation and model-year scope.
+  if((us||ca)&&b==="Porsche"&&y>=2005&&y<=2025){
+    const docs={
+      "p2": "https://pictures.dealer.com/porscheofarlington/a46fd4420a0e09a7404529c250dcf63c.pdf",
+      "p34": "https://pictures.dealer.com/porscheofarlington/a4fe21ba0a0e09a7404529c236bb8451.pdf",
+      "p37": "https://pictures.dealer.com/porscheofarlington/a4fd617e0a0e09a7404529c2f6b47d52.pdf",
+      "p40": "https://pictures.dealer.com/porscheofarlington/a47138ac0a0e09a7404529c29bb3e917.pdf",
+      "p59": "https://pictures.dealer.com/porscheofarlington/a4f96c8e0a0e09a7404529c2e23c75d5.pdf",
+      "h18": "https://houseautogroup.com/wp-content/uploads/2009-997.2-Turbo-Intermediate-Maintenance-Checklist.pdf",
+      "h24": "https://houseautogroup.com/wp-content/uploads/2010-997.2-Turbo-Maintenance-Checklist.pdf",
+      "h28": "https://houseautogroup.com/wp-content/uploads/2014-991.1-GT3-Maintenance-Checklist.pdf",
+      "h32": "https://houseautogroup.com/wp-content/uploads/2015-2016-991.1-GT3-Maintenance-Checklist.pdf",
+      "h36": "https://houseautogroup.com/wp-content/uploads/2018-991.2-GT3-Inspection-Sheet.pdf",
+      "h38": "https://houseautogroup.com/wp-content/uploads/2018-991.2-Inspection-Sheet.pdf",
+      "h39": "https://houseautogroup.com/wp-content/uploads/2020-992-Inspection-Sheet.pdf",
+      "h40": "https://houseautogroup.com/wp-content/uploads/2020-992-Oil-Service-Checklist.pdf",
+      "h56": "https://houseautogroup.com/wp-content/uploads/2003-2006-9PA-Cayenne-Major-Maintenance-Checklist.pdf",
+      "h58": "https://houseautogroup.com/wp-content/uploads/2008-957-Cayenne-Minor-Maintenance-Checklist.pdf",
+      "h67": "https://houseautogroup.com/wp-content/uploads/2011-2012-958.1-Cayenne-Maintenance-Checklist.pdf",
+      "h69": "https://houseautogroup.com/wp-content/uploads/2013-958.1-Cayenne-Maintenance-Checklist.pdf",
+      "h72": "https://houseautogroup.com/wp-content/uploads/2019-Cayenne-Inspection-Sheet.pdf",
+      "h73": "https://houseautogroup.com/wp-content/uploads/2019-Cayenne-Oil-Service-Checklist.pdf",
+      "h83": "https://houseautogroup.com/wp-content/uploads/2019-Macan-Maintenance.pdf",
+      "h92": "https://houseautogroup.com/wp-content/uploads/2017-971-Panamera-Maintenance-Checklist.pdf",
+      "h93": "https://houseautogroup.com/wp-content/uploads/2017-971-Panamera-Oil-Service-Checklist.pdf",
+      "h94": "https://houseautogroup.com/wp-content/uploads/2020-Y1A-Taycan-Inspection-Sheet.pdf",
+      "h96": "https://pictures.dealer.com/porscheofarlington/a4677e9b0a0e09a7404529c2f9a7555e.pdf",
+      "box": "https://www.pcarwise.com/wp-content/uploads/2020/08/987-boxster-cayman-service-schedule.pdf",
+      "cg": "https://houseautogroup.com/wp-content/uploads/Carrera-GT-Minor-Maintenance-Checklist.pdf",
+      "mac": "https://files.porsche.com/filestore/download/usa/none/porscheservice-macan-maintenance-2015/default/bd91c5c2-263a-11e9-80c4-005056bbdc38/Macan-2015-on-Maintenance.pdf"
+    };
+    const limit=(mi,km,months)=>[(us?mi:km)*1000,months];
+    const oil=limit(10,15,12),visit=limit(20,30,24),plug=limit(30,45,48),longPlug=limit(40,60,48),belt=limit(60,90,72);
+    const standard="These are selected Porsche North America intervals. Check your maintenance booklet for additional work and follow earlier reminders. Track driving can shorten intervals.|以下為北美保時捷的部分保養週期。其他項目請查閱保養手冊，並依照較早出現的提示安排保養。賽道駕駛可能縮短週期。|以下为北美保时捷的部分保养周期。其他项目请查阅保养手册，并按照较早出现的提示安排保养。赛道驾驶可能缩短周期。";
+    const sheet=(id,rules,extra,note=standard)=>found({brakeFluid:[0,24],...rules},docs[id],"specific",note,{sources:[docs[id],docs[extra],guide].filter(Boolean)});
+    const gearbox=interval=>/^(Manual |M\d)/i.test(r.gear)?{mt:interval}:/^(Automatic|A)/i.test(r.gear)?{at:interval}:{};
+    const petrol=!kind&&!/DIESEL|ELECTRIC|HYBRID/.test(s+" "+String(engine||"").toUpperCase());
+    if(y===2020&&ev&&/^TAYCAN (?:4S|TURBO)\b/.test(s))return sheet("h94",{visit});
+    if(y>=2019&&petrol&&/^MACAN(?: S| TURBO| GTS| T)?$/.test(s)&&/^(?:2\.0|2\.9|3\.0) L/.test(engine)){
+      const q={visit,plug,at:longPlug,rearDiff:limit(160,240,192)};
+      if(s==="MACAN T")return sheet("h83",q);
+      return sheet("h83",{oil,...q,air:limit(80,120,48)},"mac");
+    }
+    if(y>=2017&&y<=2021&&/^PANAMERA\b/.test(s)&&!ev&&kind!=="Diesel"){
+      // KK identifies the 971 inspection table as applying to all models.
+      const q={visit,plug,air:limit(80,120,48)};
+      if(/GTS/.test(s))return sheet("h92",q);
+      return sheet("h92",{oil,...q},"h93");
+    }
+    if(/^CAYENNE\b/.test(s)&&!ev){
+      if(y>=2019&&y<=2021&&/^(?:CAYENNE(?: S| TURBO)? COUPE|CAYENNE TURBO S E-HYBRID)$/.test(s))
+        return sheet("h72",{oil,visit,plug,air:limit(80,120,48)},"h73");
+      if((y<=2006&&/^CAYENNE(?: S| TURBO(?: KIT)?)?$/.test(s)||y===2008&&/^CAYENNE (S|TURBO)$/.test(s))&&petrol){
+        const v8=s==="CAYENNE S",early=y!==2008,drive=limit(early?160:144,240,192);
+        return sheet(early?"h56":"h58",{
+          plug:early?(v8?limit(60,90,48):longPlug):(v8?limit(36,60,48):limit(24,40,48)),
+          air:limit(early?80:72,120,48),frontDiff:drive,rearDiff:drive,transfer:drive,...gearbox(drive)
+        });
+      }
+      if((y===2013||y===2012&&!/GTS|DIESEL/.test(s)&&kind!=="Diesel")&&/^CAYENNE(?: S| TURBO| S HYBRID| DIESEL(?: \(MODIFIED\))?| GTS)?$/.test(s)){
+        const diesel=kind==="Diesel"||s.includes("DIESEL"),drive=limit(160,240,192);
+        const q={frontDiff:drive,rearDiff:drive,...gearbox(drive)};
+        if(diesel||s==="CAYENNE"||s==="CAYENNE S HYBRID")q.transfer=drive;
+        if(diesel){
+          if(us)q.oil=[5000,12];
+          q.air=belt;
+        }else{
+          q.oil=oil;q.air=limit(80,120,48);
+          if(s!=="CAYENNE GTS")q.plug=s==="CAYENNE TURBO"?plug:longPlug;
+        }
+        return sheet(y===2012?"h67":"h69",q);
+      }
+    }
+    if(petrol){
+      const gearbox12=gearbox(limit(120,180,144));
+      const series997={oil,plug:longPlug,air:longPlug,belt,...gearbox12};
+      if(y<=2006&&s==="CARRERA GT")return sheet("cg",{visit:[us?15000:24000,0,us?30000:48000,0]},null,
+        "The minor service alternates with the major service. Porsche also specifies annual maintenance below 10,000 miles (15,000 km) per year. Check the separate major service list.|小保養和大保養交替進行。每年少於 15,000 公里（10,000 英里）亦需進行年度保養。請另查大保養清單。|小保养和大保养交替进行。每年少于 15,000 公里（10,000 英里）也需进行年度保养。请另查大保养清单。");
+      const oldCarrera=/^(?:911 )?CARRERA(?: [24](?: ?S)?| S)?(?: CABRIOLET| COUPE| TARGA)?(?: 997)?$/.test(s);
+      if(y<=2007&&(oldCarrera&&(y>2005||s.endsWith(" 997")||/^3\.8 L/.test(engine))||y===2007&&s==="TURBO 4 911 TURBO"))
+        return sheet("p2",{plug:s.startsWith("TURBO")?longPlug:limit(60,90,48),air:longPlug,belt,...gearbox12});
+      if(y===2008&&oldCarrera)return sheet("p40",{plug:limit(36,60,48),belt:limit(48,80,72),...gearbox(limit(108,180,144))});
+      if(y===2009&&(oldCarrera||/^(BOXSTER|CAYMAN)( S)?$/.test(s)))return sheet("box",series997);
+      if(y>=2009&&y<=2013&&/^911 TURBO(?: S)?(?: COUPE| CABRIOLET| SPECIAL EDITION(?: CABRIOLET)?)?$/.test(s))
+        return sheet(y===2009?"h18":"h24",{oil,plug,belt,...gearbox12});
+      if(y>=2010&&y<=2012&&/^(?:911 (?:CARRERA 4S? TARGA|TARGA 4S?|CARRERA BLACK EDITION(?: CABRIOLET)?)|BOXSTER (?:SPYDER|S BLACK EDITION)|CAYMAN (?:R|S BLACK EDITION))$/.test(s))
+        return sheet("p37",series997);
+      if(y===2012&&/^NEW 911 CARRERA(?: S)?(?: CABRIOLET)?$/.test(s))return sheet("p34",series997);
+      if(y>=2014&&y<=2016&&/^911 TARGA 4S?$/.test(s))return sheet("p59",{oil,plug:longPlug,belt,...gearbox12});
+      if(y>=2014&&y<=2016&&/^911 GT3(?: ?RS)?$/.test(s)){
+        const gtPlug=limit(12,20,24);
+        if(y===2014)return sheet("h28",{plug:gtPlug,oil:limit(12,20,12)});
+        const q={plug:gtPlug};
+        if(y===2016)q.oil=limit(6,10,12);
+        if(s.endsWith("RS"))q.air=limit(6,10,0);
+        return sheet("h32",q,null,"The build date sets the oil and filter limit. Through week 44 of 2014 it is 12,000 miles (20,000 km) or one year. From week 45 it is 6,000 miles (10,000 km) or one year.|機油和濾芯週期按生產日期而定。2014 年第 44 週或之前為 20,000 公里或一年，第 45 週起為 10,000 公里或一年。|机油和滤芯周期按生产日期而定。2014 年第 44 周或之前为 20,000 公里或一年，第 45 周起为 10,000 公里或一年。");
+      }
+      if(y>=2018&&y<=2019&&ca&&/^911 GT(?:3(?: RS| TOURING)?|2 RS)$/.test(s))
+        return sheet("h36",{visit:limit(12,20,24),plug:limit(12,20,24),air:limit(24,40,48),belt:limit(24,40,48),...gearbox(limit(96,160,144))});
+      const regular911=/^911 (?:CARRERA(?: 4S?| S| T)?(?: GTS)?(?: CABRIOLET)?|TARGA 4S?(?: GTS)?|TURBO(?: S)?(?: EXCLUSIVE)?(?: CABRIOLET)?)$/.test(s);
+      const four718=/^(?:718 )?(?:CAYMAN|BOXSTER)(?: S| T| GTS)?$/.test(s)&&/^2\.[05] L/.test(engine);
+      if(y===2017&&(regular911||four718)&&!(ca&&/^(?:911 (CARRERA|TURBO)( S)?( CABRIOLET| COUPE)?|718 (BOXSTER|CAYMAN)( S)?)$/.test(s)))return found({oil},docs.h96,"specific",standard);
+      if(y>=2018&&(regular911&&y<=2019||four718)){
+        return sheet("h38",{visit,oil,plug,air:longPlug,belt,...gearbox12},"h96");
+      }
+      if(y>=2020&&y<=2021&&regular911)return sheet("h39",{visit,oil,plug,belt,...gearbox12},"h40");
+    }
+  }
+
   if((us||ca)&&b==="Porsche"){
    if(ca&&y===2026&&!kind&&/^MACAN(?: T| S| GTS)?(?: AWD)?$/.test(s)){
     const trim=s.replace(/ AWD$/,"").toLowerCase().replace(" ","-");
@@ -408,9 +518,60 @@
       }
     }
   }
-  if(us&&b==="Rolls-Royce"&&!ev&&!kind&&/GHOST|CULLINAN|PHANTOM/.test(s)){
-   const book={"2023":"https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2023%20MaintenanceAndWarranty_Final.pdf#page=14","2024":"https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2024_MaintenanceAndWarranty_Final.pdf#page=17","2025":"https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2025_MaintenanceAndWarranty_2024-10-31_final.pdf#page=18"}[y];
-   if(book)return found({oil:[10000,12],air:[50000,0],plug:[60000,0]},book,"monitor","These are approximate markers. Follow the car’s Condition Based Service display. Rolls-Royce counts time from production, so use the production month for the starting date here.|以上為約數。請依照車內的保養提示。原廠從生產日期開始計算時間，請在起始日期欄輸入生產月份。|以上是近似值。请遵循车内保养提示。厂家从生产日期起计时，请在起始日期栏输入生产月份。");
+  // Saab Cars North America manuals (archived copies). SID service types and limits vary by model year.
+  if((ca||us)&&b==="Saab"&&!kind){
+    const series=s.split(" ")[0],book=({
+ "9-2X": {
+  "2005": "https://www.notice-facile.com/en/manual/944372/saab%2B9-2x-2005",
+  "2006": "https://www.carmanualsonline.info/saab-9-2x-2006-owners-manual/?srch=mileage"
+ },
+ "9-3": {
+  "2005": "https://www.carmanualsonline.info/saab-9-3-2005-owners-manual/?srch=service+interval",
+  "2006": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2006_saab_9-3.pdf",
+  "2007": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2007_saab_9-3.pdf",
+  "2008": "https://www.carmanualsonline.info/saab-9-3-2008-owners-manual/?srch=maintenance+schedule",
+  "2009": "https://www.carmanualsonline.info/saab-9-3-2009-owners-manual/?srch=service+interval"
+ },
+ "9-4X": {
+  "2011": "https://9-5sc2012.com/wp-content/uploads/2019/06/Saab-9-4X-US-Maintenance-Schedule.pdf"
+ },
+ "9-5": {
+  "2005": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2005_saab_9-5.pdf",
+  "2006": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2006_saab_9-5.pdf",
+  "2007": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2007_saab_9-5.pdf",
+  "2008": "https://www.carmanualsonline.info/saab-9-5-2008-owners-manual/26",
+  "2009": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2009_saab_9-5.pdf"
+ },
+ "9-7X": {
+  "2005": "https://www.vintagesaabmanuals.org/uploads/1/9/1/5/19154273/2005_saab_9-7x.pdf",
+  "2006": "https://www.manualslib.com/manual/232266/Saab-2006-9-7x.html?page=301",
+  "2007": "https://www.carmanualsonline.info/amp/saab-9-7x-2007-owners-manual/34",
+  "2008": "https://www.carmanualsonline.info/saab-9-7x-2008-owners-manual/?srch=mileage",
+  "2009": "https://www.carmanualsonline.info/saab-9-7x-2009-owners-manual/38"
+ }
+})[series]?.[y];
+    if(book){
+      if(series==="9-2X")return found({cabin:[us?15000:24000,12]},book,"specific","The filter behind the glove box cleans air entering the cabin. The owner’s manual lists this replacement separately from engine maintenance.|手套箱後的濾網可過濾進入車廂的空氣。車主手冊將它與引擎保養分開列出。|手套箱后的滤网可以过滤进入车内的空气。车主手册将它与发动机保养分开列出。");
+      if(series==="9-4X"||series==="9-7X"){
+        const plan={oilLimit:[0,12]};
+        if(series==="9-4X")Object.assign(plan,{visit:[us?10000:16000,12],cabin:[us?25000:40000,24]});
+        return found(plan,book,"monitor","Follow the oil life display. Change the engine oil and filter at the reminder or once a year, whichever comes first. Reset the monitor after the change.|依照機油壽命提示更換機油與濾芯，最遲每年一次。換好後重設提示。|按照机油寿命提示更换机油和滤芯，最迟每年一次。更换后重置提示。");
+      }
+      if(series==="9-5"&&y===2005)return found({oil:[us?15000:24000,0]},book,"specific","Change oil and filter at each scheduled service. Frequent cold short trips, extended idling, dust or towing call for earlier oil changes. See Service intervals in the owner’s manual.|每次定期保養都要更換機油與濾芯。經常冷車短途行駛、長時間怠速、在多塵環境行駛或拖曳時須提早換油。請參閱手冊。|每次定期保养都要更换机油和滤芯。经常冷车短途行驶、长时间怠速、在多尘环境行驶或拖曳时须提前换油。请参阅手册。");
+      if(series==="9-3"&&y<=2008)return found({oilLimit:[0,y<=2006?24:12]},book,"monitor","Follow the Saab display for intermediate or combined service. Both include an oil and filter change. Cold starts and driving conditions can bring the message forward. The time limit applies even if the car sits.|依照儀表的中期或合併保養提示更換機油與濾芯。冷啟動和行車環境可能令提示提早出現，停駛也有時間上限。|按照仪表的中期或合并保养提示更换机油和滤芯。冷启动和行驶环境可能让提示提前出现，停驶也有时间上限。");
+      return found({},book,"monitor","When the Saab display shows “Time for service”, the manual calls for an oil and filter change as part of the visit. Check the service booklet for the other work due. Frequent short trips in cold weather can call for earlier oil changes.|當儀表顯示「Time for service」時，手冊要求保養時更換機油與濾芯。其他項目見保養手冊。寒冷天氣經常短途行駛可能須提早換油。|当仪表显示“Time for service”时，手册要求保养时更换机油和滤芯。其他项目见保养手册。寒冷天气经常短途行驶可能须提前换油。");
+    }
+  }
+  if(us&&b==="Rolls-Royce"&&y>=2022&&y<=2026){
+    const book={
+ "2022": "https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2022_MaintenanceAndWarranty_Final.pdf",
+ "2023": "https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2023%20MaintenanceAndWarranty_Final.pdf",
+ "2024": "https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2024_MaintenanceAndWarranty_Final.pdf",
+ "2025": "https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY2025_MaintenanceAndWarranty_2024-10-31_final.pdf",
+ "2026": "https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/5-5-ownership-services/your-motor-car/components/RR_MY26_MaintenanceAndWarranty_2025-10-02_Print.pdf"
+}[y];
+    if(!ev&&!kind&&/GHOST|CULLINAN|PHANTOM/.test(s))return found({oil:[10000,12],air:[50000,0],plug:[60000,0],brakeFluid:[0,36,0,24]},book,"monitor","Use the production month for the start date. These are planning estimates. Follow the car’s Condition Based Service display if it calls for earlier work. Dust can shorten air filter life.|請以生產月份為起點。以上為預估值，若車內保養提示較早出現，請按提示保養。多塵環境可能縮短空氣濾芯壽命。|请以生产月份为起点。以上为估计值，若车内保养提示较早出现，请按提示保养。多尘环境可能缩短空气滤芯寿命。");
+    if(ev&&y>=2024&&s.includes("SPECTRE")&&(y===2026||!s.includes("BLACK BADGE")))return found({visit:[0,12],cabin:[0,12]},book,"monitor","Use the production month for the start date. The Spectre schedule lists a yearly vehicle check and ventilation filter change. Follow the service display for brake fluid and brake wear.|請以生產月份為起點。Spectre 每年檢查車輛及更換通風濾芯。煞車油及煞車磨損請依照車內提示。|请以生产月份为起点。Spectre 每年检查车辆并更换通风滤芯。制动液及刹车磨损请按照车内提示。");
   }
   if((us||ca)&&b==="Ferrari"&&y>=2020&&y<=2026&&/ROMA|F8|296|SF90|12CILINDRI|PUROSANGUE|812|PORTOFINO/.test(s)){
    return general({visit:[us?12427:20000,12]},"https://cdn.ferrari.com/cms/network/media/pdf/CS_Ferrari_12Cilindri_Spider_def_gbr.pdf#page=10","Ferrari’s seven-year maintenance programme describes a visit every year or 20,000 km (about 12,427 mi). Confirm the actual work and coverage for your car in its service booklet.|法拉利七年保養計劃列明每年或每 20,000 公里（約 12,427 英里）保養一次。請核對該車手冊的保養項目及保障範圍。|法拉利七年保养计划列出每年或每 20,000 公里（约 12,427 英里）保养一次。请核对该车手册中的保养项目和保障范围。");
@@ -594,6 +755,175 @@
       return sheet(y===2010?47:y===2011?48:y===2014?58:63,plug);
       }
     }
+  }
+
+
+  // North American Audi service charts. Use chart years explicitly and keep
+  // Canadian km and US mile columns independent, including the first visit.
+  if((ca||us)&&b==="Audi"){
+    const cc=parseFloat(engine);
+    const archive="https://manuals.plus/m/fbcf8008f46088e54994f8086b7ab5635a477898fb25a29104b1624b106c651d.pdf#page=";
+    const normal="Selected normal-use intervals. Check the full chart for equipment-specific work and follow earlier service reminders.|以下列出一般使用時的部分保養週期。請查閱完整保養表核對配備相關項目，並遵從較早的保養提示。|以下列出一般使用时的部分保养周期。请查阅完整保养表核对配置相关项目，并遵循较早的保养提示。";
+    if(!ev&&!kind&&y>=2005&&y<=2008&&/^(?:A[34568]|A8L|S[4568]|RS ?4|Q7|R8|TT|ALLROAD)\b/.test(s)){
+      // The Canadian table lists 8k, 25k, 40k, then 15k steps. It cannot
+      // be represented as a single first + recurring distance from 8k.
+      const spec={brakeFluid:[0,24],cabin:us?[15000,0,20000,0]:[25000,0,30000,0]};
+      if(us)spec.oil=[5000,12,10000,12];
+      const fast=us?[35000,36,40000,36]:[55000,36,60000,36],slow=us?[55000,72,60000,72]:[85000,72,90000,72];
+      if(y===2005){
+        if(/^S4\b/.test(s)||cc===4.2&&/^(?:ALLROAD|A8)/.test(s))spec.plug=slow;
+        else if(/^(?:TT|ALLROAD|A8)/.test(s))spec.plug=fast;
+      }else{
+        const vr6=cc===3.2&&/^(?:A3|TT)\b/.test(s);
+        spec.plug=vr6||cc===6||y===2006&&(cc===1.8||cc===3)?fast:slow;
+      }
+      const doc=y===2008?"https://pictures.dealer.com/aoa/ScheduledMaintFlipChart_2008.pdf":archive+({2005:113,2006:100,2007:87}[y]+(ca?6:0));
+      const note="Change engine oil and filter at 8,000 km, then 25,000 km, then every 15,000 km. Allow no more than one year between services and follow earlier reminders.|於 8,000 公里及 25,000 公里更換機油和機油濾芯，之後每 15,000 公里更換一次。每次保養相隔最多一年，車上如有較早提示則提前保養。|在 8,000 公里及 25,000 公里更换机油和机油滤芯，之后每 15,000 公里更换一次。保养间隔最长一年，车上如有较早提示则提前保养。";
+      return found(spec,doc,"specific",ca?note:normal);
+    }
+    if(ca&&!ev&&(!kind||kind==="Diesel")&&y>=2009&&y<=2012&&/^(?:A[345678]|A8L|S[4568]|Q[57]|R8|TTS?)\b/.test(s)){
+      const doc={2009:archive+68,2010:archive+63,2011:"https://d3m4j2d63n1b0r.cloudfront.net/wp-content/uploads/2019/12/03042514/Model-Year-2011-English.pdf",2012:"https://d3m4j2d63n1b0r.cloudfront.net/wp-content/uploads/2019/12/03042556/Model-Year-2012-English.pdf"}[y];
+      const spec={oil:[8000,12,15000,12],brakeFluid:[0,24],cabin:[25000,24,30000,24]};
+      if(!kind){
+        const quick=[55000,36,60000,36],standard=[85000,72,90000,72];
+        if(y===2009){
+          // The short A4 interval is specific to CAEB, absent from the listing.
+          if(!(cc===2&&/^A4\b/.test(s)))spec.plug=cc===6||/^TTS\b/.test(s)||cc===3.2&&/^(?:A3|TT)\b/.test(s)?quick:standard;
+        }else if(y<=2011)spec.plug=cc===2&&/^A[45]\b/.test(s)||y===2010&&/^TTS\b/.test(s)?quick:standard;
+        else if(/^TT RS\b/.test(s))spec.plug=[55000,72,45000,72];
+        else spec.plug=/^TTS?\b/.test(s)||cc===2&&/^(?:A[456]|Q5)\b/.test(s)||cc===6.3&&/^A8/.test(s)?[55000,72,60000,72]:standard;
+      }
+      return found(spec,doc,"specific","The first oil service is at 8,000 km or one year. Audi lists a 15,000 km or one-year interval thereafter. The chart marks the first major visit at 25,000 km.|首次機油保養為 8,000 公里或一年。之後每 15,000 公里或一年，保養表標示首次大保養為 25,000 公里。|首次机油保养为 8,000 公里或一年。之后每 15,000 公里或一年，保养表标示首次大保养为 25,000 公里。");
+    }
+    if(us&&!ev&&(y===2015||y===2016)&&/^(?:A[345678]|A8L|S[345678]|RS ?[57]|Q[357]|SQ5|R8|TTS?|ALLROAD)\b/.test(s)&&(!kind||kind==="Diesel"||kind==="HEV"&&/^Q5\b/.test(s)||kind==="PHEV"&&y===2016&&/^A3 E-TRON\b/.test(s))){
+      const spec={oil:[5000,12,10000,12],brakeFluid:[0,24],cabin:[15000,24,20000,24]};
+      if(kind==="Diesel")spec.fuelFilter=[15000,0,20000,0];
+      else if(cc===1.4&&kind==="PHEV"||cc===6.3||cc===4&&!(y===2016&&/^(?:RS ?7|S8)/.test(s)))spec.plug=[35000,72,40000,72];
+      else if(cc===1.8&&/^A3\b/.test(s)||cc===2&&/^Q3\b/.test(s)||cc===3||cc===5.2||cc===4.2&&y===2015)spec.plug=[55000,72,60000,72];
+      // 2.0 L flex fuel and other 2.0 L models have different repeat intervals.
+      return found(spec,y===2015?"https://di-uploads-development.s3.us-east-1.amazonaws.com/fletcherjonesaudiservice/uploads/2020/01/MY-2015-Audi-USA-Scheduled-Maintenance_NEW-FORMAT-APRIL-2018.pdf":archive+13,"specific",normal);
+    }
+    if(us&&y===2024&&kind==="BEV"&&/^(?:Q4|Q8|SQ8|RS E-TRON GT|E-TRON GT)\b/.test(s)){
+      return found({visit:[10000,12]},"https://lemon-manuals.org.ua/Audi/2024/Q4%20e-tron%20Premium%20Plus%2C%20AWD/Repair%20and%20Diagnosis/General%20Information/OEM%20General%20Information/2024%20AUDI%20Service/Ms%20Maintenance%20Supplements/Maintenance%20Schedules/Maintenance%20Schedule%20%28Battery%20Electric%20Vehicles%29/Notes/","specific","The electric-vehicle schedule alternates minor and standard visits. Check the manual for work specific to your model.|電動車保養表交替安排小保養和標準保養。請查閱手冊確認車型專屬項目。|电动车保养表交替安排小保养和标准保养。请查阅手册确认车型专属项目。");
+    }
+  }
+  if((ca||us)&&b==="Volkswagen"){
+    const miles=(mi,km)=>us?mi:km;
+    const note="Selected maintenance items. Use the chart for other engine and transmission work. Follow earlier service reminders.|只列部分保養項目。其他引擎和變速箱保養請參閱保養表，並遵從較早的保養提示。|只列部分保养项目。其他发动机和变速箱保养请参阅保养表，并遵循较早的保养提示。";
+    if(y===2005&&(!kind||kind==="Diesel")&&/^(GTI|GOLF|JETTA|NEW BEETLE|PASSAT|PHAETON|TOUAREG)\b/.test(s)){
+      const cc=parseFloat(engine),v10=cc===5&&/^TOUAREG\b/.test(s)&&kind==="Diesel";
+      if([1.8,1.9,2,2.5,2.8,3.2,4,4.2,6].includes(cc)||v10){
+        const spec={brakeFluid:[0,24],cabin:[miles(20000,32000),24],brakes:[miles(10000,16000),0]};
+        if(!v10){
+          spec.air=[miles(40000,64000),72];
+          spec.rotate=[miles(10000,16000),0];
+          if(cc===1.8||cc===2.8&&/^PASSAT\b/.test(s))spec.oil=[miles(5000,8000),0];
+          if(!kind&&[1.8,2.5,2.8,3.2,4].includes(cc))spec.plug=[miles(40000,64000),48];
+          if(cc===6&&/^PHAETON\b/.test(s))spec.at=[miles(40000,64000),0];
+        }
+        if(kind==="Diesel")spec.fuelFilter=[miles(20000,32000),0];
+        return found(spec,v10?"https://billswebspace.com/touaregms2005.pdf":"https://www.beachhouseimports.com/wp-content/uploads/sites/12/2019/10/VW-2005.pdf","specific",note);
+      }
+    }
+    if(y===2009&&!kind&&/^ROUTAN\b/.test(s)){
+      const oil=[miles(6000,10000),12];
+      return found({oil,rotate:oil},"https://ownersliterature.vw.com/owners-literature-service/v1/document/ea009979-8dd7-47d4-819d-667563faa101#page=17","specific",note);
+    }
+    if(ca&&y===2027&&!ev&&!kind){
+      const id=s.replace(/ 4MOTION(?: \(TURBO\))?$/,"").toLowerCase().replaceAll(" ","-");
+      if(["atlas","atlas-cross-sport","golf-gti","golf-r","jetta","jetta-gli","taos","tiguan"].includes(id)){
+        return found({visit:[15000,0]},"https://www.vw.ca/en/models/new-vehicles/2027-"+id+".html","specific","The Canadian model page lists the distance between visits. Follow any earlier time limit in the service booklet or vehicle display.|加拿大車型頁面列出保養里程。若手冊或車上提示較早到期，請提前保養。|加拿大车型页面列出保养里程。若手册或车上提示较早到期，请提前保养。");
+      }
+    }
+  }
+
+  // Mercedes-Benz passenger car and van service booklets have separate
+  // distance limits. The dashboard can call for service before the limit.
+  if((ca||us)&&b==="Mercedes-Benz"&&!ev){
+    const advice="These are selected limits. Service A and B alternate. Follow the dashboard if it calls for earlier service. Check the booklet for running-in service, special equipment and track use.|以下為部分保養期限。A、B 保養交替進行，儀錶板如有較早提示便要提前保養。磨合期、特殊配備及賽道使用的要求請參閱手冊。|以下为部分保养期限。A、B 保养交替进行，仪表盘如有较早提示则提前保养。磨合期、特殊配置及赛道使用的要求请参阅手册。";
+    if(/^METRIS\b/.test(s)&&!kind&&parseFloat(engine)===2&&y>=2016&&y<=2023&&!/POSTAL/.test(s)){
+      if(ca){
+        const src={2017:"https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2017_Mercedes_Benz_Metris_Service_Booklet.pdf",2018:"https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/owners/2018_Mercedes_Benz_Metris_Service_Booklet.pdf",2020:"https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2020_Mercedes_Benz_Metris_Service_Booklet.pdf",2021:"https://www.mercedes-benz-vans.ca/content/dam/mb-vans/ca/brochures/en/2021_Mercedes_Benz_Metris_Service_Booklet.pdf",2023:"https://assets.eu.ctfassets.net/46scwhgq4jey/5ZW16J2o9i7bGDS8tGlH6V/3402f3e38aa01a0ae58eaaf113ebda76/MY23_Metris_ServiceBooklet_447_584_97_11_EN_ss.pdf"}[y];
+        if(src){
+          const spec={visit:[25000,12]};
+          if(y===2017||y===2018)Object.assign(spec,{brakeFluid:[0,24],cabin:[0,24],plug:[75000,36],fuelFilter:[250000,120],air:[80000,48]});
+          return found(spec,src,"specific",advice);
+        }
+      }
+      if(us&&y===2016)return found({brakeFluid:[0,24],cabin:[0,24],plug:[45000,36],fuelFilter:[150000,120]},"https://assets.mbvans.com/Mercedes-Benz-Vans/Manuals/2016/2016-Metris-Maintenance-Booklet.pdf","specific",advice);
+      const max="This is the maximum distance between Metris visits. Use the earlier date or distance on the service display. Frequent stops and heavy use may shorten the interval.|這是 Metris 兩次保養之間的最長里程，請依儀錶板上較早的日期或里程保養。頻繁停車或高負荷使用可能縮短週期。|这是 Metris 两次保养之间的最长里程，请按仪表盘上较早的日期或里程保养。频繁停车或高负荷使用可能缩短周期。";
+      return general({visit:[ca?25000:15000,0]},ca?"https://www.mercedes-benz-vans.ca/en/innovations":"https://www.mbvans.com/content/mb-vans/en_us/metris.html",max);
+    }
+    if(ca&&y===2012&&/^M (?:350|550|63)\b/.test(s)){
+      const spec={brakeFluid:[0,24]};
+      if(s==="M 350 4MATIC")spec.oil=[20000,12];
+      if(s==="M 350 BLUETEC 4MATIC"||s==="M 63 AMG")spec.oil=[15000,12];
+      return found(spec,"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2012/service-booklets/MY2012SERVICEGLMLR-LZP-3101-2012-LT-B12-11EdB.pdf#page=22","specific",advice);
+    }
+    if(ca&&!kind&&y===2015&&/^SLS AMG GT (?:COUPE|ROADSTER)$/.test(s)){
+      return found({oil:[15000,12],brakeFluid:[0,24],air:[60000,48],fuelFilter:[240000,180],plug:[80000,60],cool:[240000,180]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2015/service-booklets/FINAL_ENGLISH_MY15SERVICESLS-PQP-31-15-197-B03-14EdA..pdf#page=16","specific",advice);
+    }
+    if(ca&&!kind&&y===2016){
+      if(/^AMG G (?:63|65)$|^G 550$/.test(s))return found({visit:[0,12],brakeFluid:[0,12],plug:[100000,60],air:s==="G 550"?[40000,24]:[60000,48]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2016/service-booklets/MY16_SERVICE_BOOK_G-CLASS_463_ENG_6515869413_ED12016.pdf#page=13","specific",advice);
+      if(s==="AMG GT S")return found({oil:[15000,12],brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2016/service-booklets/MY16_SERVICE_BOOK_190_AMGGTS_Bilingual_P3116190B__EdA.pdf","specific",advice);
+      if(s==="C 450 AMG SPORT 4MATIC")return found({visit:[0,12]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2016/service-booklets/MY16_SERVICE_BOOK_B_C_CAL_CLS_E_GLA_GLE_GLS_S_ENG_6515868813_EDC.pdf","specific",advice);
+      if(s==="GLE 450 AMG SPORT 4MATIC COUPE")return found({visit:[0,12],brakeFluid:[0,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2016/service-booklets/MY16_SERVICE_BOOK_GLE_COUPE_ENG_6515865013_EDA.pdf","specific",advice);
+    }
+    if(ca&&!kind&&y===2017&&/^(?:AMG G (?:63|65)|G 550)$/.test(s))return found({visit:[0,12]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2017/service-booklets/MY17_SB_G-Class_463013513_EdA_English.pdf","specific",advice);
+    if(ca&&!kind&&y>=2017&&y<=2020&&/^AMG GT(?: [CSR])? (?:COUPE|ROADSTER)$/.test(s)){
+      const books={2017:"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2017/service-booklets/MY17_SB_many_models__000_0055_13__Ed_B__ENG.pdf",2018:"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2018/service-booklets/MY18_SB_X156_246_117_190_EdC_P000013313_ENG.pdf",2019:"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/service-booklet/MY2019_DSB_PC_2135842613_EN.pdf",2020:"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/service-booklet/MY2020_DSB_PC_2135843816_EN.pdf"};
+      return found({visit:[0,12]},books[y],"specific",advice);
+    }
+  }
+
+
+  if((ca||us)&&b==="Volvo"){
+   const family=s.split(" ")[0];
+   const local=(mi,km)=>us?mi:km;
+   if(y===2021&&family==="XC40"&&kind==="BEV")
+    return found({visit:[local(20000,32000),24],cabin:[local(20000,32000),12]},"https://www.carmanualsonline.info/volvo-xc40-recharge-pure-electric-2021-warranty-and-maintenance-records-information/?srch=air+filter","specific","Volvo’s archived electric vehicle booklet gives the cabin filter a shorter time limit than the regular service visit. Dust and heavy traffic can shorten it further.|Volvo 純電車手冊存檔列出的冷氣濾芯時限比定期保養短。多塵或交通繁忙時可能更早需要更換。|沃尔沃纯电车手册存档列出的空调滤芯时限比定期保养短。多尘或交通繁忙时可能更早需要更换。");
+   if(y===2005&&!kind){
+    const ref={"S60":"https://www.carmanualsonline.info/volvo-s60-2005-owners-manual/?srch=air+filter","XC70":"https://device.report/m/04bffabc9fd79ae727358ebaad1550973c6c3cc977895e89c420ce0493e5db4a.pdf#page=211","XC90":"https://www.carmanualsonline.info/volvo-xc90-2005-owners-manual/?srch=air+filter"}[family];
+    if(ref)return found({air:[local(37500,60000),0]},ref,"specific","This archived manual confirms the engine air filter under normal use. Replace it sooner on dusty roads. Refer to the warranty booklet for oil and other limits.|手冊存檔確認正常使用下的引擎空氣濾芯週期。常走多塵道路要提早更換。機油等其他項目請查閱保養手冊。|手册存档确认正常使用下的发动机空气滤芯周期。常走多尘道路要提前更换。机油等其他项目请查阅保养手册。");
+   }
+   if((!kind&&((us&&y===2006&&/^(S40|S60|S80|V50|V70|XC70|XC90)$/.test(family))||(y>=2007&&y<=2014&&/^(C30|C70|S40|S60|S80|V50|V70|XC60|XC70|XC90)$/.test(family))))||(ca&&y===2017&&kind==="PHEV"&&/^XC90 T8\b/.test(s))){
+    const publications={"2006":"https://manuals.plus/m/da026abe90aeaacc6ef8b4f7b6ee0fabb47a3f3ae6ccee6b4f4e74ab4f4c7ea4","2007":"https://personalizeyourvolvo.com/PDF_Brochures/2007_Volvo_Models/2007%20Volvo%20Maintenance%20Chart.pdf","2008":"https://personalizeyourvolvo.com/PDF_Brochures/View_Misc/2008_Volvo_Warranty_Info.pdf#page=56","2009":"https://manualzz.com/doc/25201215/volvo-c70-2009-service-and-warranty-booklet","2010":"https://device.report/m/fe0a425523bd5676ab99d7632c1aa210a54991a104f135ce4a6dec974fec5642","2011":"https://www.manualzz.com/doc/60037543/volvo-2011-warranty-and-maintenance-records-information","2012":"https://manualzz.com/doc/814239/volvo-c30-2012-service-and-warranty-booklet","2013":"https://pictures.dealer.com/volvooflislevcna/2013-Volvo-Warranty-Manual.pdf#page=10","2014":"https://manuzoid.com/manuals/dADeY-Volvo%20S60%20Service%20and%20warranty%20booklet","2017":"https://device.report/m/ee2e350213d5f7c39607a801fd59f639c71d72db796ecd3683cb4c6c2af2fee3.pdf#page=16"};
+    const newer=y>=2013,d=newer?local(10000,16000):local(7500,12000);
+    const q={oil:[d,y===2007?0:12],cabin:[2*d,12],brakeFluid:[newer?local(40000,64000):local(37500,60000),y===2011||y===2012?24:36]};
+    if(y<=2007)Object.assign(q,{air:[d*5,0],brakes:q.oil.slice()});
+    const mileage=y===2007?[" The oil chart shows distance. Follow an earlier date in your booklet."," 機油表列里程，手冊若有較早的日期請以該日期為準。"," 机油表列里程，手册若有较早的日期请以该日期为准。"]:["","",""];
+    const note=["Volvo recommends yearly brake fluid changes in humid climates or mountainous areas. Dust or heavy traffic can shorten cabin filter life. See the archived chart for engine code exceptions.","在潮濕氣候或山區，Volvo 建議每年更換煞車油。多塵及繁忙交通會縮短冷氣濾芯壽命。引擎代碼例外請查閱原廠保養表存檔。","在潮湿气候或山区，沃尔沃建议每年更换刹车油。多尘及繁忙交通会缩短空调滤芯寿命。发动机代码例外请查阅原厂保养表存档。"].map((t,i)=>t+mileage[i]).join("|");
+    return found(q,publications[y],"specific",note);
+   }
+  }
+  if((ca||us)&&b==="Land Rover"){
+   const local=(mi,km)=>us?mi:km;
+   if(!kind&&y>=2005&&y<=2011){
+    const rr=/^RANGE ROVER\b/.test(s),sport=/^RANGE ROVER SPORT\b/.test(s);
+    const lr2=/^LR2\b/.test(s)&&/^3\.2 L/.test(engine),lr3=/^LR3\b/.test(s)&&/^4\.[04] L/.test(engine),lr4=/^LR4\b/.test(s)&&/^5\.0 L/.test(engine);
+    if(y===2005&&lr3)return found({oil:[local(7500,12000),6]},"https://landroverforums.com/forum/attachments/lr3-28/what-maintenance-manual-123201/maint-pdi-57890d1725485541#page=2","specific","Archived LR3 normal-use chart. Full inspections alternate with oil services. Check the severe-use chart for shorter intervals.|LR3 正常使用保養表存檔。全面檢查與換油保養交替進行。嚴苛使用時請查閱較短的週期。|LR3 正常使用保养表存档。全面检查与换油保养交替进行。严苛使用时请查阅较短的周期。");
+    const early=lr2&&y>=2008?"https://pdf.niello.com/lr-08up-lr2-serv-sched.pdf":y>=2006&&y<=2009?(lr3?"https://pdf.niello.com/lr-06-09-lr3-serv-sched.pdf":rr&&/^4\.[24] L/.test(engine)?(sport?"https://pdf.niello.com/lr-06-09-rrsport-serv-sched.pdf":y<=2008?"https://www.baydiagnostic.com/wp-content/uploads/2022/07/2006-2008RangeRover.pdf":null):null):null;
+    if(early){
+     const spec={oil:[local(7500,12000),6],brakeFluid:[0,36],cool:[0,120],at:[lr2||rr&&!sport?local(150000,240000):0,120]};
+     if(!rr||sport)spec.oilSevere=[local(3750,6000),0];
+     if(lr2)spec.plug=[local(75000,120000),0];
+     else{
+      spec.plug=[lr3&&/^4\.0 L/.test(engine)?local(90000,144000):local(105000,168000),0];
+      spec.transfer=[local(75000,120000),0];
+     }
+     return found(spec,early,"specific","These archived North American charts separate oil visits and full inspections. Short trips and severe off-road use may shorten intervals. Check differential type before changing its oil.|北美原廠保養表存檔分開列明換油與全面檢查。短途或嚴苛越野使用可能須提早保養。更換差速器油前要確認差速器類型。|北美原厂保养表存档分开列明换油与全面检查。短途或严苛越野使用可能须提前保养。更换差速器油前要确认差速器类型。");
+    }
+    if(y>=2010&&rr&&/^5\.0 L/.test(engine)||y===2010&&lr4){
+     const ref=lr4?"https://topix.landrover.jlrext.com/topix/service/procedure/64084/PDF/f874080c-7135-4865-b96a-1083cecebc51/en_GB?page=1&uid=f874080c-7135-4865-b96a-1083cecebc51":sport?"https://pdf.niello.com/lr-10up-rrsport-serv-sched.pdf":"https://pdf.niello.com/lr-10up-rr-serv-sched.pdf";
+     const spec={oil:[local(15000,24000),12],oilSevere:[local(7500,12000),6],cabin:[local(15000,24000),12],brakeFluid:[0,36],cool:[0,120],plug:[local(105000,168000),0],air:[/\bSC\b|SUPERCHARGED/i.test(s+" "+engine)?local(60000,96000):local(75000,120000),0],beltCheck:[local(15000,24000),12]};
+     if(rr)Object.assign(spec,{transfer:[local(75000,120000),60],at:[local(150000,240000),120],fuelFilter:[local(150000,240000),120]});
+     return found(spec,ref,"specific","Land Rover shortens the service intervals by half for frequent short trips or severe use. Check the maintenance sheet for off-road care and additional equipment.|經常短途行駛或嚴苛使用時，Land Rover 要求將保養週期縮短一半。越野及其他配備請查看原廠表。|经常短途行驶或严苛使用时，路虎要求将保养周期缩短一半。越野及其他配置请查看原厂表。");
+    }
+   }
+   if(us&&/^NEW RANGE ROVER\b/.test(s)&&(y===2022||y===2023)&&(!kind||kind==="HEV")&&/^([34]\.[04]) L/.test(engine)){
+    const v8=/^4\.4 L/.test(engine);
+    if(v8&&!kind||/^3\.0 L/.test(engine)&&kind==="HEV")return general({visit:v8?[16000,12]:[21000,24]},"https://www.landroverusa.com/content/dam/lrdx/pdfs/us/22_01_387_LR_Maint_Plan_Bro_v8.pdf#page=5","Land Rover’s U.S. guide groups the new Range Rover and Sport by engine. Follow the flexible service indicator if it calls for maintenance sooner.|美國 Land Rover 指南按引擎列出新款 Range Rover 及 Sport 週期。若車輛提早提示，請提早保養。|美国路虎指南按发动机列出新款 Range Rover 及 Sport 周期。若车辆提前提示，请提前保养。");
+   }
   }
 
 });
