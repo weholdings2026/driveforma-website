@@ -1762,4 +1762,9 @@
    }
   }
 
+  if(us&&b==="Mazda"&&/^TRIBUTE HYBRID (?:2WD|4WD)$/.test(s)&&kind==="HEV"&&
+     ((y===2008&&/^2\.3 L/.test(engine))||(y===2009&&/^2\.5 L/.test(engine)))){
+    const book=y===2008?"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2008/tribute-hev/2008-tribute-hybrid-owners-manual.pdf":"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2009/tribute-hev/2009-tribute-hybrid-owners-manual.pdf";
+    return found({oilLimit:[10000,12]},book,"monitor","These are approximate limits for the standard oil life setting. Follow the display if it calls for service sooner. Check the shorter schedule for towing and other special conditions.|此為標準機油壽命設定的約略上限。若儀錶提前提示，請儘早保養。拖曳及其他特殊行駛情況請查看較短的保養周期。|这是标准机油寿命设置的大致上限。如仪表提前提示，请及时保养。拖曳及其他特殊工况请查看较短的保养周期。");
+  }
 });

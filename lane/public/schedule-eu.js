@@ -926,4 +926,47 @@
    }
   }
 
+  // Separately indexed owner books. Follow an earlier message before the fixed ceiling.
+  if((us||ca)&&(b==="FIAT"||b==="Alfa Romeo")){
+   const monitor="Follow the oil reminder if it appears sooner. Check the manual for severe use and extra work.|如換油提示提早亮起，請依提示保養。嚴苛環境及其他項目請參閱手冊。|如换油提示提前亮起，请按提示保养。严苛环境及其他项目请参阅手册。";
+   const hours="Follow the oil reminder or the earliest limit, including 350 engine hours. Idling counts. Check the book for severe use.|請按換油提示或最先達到的上限保養，包括引擎運轉 350 小時。怠速亦計算在內。嚴苛環境請參閱手冊。|请按换油提示或最先达到的上限保养，包括发动机运转 350 小时。怠速也计算在内。严苛环境请参阅手册。";
+   const cap={oilLimit:[us?10000:16000,12]};
+   if(b==="Alfa Romeo"&&!ev){
+    if(/^4C\b/.test(s)&&/^1\.8\b/.test(engine)){
+     const ref=(s.includes("SPIDER")||us&&y>=2019?{"2017":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2017/4C_Coupe/2017-Alfa_Romeo-4C-UG-2nd.pdf","2018":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2018/4C_Spider/2018-Alfa_Romeo-4C_Spider-UG-3rd.pdf","2019":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2019/4C_Spider/2019-Alfa_Romeo-4C_Spider-UG-1st.pdf","2020":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2020/4C_Spider/P116392_20_4C_OM_EN_USC_t_DIGITAL.pdf"}:{"2015":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2015/4C_Coupe/2015-Alfa_Romeo_4C-UG-4th.pdf","2016":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2016/4C_Coupe/2016-Alfa_Romeo_4C-UG-2nd_R3.pdf","2017":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2017/4C_Coupe/2017-Alfa_Romeo-4C-UG-2nd.pdf","2018":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2018/4C_Coupe/2018-Alfa_Romeo-4C-UG-2nd.pdf"})[y];
+     if(ref)return found({oilLimit:[0,12],brakeFluid:[0,24]},ref,"monitor",monitor);
+    }
+    const family=s.split(" ")[0];
+    const ref=({GIULIA:{"2017":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2017/Giulia/2017-Alfa_Romeo-Giulia-UG_4th.pdf","2018":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2018/Giulia/2018-Alfa_Romeo-Giulia-UG-3rd.pdf","2019":"https://www.dezosmanuals.com/wp-content/uploads/2021/09/2019-Alfa-Romeo-Giulia-UG.pdf","2020":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2020/Giulia/P132134_20_GA_OM_EN_USC_DIGITAL.pdf","2021":"https://manualsfile.com/product/p1u3xdkwmo.html","2022":"https://device.report/m/7e85c06a5c03f2b5f7c0bd10cb53643256c5814cb34d2f4a1592b2f8d688ce75","2023":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2023/Giulia/P133215_23_GA_OM_EN_USC_DIGITAL.pdf","2024":"https://doksi.net/en/get.php?lid=42262","2025":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2025/Giulia/104077_25_GA_OM_EN_USC_DIGITAL_E1_V1.pdf","2026":"https://vehicleinfo.mopar.com/assets/publications/en-us-ca/2026/Alfa_Romeo/Giulia/103333_26_GA_OM_EN_USC_DIGITAL_E1.pdf"},STELVIO:{"2018":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2018/Stelvio/2018-Alfa_Romeo-Stelvio-UG-4th.pdf","2019":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2019/Stelvio/2019-Alfa_Romeo-Stelvio-UG-2nd.pdf","2020":"https://manualzz.com/doc/60196063/alfa-romeo-stelvio-2020-owner-s-manual","2021":"https://www.manualzz.com/doc/67221680/alfa-romeo-stelvio-2021-owner-s-manual","2022":"https://www.manualzz.com/doc/64428902/alfa-romeo-stelvio--2022--owner-s-manual?lang=de","2023":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2023/Stelvio/P136325_23_GU_OM_EN_USC_DIGITAL.pdf","2024":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2024/Stelvio/5538902-24_GU_OM_EN_USC_DIGITAL_E1.pdf","2025":"https://vehicleinfo.mopar.com/assets/publications/en-us/Alfa_Romeo/2025/Stelvio/104092_25_GU_OH_EN_USC_DIGITAL_E2_V1.pdf"},TONALE:{"2024":"https://cdn.dealereprocess.org/cdn/servicemanuals/alfaromeo/2024-tonale.pdf","2025":"https://cdn.dealereprocess.org/cdn/servicemanuals/alfaromeo/2025-tonale.pdf"}})[family]?.[y];
+    if(ref&&family==="TONALE"&&(/^2\.0\b/.test(engine)||kind==="PHEV"&&/^1\.3\b/.test(engine)))return found(cap,ref,"monitor",hours);
+    if(ref&&family!=="TONALE"&&(/^2\.0\b/.test(engine)||y<=2024&&/^2\.9\b/.test(engine))){
+     if(family!=="STELVIO"||y!==2025)cap.brakeFluid=[0,24];
+     return found(cap,ref,"monitor",monitor);
+    }
+   }
+   if(b==="FIAT"){
+    if(/^500E\b/.test(s)&&kind==="BEV"){
+     const ref={"2013":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2013/500e/305.pdf","2014":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2014/500e/205.pdf","2015":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2015/500e/238.pdf","2016":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2016/500e/56.pdf","2017":"https://cdn.dealereprocess.org/cdn/servicemanuals/fiat/2017-500e.pdf","2018":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2018/500e/9764.pdf","2019":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2019/500e/3566117-2019-FIAT-500E-OM-1st.pdf","2024":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2024/500e/101419_24_FG_B_OH_EN_USC_DIGITAL_E3.pdf","2025":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2025/500e/102640_25_FG_OH_EN_USC_DIGITAL_E1_V1.pdf","2026":"https://vehicleinfo.mopar.com/assets/publications/en-us-ca/2026/Fiat/500e/103573_26_FG_OM_EN_USC_DIGITAL_E1.pdf"}[y];
+     if(ref)return found(y<=2019?{coolEV:[150000,120],...y===2014?{}:{cabin:[20000,24]}}:{brakeFluid:[0,24]},ref,"specific","Selected electric model maintenance. See the book for the other inspections and fluids.|此為純電動車的部分保養項目。其他檢查及油液請參閱手冊。|此为纯电动车的部分保养项目。其他检查及油液请参阅手册。");
+    }
+    if(/^500(?: ABARTH(?: CABRIO)?)?$/.test(s)&&/^1\.4\b/.test(engine)&&!ev){
+     const ref=(s.includes("ABARTH")?{"2012":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2012/500_Abarth/331.pdf","2013":"https://www.fcacanada.ca/owners/en/manuals/2013/2013-Abarth-UG-3rd.pdf","2019":"https://manualscar.com/uploads/posts/6/1/0/abarth.pdf"}:{"2012":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2012/500c/4464.pdf","2019":"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2019/500/2019-FIAT-500-UG-1st.pdf"})[y];
+     if(ref)return found(y===2012?{oilLimit:[us?8000:13000,6]}:cap,ref,"monitor",y===2019?hours:monitor);
+    }
+    if(y===2019&&/^500X\b/.test(s)&&/^1\.3\b/.test(engine)&&!ev)return found(cap,"https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2019/500X/3553108-2019-FIAT-500X-UG-V1.pdf","monitor",hours);
+   }
+  }
+  if((us||ca)&&b==="Maserati"&&!ev){
+   const modelBook={"GRANTURISMO":{"2009":"https://manualzz.com/doc/65246875/maserati-granturismo-2009-owner-s-manual","2012":"https://www.notice-facile.com/en/manual/2763623/maserati%2Bgranturismo-s-automatic-2012","2014":"https://pdfcoffee.com/2014-maserati-granturismo-sport-workshop-manual-pdf-free.html","2017":"https://www.notice-facile.com/en/manual/2763629/maserati%2Bgranturismo-mc-special-edition-2017","2018":"https://www.notice-facile.com/en/manual/2835495/maserati%2Bgranturismo-2018","2019":"https://www.carmanualsonline.info/maserati-granturismo-2019-owners-manual/3/?srch=maintenance","2024":"https://device.report/manuals/2024-maserati-granturismo-owner-manual"},"QUATTROPORTE":{"2008":"https://www.notice-facile.com/en/manual/2449200/maserati%2Bquattroporte-2008","2009":"https://www.notice-facile.com/en/manual/1314996/maserati%2Bquattroporte-2009","2011":"https://www.notice-facile.com/en/manual/2528424/maserati%2Bquattroporte-2011","2015":"https://www.notice-facile.com/en/manual/2764279/maserati%2Bquattroporte-2015","2016":"https://www.notice-facile.com/en/manual/2764323/maserati%2Bquattroporte-2016"},"GHIBLI":{"2014":"https://manualzz.com/doc/66982518/maserati-2014-ghibli-owner-manual","2015":"https://manualzz.com/doc/66982517/maserati-2015-ghibli-owner-manual","2016":"https://manualzz.com/doc/66982516/maserati-2016-ghibli-owner-manual","2017":"https://manualzz.com/doc/66982515/maserati-2017-ghibli-owner-manual"}};
+   const family=s.split(" ")[0],ref=modelBook[family]?.[y];
+   if(ref){
+    const gt=family==="GRANTURISMO",classic=y<2014||gt&&y<=2019;
+    const note="Selected items from an archived owner’s manual. Follow an earlier service message and the schedule for your driving conditions.|以下為車主手冊存檔中的部分項目。請依較早出現的保養提示及適合行車環境的時間表進行保養。|以下为车主手册存档中的部分项目。请按较早出现的保养提示及适合驾驶环境的时间表进行保养。";
+    if(gt&&y===2024&&/^3\.0\b/.test(engine))return found({plug:[us?37282:60000,0],brakeFluid:[0,24]},ref,"specific",note);
+    if(classic?/^4\.[27]\b/.test(engine):!gt&&/^3\.[08]\b/.test(engine)){
+     const visit=[us?12500:20000,classic?24:12];
+     return found({visit},ref,"specific",note);
+    }
+   }
+  }
 });

@@ -1299,4 +1299,296 @@
    }
   }
 
+
+  // Mopar maintenance charts and oil reminder limits. Covers only listed North American editions.
+  if ((ca || us) && y >= 2011 && ["Dodge","Chrysler","Jeep","Ram"].includes(b)) {
+   const family=b==="Dodge"&&/^CHALLENGER\b/.test(s)&&!ev&&parseFloat(engine)<6?"Challenger":
+    b==="Chrysler"&&ca&&/^GRAND CARAVAN\b/.test(s)?"ChryslerGC":
+    b==="Jeep"&&/^GLADIATOR\b/.test(s)&&/^3\.6\b/.test(engine)?"Gladiator":
+    b==="Dodge"&&/^DURANGO\b/.test(s)?(parseFloat(engine)>=6?"DurangoS":"Durango"):
+    b==="Dodge"&&/^CHARGER\b/.test(s)?(ev?"ChargerEV":"Charger"):"";
+   const entry=({"Challenger":{"2021":["H","https://manuals.plus/m/345de546b47957205d9deba90e744859b812e7c8f4489eebd53eb64ee5535095"]},
+    "ChryslerGC":{"2023":["H","https://manuals.plus/m/d45fcee44dc53ffd97e5ff6ad7c4114ccf872331c013e1905506a80b47b5fe14.pdf#page=1"]},
+    "Gladiator":{"2027":["H","https://manuals.plus/m/681d215ed245e4768d725e6b1d4548a632b3442c3f9402960af50feaeb3ba83e","en-us-ca/2027/Jeep/Gladiator/106135_27_JT_OM_EN_USC_DIGITAL_E2.pdf#page=152"]},
+    "Durango":{"2027":["L","https://manuals.plus/m/9ee9c4cf103781bc8cd4f6bba369ea67f80db06b1c41ecaba6b8b21406868190_optim.pdf#page=218"]},
+    "DurangoS":{"2022":["S","https://manuals.plus/m/02f9be3fac8bf84345c0d21cbdb13a3f37e041a5aed28732330fc5c248661c45.pdf#page=39"],"2027":["S","https://manuals.plus/m/9ee9c4cf103781bc8cd4f6bba369ea67f80db06b1c41ecaba6b8b21406868190_optim.pdf#page=221"]},
+    "Charger":{"2027":["H","https://manuals.plus/m/04fa53d467a7a23fe94728cf80373791dcb321b593de68f2aa2e8385f49a0f9f_optim.pdf#page=234"]},
+    "ChargerEV":{"2027":["B","https://manuals.plus/m/04fa53d467a7a23fe94728cf80373791dcb321b593de68f2aa2e8385f49a0f9f_optim.pdf#page=233"]}})[family]?.[y];
+   if(entry){
+    const [key,...books]=entry;
+    const refs=books.map(p=>p.startsWith("https://")?p:"https://vehicleinfo.mopar.com/assets/publications/"+p);
+    const ref=refs[0];
+    const limit=(miles,km,months)=>[us?miles:km,months];
+    const isEV=key==="B"||key==="R";
+    const intervals={S:limit(6000,10000,6),H:limit(10000,16000,12),L:limit(7500,12000,12)};
+    const q=isEV?{rotate:limit(10000,16000,0)}:{oil:intervals[key]};
+    if(key==="B"||family==="Charger")q.brakeFluid=[0,24];
+    const note=isEV?
+      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。"]:
+      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"];
+    function append(a){a.forEach((t,i)=>note[i]+=" "+t);}
+    if("HL".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。"]);
+    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。"]);
+    return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))]});
+   }
+  }
+  // Additional regional, fleet and specialty Ford-family schedules.
+  if(c==="MX"&&b==="Lincoln"&&y>=2025&&y<=2026&&/^(AVIATOR|CORSAIR|NAVIGATOR|NAUTILUS)\b/.test(s))
+   return found({visit:[15000,12],air:[30000,24],cabin:[30000,24]},"https://www.lincoln.mx/propietarios/servicio-lincoln/","brand","Lincoln Mexico’s schedule from 2020 onward. Cabin filter where fitted.|適用於 2020 年起的墨西哥林肯車款。冷氣濾網僅限配備車型。|适用于 2020 年起的墨西哥林肯车型。空调滤芯仅限配备车型。");
+  if((us||ca)&&["Ford","Lincoln","Mercury"].includes(b)&&kind!=="FCEV"&&kind!=="Diesel"&&!/SUPER DUTY|CNG|DARK HORSE SC/.test(s)){
+   const name=s.replace(/[^A-Z0-9]/g,""),base="https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/";
+   const old=(q,file,hours=false)=>found(q,file.startsWith("https:")?file:base+file,"specific",hours?"Observe the manual’s 200 engine-hour limit where specified. Long idling can bring service forward.|依手冊指定的 200 引擎小時上限。長時間怠速可能需提早保養。|依手册指定的 200 发动机小时上限。长时间怠速可能需提早保养。":"Selected normal-use intervals. Severe use may require earlier service.|一般使用的部分週期。嚴苛使用可能需要提早保養。|一般使用的部分周期。严苛使用可能需要提早保养。");
+   if(ca&&/^E[123]50/.test(name)&&[2005,2006].includes(y))return old({oil:[10000,6]},y===2005?"05tciig3e.pdf":"06tciig2e.pdf");
+   if(ca&&/^(FREESTAR|FREESTYLE|GRANDMARQUIS)/.test(name)&&y===2006)return old({oil:[10000,6]},"06cciig1e.pdf");
+   if(us&&/^(FOCUS|E[123]50|AVIATOR|CROWNVIC)/.test(name)&&y>=2005&&y<=2007)return old(/POLICE/.test(name)?{oil:[3000,3]}:{oil:[5000,6],oilSevere:[3000,3]},["05frdmg4e.pdf","06frdmg3e.pdf","07frdmg1e.pdf"][y-2005],true);
+   if(us&&y===2007&&/^(EDGE|MKX|MKZ)/.test(name))return old({oil:[7500,6],oilSevere:[5000,6]},"07nmgmg1e.pdf",true);
+   if(us&&/^GT(?:2WD)?$/.test(name)&&[2005,2006].includes(y))return old({oil:[5000,12]},y===2005?"https://device.report/m/a8d4eb2b2894bfcfb14f6510325ffc1c92c3c1fc4674cf90968dbf230b60b187":"06gtoog1e.pdf");
+   if(us&&/^MARINERHYBRID/.test(name)&&[2006,2007,2009,2010].includes(y))return old({oil:[10000,12]},String(y).slice(2)+"hmrog1e.pdf",true);
+   if(us&&/^MILANHYBRID/.test(name)&&y===2010)return old({oil:[10000,12]},"10mhyog1e.pdf",true);
+   const key=name.match(/^(?:MUSTANGGTD|MUSTANGMACHE|MUSTANG|F150LIGHTNING|FOCUSELECTRIC|TRANSITCONNECT|T150|FUSIONHYBRID|FUSIONSPECIAL|ESCAPE|EXPLORER|RANGER|BRONCOSPORT|BRONCO|ECOSPORT|FLEX|CONTINENTAL|MKT|MKZHYBRID|SHELBYGT350|SHELBYGT500|NAUTILUS|CORSAIR|AVIATOR|CROWNVIC|GRANDMARQUIS|MILAN|GT)/)?.[0]?.replace("T150","TRANSIT").replace("FUSIONSPECIAL","FUSIONHYBRID");
+   const item={
+    "MUSTANG2023":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2023_Ford_Mustang_Owners_Manual_version_1_om_EN-US.pdf","pacbvo"],
+    "BRONCO2022":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2022-Ford-Bronco-Owners-Manual-version-1_om_EN_USA_10_2021.pdf","pacbyo"],
+    "ESCAPE2024":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Escape_Owners_Manual_version_1_om_EN-US.pdf","ptbyo"],
+    "EXPLORER2026":["https://device.report/m/540363699e36306a63bee8b7d803d459144bbdaff4cdc531c4c3af04b6137e81","pactbyo"],
+    "RANGER2023":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2023_Ford_Ranger_Owners_Manual_version_1_om_EN-US.pdf","pacv"],
+    "EXPLORER2023":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2023_Ford_Explorer_Owners_Manual_version_1_om_EN-US.pdf","pactbyo"],
+    "ECOSPORT2019":["https://www.carmanualsonline.info/ford-ecosport-2019-owners-manual/40","paco"],
+    "MUSTANG2021":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2021-Ford-Mustang-Owners-Manual-version-2_om_EN-US_03_2021.pdf","pac"],
+    "FOCUSELECTRIC2018":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Focus-Electric-Owner-Manual-version-1_om_EN-US_08_2017.pdf","ec"],
+    "GT2018":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-GT-Owners-Manual-version-1_om_EN-US_01_2018.pdf","z"],
+    "TRANSIT2017":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2017-Ford-Transit-Owners-Manual-version-2_om_EN-US_EN-CA_01_2017.pdf","ptxo"],
+    "F150LIGHTNING2022":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2022-Ford-F-150-Lightning-Owners-Manual-version-1_om_EN-US_03_2022.pdf","ebc"],
+    "F150LIGHTNING2023":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2023_Ford_F-150_Lightning_Owners_Manual_version_1_om_EN-US.pdf","ebc"],
+    "CONTINENTAL2017":["https://www.carmanualsonline.info/lincoln-continental-2017-owners-manual/52","pactxo"],
+    "CONTINENTAL2018":["https://www.carmanualsonline.info/lincoln-continental-2018-owners-manual/3/?srch=maintenance+schedule","pacto"],
+    "NAUTILUS2026":["https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426440&Uid=G2426439&buildtype=web&countryCode=USA&div=l&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=10626","pactbvo"],
+    "BRONCO2026":["https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426436&Uid=G2426435&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=10832","pactbyo"],
+    "RANGER2026":["https://carmanuals2.com/ford/ranger-2026-owner-s-manual-140171/page-543/","o"],
+    "CORSAIR2025":["https://device.report/m/5ae5c93138f32f5d16892e3c53cbc1e5786ac27ff0219b4cc10e47e512184819","ob"],
+    "AVIATOR2026":["https://www.notice-facile.com/en/manual/1445272/lincoln%252Baviator-2026","tbyoca"],
+    "AVIATOR2027":["https://www.notice-facile.com/en/manual/1709301/lincoln%2Baviator-2027","tbyoca"],
+    "MKZHYBRID2011":["https://www.manualzz.com/doc/23523634/lincoln-2011-mkz-hybrid-owner-s-guide","cx"],
+    "SHELBYGT3502019":["https://www.manualslib.com/manual/1615232/Ford-Mustang-Shelby-Gt350-2019.html?page=61","ox"],
+    "SHELBYGT5002022":["https://manuals.plus/m/80cef4284b808adbe35c896fc01dfc200108fb7d7cad06c45f76beb284d5b307","ob"],
+    "SHELBYGT5002020":["https://www.scribd.com/document/475861797/Shelby-GT500-2020-Supplement-Manual","pac"],
+    "MKZHYBRID2012":["https://www.carmanualsonline.info/lincoln-mkz-hybrid-2012-owners-manual/?srch=Air+filter","x"],
+    "MUSTANGGTD2025":["https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2441143&Uid=G2441146&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=CAN&vFilteringEnabled=False&variantid=10263","pay"],
+    "MUSTANGGTD2026":["https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2441143&Uid=G2441146&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=10863","pay"],
+    "MILAN2011":["https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/11mhyog1e.pdf","pcxo"],
+    "GRANDMARQUIS2011":["https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/11croog3e.pdf","n"],
+    "CROWNVIC2011":["https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/11croog3e.pdf","n"],
+    "MKT2016":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2016-Lincoln-MKT-Owners-Manual-version-1_om_EN-US_10_2015.pdf","l"],
+    "MKT2017":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2017-Lincoln-MKT-Owners-Manual-version-1_om_EN-US_EN-CA_09_2016.pdf","l"],
+    "MKT2018":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Lincoln-MKT-Owner-Manual-version-1_om_EN-US_05_2017.pdf","l"],
+    "MKT2019":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2019-Lincoln-MKT-Owners-Manual-version-2_om_EN-US-EN-CA_07_2018.pdf","l"],
+    "FUSIONHYBRID2019":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2019-Ford-Fusion-Hybrid-Energi-Owners-Manual-version-1_om-EN-US_06_2018.pdf","j"],
+    "FUSIONHYBRID2020":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2020-Ford-Fusion-Hybrid-Energi-Owners-Manual-version-2_om_EN-US_12_2019.pdf","j"],
+    "TRANSITCONNECT2014":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2014-Transit-Connect-Owners-Manual-version-2_om_EN-US_03_2014.pdf","l"],
+    "TRANSITCONNECT2015":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2015-Transit-Connect-Owners-Manual-version-1_om_EN-US_08_2014.pdf","l"],
+    "FLEX2017":["https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2017-Ford-Flex-Owners-Manual-version-1_om_EN-US_EN-CA_09_2016.pdf","pactxo"]
+   }[key+y];
+   if(item&&(!/POLICE/.test(s))&&(key!=="MILAN"||/HYBRID/.test(s))){
+    const [url,flags]=item,has=x=>flags.includes(x),mi=(a,z,m=0)=>[us?a:z,m],q={};
+    const phev=kind==="PHEV"||/ENERGI/.test(s),hybrid=phev||kind==="HEV"||/HYBRID|HEV/.test(s);
+    const sport=/RAPTOR|MACH 1|DARK HORSE/.test(s);
+    if(has("l")||has("j")){
+     if(/LIVERY|TAXI|SPECIAL SERVICE/.test(s)){
+      q.plug=mi(60000,96000);
+      if(has("l"))q.at=mi(30000,48000);
+      if(!phev)q.oil=mi(10000,16000,12);
+      return found(q,url,"specific","For extensive idling and low-speed fleet duty. Follow earlier oil reminders.|僅適用於長時間怠速和低速行駛的車隊用車。請依照較早的換油提示。|仅适用于长时间怠速和低速行驶的车队用车。请依照较早的换油提示。");
+     }
+    }else if(has("z")){
+     q.cabin=mi(10000,16000,24);
+     q.air=mi(15000,24000,36);
+     q.plug=mi(45000,72000);
+     q.brakeFluid=mi(10000,16000,24);
+    }else if(has("e")&&ev){
+     q.cabin=mi(20000,32000);
+     q.visit=mi(10000,16000,12);
+     if(has("b"))q.brakeFluid=[0,36];
+    }else if(!has("e")&&!ev&&!/SPECIAL SERVICE/.test(s)){
+     if(has("c"))q.cabin=mi(20000,32000);
+     if(has("a"))q.air=mi(30000,48000);
+     if(has("b"))q.brakeFluid=[0,36];
+     if(!sport){
+      if(has("o")&&!phev)q.oil=hybrid&&y>=2020?[0,12]:mi(10000,16000,12);
+      if(has("n"))q.plug=mi(105000,168000);
+      if(has("p"))q.plug=mi(100000,160000);
+      if(has("x"))q.cool=[us?100000:160000,72,us?50000:80000,36];
+      if(has("v")||has("y"))q.cool=[us?200000:has("v")?320000:322000,120,us?100000:160000,60];
+      if(has("t")&&/^A(?:[SM]?\d|utomatic)/i.test(r.gear))q.at=mi(150000,240000);
+     }
+    }
+    if(Object.keys(q).length)return found(q,url,q.oil?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。");
+   }
+  }
+
+  // Oil-life cap only. A low engine runtime can extend the interval on Volt and ELR.
+  if((ca||us)&&/^(?:P?HEV)$/.test(kind)&&["Buick","GMC","Cadillac","Chevrolet"].includes(b)){
+    const family=s.match(/^(?:(?:K|C)1500 )?(SILVERADO|SIERRA|TAHOE|YUKON|ESCALADE|VOLT|ELR|MALIBU|IMPALA|REGAL|LACROSSE)\b/)?.[1]?.toLowerCase();
+    const ref=family&&{
+      "tahoe": {
+        2008: "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/chevrolet/tahoe/2008_chevrolet_tahoe_owners.pdf#page=494",
+        2009: "https://www.carmanualsonline.info/chevrolet-tahoe-2009-3-g-owners-manual/53",
+        2010: "https://www.carmanualsonline.info/chevrolet-tahoe-2010-3-g-owners-manual/56/",
+        2011: "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/suburban/2011_chevrolet_suburban_owners.pdf#page=385",
+        2012: "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2012/chevrolet/suburban/2012_chevrolet_suburban_owners.pdf#page=382",
+        2013: "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/chevrolet/suburban/2013_chevrolet_suburban_tahoe_owners.pdf#page=349"
+      },
+      "yukon": {
+        2008: "https://www.carmanualsonline.info/gmc-yukon-2008-owner-s-manual/39",
+        2009: "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2009/gmc/yukon/2009_gmc_yukon_owners.pdf#page=522",
+        2010: "https://www.notice-facile.com/en/manual/2100355/gmc%2Byukon-2010",
+        2011: "https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/gmc/yukon/2011_gmc_yukon_owners.pdf#page=389",
+        2012: "https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2012/gmc/yukon/2012_gmc_yukon_owners.pdf#page=378",
+        2013: "https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/gmc/yukon_xl/2013_gmc_yukon_owners.pdf#page=357"
+      },
+      "escalade": {
+        2009: "https://www.notice-facile.com/en/manual/1622730/cadillac%2Bescalade-hybrid-2009",
+        2010: "https://www.manualzz.com/doc/64095319/cadillac-escalade-2010-manual?lang=ta",
+        2011: "https://manuals.plus/m/2d03c00bdcef4921188b038c2696658c259b7e36526d030769d890cfea481fcb",
+        2012: "https://www.carmanualsonline.info/cadillac-escalade-2012-3-g-owners-manual/?srch=oil+change",
+        2013: "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2013/cadillac/escalade/2013_cadillac_escalade_owners.pdf#page=377"
+      },
+      "silverado": {
+        2005: "https://manualzz.com/doc/57466070/chevrolet-silverado-2005-owner-s-manual",
+        2006: "https://manuals.plus/m/a6ff76229b828019373e111e531bbca268ce29310c142edf5fea9395e9b47234",
+        2007: "https://www.notice-facile.com/en/manual/2096526/chevrolet%2Bsilverado-classic-2007",
+        2009: "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2009/chevrolet/silverado_1500/2009_chevrolet_silverado_owners.pdf#page=428",
+        2011: "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/silverado_2500hd/2011-chevrolet-silverado-owners-manual.pdf#page=418",
+        2012: "https://www.carmanualsonline.info/chevrolet-silverado-2012-2-g-owners-manual/?srch=oil+level",
+        2013: "https://www.carmanualsonline.info/chevrolet-silverado-1500-2013-owners-manual/10/?srch=service",
+        2018: "https://www.carmanualsonline.info/chevrolet-silverado-1500-2018-owners-manual/35"
+      },
+      "sierra": {
+        2005: "https://manualzz.com/doc/22951197/gmc-sierra-1500-2005-owner-s-manual",
+        2006: "https://manualzz.com/doc/68057858/gmc-sierra-2006-manual",
+        2007: "https://manualzz.com/doc/53329100/gmc-sierra-classic-2007-owner-s-manual",
+        2009: "https://www.carmanualsonline.info/gmc-sierra-1500-2009-owners-manual/?srch=service+reset",
+        2010: "https://www.notice-facile.com/en/manual/2099050/gmc%2Bsierra-2010",
+        2011: "https://www.carmanualsonline.info/gmc-sierra-1500-2011-owners-manual/?srch=once+a+year",
+        2012: "https://www.carmanualsonline.info/gmc-sierra-1500-2012-owners-manual/50",
+        2013: "https://www.carmanualsonline.info/gmc-sierra-2013-owner-s-manual/48",
+        2016: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2k16sierra2ndPrint.pdf",
+        2017: "https://www.carmanualsonline.info/gmc-sierra-2017-owner-s-manual/?srch=Oil+change",
+        2018: "https://www.carmanualsonline.info/gmc-sierra-2018-owner-s-manual/4/?srch=maintenance"
+      },
+      "lacrosse": {
+        2012: "https://www.carmanualsonline.info/buick-lacrosse-2012-owner-s-manual/3/?srch=check+engine",
+        2014: "https://www.carmanualsonline.info/buick-lacrosse-2014-owner-s-manual/35",
+        2015: "https://manuals.plus/m/fc11884ca4bba96340f066b495df89fdf5561d6fb8fc0084f0c285f6d6e9cd21",
+        2016: "https://www.carmanualsonline.info/buick-lacrosse-2016-owner-s-manual/?srch=service+interval",
+        2018: "https://www.carmanualsonline.info/buick-lacrosse-2018-owner-s-manual/24",
+        2019: "https://www.carmanualsonline.info/buick-lacrosse-2019-owner-s-manual/33"
+      },
+      "regal": {
+        2013: "https://www.carmanualsonline.info/buick-regal-2013-owner-s-manual/?srch=transmission+fluid",
+        2014: "https://manualzz.com/doc/o/1ep4y0/buick-2014-regal-owner-manual-service-and-maintenance",
+        2015: "https://manualzz.com/doc/60196243/buick-regal-2015-owner-manual",
+        2016: "https://www.carmanualsonline.info/buick-regal-2016-owner-s-manual/31"
+      },
+      "malibu": {
+        2008: "https://www.notice-facile.com/en/manual/2095497/chevrolet%2Bmalibu-hybrid-2008",
+        2009: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2009/2k09malibuhybrid.pdf#page=256",
+        2010: "https://dezosmanuals.com/wp-content/uploads/2021/09/2010-Chevrolet-Malibu-Hybrid-OM.pdf#page=276",
+        2013: "https://manualzz.com/doc/31149608/chevrolet-2013-malibu-owner-s-manual",
+        2014: "https://www.carmanualsonline.info/chevrolet-malibu-2014-8-g-owners-manual/?srch=maintenance+schedule",
+        2016: "https://www.carmanualsonline.info/chevrolet-malibu-2016-8-g-owners-manual/30",
+        2017: "https://www.carmanualsonline.info/chevrolet-malibu-2017-9-g-owners-manual/?srch=oil+temperature",
+        2018: "https://www.carmanualsonline.info/chevrolet-malibu-2018-owner-s-manual/4/?srch=oil",
+        2019: "https://manualzz.com/doc/53430818/chevrolet-2019-malibu-owner-s-manual"
+      },
+      "impala": {
+        2014: "https://manuals.plus/m/9b4d020193fa5df24acfdeb726d2624301e26759588eb2c86cdd5f083cf90ff4"
+      },
+      "volt": {
+        2011: "https://techcrunch.com/wp-content/uploads/2010/12/2011_chevrolet_volt_owners.pdf",
+        2012: "https://www.manualzz.com/doc/53856822/chevrolet-2012-volt-owner-manual",
+        2013: "https://manuals.plus/m/7e25112a2936125864e201a49de4d818f78cc64d9701c3a301fbafc0f564c8eb",
+        2014: "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2014/chevrolet/volt/2014_chevrolet_volt_owners.pdf",
+        2015: "https://manuals.plus/m/83be9ad277c4448589adc10f95291d824586a11db3b02eee2eaa2f8479129fd2",
+        2016: "https://manuals.plus/m/0e2c38e189dd781d6343676160db7f1d6046bd4de718d824042ca17491a54790",
+        2017: "https://www.carmanualsonline.info/chevrolet-volt-2017-2-g-owners-manual/?srch=service+interval",
+        2018: "https://www.carmanualsonline.info/chevrolet-volt-2018-owner-s-manual/?srch=service+interval",
+        2019: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/19_CHEV_Volt_OM_en_US_U_84044803B_2018NOV13_2P.pdf"
+      },
+      "elr": {
+        2014: "https://www.carmanualsonline.info/cadillac-elr-2014-owner-s-manual/?srch=mileage",
+        2015: "https://www.carmanualsonline.info/cadillac-elr-2015-owners-manual/?srch=oil+level",
+        2016: "https://www.carmanualsonline.info/cadillac-elr-2016-owners-manual/25"
+      }
+    }[family]?.[y];
+    if(ref)return found({oil:[0,/^(?:volt|elr)$/.test(family)?24:12]},ref,"monitor","Change the engine oil and filter when the oil life display calls for it, or at the calendar limit if that comes first. See the owner’s manual and any hybrid supplement for other service items.|按機油壽命提示或到達期限時更換機油和濾芯，以較早者為準。其他保養項目請參閱車主手冊和混能車補充手冊（如有）。|按机油寿命提示或到达期限时更换机油和滤芯，以较早者为准。其他保养项目请参阅车主手册和混合动力车补充手册（如有）。");
+  }
+
+
+  if(ca&&ev&&["Chevrolet","Cadillac","GMC"].includes(b)||(ca||us)&&((b==="Chevrolet"&&/^CORVETTE\b/.test(s))||(b==="Cadillac"&&/^CT[45]-V BLACKWING\b/.test(s)))){
+    const family=s.split(/[- ]/)[0];
+    const ref={
+      "SPARK": {
+        2014: "https://www.manualslib.com/manual/3795896/Chevrolet-Spark-Ev-2014.html",
+        2015: "https://manuals.plus/m/9a18585bd2976959af5d2feb9c3568372ec78de214cdc8a475bec7e94fbcb97d",
+        2016: "https://manuals.plus/m/7677ef960d3ebf18d9e8f5d3e8e536dcdd5d92489fc1eee070630e2b1c6df049"
+      },
+      "BOLT": {
+        2017: "https://www.carmanualsonline.info/chevrolet-bolt-ev-2017-owner-s-manual/3/?srch=maintenance",
+        2021: "https://www.carmanualsonline.info/chevrolet-bolt-ev-2021-owner-s-manual/?srch=maintenance+schedule",
+        2027: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/27_CHEV_Bolt_OM_en_US_U_19985716B_2026JAN05_2P.pdf#page=275"
+      },
+      "BLAZER": {
+        2024: "https://manuals.plus/m/ab30edc951414a003a7aac44efae1e58aee315e26248544dde6ba2df269e96d2",
+        2025: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/25_CHEV_Blazer_EV_OM_en_US_U_18108609D_2025AUG04.pdf#page=329"
+      },
+      "EQUINOX": {
+        2025: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/25_CHEV_Equinox_EV_OM_en_US_U_18247401D_2025AUG04.pdf#page=325"
+      },
+      "SILVERADO": {
+        2024: "https://www.carmanualsonline.info/chevrolet-silverado-ev-2024-owners-manual/39",
+        2025: "https://manuals.plus/m/29f37f453a1e92e49b1bb0855cc1a8c2f568a781264d80662dda4a7a99d44771"
+      },
+      "SIERRA": {
+        2025: "https://manuals.plus/m/8cb75ce5f86ea57827a9039e598e6fafb5c6e173038ec1cd0482be29774e2a6f"
+      },
+      "HUMMER": {
+        2025: "https://manuals.plus/m/ce1c6a9f680dd6d8069beff16f692b879b750a22701807f2ad7dc624ed6f173a"
+      },
+      "LYRIQ": {
+        2023: "https://manuals.plus/m/9e78199545e9e28ad18bc2d9820bb31032c1fd05144277992d4c4e300f3cd53f"
+      },
+      "OPTIQ": {
+        2025: "https://manuals.plus/m/eb431708d0a7e91778195880c5b455f249ad0980cd28c8253b5ece3b2b6e9e44",
+        2026: "https://manuals.plus/m/9821285a984a808c7c6fd3d49c95cf38c06b80c46c0fc94a1fc60131e8b844b6"
+      },
+      "CELESTIQ": {
+        2025: "https://manuals.plus/m/2d5ff73329cec7d10acefcabcd6b041362b753d3333e5ce060909e9a6a5bde30",
+        2026: "https://manuals.plus/m/15616a8984d3ff9dc12601f7592625097bc749ee93bbd80c906e1e5272e9d5af"
+      },
+      "CT4": {
+        2022: "https://www.carmanualsonline.info/cadillac-ct4-2022-owners-manual/34",
+        2023: "https://www.carmanualsonline.info/cadillac-ct4-2023-owners-manual/39"
+      },
+      "CT5": {
+        2022: "https://www.carmanualsonline.info/cadillac-ct5-2022-owners-manual/42/",
+        2023: "https://www.carmanualsonline.info/cadillac-ct5-2023-owners-manual/39/"
+      },
+      "CORVETTE": {
+        2024: "https://www.carmanualsonline.info/chevrolet-corvette-2024-owners-manual/32",
+        2025: "https://contentdelivery.ext.gm.com/content/dam/cope/en_ca/public/pdf_assets/active/owners_manuals_browse/25.5_CHEV_Corvette_OM_en_US_U_19087388A_2025MAR10.pdf#page=335",
+        2026: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/26_CHEV_Corvette_OM_en_US_U_18519895B_2025%20OCT31_2P.pdf#page=345"
+      }
+    }[family]?.[y];
+    if(ref&&!ev)return found({oil:[0,12]},ref,"monitor","For road use follow the oil life monitor or the annual limit, whichever comes first. Track use has separate instructions. Check the high performance supplement before driving on a circuit.|一般道路駕駛時，按機油壽命提示或每年換油，以較早者為準。賽道駕駛另有要求，請先查看高性能車補充手冊。|一般道路驾驶时，按机油寿命提示或每年换油，以较早者为准。赛道驾驶另有要求，请先查看高性能车补充手册。");
+    if(ref&&ev){
+      const spec={rotate:[12000,0]};
+      if(y>=2023){
+        spec.cabin=family==="CELESTIQ"?[12000,12]:[36000,24];
+        if(!(family==="SILVERADO"&&y===2024))spec.coolEV=[240000,60];
+      }
+      if(["CELESTIQ","LYRIQ","HUMMER"].includes(family)||family==="OPTIQ"&&y===2026||family==="BOLT"&&y!==2021)spec.brakeFluid=[0,60];
+      return found(spec,ref,"specific","Selected items from the Canadian schedule. Rotate tires only in the pattern allowed for your wheel sizes and tread direction. Check the manual for additional inspections and severe use.|以下為加拿大保養表的部分項目。輪胎換位必須符合輪圈尺寸、胎紋方向及原廠規定。其他檢查及嚴苛使用要求請查閱手冊。|以下为加拿大保养表的部分项目。轮胎换位必须符合轮圈尺寸、胎纹方向及原厂规定。其他检查及严苛使用要求请查阅手册。");
+    }
+  }
+
 });
