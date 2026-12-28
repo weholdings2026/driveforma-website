@@ -12,6 +12,12 @@ const byModel=q=>q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").t
 const {match}=window.LaneMarket;
 for(const [market,years] of Object.entries(directory)){
  const count={specific:0,monitor:0,brand:0,manual:0};
+ // Count actual interval availability separately from the source classification.
+ const numeric={specific:0,monitor:0,brand:0};
+ function recordIntervals(scope,rules){
+  if(scope==="manual")return;
+  if(Object.values(rules).some(a=>Array.isArray(a)&&a.some(t=>t>0)))numeric[scope]++;
+ }
  const seen=new Set(),makes=new Set(),gaps={};
  const families=new Map(),byBrand=new Map();
  // Only government catalogue data. Never reads a driver's selections or service history.
@@ -36,7 +42,7 @@ for(const [market,years] of Object.entries(directory)){
  }
  const curated=market==="CA"?window.LaneMazda.rows:[];
  for(const r of curated){
-  if(r.verified)checkComparisons(r);
+  if(r.verified){checkComparisons(r);recordIntervals("specific",window.LaneMazda.profiles[r.profile])}
   count[r.verified?"specific":"manual"]++;
   if(!r.verified)missing("Mazda",r.model,r.year,"");
  }
@@ -50,6 +56,7 @@ for(const [market,years] of Object.entries(directory)){
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));
    count[scope]++;
+   recordIntervals(scope,rules);
    if(scope!=="manual"){
     makes.add(make);assert(sources.length>0&&(Object.keys(rules).length>0||scope==="monitor"&&result.advice),"Schedule details "+key);
    }else{assert.equal(Object.keys(rules).length,0);missing(make,model,year,kind)}
@@ -68,6 +75,7 @@ for(const [market,years] of Object.entries(directory)){
  for(let i=0,top=[...families].sort((a,b)=>b[1].n-a[1].n).slice(0,120);i<top.length;i+=15){
   console.log("Lane gap groups",market,i,JSON.stringify(top.slice(i,i+15).map(([k,v])=>[k,v.n,[...v.years].sort().map(y=>y%100).join(",")])));
  }
+ console.log("Lane intervals by scope",market,JSON.stringify(numeric));
  console.log("Lane market comparisons",market,paired,JSON.stringify(pairs));
  console.log("Lane planner coverage",market,JSON.stringify(count),Array.from(makes).sort().join("/"));
 }

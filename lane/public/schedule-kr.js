@@ -825,4 +825,82 @@
   }
 
 
+
+  // North American gasoline models, engine-specific owner manual tables.
+  // Earlier blocks take precedence. The links below are factory manuals held in public archives.
+  if((us||ca)&&(b==="Hyundai"||b==="Kia")&&!kind&&!/\b(?:HYBRID|HEV|PHEV|ELECTRIC|EV|DIESEL|COUPE|TOURING)\b|^ELANTRA (?:GT|N(?! LINE))\b|^KONA N(?! LINE)\b|^SANTA FE (?:XL|SPORT)\b/.test(s)){
+   const name=s.match(/^(?:SANTA FE|SORENTO|OPTIMA|SOUL|FORTE|RIO|K900|K5|STINGER|TELLURIDE|CADENZA|ELANTRA|ACCENT|SONATA|TUCSON|GENESIS|ENTOURAGE|KONA|PALISADE)\b/)?.[0].replace(/ /g,"");
+   const tables={
+    "USK2011SORENTO":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2011-sorento.pdf",{"2.4":0,"3.5":0}],
+    "USK2013SORENTO":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2013-sorento.pdf",{"2.4":0,"3.5":0}],
+    "USK2016SORENTO":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2016-sorento.pdf",{"2":1,"2.4":2,"3.3":2}],
+    "USK2016SOUL":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2016-soul.pdf",{"2":2,"1.6":2}],
+    "CAK2017SOUL":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/ca/2017-soul.pdf",{"2":4}],
+    "USK2020SOUL":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2020-soul.pdf",{"2":5,"1.6":6}],
+    "USK2023FORTE":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2023-forte.pdf",{"2":7,"1.6":8}],
+    "USK2023RIO":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2023-rio.pdf",{"1.6":9}],
+    "USK2014OPTIMA":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2014-optima.pdf",{"2":1,"2.4":2}],
+    "USK2016OPTIMA":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2016-optima.pdf",{"2":1,"2.4":2,"1.6":1}],
+    "CAK2014CADENZA":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2014-cadenza.pdf",{"3.3":4}],
+    "USK2016CADENZA":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2016-cadenza.pdf",{"3.3":2}],
+    "USK2023STINGER":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2023-stinger.pdf",{"2.5":10,"3.3":11}],
+    "USK2020TELLURIDE":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2020-telluride.pdf",{"3.8":5}],
+    "USK2021TELLURIDE":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2021-telluride.pdf",{"3.8":12}],
+    "USK2021K5":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2021-k5.pdf",{"1.6":13,"2.5":13}],
+    "USK2023K5":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2023-k5.pdf",{"1.6":10,"2.5":10}],
+    "USK2024K5":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2024-k5.pdf",{"1.6":10,"2.5":10}],
+    "USK2015K900":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2015-k900.pdf",{"5":2}],
+    "USK2016K900":["https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2016-k900.pdf",{"5":2,"3.8":2}],
+    "USH2017ELANTRA":["https://www.manualslib.com/manual/1166543/Hyundai-Elantra-2017.html?page=468",{"2":14}],
+    "CAH2024ELANTRA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2024-elantra.pdf",{"2":15,"1.6":16}],
+    "USH2024ELANTRA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2024-elantra.pdf",{"2":17,"1.6":17}],
+    "USH2011ACCENT":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2011-accent.pdf",{"1.6":2}],
+    "USH2009SONATA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2009-sonata.pdf",{"2.4":18,"3.3":18}],
+    "CAH2024SONATA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2024-sonata.pdf",{"2.5":19}],
+    "USH2010SANTAFE":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2010-santafe.pdf",{"2.4":21,"3.5":21}],
+    "USH2011GENESIS":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2011-genesis.pdf",{"3.8":21,"4.6":21}],
+    "USH2012GENESIS":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2012-genesis.pdf",{"5":2,"3.8":2,"4.6":2}],
+    "USH2013GENESIS":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2013-genesis.pdf",{"5":2,"3.8":2}],
+    "USH2007ENTOURAGE":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2007-entourage.pdf",{"3.8":22}],
+    "USH2023KONA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2023-kona.pdf",{"2":17,"1.6":17}],
+    "USH2025KONA":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-kona.pdf",{"2":17,"1.6":17}],
+    "USH2021PALISADE":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2021-palisade.pdf",{"3.8":23}],
+    "CAH2022PALISADE":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2022-palisade.pdf",{"3.8":24}],
+    "CAH2023PALISADE":["https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2023-palisade.pdf",{"3.8":19}]
+   };
+   const book=name&&tables[c+b[0]+y+name],id=book?.[1][parseFloat(engine)];
+   if(id!==undefined){
+    const schedules=[
+     {"oil":[7500,12],"oilSevere":[3750,6],"plug":[100000,120],"cool":[120000,120,30000,24]},
+     {"oil":[3000,6,5000,6],"oilSevere":[3000,3]},
+     {"oil":[7500,12],"oilSevere":[3750,6]},
+     {"oil":[10000,6],"oilSevere":[5000,3]},
+     {"oil":[12000,12],"oilSevere":[6000,6]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24],"air":[30000,48],"plug":[97500,0]},
+     {"oil":[6000,12],"oilSevere":[3750,6],"plug":[42000,0]},
+     {"oil":[8000,12],"oilSevere":[5000,6],"rotate":[8000,0]},
+     {"oil":[6000,12],"oilSevere":[3000,6],"rotate":[6000,0],"air":[24000,48],"cabin":[12000,24],"plug":[42000,0],"brakeFluid":[48000,48]},
+     {"oil":[8000,12],"oilSevere":[5000,6],"rotate":[8000,0],"air":[24000,36],"cabin":[16000,24],"plug":[96000,0],"brakeFluid":[48000,48],"cool":[120000,120,24000,24]},
+     {"oil":[8000,12],"oilSevere":[5000,6],"rotate":[8000,0],"air":[24000,36],"cabin":[16000,24],"plug":[48000,0],"brakeFluid":[48000,48],"cool":[120000,120,24000,24]},
+     {"oil":[6000,12],"oilSevere":[3000,6]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24],"air":[30000,48],"plug":[97500,0],"cabin":[15000,24]},
+     {"oil":[6000,12],"oilSevere":[3000,6],"air":[24000,48],"plug":[42000,0],"cabin":[15000,24],"rotate":[6000,0],"cool":[120000,120,30000,24]},
+     {"oil":[7500,12]},
+     {"oil":[8000,6],"cool":[192000,120,40000,24],"plug":[160000,0]},
+     {"oil":[8000,6],"cool":[192000,120,40000,24],"plug":[72000,0]},
+     {"oil":[8000,12],"oilSevere":[5000,6]},
+     {"oil":[7500,6],"oilSevere":[3000,3],"cool":[60000,60,25000,24]},
+     {"oil":[8000,6]},
+     {"oil":[8000,6],"cool":[192000,120,40000,24]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"plug":[100000,120]},
+     {"oil":[7500,6],"oilSevere":[3000,3]},
+     {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24],"air":[22500,36],"plug":[97500,0]},
+     {"oil":[12000,12],"oilSevere":[8000,6],"plug":[156000,0],"rotate":[12000,0],"cool":[192000,120,48000,24]}
+    ];
+    const note="Selected services from an archived copy of the manufacturer’s manual. Follow the specified oil grade. Use the shorter oil interval when your driving matches the severe conditions for engine oil in the manual.|以下保養項目來自第三方存檔的原廠手冊。請使用指定等級的機油。如行車情況符合手冊機油一欄列出的嚴苛條件，請按較短週期換油。|以下保养项目来自第三方存档的原厂手册。请使用指定等级的机油。如驾驶情况符合手册机油一栏列出的严苛条件，请按较短周期换油。";
+    return found(schedules[id],book[0],"specific",note);
+   }
+  }
+
+
 });

@@ -434,6 +434,29 @@
     }
   }
 
+
+  if((ca||us)&&b==="Mercedes-Benz"){
+    const mb=s.replace(/^MERCEDES[- ](?:BENZ|AMG)\s+/,"").replace(/^(?:AMG|MAYBACH)[ -]+/,"");
+    if(kind==="BEV"){
+      const eq=/^EQ[ES](?:\b|\d)/.test(mb);
+      if(us&&((eq&&y>=2022&&y<=2025)||(/^B[ -]?(?:CLASS ELECTRIC|ELECTRIC|250E)/.test(mb)&&y>=2014&&y<=2017))){
+        const src=eq?"https://www.mbusa.com/content/dam/mb-nafta/us/owners/prepaid-maintenance/25_Star%20PPM%200513.pdf":"https://www.mbusa.com/content/dam/mb-nafta/us/shop/warranty-maintenance/20_MBFS.STAR.PPM.11.30_FINAL.pdf";
+        return general({brakeFluid:[20000,24],cabin:[20000,24]},src,"The Mercedes-Benz US electric service chart lists brake fluid and the cabin filter at every second 10,000-mile or annual service step. Check the car’s display for other work or earlier reminders.|美國平治電動車保養表以每年或每 10,000 英里為一個週期，每兩個週期更換煞車油和冷氣濾芯。其他項目或較早的保養提示請查看儀錶板。|美国奔驰电动车保养表以每年或每 10,000 英里为一个周期，每两个周期更换制动液和空调滤芯。其他项目或更早的保养提醒请查看仪表盘。");
+      }
+      if(ca&&eq&&y>=2022&&y<=2026)return general({visit:[30000,24],brakeFluid:[0,24],cabin:[30000,24]},"https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/prepaid-maintenance/MBCAN_ELECTRIC_PPM_Brochure_EN.pdf","The dust filter is due at each visit. Replace the charcoal filter and brake fluid every two years. Follow earlier reminders on the instrument panel.|每次保養更換隔塵濾芯，每兩年更換活性碳濾芯及煞車油。如儀錶板較早提示，請提前保養。|每次保养更换防尘滤芯，每两年更换活性炭滤芯和制动液。如仪表盘提前提醒，请提早保养。");
+    }
+    if(!kind&&/^G[ -]?(?:550|55|63)\b/.test(mb)){
+      const glog="Follow the alternating A and B service reminders. Check the G-Class booklet for axle and transfer case service, especially after off-road driving.|請按提示交替進行 A 和 B 保養。車橋及分動箱的保養請參照 G-Class 手冊，尤其是越野行駛後。|请按提示交替进行 A 和 B 保养。车桥及分动箱的保养请参阅 G 级手册，尤其是越野驾驶后。";
+      if(us&&[2010,2012,2013].includes(y))return found({oil:[10000,12]},({2010:"https://www.mbusa.com/mercedesme/vcm/MB/DigitalAssets/pdfmb/maintenancebooklets/MY10-Maintenance-Booklet.pdf",2012:"https://www.mbusa.com/mercedesme/vcm/MB/DigitalAssets/pdfmb/maintenancebooklets/MY12-Maintenance-Booklet.pdf",2013:"https://www.mbusa.com/mercedesme/vcm/MB/DigitalAssets/pdfmb/maintenancebooklets/MY13_Maintenance_Booklet.pdf"}[y]),"specific",glog);
+      const g63=/^G[ -]?63\b/.test(mb);
+      if(ca&&y>=2012&&y<=2015&&(g63?y>=2013:/^G[ -]?550\b/.test(mb))){
+        const spec={oil:[g63?15000:20000,12],cabin:[g63?30000:40000,24]};
+        if(y===2015)Object.assign(spec,{air:[g63?60000:80000,48],plug:[100000,60],brakeFluid:[0,12],frontDiff:[80000,48],rearDiff:[80000,48],transfer:[120000,48]});
+        if(y===2013)spec.brakeFluid=[0,24];
+        return found(spec,["https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2012/service-booklets/MY2012SERVICEGSL-LPQ-31-12-SLG-B08-11EdA.pdf","https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2013/service-booklets/2013_G-Class_Service.pdf","https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2014/service-booklets/G-ClassP-31-14-G-BEdAEN.pdf","https://www.mercedes-benz.ca/content/dam/mb-nafta/ca/owners/operators-manual/2015/service-booklets/FINAL_ENGLISH_MY2015SERVICEG-P-31-15-G-B08-14EdA-.pdf"][y-2012],"specific",glog);
+      }
+    }
+  }
   if((us||ca)&&b==="Mercedes-Benz"&&y>=2005&&y<=2027&&!ev&&!/SPRINTER|METRIS|VITO|SLR|BLACK SERIES|BLACK-SERIES|ELECTRIC|F-CELL|HYDROGEN/.test(s)){
     const name=s.replace(/^MERCEDES[- ](?:BENZ|AMG)\s+/,"").replace(/^(?:AMG|MAYBACH)[ -]+/,"");
     const family=(name.match(/^(CLK|CLA|CLE|CLS|SLC|SLK|SLS|GL[ABCEKS]?|ML|SL|CL|GT|[ABCESGR])(?=[- \d]|$)/)||[])[1];
@@ -538,5 +561,39 @@
    return found({visit:[10000,12],oil:[10000,12],cabin:[20000,24],air:[30000,24],brakeFluid:[0,36,0,24]},"https://www.seat.mx/content/dam/countries/mx/seat-website/descargas/Mantenimiento/Programa_Mantenimiento_SEAT_modelo_2025-service-guide-brochure-all-NA-08-2025.pdf#page=8","specific","The 2025 Mexican service book includes additional work by engine and transmission. The first expanded inspection is at 30,000 km or two years, then every 20,000 km or two years.|2025 年墨西哥保養手冊另按引擎和波箱列明保養項目。首次詳細檢查為 30,000 公里或兩年，其後每 20,000 公里或兩年。|2025 年墨西哥保养手册另按发动机和变速箱列明保养项目。首次详细检查为 30,000 公里或两年，其后每 20,000 公里或两年。");
   if((ca||us)&&b==="Maserati"&&y>=2018&&y<=2026&&!ev&&/^(GHIBLI|LEVANTE|GRECALE|QUATTROPORTE)\b/.test(s))
    return found({},us?"https://www.maserati.com/us/en/ownership/service-assistance/maintenance/maserati-pre-paid-maintenance-programs":"https://www.maserati.com/ca/en/ownership/service-assistance/maintenance/maserati-pre-paid-maintenance","monitor","Look for the next service reminder on your instrument panel. Check the Scheduled Service Plan in your owner’s manual for the work due by time or distance, whichever comes first.|留意儀錶板的下次保養提示。請按車主手冊中的定期保養表，以時間或里數先到者為準。|留意仪表盘的下次保养提醒。请按车主手册中的定期保养表，以时间或里程先到者为准。");
+
+
+  // Original Porsche Cars North America checklists, archived PDF copies.
+  if((ca||us)&&b==="Porsche"&&y>=2005&&y<=2016&&!ev&&kind!=="Diesel"&&!/DIESEL|GT2|GT4|SPEEDSTER|SPYDER|GTS EXCLUSIVE/.test(s)){
+    const car=s.replace(/\s+(AWD|RWD)$/,""),turbo=/TURBO/.test(car);
+    const pdf={"2":"a46fd4420a0e09a7404529c250dcf63c.pdf","34":"a4fe21ba0a0e09a7404529c236bb8451.pdf","37":"a4fd617e0a0e09a7404529c2f6b47d52.pdf","40":"a47138ac0a0e09a7404529c29bb3e917.pdf","42":"a4fc3cfb0a0e09a7404529c2f598b3e9.pdf","44":"a492b2460a0e09a7404529c257ec758d.pdf","47":"a4d553c00a0e09a7404529c2fbd5e4f1.pdf","48":"a4d644e80a0e09a7404529c2f63ce112.pdf","50":"a545cdc60a0e09a7404529c2f4a423e0.pdf","51":"a54d915d0a0e09a7404529c23d0dfe7c.pdf","53":"a54c248e0a0e09a7404529c2e503b81a.pdf","54":"a544b61b0a0e09a7404529c26eb68b06.pdf","56":"a53cba4d0a0e09a7404529c2fd74a6c1.pdf","57":"a53de24a0a0e09a7404529c20b984644.pdf","58":"a4de116a0a0e09a7404529c2d51584d4.pdf","59":"a4f96c8e0a0e09a7404529c2e23c75d5.pdf","63":"a4dc2d5d0a0e09a7404529c219cc15f8.pdf"};
+    const sheet=(id,plugs,oil=true)=>{
+      const rules={brakeFluid:[0,24]};
+      if(oil)rules.oil=[us?10000:15000,12];
+      if(plugs)rules.plug=[(us?plugs[0]:plugs[1])*1000,48];
+      return found(rules,"https://pictures.dealer.com/porscheofarlington/"+pdf[id],"specific","These milestones come from an archived Porsche Cars North America checklist. Check your car’s maintenance booklet for the exact variant and any additional work. Track use may require earlier service.|這些保養週期來自北美保時捷的歷年保養表。請查閱隨車保養手冊，核對車型和其他項目。賽道駕駛可能需要提早保養。|这些保养周期来自北美保时捷的历年保养表。请查阅随车保养手册，核对车型和其他项目。赛道驾驶可能需要提早保养。");
+    };
+    const regular=[40,60],short=[30,45],gt=[24,40],mk08=[36,60];
+    if(!kind){
+      const box=/^(BOXSTER|CAYMAN)(?: S)?(?: (?:COUPE|CONVERTIBLE))?$/.test(car);
+      const carrera=/^911 CARRERA(?: ?4S?| S)?(?: (?:CABRIOLET|COUPE))?$/.test(car),boost=/^911 TURBO(?: S)?(?: (?:CABRIOLET|COUPE))?$/.test(car);
+      if(y<=2007&&(box||carrera&&!(y===2005&&/4/.test(car))||y===2007&&boost))return sheet(2,boost?regular:[60,90],false);
+      if(y===2008&&(box||carrera||boost))return sheet(40,boost?gt:mk08,false);
+      if(/^911 GT3$/.test(car)&&[2007,2008,2010].includes(y))return sheet(y===2010?57:56,gt,false);
+      if(y===2009&&carrera)return sheet(42,regular);
+      if(y>=2010&&y<=2012&&box||y>=2010&&y<=2011&&carrera)return sheet(37,regular);
+      if(y>=2012&&y<=2013&&carrera)return sheet(34,regular);
+      if(y>=2013&&box)return sheet(44,regular);
+      if(y>=2014&&(carrera||boost))return sheet(59,boost?short:regular);
+      if(y===2008&&/^CAYENNE(?: V6)?$/.test(car)&&/6 cyl/i.test(engine))return sheet(54,mk08,false);
+    }
+    if(/^CAYENNE(?: V6| S| GTS| TURBO(?: S)?| S HYBRID)?$/.test(car)&&y>=2009&&y<=2011&&(y<2011?!kind&&!/HYBRID/.test(car):!/GTS|TURBO S/.test(car)))return sheet(y===2009?53:y===2010?50:51,turbo?short:regular);
+    if(/^PANAMERA(?: 4?S?| TURBO(?: S)?| GTS| S (?:E-)?HYBRID)?$/.test(car)&&y>=2010&&y<=2014){
+      if(!(y===2010&&!/^PANAMERA (?:S|4S|TURBO)$/.test(car)||y<2012&&/HYBRID|GTS/.test(car)||y===2014&&/GTS/.test(car))){
+      const plug=turbo||y===2014&&/ 4?S$/.test(car)?short:regular;
+      return sheet(y===2010?47:y===2011?48:y===2014?58:63,plug);
+      }
+    }
+  }
 
 });

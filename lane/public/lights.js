@@ -314,6 +314,7 @@ window.LaneLights = (() => {
  // Keep the assistance wheel visually distinct from the EPS warning with a bang.
  symbols.steering=ring(40,32,25)+ring(40,32,7)+path("M15 29Q24 27 33 30M65 29Q56 27 47 30M36 38L34 55M44 38L46 55");
  const leadCar='<g transform="translate(13 -3) scale(.675)">'+body+'</g>';
+ symbols.shortGap=leadCar+path("M30 40H50");
  symbols.distance=leadCar+path("M30 40H50M24 49H56M17 58H63");
  symbols.adaptive='<g transform="translate(19 -2) scale(.52)">'+body+'</g>'+path("M12 56A28 23 0 0 1 68 56M40 33V38M21 40L25 44M59 40L55 44M40 55L50 41")+dot(40,55,4);
  const small=(id,x,y,scale)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+symbols[id]+'</g>';
@@ -356,6 +357,23 @@ window.LaneLights = (() => {
  const searchable=new Map(entries.map(r=>[r.id,tokens([r.id,r.aliases,...r.copy.map(c=>c[0]),...r.colors.map(c=>tones[c][3])].join(" "))]));
  let language=0,filter="",single="",compact=false;
  const expanded=new Set();
+ const standby=["Standby","待命","待命"],holding=["Speed set","車速已設定","车速已设置"];
+ const comparisons={
+  cruise:[standby,holding],adaptive:[standby,holding],
+  steering:[["Waiting","等待輔助","等待辅助"],["Helping steer","轉向輔助中","转向辅助中"]],
+  distance:[["Shorter gap","較短車距","较短车距"],["Longer gap","較長車距","较长车距"]]
+ };
+ function statusExamples(id,tone,l){
+  const pair=node("div","wl-states"),gap=id==="distance";
+  for(const [i,labels] of comparisons[id].entries()){
+   const item=node("div","wl-state"),lamp=node("span","wl-illustration");
+   const shade=gap?tone:i?"green":"white";
+   lamp.innerHTML=icon(gap&&!i?"shortGap":id,shade);
+   item.append(lamp,node("span","wl-state-key",gap?[["1 bar","1 格","1 格"],["3 bars","3 格","3 格"]][i][l]:tones[shade][l]),node("strong","",labels[l]));
+   pair.append(item);
+  }
+  return pair;
+ }
  function card(r,tone){
   const l=language,[title,action,why]=r.copy[l];
   if(compact&&!single){
@@ -391,7 +409,9 @@ window.LaneLights = (() => {
   };
   button.setAttribute("aria-label",button.textContent+" · "+title);
   summary.setAttribute("aria-label",summary.textContent+" · "+title);
-  details.append(summary,node("p","",why),button,feedback);
+  details.append(summary,node("p","",why));
+  if(comparisons[r.id])details.append(statusExamples(r.id,tone,l));
+  details.append(button,feedback);
   article.append(face,node("p","wl-action",action),details);
   return article;
  }
