@@ -145,16 +145,17 @@
   const root=get("planner"),l=language;
   mast(l);document.title=get("plan-link").textContent+" · lane. by DriveForma";
   window.history?.replaceState?.(null,"","#maintenance"+(l?"-"+labels.langs[l]:""));
-  if(window.LaneMazda){window.LanePlanner.open(root,l,window.LaneMazda);return}
-  root.textContent=["Loading Mazda schedules…","正在載入 Mazda 保養表…","正在加载马自达保养表…"][l];
+  if(window.LaneMazda&&window.LaneVehicles){window.LanePlanner.open(root,l,window.LaneMazda);return}
+  root.textContent=["Loading vehicles and schedules…","正在載入車型和保養表…","正在加载车型和保养表…"][l];
   if(plannerLoading)return;
   plannerLoading=true;
-  const script=make("script");script.src="/lane/mazda.js";
+  const script=make("script"),fleet=!!window.LaneMazda;script.src=fleet?"/lane/vehicles.js":"/lane/mazda.js";
   script.onerror=()=>{
    plannerLoading=false;
+   if(fleet){window.LaneVehicles={};if(planning)plan();return}
    root.textContent=["Schedules unavailable. Refresh to retry.","未能載入，請重新整理。","无法加载，请刷新重试。"][language];
   };
-  script.onload=()=>{plannerLoading=false;if(!window.LaneMazda)script.onerror();else if(planning)plan()};
+  script.onload=()=>{plannerLoading=false;if(!window.LaneMazda||fleet&&!window.LaneVehicles)script.onerror();else if(planning)plan()};
   document.head.append(script);
  }
  function lights(reset=true){
@@ -205,6 +206,10 @@
  "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge oil change lubrication 油泥 潤滑 润滑"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
+ "fm": ["Brake pads (front) + machine rotors","前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
+ "fr": ["Brake pads (front) + new rotors","前輪煞車皮＋新煞車碟","前轮刹车片＋新刹车盘","brakes discs replace replacement frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 換碟 换盘"],
+ "rm": ["Brake pads (rear) + machine rotors","後輪煞車皮＋車削煞車碟","后轮刹车片＋车削刹车盘","brakes discs machining resurface resurfacing turn rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 車碟 车盘"],
+ "rr": ["Brake pads (rear) + new rotors","後輪煞車皮＋新煞車碟","后轮刹车片＋新刹车盘","brakes discs replace replacement rearbrakes 迫力 後迫力 後煞車 后刹车 后制动 換碟 换盘"],
  "fb": ["Brake service (front)","煞車保養（前輪）","刹车保养（前轮）","brakes pads rotors discs frontbrakes 迫力 前迫力 前煞車 前刹车 前制动"],
  "rb": ["Brake service (rear)","煞車保養（後輪）","刹车保养（后轮）","brakes pads rotors discs rearbrakes 迫力 後迫力 後煞車 后刹车 后制动"],
  "cf": ["Cabin air filter","冷氣隔塵網","空调滤芯","pollen hvac ac a/c cabinfilter cabinairfilter airfilter 冷氣濾網 空調濾芯 空调滤清器"],
@@ -365,7 +370,8 @@
   const colored=make("span","accent");colored.textContent=accent+(l===0?".":"");
   get("heading").replaceChildren(heading.slice(0,at),colored,heading.slice(at+accent.length));
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
-  const axle=["fd","fb"].includes(active)?"front":["rd","rb"].includes(active)?"rear":"example";
+  const component=item.brakeService||active;
+  const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   set("caption",labels[axle][l]);
   set("what",item.what[l]);showBattery(l);
   for(const key of ["why","benefit","wait"]){

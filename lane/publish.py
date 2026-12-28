@@ -120,7 +120,7 @@ for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wor
         raise SystemExit("Missing Lane footer asset " + name)
 
 # No directory listing, advisor files or private link in the public guide.
-for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
+for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "market.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
 for folder in (guide, legacy):
     (folder / "index.html").write_text(lane_html, encoding="utf-8")

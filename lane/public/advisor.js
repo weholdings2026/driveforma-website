@@ -1,6 +1,18 @@
 "use strict";
-const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["fb","rb","ti","tr"]],["Battery, belts & lights",["ba","db","bt","lb"]]];
-const display={"ba":"12 V battery replacement","fd":"Front differential fluid","rd":"Rear differential fluid","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Belt + tensioner","fb":"Front brakes","rb":"Rear brakes","ti":"Tire replacement","tr":"Tire repair","ma":"MAF sensor","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
+const groups=[["Filters, climate & engine",["cf","ac","ef","sp","ma","tb","me"]],["Fluids",["of","bf","co","fd","rd"]],["Brakes & tires",["fb","rb","fm","rm","fr","rr","ti","tr"]],["Battery, belts & lights",["ba","db","bt","lb"]]];
+const display={"ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Drive belt + tensioner","fb":"Brakes (front) · service","rb":"Brakes (rear) · service","fm":"Brakes (front) · pads + machine rotors","rm":"Brakes (rear) · pads + machine rotors","fr":"Brakes (front) · pads + new rotors","rr":"Brakes (rear) · pads + new rotors","ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
+for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
+const advisorOrder=groups.flatMap(([,keys])=>keys);
+
+// A pasted conflict needs review. Never guess between repairs on the same axle.
+function removeConflicts(items){
+ let missed=0;
+ for(const group of serviceAlternatives){
+  const found=group.filter(k=>items.has(k));
+  if(found.length>1)for(const k of found){items.delete(k);missed++}
+ }
+ return missed;
+}
 function clean(value){return String(value??"").normalize("NFC").replace(/[ \u3000]+/g," ").trim()}
 function modelText(value){
  return clean(value).replace(/\b(CX|MX|RX)\s*[-–]?\s*(\d{1,2})(?=\b)/ig,(_,m,n)=>m.toUpperCase()+"-"+n);
@@ -42,14 +54,32 @@ function parseExcerpt(input,catalog){
  const year=vehicle[1],model=modelText(vehicle[2].replace(/^mazda\s+(?=cx|mx|rx|mpv|tribute|b-series)/i,"").replace(/^mazda\s+([2356])\b/i,"Mazda$1"));
  const issue=validatePerson({name,year,model});
  if(issue)throw Error(issue);
- if(items.has("bt")&&items.has("db")){items.delete("bt");items.delete("db");missed+=2}
+ missed+=removeConflicts(items);
  return [{name,year,model,items,missed,share:false,lang:0,state:"check",origin:"Pasted"}];
 }
+function normalizeItem(value){
+ return clean(value).toLowerCase().replace(/[,.:()·\-/]/g," ").replace(/\s+/g," ").trim();
+}
+// Require an axle and an explicit repair. Keep plain "front brakes" and
+// "rear brakes" as the original general services.
+function brakeRepair(q){
+ const detail=q.replace(/^r&r /,"replace ").replace(/\s*(?:[+&]|\band\b)\s*/g," ").replace(/\s+/g," ");
+ const axle=detail.match(/\b(front|rear|f|r)\b/g);
+ if(!axle||axle.length!==1)return "";
+ const side=axle[0][0];
+ if(/^(?:brakes?|brake service) (?:front|rear|f|r)$/.test(detail))return side+"b";
+ const task=detail.replace(/\b(front|rear|f|r|brakes?)\b/g,"").replace(/\s+/g," ").trim();
+ if(/^(?:(?:replace |new )?pads? (?:machine|resurface|turn) (?:rotors?|discs?)|(?:machine|resurface|turn) (?:rotors?|discs?) (?:replace |new )?pads?|(?:replace |new )?pads? (?:rotors?|discs?) (?:machining|resurfacing|resurfaced|machined))$/.test(task))return side+"m";
+ if(/^(?:(?:replace |new )?pads? (?:replace |new )?(?:rotors?|discs?)|(?:replace |new )(?:rotors?|discs?) (?:replace |new )?pads?)$/.test(task))return side+"r";
+ return "";
+}
 function matchItem(line,catalog){
- const q=clean(line).toLowerCase().replace(/[,.:()]/g," ").replace(/[-/]/g," ").replace(/\s+/g," ").trim();
+ const q=normalizeItem(line);
  if(!q)return "";
- const exact=catalog.find(s=>[s.short,...s.names].some(n=>n.toLowerCase()===q));
+ const exact=catalog.find(s=>[s.short,display[s.key],...s.names].some(n=>n&&normalizeItem(n)===q));
  if(exact)return exact.key;
+ const repair=brakeRepair(q);
+ if(repair)return repair;
  const aliases=[
  ["ba",/^(?:(?:12 ?v|starter|starting|car) )?battery(?: replacement| replace| test and replace)?$/],
  ["fd",/^(?:f|front) (?:diff|differential)(?: (?:fluid|oil|gear oil))?(?: (?:service|replacement|change|flush))?$/],
@@ -57,8 +87,8 @@ function matchItem(line,catalog){
  ["bf",/^brake fluid(?: (?:change|service|flush|replacement|exchange))?$/],
  ["cf",/^(?:cabin|pollen)(?: air)? filter(?: replacement)?$/],
  ["ef",/^engine air filter(?: replacement)?$/],
- ["fb",/^(?:f|front) brake(?:s| pads?| service| pads? and rotors?)$/],
- ["rb",/^(?:r|rear) brake(?:s| pads?| service| pads? and rotors?)$/],
+ ["fb",/^(?:f|front) brake(?:s| pads?| service)$/],
+ ["rb",/^(?:r|rear) brake(?:s| pads?| service)$/],
  ["ma",/^(?:maf|mass air ?flow)(?: sensor)?(?: service| cleaning| clean)?$/],
  ["tb",/^throttle body(?: service| cleaning| clean)?$/],
  ["bt",/^(?:drive |serpentine )?belts? (?:w |with |and |\+ |& )?tensioner$/],
@@ -94,7 +124,7 @@ function parseBatch(text,catalog){
    const k=matchItem(line,catalog);
    if(k)items.set(k,"");else missed++;
   }
-  if(items.has("bt")&&items.has("db")){items.delete("bt");items.delete("db");missed+=2}
+  missed+=removeConflicts(items);
   return {name,year,model,items,missed,share:false,lang:0,state:"check",origin:"Pasted"};
  });
 }
@@ -107,7 +137,7 @@ function parsePasted(text){
  if(!lines.length)throw Error("Paste at least one service.");
  const items=new Map();let missed=0;
  for(const line of lines){const k=matchItem(line,catalog);if(k)items.set(k,"");else missed++}
- if(items.has("bt")&&items.has("db")){items.delete("bt");items.delete("db");missed+=2}
+ missed+=removeConflicts(items);
  return [{name:"",year:"",model:"",items,missed,state:"check",lang:0}];
 }
 function normalizeModel(raw){
@@ -208,7 +238,7 @@ function sms(d,href){
  }
  function picked(){
    const fragments=[];
-   for(const key of order){
+   for(const key of advisorOrder){
      if(!d.items.has(key))continue;
      const group=create("label","service",display[key]),reason=create("select");
      reason.setAttribute("aria-label","Why recommend "+display[key]+"?");
@@ -279,7 +309,7 @@ function sms(d,href){
     input.onchange=()=>{
       dirty();
       if(input.checked){
-       if(key==="db"||key==="bt")d.items.delete(key==="db"?"bt":"db");
+       for(const choices of serviceAlternatives)if(choices.includes(key))for(const other of choices)if(other!==key)d.items.delete(other);
        d.items.set(key,"");
       }else{d.items.delete(key);if(key==="ba")clearBattery()}
       refresh();

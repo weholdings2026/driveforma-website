@@ -18,6 +18,7 @@ async function tests(files,origin="https://preview.example"){
   const nav={clipboard:{writeText:async t=>{nav.text=t}}};
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -74,7 +75,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 20"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 24"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -141,7 +142,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===20,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===24,"compatible "+hash);
   const names=new Set();
   for(const option of h("list").children){
    option.onclick();
@@ -149,7 +150,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===20,"unique library items");
+  ok(names.size===24,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===h("list").children[0].value,"plain service URL starts at first menu item");
@@ -158,19 +159,19 @@ async function tests(files,origin="https://preview.example"){
  ok(home.window.location.hash==="#services-fd","front differential has an explicit URL");
  home.window.hashchange();ok(active()==="fd","front differential survives reload");
  go("#services");
- ok(filter("")==="ba,bf,fb,rb,cf,ac,co,fd,rd,db,bt,ef,of,lb,me,ma,sp,tb,tr,ti","component order");
- for(const [q,keys] of [["cca","ba"],["br","bf,fb,rb"],["BR f","bf,fb"],["br fr","fb"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fb,rb"],["煞車","bf,fb,rb"],["刹车","bf,fb,rb"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
+ ok(filter("")==="ba,bf,fm,fr,rm,rr,fb,rb,cf,ac,co,fd,rd,db,bt,ef,of,lb,me,ma,sp,tb,tr,ti","component order");
+ for(const [q,keys] of [["cca","ba"],["br","bf,fm,fr,rm,rr,fb,rb"],["BR f","bf,fm,fr,fb"],["br fr","fm,fr,fb"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fm,fr,rm,rr,fb,rb"],["煞車","bf,fm,fr,rm,rr,fb,rb"],["刹车","bf,fm,fr,rm,rr,fb,rb"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(h("list").children.length===20&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(h("list").children.length===24&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
  ok(h("art").innerHTML.includes("12 V battery replacement"),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  h("langs").children[1].onclick();ok(active()==="sp"&&h("list").children[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(h("list").children.length===20,"escape clears search");
+ ok(h("list").children.length===24,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   ok(active()===code&&h("art").innerHTML.includes(apiNames.get(code)[2]),"public service deep link "+code);
@@ -282,6 +283,23 @@ async function tests(files,origin="https://preview.example"){
  ok(!g("battery-test").hidden&&g("copy").disabled,"pasted battery needs review");
  sel("status","ready");fillCCA("rated","650");fillCCA("tested","600");
  ok(g("copy").disabled&&g("status").value==="check","readings invalidate earlier review");
+ for(const group of g("choices").children){
+   const titles=group.children[1].children.map(label=>label.children[1]);
+   ok(titles.every((t,i)=>!i||titles[i-1].localeCompare(t,"en")<=0),"alphabetical services in "+group.children[0].textContent);
+ }
+ click("new");check("fb");check("rb");
+ ok(g("preview").href.endsWith("#2EXXXXAZ2")&&api.decodeGuide("#2EXXXXAZ2").items.size===2,"legacy axle codes");
+ check("fr");check("rm");
+ ok(g("preview").href.endsWith("#2EXXXXJN2"),"independent front replacement and rear resurfacing");
+ check("fm");check("rr");
+ ok(g("total").textContent==="2"&&g("preview").href.endsWith("#2EXXXXGY2"),"one repair per axle");
+ for(const suffix of ["GN","JY","AG","ZY"])ok(!api.decodeGuide("#2EXXXX"+suffix+"2"),"reject conflicting axle codes "+suffix);
+ g("paste").value="Replace front brake pads and machine rotors\nRear pads + new rotors";click("import");
+ ok(g("copy").disabled&&g("preview").href.endsWith("#2EXXXXGY2"),"pasted mixed brake repairs need review");
+ g("paste").value="Lee | 2023 | CX-5 | Front brake pads & rotors, resurface rear discs and replace pads";click("import");
+ ok(g("preview").href.endsWith("#2E23M5JN2"),"batch matches axle and repair");
+ g("paste").value="Vehicle: 2023 CX-5\nAdditional Service Recommendations\nFront pads + machine rotors\nFront brake pads and new rotors\nRear brake service";click("import");
+ ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2E23M5Z1"),"pasted conflicting repairs skipped for review");
  let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);

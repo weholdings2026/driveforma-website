@@ -46,7 +46,7 @@ def norm(s):
     return re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKD", s.lower()).encode("ascii","ignore").decode())
 
 def clean(s):
-    return " ".join(str(s or "").split())[:140]
+    return " ".join(str(s or "").replace("|"," ").split())[:140]
 
 def make_name(s):
     special = {"bmw":"BMW","ram":"Ram","gmc":"GMC","mercedesbenz":"Mercedes-Benz","mini":"MINI","landrover":"Land Rover","vw":"Volkswagen","fiat":"FIAT","byd":"BYD","smart":"smart","polestar":"Polestar","mg":"MG","jaguar":"Jaguar","alfaromeo":"Alfa Romeo","astonmartin":"Aston Martin","mclaren":"McLaren","rollsroyce":"Rolls-Royce","mazda":"Mazda","genesis":"Genesis","tesla":"Tesla"}
@@ -63,7 +63,7 @@ def fuel_type(model, fuel):
     f = (model+" "+fuel).lower()
     if "hydrogen" in f or "fuel cell" in f:return "FCEV"
     if re.search("plug.in|phev|prime\\b|enchufable",f):return "PHEV"
-    if "electricity" in f or "eléctrico" in f or fuel=="BEV":return "BEV"
+    if "electricity" in f or "eléctrico" in f or fuel=="BEV" or fuel.strip().lower()=="ev":return "BEV"
     if re.search("hybrid|híbrido|hev\\b",f):return "HEV"
     if "diesel" in f or "diésel" in f:return "Diesel"
     return ""
@@ -89,6 +89,13 @@ def us_table():
                 return keys,table
         except (OSError, ValueError, KeyError, zipfile.BadZipFile, StopIteration):
             continue
+    # Pinned public-domain EPA column subset (2026-11-20) if live downloads fail.
+    raw=read("https://raw.githubusercontent.com/AIKitLLC/nhtsa-edge-api/825a9ecc68ea0e1c2373c0dd4ac198e3f5c3a4d7/data/epa/vehicles.tsv")
+    table=iter(line.split("\t") for line in raw.decode("utf-8-sig").splitlines())
+    keys=next(table)
+    if {"make","model","year","trany","fuelType1"}.issubset(keys) and raw.count(b"\n")>=50744:
+        print("Lane catalogue using EPA snapshot 2026-11-20")
+        return keys,table
     raise ValueError("No complete EPA table")
 
 def rows_us():

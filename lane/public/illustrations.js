@@ -1,6 +1,6 @@
 "use strict";
 function draw(item,lang){
- const k=item.key, ink="#12192e",gold="#ffbd50",ice="#97dfff",lilac="#b4a8ff",white="#fff9ea",dark="#25314d",sil="#b9c8e2",red="#ff8062",none="none";
+ const k=item.brakeService||item.key, ink="#12192e",gold="#ffbd50",ice="#97dfff",lilac="#b4a8ff",white="#fff9ea",dark="#25314d",sil="#b9c8e2",red="#ff8062",none="none";
  const U=n=>`url(#ln-paint-${n})`, metal=U('steel'), oil=U('oil'), violet=U('amethyst'),rub=U("rubber"),rim=U("rim"),shine=U("glow"),blue=U("blue");
  const group=(body,t="",a="")=>`<g ${t?'transform="'+t+'"':""} ${a}>${body}</g>`;
  const path=(d,f=none,s=ink,w=3,attr="")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" ${attr}/>`;

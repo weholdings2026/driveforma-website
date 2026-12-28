@@ -1,0 +1,219 @@
+"use strict";
+// Vehicle identity comes from official listings. Maintenance rules are separate,
+// market-specific, and always carry an independent source and scope.
+window.LaneMarket=(()=>{
+ const manuals={"Alfa Romeo":[null,"https://www.alfaromeoconnect.com/en-us/my-vehicle/vehicle-information.html"],"Maserati":["https://ownerdocumentation.maserati.com/","https://ownerdocumentation.maserati.com/"],
+ "Toyota": [
+  "https://www.toyota.ca/en/owners/maintenance-schedule/",
+  "https://www.toyota.com/owners/warranty-owners-manuals"
+ ],
+ "Lexus": [
+  "https://www.lexus.ca/en/maintain-your-lexus/maintenance-schedule/",
+  "https://www.lexus.com/manuals"
+ ],
+ "Honda": [
+  "https://www.honda.ca/en/service-parts/maintenance-schedules",
+  "https://mygarage.honda.com/s/manuals-search?brand=honda"
+ ],
+ "Acura": [
+  "https://www.acura.ca/en/service-parts/maintenance-schedules",
+  "https://mygarage.honda.com/s/manuals-search?brand=acura"
+ ],
+ "Nissan": [
+  "https://maintenance-schedules.nissan.ca/years/?LocaleID=en_CA",
+  "https://www.nissanusa.com/maintenance-schedules/years/?LocaleID=en_US"
+ ],
+ "Infiniti": [
+  "https://maintenance-schedules.infiniti.ca/maintenance-schedules/years/?LocaleID=en_CA&MakeID=68",
+  "https://www.infinitiusa.com/maintenance-schedules/years/?LocaleID=en_US&MakeID=68"
+ ],
+ "Mitsubishi": [
+  "https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",
+  "https://owners.mitsubishicars.com/s/vehicle-resources/"
+ ],
+ "Subaru": [
+  "https://www.subaru.ca/WebPage.aspx?WebSiteID=282&WebPageID=18541",
+  "https://www.subaru.com/owners/vehicle-resources.html"
+ ],
+ "Hyundai": [
+  "https://www.hyundaicanada.com/en/owners-section/maintenance",
+  "https://www.hyundaiusa.com/us/en/maintenance-schedule"
+ ],
+ "Kia": [
+  "https://ownersmanual.kia.com/",
+  "https://ownersmanual.kia.com/"
+ ],
+ "Ford": [
+  "https://www.ford.ca/support/owner-manuals",
+  "https://www.ford.com/support/owner-manuals"
+ ],
+ "Lincoln": [
+  "https://www.lincolncanada.com/support/owner-manuals",
+  "https://www.lincoln.com/support/owner-manuals"
+ ],
+ "Buick": [
+  "https://www.buick.ca/en/support/vehicle/manuals-guides",
+  "https://www.buick.com/support/vehicle/manuals-guides"
+ ],
+ "GMC": [
+  "https://www.gmccanada.ca/en/support/vehicle/manuals-guides",
+  "https://www.gmc.com/support/vehicle/manuals-guides"
+ ],
+ "Chevrolet": [
+  "https://www.chevrolet.ca/en/support/vehicle/manuals-guides",
+  "https://www.chevrolet.com/support/vehicle/manuals-guides"
+ ],
+ "Cadillac": [
+  "https://www.cadillaccanada.ca/en/support/vehicle/manuals-guides",
+  "https://www.cadillac.com/support/vehicle/manuals-and-guides"
+ ],
+ "Mopar": [
+  "https://www.mopar.com/en-ca/my-vehicle/vehicle-information.html",
+  "https://www.mopar.com/en-us/my-vehicle/vehicle-information.html?redirect=ms"
+ ],
+ "Jaguar": [
+  "https://www.ownerinfo.jaguar.com/",
+  "https://www.ownerinfo.jaguar.com/"
+ ],
+ "Land Rover": [
+  "https://www.ownerinfo.landrover.com/",
+  "https://www.ownerinfo.landrover.com/"
+ ],
+ "Porsche": [
+  "https://manual.porsche.com/",
+  "https://manual.porsche.com/"
+ ],
+ "Volkswagen": [
+  "https://maintenance.vw.ca/",
+  "https://maintenance.vw.com/"
+ ],
+ "Audi": [
+  "https://www.audimaintenance.ca/",
+  "https://maintenance.audiusa.com/"
+ ],
+ "BMW": [
+  "https://bao.bmwgroup.com/",
+  "https://www.bmwusa.com/owners-manuals.html"
+ ],
+ "Mercedes-Benz": [
+  "https://www.mercedes-benz.ca/en/owners/service-warranty-manuals",
+  "https://www.mbusa.com/en/owners/manuals"
+ ],
+ "MINI": [
+  "https://www.mini.ca/en/discover/owners-manual",
+  "https://www.miniusa.com/owners/tools-support/owner-manuals.html"
+ ],
+ "Genesis": [
+  "https://www.genesis.com/ca/en/owners/owners-resources/download-centre.html",
+  "https://ownersmanual.genesis.com/"
+ ],
+ "Volvo": [
+  "https://www.volvocars.com/en-ca/support/",
+  "https://www.volvocars.com/us/support/"
+ ],
+ "Polestar": [
+  "https://www.polestar.com/en-ca/manual/",
+  "https://www.polestar.com/us/manual/"
+ ],
+ "Rivian": [
+  "https://rivian.com/en-CA/support/vehicle-docs",
+  "https://rivian.com/support/vehicle-docs"
+ ],
+ "Tesla": [
+  "https://www.tesla.com/ownersmanual/",
+  "https://www.tesla.com/ownersmanual/"
+ ],
+ "smart": [
+  null,
+  "https://www.mbusa.com/en/smart/smart-manuals"
+ ],
+ "Mazda": [
+  "https://www.mazda.ca/en/mazda-owners/Overview/owner-manuals/",
+  "https://www.mazdausa.com/owners/how-to-use-my-mazda"
+ ]
+};
+ const sources={
+   CA:["Natural Resources Canada","https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64"],
+   US:["FuelEconomy.gov","https://www.fueleconomy.gov/feg/download.shtml"],
+   MX:["CONUEE","https://www.datos.gob.mx/dataset/catalogo_rendimiento_combustible_vehiculos_ligeros_venta_mexico"]
+ };
+
+ function manual(country,make){
+  const name=["Ram","Chrysler","Dodge","Jeep","FIAT"].includes(make)?"Mopar":make;
+  return manuals[name]?.[{CA:0,US:1}[country]]||"";
+ }
+ // Model matching uses boundaries so that a CX-5 cannot match a CX-50.
+ const hondas={
+  Honda:{"CIVIC":[2006,2016],"PILOT":[2006,2019],"CR-V":[2007,2017],"ACCORD":[2006,2018],"RIDGELINE":[2006,2023,2022],"ODYSSEY":[2005,2018],"FIT":[2007,2021,2020],"HR-V":[2016,2023],"ELEMENT":[2007,2011,2010],"INSIGHT":[2010,2019,2021],"CR-Z":[2011,2017,2016],"CROSSTOUR":[2012,2016,2015],"S2000":[2006,2010,2009],"PASSPORT":[2019,2019],"PRELUDE":[2026,2026]},
+  Acura:{TSX:[2006,2014,2013],CSX:[2007,2012,2011],ILX:[2013,2023,2022],TLX:[2015,2021,2025],MDX:[2007,2022],RDX:[2007,2019],RLX:[2014,2021,2020],RL:[2005,2012,2011],ZDX:[2010,2014,2013],INTEGRA:[2023,2023],ADX:[2025,2025]}
+ };
+ const minder="Follow the codes on the dashboard first. The car tracks how you drive. Change the oil at least once a year and the brake fluid at least every three years. The numbers below are time limits. Your car may call for service sooner.|請先遵從儀錶提示，系統會按駕駛情況計算。機油最少每年更換一次，煞車油最少每三年更換一次。以下為時間上限，車輛可能提早提示。|请优先遵循仪表提示，系统会根据驾驶情况计算。机油至少每年更换一次，刹车油至少每三年更换一次。以下是时间上限，车辆可能提前提示。";
+ const basic="Use this as a reminder to check the service list for your exact model. Each visit can include different work. Follow the manual and any earlier dashboard reminder.|這是查看該車型保養清單的提示。每次保養內容或有不同，請以手冊和較早出現的儀錶提示為準。|这是查看该车型保养清单的提醒。每次保养内容可能不同，请以手册和较早出现的仪表提示为准。";
+ function match(r){
+  const {market:c,year:y,make:b,model,engine,kind}=r;
+  const us=c==="US",ca=c==="CA",s=model.toUpperCase(),ev=kind==="BEV"||kind==="FCEV";
+  const guide=manual(c,b);
+  const found=(rules,link,scope="specific",note="",more={})=>({rules,sources:[...new Set([link,guide].filter(Boolean))],scope,advice:note,...more});
+  const general=(rules,link,note=basic)=>found(rules,link,"brand",note);
+  if(!us&&!ca)return found({},null,"manual");
+  if(ca&&hondas[b]&&!ev){
+   const base=Object.keys(hondas[b]).find(k=>s===k||s.startsWith(k+" ")||s.startsWith(k+"("));
+   if(base){
+    const [from,zero,end=2026]=hondas[b][base];
+    if(y>=from&&y<=end&&!(base==="MDX"&&y===2021)&&!(base==="INSIGHT"&&y>2014&&y<2019)){
+     const code=y>=zero?"A0":"AB";
+     return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://www."+b.toLowerCase()+".ca/-/media/Brands/"+b+"/Maintenance-Schedule/PDF/Maintenance-Minder-"+code+"-Schedule---ENG.pdf","monitor",minder,{code});
+    }
+   }
+   if(y===2005&&/^CR-V\b/.test(s)){
+    const spec={oilLimit:[8000,6],oilFilter:[16000,12],rotate:[16000,0],beltCheck:[48000,24],cabin:[48000,24],plug:[176000,0],brakeFluid:[0,36],cool:[192000,120,96000,60]};
+    if(/^[AM]/.test(r.gear))Object.assign(spec,r.gear.startsWith("M")?{mt:[96000,36]}:{at:[96000,36,48000,24]});
+    if(["AWD","4WD"].includes(r.drive))spec.rearDiff=[96000,48];
+    return found(spec,"https://techinfo.honda.com/rjanisis/pubs/om/ah/a9b0505om/enu/9b0505om.pdf#page=191");
+   }
+  }
+  if(us&&b==="Honda"&&!ev){
+   const path=y===2025&&/^CIVIC\b/.test(s)&&!/HATCH|TYPE R/.test(s)?"AT202525IOM/enu/details/131265047-12935":y===2024&&/^CR-V\b/.test(s)?"A3A02424IOM/enu/details/131240047-391987":y===2025&&/^ACCORD\b/.test(s)?"A30A2525IOM/enu/details/131236047-12935":"";
+   if(path)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/"+path+".html","monitor",minder,{code:"US"});
+  }
+  if(b==="Tesla"&&/^MODEL [3YSX]\b|^CYBERTRUCK\b/.test(s)){
+   const id=s.startsWith("CYBERTRUCK")?"cybertruck":"model"+s[6].toLowerCase();
+   const folder=({model3:y<=2023?"2017_2023_model3":"model3",modely:y<=2024?"2020_2024_modely":"modely",models:y<=2020?"2012_2020_models":"models",modelx:y<=2020?"2015_2020_modelx":"modelx"})[id]||id;
+   const spec={testBrake:[0,48],wipers:[0,12],rotate:[us?6250:10000,0]};
+   if(id==="cybertruck")spec.hepa=[0,24];else spec.cabin=[0,24];
+   const note="Rotate earlier if the tread differs by 1.5 mm (2/32 in). Check that the wheels can swap positions. With salted winter roads, clean and lubricate calipers every year or "+(us?"12,500 mi":"20,000 km")+", whichever comes first. Test the brake fluid sooner under heavy braking.|胎紋深度相差 1.5 毫米便提早換位，先確認輪胎能否互換。冬季常在灑鹽路上行車，每年或 "+(us?"12,500 mi":"20,000 km")+" 清潔及潤滑卡鉗，以先到者為準。經常重煞須提早測試煞車油。|胎纹深度相差 1.5 毫米时需提前换位，先确认轮胎能否互换。冬季常在撒盐路面行车，每年或 "+(us?"12,500 mi":"20,000 km")+" 清洁和润滑卡钳，以先到者为准。经常重刹应提前检测刹车油。";
+   return found(spec,"https://www.tesla.com/ownersmanual/"+folder+"/en_"+(us||id==="modelx"?"us":"ca")+"/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html","specific",note,{tesla:id});
+  }
+  if(ca&&b==="Subaru"&&y>=2012&&y<=2026&&!ev&&!kind&&(/^(FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX)\b/.test(s)||y===2018&&/^(BRZ|CROSSTREK)\b/.test(s))){
+   const spec={oil:[10000,6],rotate:[20000,12],brakeService:[20000,12]};
+   if(y===2012||y===2018)Object.assign(spec,{brakeFluid:[60000,36],plug:[100000,60]});
+   return general(spec,y===2018?"https://www.subaru.ca/content/7907/Media/General/webimage/whybuy/Subaru_Warranty_Booklet_EN.pdf#page=24":"https://www.subaru.ca/content/7907/Media/General/webimage/500k/2012_MaintenancePoster_EN.pdf");
+  }
+  if(us&&b==="Toyota"){
+   const m=/^COROLLA\b/.test(s)&&!/HATCH|CROSS|IM\b|GR |MATRIX/.test(s)?"Corolla":/^RAV4\b/.test(s)?"RAV4":/^CAMRY\b/.test(s)?"Camry":null;
+   const ok=m==="Corolla"&&(y===2008||y>=2012&&y<=2025)||m==="RAV4"&&[2008,2013,2014,2015,2016,2018,2019,2021,2023,2024].includes(y)||m==="Camry"&&[2012,2013,2014,2015,2017,2018,2021,2022,2023,2024,2025].includes(y);
+   const hybrid=kind==="HEV"&&m==="Camry"&&y===2025;
+   if(ok&&(!kind&&y!==2025||m==="Corolla"&&!kind||hybrid)&&(!/PRIME|HYBRID|PHEV/.test(s)||hybrid)&&(!/CAMRY/.test(s)||/\b[46] cyl/.test(engine))){
+    const key=String(y).slice(2)+m,early=y<=2015&&y>2008,v6=m==="Camry"&&y>=2018&&/6 cyl/.test(engine);
+    const file=early?y+"_Toyota_"+m+"_WMG"+(["15Camry","14Camry","14RAV4","13RAV4","13Corolla"].includes(key)?"_lr":""):"T-MMS-"+key;
+    const spec={oil:y===2008?[5000,6]:[10000,12],rotate:[5000,6],air:[30000,36],cabin:m==="Camry"&&y>=2017?[10000,12]:key==="08Corolla"?[20000,24]:[30000,36],plug:v6?[60000,72]:[120000,144],cool:[100000,120,50000,60]};
+    if(y!==2008)spec.oilSevere=[5000,6];
+    if(hybrid)spec.inverter=[150000,180,50000,60];
+    return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。");
+   }
+  }
+  if(["Toyota","Lexus"].includes(b)&&!/SUPRA|GR86|FR-S|YARIS IA/.test(s)){
+   const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2020/schedule-service-appointment/":"https://support.toyota.com/s/article/How-often-should-I-ma-10042?language=en_US"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/service");
+   return general({visit:[us?5000:8000,6]},url);
+  }
+  if(us&&b==="Volvo"&&y>=2022&&y<=2027)return general({visit:ev?[y===2027&&/^EX60\b/.test(s)?25000:20000,24]:[10000,12]},"https://www.volvocars.com/us/support/topic/10525/");
+  if(us&&["GMC","Chevrolet"].includes(b)&&!ev&&!kind&&!/CORVETTE|2500|3500|HD\b|VOLT|EV\b/.test(s))return general({oil:[7500,0],rotate:[7500,0]},"https://www."+b.toLowerCase()+".com/support/vehicle/maintenance/schedule/about-ice");
+  if(us&&b==="Nissan"&&y>=2014&&y<=2016&&!kind&&/^(ALTIMA|MAXIMA|SENTRA|VERSA|370Z|JUKE)\b/.test(s)){
+   const spec={oil:[5000,6],cool:[105000,84,75000,60]};
+   if(!s.startsWith("370Z"))spec.rotate=[5000,6];
+   return found(spec,y===2015?"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2015/2015-nissan-service-maintenance-guide.pdf#page=12":"https://owners.nissanusa.com/content/techpub/common/"+y+"/"+y+"-nissan-service-maintenance-guide.pdf#page="+(y===2016?11:12));
+  }
+  return found({},null,"manual");
+ }
+ return {sources,manual,match};
+})();

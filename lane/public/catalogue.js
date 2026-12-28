@@ -49,7 +49,11 @@ const codes = {
  "me": "X",
  "ac": "Q",
  "of": "O",
- "ba": "V"
+ "ba": "V",
+ "fm": "G",
+ "rm": "J",
+ "fr": "N",
+ "rr": "Y"
 };
 const order = [
  "fd",
@@ -71,8 +75,13 @@ const order = [
  "me",
  "ac",
  "of",
- "ba"
+ "ba",
+ "fm",
+ "rm",
+ "fr",
+ "rr"
 ];
+const serviceAlternatives=[["db","bt"],["fb","fm","fr"],["rb","rm","rr"]];
 const labels = {
  "langs": [
   "en",
@@ -1136,6 +1145,70 @@ const catalog = [
  ]
 }
 ];
+// A brake service, resurfacing and rotor replacement are separate choices per axle.
+// Keep the existing service keys for old links and share the matching axle illustration.
+for(const [base,side,tc,sc,machine,replace] of [
+ ["fb","Front","前輪","前轮","fm","fr"],
+ ["rb","Rear","後輪","后轮","rm","rr"]
+]){
+ const service=catalog.find(item=>item.key===base);
+ const hardware=[
+  "A brake service checks pad and rotor wear and cleans and lubricates the moving hardware where specified. New pads or rotor work are separate repairs.",
+  "煞車保養會檢查煞車皮和煞車碟的磨損情況，並按規定清潔及潤滑活動部件。更換煞車皮、車削或更換煞車碟屬另外的維修項目。",
+  "刹车保养会检查刹车片和刹车盘的磨损情况，并按规定清洁和润滑活动部件。更换刹车片、车削或更换刹车盘是另外的维修项目。"
+ ];
+ service.what=service.what.map((text,i)=>text+(i===0?" ":"")+hardware[i]);
+ const common={brakeService:base,tags:service.tags};
+ catalog.push({
+  ...common,key:machine,short:side+" pads + machine rotors",
+  names:[side+" brake pads and rotor resurfacing",tc+"更換煞車皮及車削煞車碟",sc+"更换刹车片及车削刹车盘"],
+  cut:["rotor resurfacing","車削煞車碟","车削刹车盘"],
+  what:[
+   "The pads squeeze a metal disc called a rotor to slow the wheel. The technician fits new pads on both "+side.toLowerCase()+" wheels and uses a lathe to shave a thin layer off both faces of each existing rotor.",
+   "煞車皮夾緊煞車碟，令車輪減速。技師會更換左右"+tc+"的煞車皮，並用車床從原有煞車碟的兩面削去一層薄薄的金屬。",
+   "刹车片夹紧刹车盘，使车轮减速。技师会更换左右"+sc+"的刹车片，并用车床从原有刹车盘的两面各削去一薄层金属。"
+  ],
+  why:[
+   "Shallow grooves or uneven thickness can leave new pads pressing unevenly. Resurfacing is suitable only if the manufacturer allows it, the rotors are sound and measurements show they’ll still meet thickness limits after machining.",
+   "淺坑紋或厚薄不均會令新煞車皮受力不均。只有車廠允許、碟身完好，而且量度後確定車削後的厚度仍符合規格，才適合車削。",
+   "浅沟槽或厚薄不均会使新刹车片受力不均。只有厂家允许、盘体完好，且测量后确认车削后的厚度仍符合规定，才适合车削。"
+  ],
+  benefit:[
+   "A smooth, even surface helps the new pads make consistent contact. Reusing sound rotors can save the cost of buying new ones.",
+   "平整的碟面有助新煞車皮均勻貼合。繼續使用狀況良好的煞車碟，還可省下購買新碟的費用。",
+   "平整的盘面有助于新刹车片均匀贴合。继续使用状况良好的刹车盘，还可省下购买新盘的费用。"
+  ],
+  wait:[
+   "If the pads wear through, the metal backing can cut grooves too deep to machine out. You may then need new rotors. If you hear grinding or braking feels weak, stop safely and arrange assistance.",
+   "煞車皮一旦磨光，金屬底板可能在碟面刮出深坑，屆時車削也無法修復，可能要更換煞車碟。若聽到金屬磨擦聲或制動力減弱，請安全停車並求助。",
+   "刹车片一旦磨光，金属背板可能在盘面刮出深槽，届时车削也无法修复，可能需要更换刹车盘。若听到金属摩擦声或制动力减弱，请安全停车并求助。"
+  ]
+ },{
+  ...common,key:replace,short:side+" pads + new rotors",
+  names:[side+" brake pads and new rotors",tc+"更換煞車皮及煞車碟",sc+"更换刹车片及刹车盘"],
+  cut:["new rotors","煞車碟","刹车盘"],
+  what:[
+   "The pads grip a metal disc called a rotor. Friction slows the wheel and creates heat. The technician replaces both the pads and the rotors on the two "+side.toLowerCase()+" wheels.",
+   "煞車皮夾緊煞車碟，靠摩擦令車輪減速，同時產生熱力。技師會將左右"+tc+"的煞車皮及煞車碟一併換新。",
+   "刹车片夹紧刹车盘，靠摩擦使车轮减速，同时产生热量。技师会将左右"+sc+"的刹车片和刹车盘一并换新。"
+  ],
+  why:[
+   "New pads alone can’t fix a rotor with a deep crack or too little metal. Deep grooves may also require replacement if smoothing them would leave too little metal to meet the manufacturer’s thickness limit.",
+   "若煞車碟有深裂紋或過薄，單換煞車皮無法解決問題。若碟面坑紋太深，車平後的厚度會低於車廠規定，也需要換碟。",
+   "若刹车盘有深裂纹或过薄，单换刹车片无法解决问题。若盘面沟槽太深，车平后的厚度会低于厂家规定，也需要换盘。"
+  ],
+  benefit:[
+   "New rotors give the pads even surfaces to grip and restore the metal thickness that helps absorb heat during braking.",
+   "新煞車碟讓煞車皮均勻貼合，並恢復原有的碟身厚度，有助吸收煞車時產生的熱力。",
+   "新刹车盘让刹车片均匀贴合，并恢复原有的盘体厚度，有助于吸收刹车时产生的热量。"
+  ],
+  wait:[
+   "A rotor worn too thin can overheat more easily, and braking may weaken. If a rotor has a deep crack or has reached its discard limit, or you hear grinding or feel reduced braking, stop safely and arrange a tow.",
+   "過薄的煞車碟較易過熱，制動力可能減弱。若煞車碟有深裂紋或薄至報廢限度，或聽到金屬磨擦聲、感到制動力減弱，請安全停車並安排拖車。",
+   "过薄的刹车盘更容易过热，制动力可能减弱。若刹车盘有深裂纹或薄至报废限度，或听到金属摩擦声、感到制动力减弱，请安全停车并安排拖车。"
+  ]
+ });
+}
 // CCA is a comparison against the installed battery's label. A review flag
 // is not a diagnosis. Use integer comparisons before rounding for display.
 function batteryTest(d){
@@ -1149,7 +1222,7 @@ function batteryTest(d){
 }
 function encodeGuide(d){
  const lng="ETS"[d.lang],model=d.model||"XX",year=d.year||"";
- if(!lng||!d.items.size||d.items.has("bt")&&d.items.has("db")||model!=="XX"&&!Object.hasOwn(models,model))return "";
+ if(!lng||!d.items.size||serviceAlternatives.some(group=>group.filter(k=>d.items.has(k)).length>1)||model!=="XX"&&!Object.hasOwn(models,model))return "";
  if(year&&(!/^20[0-9]{2}$/.test(year)||model==="XX"))return "";
  const prefix="2"+lng+(year?year.slice(2):"XX")+model;
  const list=order.filter(k=>d.items.has(k));
