@@ -53,8 +53,8 @@
 <div id="picked"></div>
 <div id="battery-test" hidden>
 <div class="cca-fields">
-<label>Rated CCA<input id="cca-rated" inputmode="numeric" maxlength="4" placeholder="Battery label" autocomplete="off"></label>
-<label>Tested CCA<input id="cca-tested" inputmode="numeric" maxlength="4" placeholder="Tester reading" autocomplete="off"></label>
+<label>Rated CCA<input id="cca-rated" inputmode="numeric" pattern="[0-9]{1,4}" placeholder="Battery label" autocomplete="off"></label>
+<label>Tested CCA<input id="cca-tested" inputmode="numeric" pattern="[0-9]{1,4}" placeholder="Tester reading" autocomplete="off"></label>
 </div>
 <p class="minor" id="cca-summary" role="status"></p>
 </div>

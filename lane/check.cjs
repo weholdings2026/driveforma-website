@@ -243,6 +243,8 @@ async function tests(files,origin="https://preview.example"){
  c.window.location.hash="#2E25M9FRK";c.window.hashchange();ok(el("client").hidden&&!el("incomplete").hidden,"truncated");
  click("new");ok(g("name").value===""&&g("year").value===""&&!g("text").value&&g("copy").disabled,"reset");
  check("db");check("bt");ok(g("total").textContent==="1"&&g("preview").href.endsWith("XXT1"),"conflicting belts");
+ g("name").value="陳小明";g("name").oninput();
+ ok(g("name").value==="陳小明","CJK names");g("name").value="陳小明789";g("name").oninput();ok(g("name").value==="陳小明","invalid name edit");
  g("name").value="Alan";g("name").oninput();sel("model","M5");sel("year","2023");check("cf");g("langs").children[1].onclick();await click("link");ok(nav.text===guideURL+"#2T23M5KT2",nav.text);await click("copy");ok(nav.text.startsWith("Alan")&&nav.text.endsWith("M5KT2"),"greeting");
  click("paste-open");click("two");click("import");ok(!g("review").hidden&&g("copy").disabled&&g("preview").href===live,"review first");
  sel("status","ready");await click("link");ok(nav.text===live,"first");
@@ -265,9 +267,25 @@ async function tests(files,origin="https://preview.example"){
   ok(measure(rated,tested).review===trigger,"CCA boundary "+rated+" "+tested);
  }
  for(const invalid of [[0,10],[600,""],["",300],[500,-1],[500,1.5],[500,10000]])ok(measure(...invalid).error,"invalid CCA "+invalid);
+ function rejectInvalid(input,limit){
+  const last=input.value;
+  ok(input.inputMode==="numeric"&&input.pattern==="[0-9]{1,"+limit+"}","whole number field");
+  for(const value of ["78789gjh","-5","+9","123.4","1e3","12,34"," ".repeat(2),"9".repeat(limit+1)]){
+   let blocked=false;
+   input.onpaste({clipboardData:{getData:()=>value},preventDefault(){blocked=true}});
+   ok(blocked&&input.value===last,"reject paste "+value);
+   input.value=value;input.oninput();ok(input.value===last,"restore invalid edit "+value);
+   blocked=false;input.ondrop({dataTransfer:{getData:()=>value},preventDefault(){blocked=true}});
+   ok(blocked&&input.value===last,"reject dropped "+value);
+  }
+  let blocked=false;
+  input.onbeforeinput({inputType:"insertText",data:"g",preventDefault(){blocked=true}});
+  ok(blocked,"reject letter before insert");
+ }
  const fillCCA=(key,value)=>{const input=g("cca-"+key);input.value=value;input.oninput()};
  check("ba");ok(!g("battery-test").hidden&&!g("copy").disabled&&g("preview").href.endsWith("#2EXXXXV1"),"generic battery");
- fillCCA("rated","600");ok(g("copy").disabled&&g("preview").hidden&&!g("text").value,"partial battery test");
+ rejectInvalid(g("cca-rated"),4);rejectInvalid(g("cca-tested"),4);
+  fillCCA("rated","600");ok(g("copy").disabled&&g("preview").hidden&&!g("text").value,"partial battery test");
  fillCCA("tested","400");ok(!g("copy").disabled&&g("preview").href===guideURL+"#2EXXXXV1c06000400"&&g("cca-summary").textContent.includes("66.67%"),"advisor CCA preview");
  const batteryHash="#2E25M5V1c06000400",reader=run("index.html",batteryHash),result=reader.get("ln-battery");
  ok(!result.hidden&&reader.get("ln-person").textContent==="Your 2025 CX-5"&&result.children[2].textContent.includes("replacement review"),"test results with vehicle");
@@ -329,6 +347,13 @@ async function tests(files,origin="https://preview.example"){
    ok(!api.decodeGuide(hash.slice(0,-1)),"reject truncated");n++;
    if(!model&&!reason){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
+     const text=id=>test.get("ln-"+id).textContent;
+     ok(text("why-title").endsWith(lang?"？":"?")&&text("why-title").length>5,"customer question "+c.key);
+     for(const id of ["why","benefit","wait"])ok(text(id).length>=(lang?24:105)&&!text(id).includes("undefined"),"detail "+c.key+" "+lang+" "+id);
+     if(["fr","rr"].includes(c.key)){
+      ok(text("why").includes(["surface rust","浮鏽","浮锈"][lang])&&text("why").includes(["minimum thickness after machining","車削後最低厚度","车削后最低厚度"][lang]),"machining and rust limits "+c.key);
+      ok(text("benefit").includes(["discard limit","報廢極限","报废极限"][lang]),"discard limit "+c.key);
+     }
      ok(art.includes(c.names[lang]),"single art");
      const actors=[...art.matchAll(/class="(ln-[a-z]+)"/g)].map(m=>m[1]).filter(k=>k!=="ln-mechanism"&&k!=="ln-bob");
      ok(actors.length&&actors.every(k=>files["guide.css"].includes("."+k+"{")||files["guide.css"].includes("."+k+",")),"animated parts for "+c.key);
@@ -402,7 +427,10 @@ async function tests(files,origin="https://preview.example"){
  ok(control("roadYear").disabled&&control("roadMonth").disabled,"select model year first");
  choose("year","2023");ok(roadOptions().join()==="2022,2023,2024","three years around 2023");
  choose("make","Mazda");choose("model","CX-9");choose("trim","GT");choose("roadYear","2023");choose("roadMonth","06");
- const odo=query(n=>n.placeholder==="Enter km");odo.value="1,200";odo.oninput();
+ const odo=query(n=>n.placeholder==="Enter km");
+ rejectInvalid(odo,7);odo.value="78789";odo.oninput();rejectInvalid(odo,7);
+ odo.value="１２３";odo.oninput();ok(odo.value==="123","full-width keyboard");
+ odo.value="1,200";odo.oninput();ok(odo.value==="1200","digits only after grouped input");
  const schedule=()=>query(n=>n.textContent==="See my schedule").onclick();
  schedule();
  const bundle=query(n=>n.className==="mx-included");
@@ -438,7 +466,11 @@ async function tests(files,origin="https://preview.example"){
  const record=query(n=>n.id==="mx-plug");
  ok(record&&walk(record).some(n=>n.textContent.includes("64,000")),"real service timeline");
  const recInput=walk(record).filter(n=>n.name==="input");
- recInput[0].value="60,000";recInput[1].value="2025-04";
+ rejectInvalid(recInput[0],7);
+ recInput[0].value="61501";recInput[1].value="2025-04";
+ walk(record).find(n=>n.textContent==="Apply").onclick();
+ ok(walk(record).some(n=>n.attrs.role==="alert"&&n.textContent),"reject prior mileage over current mileage");
+ recInput[0].value="60,000";recInput[0].oninput();recInput[1].value="2025-04";
  walk(record).find(n=>n.textContent==="Apply").onclick();
  ok(tree().some(n=>n.textContent.includes("124,000")),"record adjusts timeline");
  planner.get("ln-langs").children[1].onclick();
@@ -471,7 +503,8 @@ async function tests(files,origin="https://preview.example"){
  ok(walk(query(n=>n.id==="mx-plug")).some(n=>n.textContent.includes("120,000 mi")),"I4 plug rule");
  startPlan("MX","2025","Ford","Ranger");setOdo("50900");schedule();
  ok(hasText("Intervals from your manual")&&!query(n=>n.id==="mx-oil"),"Mexico no assumed schedule");
- control("extraService").value="oil";control("extraDistance").value="8,000";control("extraMonths").value="6";
+ rejectInvalid(control("extraDistance"),7);rejectInvalid(control("extraMonths"),3);
+ control("extraService").value="oil";control("extraDistance").value="8,000";control("extraDistance").oninput();control("extraMonths").value="6";
  query(n=>n.textContent==="Add interval").onclick();
  ok(hasText("Entered by you")&&hasText("48,000 km")&&hasText("56,000 km"),"manual recurring rule");
  query(n=>n.textContent==="Remove interval").onclick();

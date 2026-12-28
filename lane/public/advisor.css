@@ -90,3 +90,5 @@ footer{padding-top:12px;border-top:1px solid var(--line);background:#f8f7f2}
 .df-company img{width:100%;height:auto}
 
 @media(max-width:540px){.grid:has(input[value="fm"]){grid-template-columns:1fr}}
+
+.lane-input-hint:not([hidden]){display:block;grid-column:1/-1;color:#853e08;font-size:.82rem;font-weight:600;line-height:1.4;margin-top:.3rem;white-space:normal}

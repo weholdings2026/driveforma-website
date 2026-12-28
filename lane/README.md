@@ -60,3 +60,38 @@ The Canadian Mazda schedule dataset takes priority for matching models. Other ma
 ## Brake repairs
 
 Brake service covers all four wheels. Previous axle-specific links retain their original meanings. On each axle the advisor can choose new pads with either rotor machining or rotor replacement. These choices can accompany routine service. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).
+
+## Reading behind the service guides
+
+The reason and risk sections describe possible findings. Vehicle-specific limits and repair eligibility come from the applicable service procedure and inspection. A selected guide by itself does not establish the condition of the vehicle.
+
+- [B.C. Vehicle Inspection Manual · Disc brakes](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94)
+- [Vermont DMV · Surface rust and pitting](https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Department%20of%20Motor%20Vehicles/W~Nick%20Hendry~Vermont%20Periodic%20Inspection%20Manual%20%28VPIM%29%202025%20Inspection%20Station%20Rusted%20Rotor%20Amendment~4-10-2025.pdf#page=1)
+- [Automotive Brake Systems · Rotor thickness](https://jameshalderman.com/wp-content/uploads/2020/09/brakes7_short_answer_ch_15.pdf#page=2)
+- [Transport Canada · Riding on Air](https://tc.canada.ca/sites/default/files/migrated/tp2823e_2011.pdf#page=6)
+- [USTMA · Tire repair basics](https://www.ustires.org/tire-care-safety/tire-repair-basics)
+- [NHTSA · Belts, batteries and lights](https://www.nhtsa.gov/summer-driving-tips)
+- [Federal Trade Commission · Auto repair basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics)
+- [University of Minnesota · Battery maintenance](https://rvs.umn.edu/Uploads/EducationalMaterials/ea22a9c0-b25c-424f-999e-065bf38a54f9.pdf#page=2)
+- [MIT · Cold cranking amps](https://efi.mit.edu/_static/spring24/schedule/power_lecture_01.pdf#page=54)
+- [National Interagency Fire Center · Drive belt inspection](https://www.nifc.gov/sites/default/files/blm/training/Vehicle_Inspections_Job_Aid.pdf#page=11)
+- [SAE · Accessory belt tensioners](https://saemobilus.sae.org/papers/influence-tensioner-friction-accessory-drive-dynamics-971962)
+- [Materials · Gear oil contamination and wear](https://www.mdpi.com/1996-1944/14/22/7086)
+- [SAE · Water in automotive lubricants](https://saemobilus.sae.org/papers/monitoring-water-automotive-lubricants-fourier-transform-infrared-spectroscopy-2004-01-3050)
+- [SAE · Water in brake fluid](https://saemobilus.sae.org/papers/analysis-water-content-brake-fluid-part-i-method-comparison-karl-fisher-titration-versus-refractive-index-973023)
+- [SAE · Engine coolant protection](https://saemobilus.sae.org/standards/j814_201307-coolants-internal-combustion-engines)
+- [SAE · Spark plug wear and misfires](https://saemobilus.sae.org/papers/high-fidelity-numerical-modeling-spark-plug-erosion-2019-01-0215)
+- [California Air Resources Board · Flashing check engine light](https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet/printable/print)
+- [Journal of Aerosol Science · Cabin filter loading](https://doi.org/10.1016/j.jaerosci.2022.105972)
+- [Cabin filters and mould · PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611836/)
+- [A/C evaporator biofilms · PubMed](https://pubmed.ncbi.nlm.nih.gov/10441727/)
+- [A/C odours · PubMed](https://pubmed.ncbi.nlm.nih.gov/23179618/)
+- [Oak Ridge National Laboratory · Engine airflow](https://tedb.ornl.gov/fotw/568/)
+- [Engine filters and abrasive wear · PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC11242612/)
+- [Energy · Airflow sensor contamination](https://doi.org/10.1016/j.energy.2026.141419)
+- [International Journal of Engine Research · Throttle deposits](https://journals.sagepub.com/doi/10.1177/1468087414561273)
+- [GDI intake valve deposits · Engine testing](https://doi.org/10.1007/978-3-642-33750-5_45)
+- [Handbook of Air Pollution from Internal Combustion Engines · Valve deposits](https://www.sciencedirect.com/topics/engineering/intake-valve-deposit)
+- [SAE · Short trips and engine oil](https://saemobilus.sae.org/papers/observations-a-transparent-oil-pan-cold-start-short-trip-service-912387)
+- [University of Texas · Lubrication and sludge](https://library.ctr.utexas.edu/digitized/texasarchive/phase1/1355-1_techmrt.pdf#page=115)
+- [SAE · Sludge and oil screen blockage](https://saemobilus.sae.org/papers/a-low-temperature-sludging-test-530019)

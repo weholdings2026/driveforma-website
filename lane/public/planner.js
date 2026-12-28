@@ -468,6 +468,22 @@ window.LanePlanner=(()=>{
   const sources=studies[key][1];
   return key==="of"&&(!row||row.market)?sources.slice(0,1):sources;
  }
+ const serviceSources={
+  cf:[["Journal of Aerosol Science · Cabin filter loading","https://doi.org/10.1016/j.jaerosci.2022.105972"],["Cabin filters and mould · PubMed Central","https://pmc.ncbi.nlm.nih.gov/articles/PMC10611836/"]],
+  ef:[["Oak Ridge National Laboratory · Engine airflow","https://tedb.ornl.gov/fotw/568/"],["Engine filters and abrasive wear · PubMed Central","https://pmc.ncbi.nlm.nih.gov/articles/PMC11242612/"]],
+  fd:[["Materials · Gear oil contamination and wear","https://www.mdpi.com/1996-1944/14/22/7086"],["SAE · Water in automotive lubricants","https://saemobilus.sae.org/papers/monitoring-water-automotive-lubricants-fourier-transform-infrared-spectroscopy-2004-01-3050"]],
+  bf:[["SAE · Water in brake fluid","https://saemobilus.sae.org/papers/analysis-water-content-brake-fluid-part-i-method-comparison-karl-fisher-titration-versus-refractive-index-973023"]],
+  sp:[["SAE · Spark plug wear and misfires","https://saemobilus.sae.org/papers/high-fidelity-numerical-modeling-spark-plug-erosion-2019-01-0215"],["California Air Resources Board · Flashing check engine light","https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet/printable/print"]],
+  co:[["SAE · Engine coolant protection","https://saemobilus.sae.org/standards/j814_201307-coolants-internal-combustion-engines"]],
+  lb:[["NHTSA · Belts, batteries and lights","https://www.nhtsa.gov/summer-driving-tips"]],
+  ti:[["Transport Canada · Riding on Air","https://tc.canada.ca/sites/default/files/migrated/tp2823e_2011.pdf#page=6"]],
+  tr:[["USTMA · Tire repair basics","https://www.ustires.org/tire-care-safety/tire-repair-basics"]],
+  bs:[["B.C. Vehicle Inspection Manual · Disc brakes","https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94"]],
+  fm:[["B.C. Vehicle Inspection Manual · Disc brakes","https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94"],["Vermont DMV · Surface rust and pitting","https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Department%20of%20Motor%20Vehicles/W~Nick%20Hendry~Vermont%20Periodic%20Inspection%20Manual%20%28VPIM%29%202025%20Inspection%20Station%20Rusted%20Rotor%20Amendment~4-10-2025.pdf#page=1"],["Automotive Brake Systems · Rotor thickness","https://jameshalderman.com/wp-content/uploads/2020/09/brakes7_short_answer_ch_15.pdf#page=2"]]
+ };
+ serviceSources.rd=serviceSources.fd;
+ serviceSources.fb=serviceSources.rb=serviceSources.bs;
+ serviceSources.fr=serviceSources.rm=serviceSources.rr=serviceSources.fm;
  function topic(target,key,l,year,model,library){
   lang=l;target.replaceChildren();
   const matches=ready&&library&&same(year,model);
@@ -494,6 +510,11 @@ window.LanePlanner=(()=>{
    box.append(el("summary",t("How battery testing works|電池測試原理|蓄电池测试原理")),
     note(t("Compare the same test standard on the label and tester. CCA applies to a starting battery with a CCA rating. It does not measure the condition of a hybrid or EV traction battery.|標籤及測試儀須採用相同標準。CCA 適用於標有該額定值的起動電池，不能用來判斷混能車或電動車的動力電池狀況。|标签和测试仪须使用相同标准。CCA 适用于有该额定值的启动电池，不能用来判断混动或电动汽车的动力电池状况。")));
    cite(box,[["Virginia Tech · Kerley",studies.battery[1][0][1].replace("#page=14","#page=22")]]);target.append(box);
+  }
+  if(serviceSources[key]&&!studies[key]){
+   const box=el("details","","mx-evidence");
+   box.append(el("summary",t("Sources|參考資料|参考资料")));
+   cite(box,serviceSources[key]);target.append(box);
   }
   if(studies[key]){
    const box=el("details","","mx-evidence");
@@ -531,7 +552,7 @@ window.LanePlanner=(()=>{
  function field(label,key,val=""){
   const n=el("label",t(label)),input=el("input");
   input.type=key==="km"?"text":"month";input.value=val;input.autocomplete="off";
-  if(key==="km"){input.inputMode="numeric";input.placeholder=unit()==="mi"?t("Enter mi|輸入英里數|输入英里数"):t("Enter km|輸入公里數|输入公里数");input.maxLength=9}
+  if(key==="km"){input.placeholder=unit()==="mi"?t("Enter mi|輸入英里數|输入英里数"):t("Enter km|輸入公里數|输入公里数")}
   else{input.max=date(today());input.placeholder="YYYY-MM"}
   n.append(input);return [n,input];
  }
@@ -564,9 +585,9 @@ window.LanePlanner=(()=>{
   return [yBox,mBox,input];
  }
  function read(k,d,rec=false){
-  const raw=k.value.trim(),m=d.value.trim();
-  if(!/^(?:\d{1,7}|\d{1,3}(?:,\d{3}){1,2})$/.test(raw))return null;
-  const v=Number(raw.replaceAll(",","")),a=month(m);
+  const raw=k.value,m=d.value;
+  if(!/^\d{1,7}$/.test(raw))return null;
+  const v=Number(raw),a=month(m);
   if(v>9999999||(rec&&v>+state.km)||((rec||m)&&(a==null||a>today()||a<(+row.year-1)*12||!rec&&a>=(+row.year+2)*12||rec&&state.start&&a<month(state.start))))return null;
   return {km:v,month:a};
  }
@@ -616,14 +637,14 @@ window.LanePlanner=(()=>{
   sel.value=ids[0];
   const input=(title,name)=>{
    const label=el("label",title),v=el("input");
-   v.name=name;v.inputMode="numeric";v.autocomplete="off";v.maxLength=9;label.append(v);grid.append(label);return v;
+   v.name=name;label.append(v);wholeNumber(v,name==="extraMonths"?3:7,lang);grid.append(label);return v;
   };
   grid.append(pickService);
   const k=input(t("Distance|里數|里程")+" · "+unit(),"extraDistance"),m=input(t("Months|月數|月数"),"extraMonths");
   const alert=note("");alert.setAttribute("role","alert");
   grid.append(btn("Add interval|加入週期|添加周期",()=>{
-   const raw=k.value.trim(),distance=Number(raw.replaceAll(",","")),age=Number(m.value.trim());
-   if(!ids.includes(sel.value)||raw&&!/^(?:\d{1,7}|\d{1,3}(?:,\d{3}){1,2})$/.test(raw)||distance>9999999||!/^\d{0,3}$/.test(m.value.trim())||!(age||distance)){
+   const raw=k.value,distance=Number(raw),age=Number(m.value);
+   if(!ids.includes(sel.value)||!/^\d{0,7}$/.test(raw)||!/^\d{0,3}$/.test(m.value)||raw!==""&&!distance||m.value!==""&&!age||!(age||distance)){
     alert.textContent=t("Enter a positive distance or number of months.|請輸入有效里數或月數。|请输入有效里程或月数。");return;
    }
    const id=sel.value;state.manual[id]=[distance,age];paint(host);
@@ -701,6 +722,7 @@ window.LanePlanner=(()=>{
   const go=btn("See my schedule|查看保養計劃|查看保养计划",show,"mx-run");go.disabled=!profile;
   const edited=()=>{alert.textContent="";state.km=k.value;state.start=d.value;state.show=ready=false;state.records={};intro()};
   k.oninput=d.oninput=edited;
+  wholeNumber(k,7,lang);
   k.onkeydown=ev=>{if(ev.key==="Enter")show()};
   if(profile)options(side);
   side.append(alert,go,note(t("Only this tab uses your entries. Reloading clears them. Trim names are grouped by powertrain. Match the engine, transmission and drive before using the schedule.|資料只在本分頁使用，重新載入即清除。版本按動力系統分組，請核對引擎、變速箱和驅動方式。|信息仅在当前标签页使用，重新加载即清除。配置按动力系统分组，请核对发动机、变速箱和驱动方式。")));
@@ -793,6 +815,7 @@ window.LanePlanner=(()=>{
   box.append(el("summary",action));
   const grid=el("div","","mx-fields"),[a,k]=field(unit()==="mi"?"Miles|英里|英里":"Kilometres|公里|公里","km",rec?String(rec.km):""),[b,d]=field("Month|年月|年月","start",rec?date(rec.month):"");
   const alert=note("");alert.setAttribute("role","alert");
+  wholeNumber(k,7,lang);
   d.min=state.start||(+row.year-1)+"-01";
   const change=v=>{if(!v)delete state.records[id];else state.records[id]=v;paint(host);root.querySelector?.("#mx-"+id)?.focus({preventScroll:true})};
   grid.append(a,b,btn("Apply|套用|应用",()=>{const v=read(k,d,true);if(!v){alert.textContent=errors();return}change(v)},"mx-run"));

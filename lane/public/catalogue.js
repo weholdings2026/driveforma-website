@@ -239,19 +239,19 @@ const catalog = [
    "空调滤芯位于车内送风通道中。空气从出风口吹向您和乘客前，折叠的滤材会拦截道路灰尘、花粉和其他颗粒。"
   ],
   "why": [
-   "Dust and leaves build up between the folds. If the debris stays damp, it can support bacteria and mould. A musty smell when the fan starts is a reason to check the filter and the A/C system.",
-   "灰塵和碎葉會積聚在濾網的摺縫裏。這些雜物若長期潮濕，細菌和霉菌就有機會滋生。開風扇時若聞到霉味，值得檢查濾網和冷氣系統。",
-   "灰尘和碎叶会积在滤芯的褶皱里。如果这些杂物长期潮湿，就可能滋生细菌和霉菌。打开风扇时如果闻到霉味，建议检查滤芯和空调系统。"
+   "If the fan sounds loud but you barely feel a breeze, check the filter. Leaves and dust packed deep in the folds can block airflow. A damp or torn filter also needs attention, even if its next scheduled change is months away.",
+   "風扇聲很大，出風口卻只有微風？不妨先檢查冷氣隔塵網。積在摺位深處的樹葉和塵埃會阻礙送風。即使距離下次保養還有幾個月，濾網受潮或破損也要及早處理。",
+   "风扇开得很响，出风口却只有微风？可以先检查空调滤芯。堆积在褶皱深处的树叶和灰尘会阻碍送风。即使距离下次保养还有几个月，滤芯受潮或破损也要尽早处理。"
   ],
   "benefit": [
-   "Replacing a blocked filter helps restore airflow. A fresh, properly fitted filter helps limit how much pollen enters the cabin, especially useful if you or a child who rides with you has seasonal allergies.",
-   "更換堵塞的濾網有助恢復出風量。新濾網安裝妥當可減少花粉進入車廂，對有季節性過敏的你或同行的小朋友尤其有用。",
-   "更换堵塞的滤芯有助于恢复出风量。正确安装的新滤芯可以减少进入车内的花粉，对有季节性过敏的您或同行的孩子尤其有用。"
+   "A fresh filter that fits snugly helps keep dust and pollen out of the cabin. If the old one was clogged, more air can reach the windshield to clear fog on a rainy morning.",
+   "新濾網裝得貼合，能減少進入車廂的灰塵和花粉。如果舊濾網已經堵塞，更換後吹向擋風玻璃的風量會增加，雨天早上除霧也會快一點。",
+   "新滤芯安装严密，有助于减少进入车内的灰尘和花粉。如果旧滤芯已经堵塞，更换后吹向挡风玻璃的风量会增加，下雨天早上除雾也会更快。"
   ],
   "wait": [
-   "A clogged filter can leave you with weak airflow and a windshield that takes longer to clear on damp mornings. If the smell returns after replacement, the A/C evaporator or a water leak may need attention.",
-   "濾網越塞，出風越弱。潮濕的早上，擋風玻璃也可能要更長時間才除到霧。如果換了濾網仍有霉味，便要檢查冷氣蒸發器或是否有滲水。",
-   "滤芯越堵，出风越弱。潮湿的早晨，挡风玻璃也可能需要更长时间才能除雾。如果换了滤芯后霉味又出现，还需要检查空调蒸发器或是否有渗水。"
+   "The more debris the filter collects, the harder it can be to clear the glass. Damp debris can also support mould. If a new filter gets wet again, the technician needs to find where the water is coming from.",
+   "濾網積聚的雜物越多，玻璃上的霧氣就越難吹散。潮濕的雜物還可能滋生霉菌。若換了新濾網又再受潮，就要請技師查明水從哪裏滲入。",
+   "滤芯积攒的杂物越多，玻璃上的雾气就越难吹散。潮湿的杂物还可能滋生霉菌。如果新滤芯又受潮了，就需要请技师查明水从哪里进入。"
   ],
   "short": "Cabin air filter",
   "tags": [
@@ -285,19 +285,19 @@ const catalog = [
    "转弯时，外侧前轮走的路更长。前差速器让左右车轮以不同速度转动，靠一层薄薄的油膜保护受力的齿轮和轴承。"
   ],
   "why": [
-   "Heat and age can change the oil’s viscosity, or how easily it flows. Normal wear sheds tiny metal particles. A magnetic drain plug, if fitted, catches some steel particles. Fine grey paste can be normal. Larger flakes or chips deserve a closer look.",
-   "高溫和老化會改變油的黏度，影響流動性。齒輪正常磨損會產生微細金屬屑。部分車型的磁性放油螺絲會吸住一些鐵屑。薄薄的灰色油泥可以是正常現象，但較大的金屬碎片就需要進一步檢查。",
-   "高温和老化会改变油的黏度，影响流动性。齿轮正常磨损会产生细小的金属屑。部分车型的磁性放油螺塞会吸住一些铁屑。少量灰色油泥可能是正常现象，但较大的金属碎片需要进一步检查。"
+   "Check whether the front differential has its own oil and when your manual calls for a change. Water in the oil is a reason to act sooner. Heat can change how the oil flows, and normal wear leaves tiny metal particles behind.",
+   "先確認前差速器是否獨立用油，再查看車主手冊列明的換油時機。若發現油中有水，就要提早處理。高溫會影響油的流動性，齒輪正常磨損亦會留下細小金屬屑。",
+   "先确认前差速器是否单独用油，再查看车主手册规定的换油时机。如果发现油中有水，就要提前处理。高温会影响油的流动性，齿轮正常磨损也会留下细小的金属屑。"
   ],
   "benefit": [
-   "Draining the oil removes suspended debris. Refilling with the specified oil restores the protective film. If the level is low, the shop also needs to find out why.",
-   "放走舊油可以帶走懸浮的雜質。加回指定規格的油有助重新形成保護油膜。若油量不足，還要查明原因。",
-   "排出旧油可以带走悬浮的杂质。加注规定规格的油有助于重新形成保护油膜。如果油量不足，还需要查明原因。"
+   "A magnetic drain plug, if fitted, catches some steel dust. A little grey paste can be normal, but larger chips need investigation. Draining the oil carries away particles the magnet misses. Refilling with the specified oil restores the protective film on gears and bearings.",
+   "部分車款的磁性放油螺絲能吸住一些鐵屑。少量灰色油泥可以是正常現象，較大的金屬碎片則要查明來源。放走舊油可帶走磁石吸不到的雜質。加回指定規格的油，有助在齒輪和軸承表面重新形成保護油膜。",
+   "部分车型的磁性放油螺塞能吸住一些铁屑。少量灰色油泥可能是正常现象，较大的金属碎片则要查明来源。排出旧油可以带走磁铁吸不到的杂质。加注规定规格的油，有助于在齿轮和轴承表面重新形成保护油膜。"
   ],
   "wait": [
-   "Low oil or abrasive debris can permanently score the gears and bearings. Once the surfaces are damaged, fresh oil can’t repair them. Severe wear can mean an expensive rebuild or replacement of the front differential.",
-   "油量不足或油中有硬質雜質，可能會令齒輪和軸承留下永久刮痕。換油無法修復已受損的表面。嚴重磨損時，可能要花大筆費用翻修或更換整個前差速器。",
-   "油量不足或油中有硬质杂质，可能会给齿轮和轴承留下永久划痕。换油无法修复受损的表面。严重磨损时，可能需要花一大笔钱大修或更换整个前差速器。"
+   "Low oil or gritty debris can permanently scratch the gears and bearings. A top-up won’t fix a leak, and fresh oil can’t smooth out damaged metal. Severe wear can mean an expensive rebuild or replacement of the front differential.",
+   "油量不足或油中有硬粒，都可能在齒輪和軸承留下永久刮痕。漏油要找出漏點並修好，單靠補油無法解決。金屬表面一旦受損，換油亦無法修復。磨損嚴重時，可能要花大筆費用翻修或更換整個前差速器。",
+   "油量不足或油中有硬颗粒，都可能在齿轮和轴承上留下永久划痕。漏油需要找到漏点并修好，单靠补油解决不了问题。金属表面一旦受损，换油也无法修复。严重磨损时，可能要花一大笔钱大修或更换整个前差速器。"
   ],
   "short": "Front differential",
   "tags": [
@@ -331,19 +331,19 @@ const catalog = [
    "后差速器把动力传到两个后轮，让它们以不同速度转动。大齿圈转动时带起油液，润滑内部零件。"
   ],
   "why": [
-   "Heat ages the oil, and normal gear wear releases tiny metal particles. A magnetic plug, if fitted, catches some steel dust. It can’t catch every particle or remove water that gets in after submersion.",
-   "高溫和長期使用會令油液老化，齒輪磨損亦會產生微細金屬屑。部分車型的磁性放油螺絲能吸住一些鐵屑，卻無法清除所有雜質，或差速器浸水後滲入的水分。",
-   "高温和长期使用会使油液老化，齿轮磨损也会产生细小的金属屑。部分车型的磁性放油螺塞能吸住一些铁屑，却无法清除所有杂质，或差速器被淹后渗入的水分。"
+   "Follow the rear differential schedule for your driving conditions. If the unit went underwater, check the manual’s instructions right away. Water can get past the seals or vent and contaminate the oil, even if the vehicle still drives normally.",
+   "按你的用車情況，查看車主手冊列明的後差速器換油時機。如果後差速器曾經浸水，應立即查閱手冊的處理指引。即使行車感覺正常，水亦可能已經從油封或通氣孔滲入，污染齒輪油。",
+   "根据用车情况，查看车主手册规定的后差速器换油时机。如果后差速器曾被水淹没，应立即查看手册的处理要求。即使车辆开起来正常，水也可能已经从油封或通气孔渗入，污染齿轮油。"
   ],
   "benefit": [
-   "Changing the rear oil removes much of the contamination and restores lubrication. A separate rear differential holds its own oil, so servicing the front leaves the rear oil unchanged.",
-   "更換後差速器油可帶走大部分污染物，恢復潤滑。獨立後差速器有自己的油室，只換前差速器油不會更換後面的油。",
-   "更换后差速器油可以带走大部分污染物，恢复润滑。独立后差速器有自己的油腔，只换前差速器油不会更换后面的油。"
+   "The rear differential has its own oil. Changing the front oil leaves the rear untouched. A magnetic plug, if fitted, can collect some steel dust from normal wear, but it can’t remove water. Draining and refilling with the correct oil removes contaminants and restores lubrication.",
+   "後差速器獨立用油，換前差速器油時不會一併換掉。磁性放油螺絲能吸住正常磨損產生的部分鐵屑，卻無法除去水分。放走舊油再加回指定規格的油，有助帶走雜質和恢復潤滑。",
+   "后差速器单独用油，换前差速器油时不会一起更换。磁性放油螺塞能吸住正常磨损产生的部分铁屑，却无法去除水分。排出旧油再加注规定规格的油，有助于带走杂质并恢复润滑。"
   ],
   "wait": [
-   "Poor lubrication can leave pits in gears and bearings. A new whine or rumble may be a warning. Once the metal is damaged, fixing it may require a costly overhaul or a complete rear differential. A leak needs repair too.",
-   "潤滑不足可能令齒面和軸承出現凹坑。車尾新出現的嗡鳴或隆隆聲值得留意。金屬一旦受損，可能要大修或更換整個後差速器，費用遠高於換油。漏油也要另外處理。",
-   "润滑不足可能导致齿面和轴承出现凹坑。车尾新出现的嗡鸣或隆隆声值得注意。金属一旦受损，可能需要大修或更换整个后差速器，费用远高于换油。漏油也需要另外处理。"
+   "Water can corrode gears and bearings, leaving tiny pits in the metal. Have a new whine or rumble from the rear checked promptly. Topping up won’t stop a leak or repair pitted gears. Severe damage may require a costly rebuild or a new rear differential.",
+   "水分可令齒輪和軸承腐蝕，表面出現細小凹坑。車尾若開始傳出嗡嗡聲或隆隆聲，應盡快檢查。補油無法解決漏油問題，亦不能修復凹坑。嚴重時可能要花大筆費用翻修或更換整個後差速器。",
+   "水分可使齿轮和轴承腐蚀，表面出现细小凹坑。如果车尾开始传来嗡嗡声或隆隆声，应尽快检查。补油无法解决漏油问题，也不能修复凹坑。严重时可能需要花一大笔钱大修或更换整个后差速器。"
   ],
   "short": "Rear differential",
   "tags": [
@@ -372,24 +372,24 @@ const catalog = [
    "发动机积碳清洁保养"
   ],
   "what": [
-   "On engines with direct injection alone, the injector sprays fuel inside the cylinder. Fuel never washes the backs of the intake valves, so oily vapours can leave deposits there.",
-   "只採用缸內直噴的引擎，會把汽油直接噴入汽缸。汽油沒有流過進氣門背面，油氣便可能在那裏逐漸形成積碳。",
-   "只采用缸内直喷的发动机会把汽油直接喷入气缸。汽油不会流过进气门背面，油气就可能在那里逐渐形成积碳。"
+   "On gasoline engines with direct injection alone, the injector sprays fuel inside the cylinder. Fuel never washes the backs of the intake valves, so oily vapours can leave deposits there.",
+   "只採用缸內直噴的汽油引擎，會把汽油直接噴入汽缸。汽油沒有流過進氣門背面，油氣便可能在那裏逐漸形成積碳。",
+   "只采用缸内直喷的汽油发动机会把汽油直接喷入气缸。汽油不会流过进气门背面，油气就可能在那里逐渐形成积碳。"
   ],
   "why": [
-   "Deposits can restrict airflow. Severe buildup can interfere with valve sealing, causing a rough cold start, misfires and a check engine light. These symptoms have several possible causes. Diagnosis determines whether cleaning will help.",
-   "積碳會阻礙進氣，嚴重時氣門可能關不緊，令冷車起動時抖動、失火或亮起引擎警示燈。先查明原因，才能判斷清潔是否有幫助。",
-   "积碳会阻碍进气，严重时气门可能关不严，导致冷启动时抖动、失火或发动机故障灯亮起。先查明原因，才能判断清洁是否有帮助。"
+   "A rough cold start or a misfire can have several causes. Before recommending valve cleaning, a technician can use a small camera to look for buildup and check whether it’s interfering with airflow or stopping a valve from closing properly.",
+   "冷車起動時引擎抖動或失火，可能有多種原因。建議清潔進氣門之前，技師可用內窺鏡查看積碳，並檢查積碳有否阻礙進氣或令氣門關不緊。",
+   "冷车启动时发动机抖动或缺火，可能有多种原因。建议清洗进气门之前，技师可以用内窥镜查看积碳，并检查积碳是否阻碍进气或导致气门关不严。"
   ],
   "benefit": [
-   "When deposits are the cause, cleaning the affected surfaces can restore smoother running. Intake valve cleaning must reach the valves directly. A fuel tank additive alone won’t reach them on this design.",
-   "若問題源於積碳，清潔受影響的表面有助恢復引擎運轉的順暢度。這類引擎要直接清潔進氣門背面，單靠油缸添加劑無法清洗該位置。",
-   "如果问题源于积碳，清洁受影响的部位有助于恢复发动机平稳运转。这类发动机需要直接清洁进气门背面，单靠油箱添加剂无法清洗这个位置。"
+   "When deposits are the cause, cleaning the backs of the valves can help the engine run smoothly again. The treatment has to reach those surfaces. On an engine with direct injection alone, a cleaner poured into the fuel tank won’t reach them.",
+   "若問題源於積碳，直接清潔進氣門背面有助引擎回復平穩。清潔方法要能接觸到積碳的位置。只採用缸內直噴的引擎，即使在油缸加入清潔劑，也洗不到進氣門背面。",
+   "如果问题出在积碳上，直接清洗进气门背面有助于发动机恢复平稳运行。清洁方法必须能接触到积碳的位置。只采用缸内直喷的发动机，即使在油箱里加入清洁剂，也洗不到进气门背面。"
   ],
   "wait": [
-   "Light deposits may respond to a suitable intake treatment. Once carbon hardens, the shop may need to remove the intake manifold and clean the valves mechanically. On some engines that means walnut-shell blasting. The extra labour can make the repair much more expensive.",
-   "較輕的積碳有機會用合適的進氣清潔劑清除。積碳變硬後，技師可能要拆下進氣歧管，直接清潔氣門。部分引擎可用核桃砂噴洗，額外工時會令費用大幅增加。",
-   "较轻的积碳可能用合适的进气清洗剂就能清除。积碳变硬后，技师可能要拆下进气歧管，直接清洁气门。部分发动机可用核桃砂喷洗，额外工时会让费用大幅增加。"
+   "Heavy buildup can make a valve stick and the engine misfire repeatedly. Stubborn deposits may require removing the intake manifold to clean the valves by hand or with special tools. That extra labour can raise the repair cost.",
+   "積碳太厚可能令氣門卡住，引擎反覆失火。遇上頑固積碳，技師或要拆下進氣歧管，再用人手或專用工具清潔氣門。工序增加，維修費也可能更高。",
+   "积碳过厚可能卡住气门，导致发动机反复缺火。遇到顽固积碳，技师可能需要拆下进气歧管，再用手工或专用工具清理气门。多出的工时可能让维修费用增加。"
   ],
   "short": "Major emissions",
   "tags": [
@@ -423,19 +423,19 @@ const catalog = [
    "火花塞尖端的火花跳过微小间隙，点燃气缸内的混合气。行驶中，发动机每分钟会点火数千次。"
   ],
   "why": [
-   "Each spark wears the electrodes a little. As the gap widens, it takes more voltage to fire the plug. A worn plug may idle smoothly yet misfire when you accelerate uphill.",
-   "每次點火都會令電極輕微磨損。間隙越大，所需電壓越高。磨損的火花塞在怠速時可能表現正常，上斜加速時卻會失火。",
-   "每次点火都会让电极轻微磨损。间隙越大，所需电压越高。磨损的火花塞在怠速时可能表现正常，上坡加速时却会失火。"
+   "Follow your engine’s replacement schedule, or replace plugs sooner if inspection confirms wear. As the metal tips wear down, the spark has a wider gap to cross and needs more voltage. You might feel a misfire accelerating uphill even if the engine idles smoothly.",
+   "按你的引擎型號查閱更換週期。若檢查確認火花塞已磨損，便要提早更換。電極磨損後，間隙變闊，點火需要更高電壓。引擎在怠速時可能運作正常，上斜加速時卻會失火，令車身頓挫。",
+   "请按发动机型号查看更换周期。如果检查确认火花塞已磨损，就应提前更换。电极磨损后，间隙变宽，点火需要更高的电压。发动机怠速时可能运转平稳，上坡加速时却会缺火，导致车辆顿挫。"
   ],
   "benefit": [
-   "Replacing worn or due plugs with the correct type helps the engine fire consistently under load. Replacement intervals vary by engine, even within the same model.",
-   "按引擎的保養週期或磨損情況換上合適的火花塞，有助引擎在高負荷下穩定點火。即使同一車款，不同引擎的更換週期也可能不同。",
-   "按照发动机的保养周期或磨损情况换上合适的火花塞，有助于发动机在高负荷下稳定点火。即使同一车型，不同发动机的更换周期也可能不同。"
+   "Cleaning can remove deposits, but it can’t replace metal worn off the tips. New plugs of the correct type and gap help the engine fire reliably under load. If the engine is already misfiring, testing helps identify whether the plugs or another part are responsible.",
+   "清潔可以除去積碳，卻無法補回電極磨走的金屬。換上型號和間隙合適的火花塞，有助引擎在上斜等高負荷情況下穩定點火。若引擎已出現失火，應先檢測，找出問題在火花塞還是其他零件。",
+   "清洁可以去除积碳，却无法补回电极磨掉的金属。换上型号和间隙合适的火花塞，有助于发动机在上坡等高负荷情况下稳定点火。如果发动机已经出现缺火，应先检测，确认问题出在火花塞还是其他部件。"
   ],
   "wait": [
-   "A persistent misfire can send unburned fuel into the exhaust and overheat the catalytic converter. What started as a worn plug can turn into a costly exhaust repair. A flashing engine light needs prompt attention.",
-   "持續失火會令未燃燒的汽油進入排氣系統，令催化轉換器過熱。原本只需換火花塞的問題，可能變成昂貴的排氣系統維修。引擎故障燈若閃爍，應立即處理。",
-   "持续失火可能让未燃烧的汽油进入排气系统，导致三元催化器过热。原本只需换火花塞的问题，可能演变成高额的排气系统维修。发动机故障灯闪烁时应立即处理。"
+   "If the check engine light flashes, ease off the accelerator, pull over safely and get help. A persistent misfire can send unburned fuel into the exhaust. The extra heat can damage the catalytic converter, which is expensive to replace.",
+   "如果引擎故障燈閃爍，請鬆開油門，在安全位置停車求助。引擎持續失火，未燃燒的汽油可能進入排氣系統，令催化轉換器過熱受損，更換費用可以很高。",
+   "如果发动机故障灯闪烁，请松开油门，在安全地点停车求助。发动机持续缺火，未燃烧的汽油可能进入排气系统，导致三元催化器过热损坏，更换费用较高。"
   ],
   "short": "Spark plugs",
   "tags": [
@@ -469,19 +469,19 @@ const catalog = [
    "制动液把踩下刹车踏板时的压力传到每个车轮的制动器。每次停车都需要这股压力。"
   ],
   "why": [
-   "Most passenger car brake fluids gradually absorb moisture. That lowers the boiling point, even if the pedal feels normal on your daily commute. Time in service and a suitable fluid test help guide timing.",
-   "大部分私家車的煞車油會逐漸吸收水分，令沸點下降。平日開車時，腳踏感覺仍可能很正常。可按使用時間和合適的油液檢測結果決定更換時機。",
-   "大多数乘用车的制动液会逐渐吸收水分，导致沸点降低。日常通勤时，刹车脚感可能仍然正常。可结合使用年限和适当的油液检测结果判断何时更换。"
+   "Most brake fluids absorb moisture over time. That lowers the temperature at which they boil, even if your brakes feel normal around town. A change makes sense when the manufacturer’s interval arrives or a suitable test shows the boiling point is too low.",
+   "大部分煞車油會逐漸吸收水分，令沸點下降。平日在市區駕駛，煞車時未必感覺到分別。到了車廠指定的更換期，或檢測顯示煞車油沸點過低，就應換油。",
+   "大多数制动液会逐渐吸收水分，导致沸点下降。平时在市区开车，刹车时可能感觉不到变化。到了厂家规定的更换周期，或检测显示制动液沸点过低，就应更换。"
   ],
   "benefit": [
-   "Fresh fluid of the specified type resists boiling during repeated braking, such as on a long mountain descent. Its additives also help protect hydraulic parts from corrosion.",
-   "換上指定規格的新油，可降低長斜路下坡時反覆煞車令油液沸騰的風險。新油的添加劑也有助防止液壓零件腐蝕。",
-   "更换符合规格的新制动液，有助于降低长下坡反复刹车时油液沸腾的风险。新液中的添加剂也能帮助防止液压部件腐蚀。"
+   "Topping up the reservoir leaves old fluid in the brake lines. Replacing it throughout the system with the specified fluid helps prevent boiling when you brake repeatedly on a long downhill drive. Fresh additives also help protect metal parts from corrosion.",
+   "只在油壺補油，煞車油管內仍然是舊油。全套系統換上指定規格的新油，有助減低落長斜時反覆煞車令油液沸騰的機會。新油的添加劑亦有助防止金屬零件腐蝕。",
+   "只往储液壶里补充制动液，刹车管路里仍然是旧液。把整个系统的制动液换成符合规格的新液，可以降低长下坡时反复刹车导致制动液沸腾的风险。新液中的添加剂也有助于防止金属部件腐蚀。"
   ],
   "wait": [
-   "If the fluid boils, vapour bubbles compress when you press the pedal. The pedal can sink farther and braking can weaken. A soft pedal or low fluid needs immediate inspection for a fault or leak, even if an exchange is due.",
-   "若油液沸騰，產生的氣泡受壓時會縮小。腳踏可能越踩越深，制動力也會下降。若腳踏變軟或油位過低，應立即檢查有否故障或滲漏，不能單靠換油處理。",
-   "如果制动液沸腾，产生的气泡受压会缩小。踏板可能踩得更深，制动力也会下降。踏板变软或液位偏低时，应立即检查是否存在故障或泄漏，不能只靠换液处理。"
+   "If the pedal feels soft, braking weakens or the fluid is below minimum, stop safely and arrange a tow. Boiling fluid forms vapour bubbles that compress under pressure, so less force reaches the brakes. A leak or other fault needs immediate inspection.",
+   "若煞車腳踏變軟、制動力下降，或油位低於下限，請在安全位置停車並安排拖車。煞車油沸騰時會產生氣泡，踩下腳踏時氣泡受壓縮小，傳到煞車系統的力度就會減弱。亦要立即檢查有否漏油或其他故障。",
+   "如果刹车踏板发软、制动力减弱或液位低于下限，请在安全地点停车并安排拖车。制动液沸腾会产生气泡，踩下踏板时气泡受压缩小，传到车轮制动器的力量就会减弱。还要立即检查是否有泄漏或其他故障。"
   ],
   "short": "Brake fluid",
   "tags": [
@@ -515,19 +515,19 @@ const catalog = [
    "传动皮带带动发动机的附件。发动机转速和用电负荷变化时，张紧器保持适当的张力，让皮带紧贴带轮。"
   ],
   "why": [
-   "Belt rubber ages even when your car sits. A weak tensioner spring, rough pulley bearing or worn damper can also make the belt bounce or run off-centre. A technician checks the belt for wear and tests the tensioner separately before recommending both parts.",
-   "即使車輛長期停放，皮帶橡膠仍會老化。張緊器彈簧疲弱、皮帶輪軸承轉動不順或阻尼器失效，也可能令皮帶跳動或走偏。技師會檢查皮帶磨損情況，並另行測試張緊器，才判斷是否需要一併更換。",
-   "即使车辆长期停放，皮带橡胶仍会老化。张紧器弹簧疲软、带轮轴承转动不顺或阻尼器失效，也可能使皮带跳动或跑偏。技师会检查皮带磨损情况，并单独测试张紧器，再判断是否需要一起更换。"
+   "Belt rubber ages even when your car sits. A worn belt alone doesn’t mean the tensioner needs replacing. If the belt bounces or runs off-centre, the technician checks for a weak spring, a sticking tensioner arm or a rough pulley bearing. Replace both when both show wear.",
+   "即使車輛停放不用，皮帶橡膠仍會老化。皮帶磨損，未必代表張緊器也要換。若皮帶跳動或走偏，技師會檢查張緊器的彈簧是否乏力、張緊臂有否卡住，以及皮帶輪軸承轉動是否順暢。兩者都有磨損才一併更換。",
+   "即使车辆停放不用，皮带橡胶仍会老化。皮带磨损不代表张紧器也要换。如果皮带跳动或跑偏，技师会检查张紧器弹簧是否无力、张紧臂是否卡滞，以及带轮轴承转动是否顺畅。两者都有磨损时才一起更换。"
   ],
   "benefit": [
-   "When both parts are worn, replacing them together helps the belt track straight. It protects the new belt from the same slipping and edge wear that damaged the old one.",
-   "若兩者都已磨損，一併更換有助皮帶保持正確運行軌跡，也能避免新皮帶因同樣的打滑或邊緣磨損而提早損壞。",
-   "如果两者都已磨损，一起更换有助于皮带保持正确的运行轨迹，也能避免新皮带因同样的打滑或边缘磨损而提前损坏。"
+   "Even a new belt can slip if a weak tensioner lets it go slack as the engine speeds up. Replacing both worn parts helps the belt stay centred and grip the pulleys as the load changes. That protects the new belt from early edge wear.",
+   "引擎加速時，若張緊器乏力令皮帶鬆弛，即使新皮帶也會打滑。一併更換兩個磨損的零件，有助皮帶在負荷改變時仍能保持在正確位置並抓緊皮帶輪，減少新皮帶邊緣過早磨損。",
+   "发动机加速时，如果张紧器无力导致皮带松弛，即使新皮带也会打滑。一起更换两个磨损的零件，有助于皮带在负荷变化时仍能保持在正确位置并抓紧带轮，减少新皮带边缘过早磨损。"
   ],
   "wait": [
-   "A slipping belt builds heat and can shred or come off. If it drives the alternator, charging stops and the engine can stall. A failed tensioner can cost you another belt and a tow.",
-   "皮帶打滑會生熱，可能撕裂或脫落。若這條皮帶帶動發電機，充電便會中斷，引擎也可能熄火。張緊器失效，可能要再付一次換皮帶和拖車的費用。",
-   "皮带打滑会发热，可能撕裂或脱落。如果这条皮带带动发电机，充电就会中断，发动机也可能熄火。张紧器失效可能让您再花一次换皮带和拖车的钱。"
+   "A slipping belt heats up and can shred or come off. If it drives the alternator, charging stops and the engine may stall. You could need another belt and a tow. If the charging warning comes on, pull over safely and get help.",
+   "皮帶打滑會生熱，可能撕裂或脫落。若這條皮帶帶動發電機，充電便會中斷，引擎也可能熄火。你可能要再換一條皮帶，還要付拖車費。若充電警示燈亮起，請在安全地點靠邊停車並求助。",
+   "皮带打滑会发热，可能撕裂或脱落。如果这条皮带带动发电机，充电就会中断，发动机也可能熄火。你可能需要再换一条皮带，还要付拖车费。如果充电警告灯亮起，请安全靠边停车并求助。"
   ],
   "short": "Drive belt + tensioner",
   "tags": [
@@ -561,19 +561,19 @@ const catalog = [
    "附件皮带的沟槽与带轮咬合，带动发电机或空调压缩机等设备。实际带动哪些设备取决于发动机设计。"
   ],
   "why": [
-   "Belt rubber ages even when your car sits. Heat speeds up that process. Some belts crack, while others lose grip as the ribs wear down without obvious cracks. A technician checks the ribs and edges for wear, missing pieces and fraying, even on a low-mileage car.",
-   "即使車輛長期停放，皮帶橡膠仍會老化，高溫更會加速老化。有些皮帶會龜裂，有些則會因凸紋磨平而打滑，即使看不到裂紋。即使行車里數不多，技師也會檢查凸紋和邊緣有否磨損、缺角或起毛。",
-   "即使车辆长期停放，皮带橡胶仍会老化，高温还会加速老化。有些皮带会开裂，有些则会因凸筋磨平而打滑，即使没有明显裂纹。即使行驶里程很少，技师也会检查凸筋和边缘是否磨损、缺损或起毛。"
+   "Belt rubber ages even when your car sits, and heat speeds up the process. Frayed edges, deep cracks or missing chunks can justify replacement at low mileage. The raised strips that grip the pulleys can also wear smooth without cracking. The technician checks the tensioner and pulleys too.",
+   "即使車輛停放不用，皮帶橡膠仍會老化，高溫更會加快這個過程。即使行車里數少，若皮帶邊緣起毛、有深裂紋或缺角，也可能需要更換。緊貼皮帶輪的凸紋即使沒有龜裂，也可能已磨平。技師亦會檢查張緊器和皮帶輪。",
+   "即使车辆停放不用，皮带橡胶仍会老化，高温还会加快这个过程。即使行驶里程少，皮带边缘起毛、出现深裂纹或缺损，也可能需要更换。紧贴带轮的凸筋即使没有开裂，也可能已经磨平。技师还会检查张紧器和带轮。"
   ],
   "benefit": [
-   "A new belt restores grip. When the tensioner and pulleys are in good condition, replacing just the belt keeps the cost focused on the worn part.",
-   "新皮帶能恢復抓力。若張緊器和皮帶輪運作正常，只更換磨損的皮帶便可省下不必要的零件費。",
-   "新皮带能恢复抓力。张紧器和带轮状态良好时，只更换磨损的皮带就能省下不必要的零件费用。"
+   "Tightening a worn belt can’t replace the rubber it has lost. A new belt grips the pulleys so the accessories keep turning under load. If the tensioner holds steady and the pulleys run smoothly and straight, you can keep those parts and replace just the belt.",
+   "把舊皮帶拉緊，也補不回磨掉的橡膠。新皮帶能抓緊皮帶輪，負荷增加時仍可帶動附屬設備。若張緊器能保持適當張力，皮帶輪轉動順暢又沒有走偏，便可保留這些零件，只需更換皮帶。",
+   "把旧皮带拉紧也补不回磨掉的橡胶。新皮带能抓紧带轮，负荷增加时仍能带动附件。如果张紧器能保持适当的张力，带轮转动顺畅又没有跑偏，就可以保留这些零件，只更换皮带。"
   ],
   "wait": [
-   "A snapped belt can leave you stranded. If it drives the alternator, the car runs on the remaining battery charge until it stops. If it drives a water pump, the engine can overheat.",
-   "皮帶斷裂可能令車輛拋錨。若它帶動發電機，車輛只可靠電池餘電行駛，電量耗盡便會熄火。若它帶動水泵，引擎可能過熱。",
-   "皮带断裂可能让车抛锚。如果它带动发电机，车辆只能靠电瓶余电维持运转，电量耗尽就会熄火。如果它带动水泵，发动机可能过热。"
+   "If the belt breaks, anything it drives stops turning. Without the alternator, the car may stall once the battery runs down. Without the water pump, the engine can overheat. If a charging or overheating warning appears, pull over safely and get help.",
+   "皮帶一旦斷裂，由它帶動的設備便會停止運作。若發電機停轉，電池耗盡後車輛可能熄火。若水泵停轉，引擎可能過熱。若出現充電或過熱警示，請在安全地點靠邊停車並求助。",
+   "皮带一旦断裂，由它带动的设备就会停止运转。如果发电机停转，电池耗尽后车辆可能熄火。如果水泵停转，发动机可能过热。若出现充电或过热警告，请安全靠边停车并求助。"
   ],
   "short": "Drive belt only",
   "tags": [
@@ -607,19 +607,19 @@ const catalog = [
    "轮胎花纹沟能排走雨水，让橡胶保持与路面接触。雨天转向和刹车都需要这种抓地力。"
   ],
   "why": [
-   "The centre of a tire can look fine while the inner edge is worn smooth. The lowest tread reading, cuts, bulges or exposed cords can tell a different story.",
-   "胎面中央看似正常，內側邊緣卻可能已磨平。要比較每條胎不同位置的最淺讀數，並查看有否割痕、鼓包或露出簾線。",
-   "胎面中间看着正常，内侧边缘却可能已经磨平。需要检查每条轮胎各处最浅的花纹深度，以及割伤、鼓包或帘线外露等情况。"
+   "Check across the whole tread. The inner edge can wear smooth while the centre still looks good. A tire needs replacing if the tread is level with a wear bar or there’s a deep cut, bulge or exposed cord. A patch can’t rebuild damaged layers.",
+   "胎面中央看似正常，內側卻可能已磨平，所以要沿胎面由內至外量度坑紋深度。若胎面已磨至與磨耗指示條齊平，或有深切口、鼓包或簾線外露，便要換胎。補胎無法修復受損的內部結構。",
+   "胎面中间看着正常，内侧却可能已经磨平，所以要从内到外测量整个胎面的花纹深度。如果胎面已磨到与磨损标记齐平，或有深切口、鼓包或帘线外露，就需要换胎。补胎无法修复受损的内部结构。"
   ],
   "benefit": [
-   "Suitable replacements restore tread depth and wet grip. Finding the cause of uneven wear, such as misalignment, helps protect the money you spend on the new set.",
-   "合適的新胎有助恢復坑紋深度和濕地抓地力。找出偏磨原因，例如車輪定位不準，能避免新胎再次過早磨損。",
-   "合适的新胎有助于恢复花纹深度和湿地抓地力。查清偏磨原因，例如车轮定位不准，有助于避免新胎再次过早磨损。"
+   "The grooves on a suitable new tire move water out from under the tread, helping you steer and stop in the rain. If one edge wore out first, correcting the cause, such as poor wheel alignment, helps the new tire wear evenly.",
+   "合適的新胎能透過坑紋排走積水，有助雨天轉向和煞車。如果其中一側磨損得特別快，找出並處理車輪定位不準等原因，有助新胎均勻磨耗。",
+   "合适的新胎能通过花纹沟排走积水，有助于雨天转向和刹车。如果一侧磨损特别快，找出并解决车轮定位不准等问题，有助于新胎均匀磨损。"
   ],
   "wait": [
-   "Shallow tread increases the risk of sliding on standing water and can lengthen wet stops. A bulge or exposed cords can signal structural damage. Don’t drive on that tire. Arrange help.",
-   "坑紋過淺，駛過積水時較易出現水漂，濕地煞車距離也可能變長。鼓包或露出簾線可能表示輪胎結構已受損。請勿繼續使用該輪胎行駛，應安排救援。",
-   "花纹过浅会增加车辆在积水路面上滑水的风险，也可能延长湿地刹车距离。鼓包或帘线外露可能表示轮胎结构已受损。请勿继续使用该轮胎行驶，应安排救援。"
+   "Don’t drive on a tire with a bulge, exposed cords or a deep cut. Arrange roadside help. A damaged tire can fail suddenly. Even without visible damage, shallow tread makes it easier to slide on standing water and can increase stopping distance in the rain.",
+   "輪胎如有鼓包、簾線外露或深切口，切勿繼續行駛，請安排道路救援。受損輪胎可能突然失效。即使表面沒有明顯損傷，坑紋太淺也會令車輛在積水路面較易打滑，雨天煞車距離亦可能變長。",
+   "轮胎如有鼓包、帘线外露或深切口，请勿继续行驶，应联系道路救援。受损轮胎可能突然失效。即使表面没有明显损伤，花纹过浅也会让车辆在积水路面更容易打滑，还可能延长雨天刹车距离。"
   ],
   "short": "Tires",
   "tags": [
@@ -653,19 +653,19 @@ const catalog = [
    "一枚小钉子就可能让轮胎慢慢漏气。胎压不足时，每转一圈胎侧都会过度弯曲，让内部积热。"
   ],
   "why": [
-   "A technician must remove the tire to check for hidden damage. Only a small puncture in the repairable tread area may qualify. A shoulder or sidewall puncture rules out this repair.",
-   "技師要拆下輪胎，檢查內部有否暗傷。只有胎面可修補範圍內的小孔才有機會修補。胎肩或胎側穿孔則不能用這種方法。",
-   "技师需要拆下轮胎检查内部暗伤。只有胎面可修补区域的小孔才可能适合修补。胎肩或胎侧穿孔不能用这种方法修复。"
+   "A technician must remove the tire from the wheel to inspect it inside. The puncture must be no wider than 6 mm and entirely within the repairable tread. Shoulder or sidewall damage, internal damage or overlap with an earlier repair rules it out. Tire makers may set stricter limits.",
+   "技師要先把輪胎從輪圈拆下，檢查內部。穿孔直徑不能超過 6 毫米，整條孔道都要在胎面可修補範圍內。若傷及胎肩或胎側、內部有暗傷，或與舊補片重疊，便不能修補。輪胎廠方的限制可能更嚴格。",
+   "技师需要先把轮胎从轮辋上拆下，检查内部。穿孔直径不能超过 6 毫米，整个孔道都要在胎面可修补范围内。如果伤及胎肩或胎侧、内部有损伤，或与原来的补片重叠，就不能修补。轮胎厂家的限制可能更严格。"
   ],
   "benefit": [
-   "For an eligible puncture, the stem fills the channel and an inner patch seals the liner. That keeps air in and helps keep water away from the steel belts, potentially saving the tire.",
-   "若適合修補，膠梗會填滿穿孔通道，內貼片則密封氣密層。兩者既能防止漏氣，也有助避免水分接觸鋼絲層，讓輪胎繼續使用。",
-   "如果适合修补，胶梗会填满穿孔通道，内补片则密封气密层。这样既能防止漏气，也有助于避免水分接触钢丝层，让轮胎继续使用。"
+   "For a repairable puncture, a rubber stem fills the hole to help keep water out, and a patch inside seals the tire so it holds air. A plug pushed in from outside leaves the inner liner unsealed. A proper repair can save the tire.",
+   "如果適合修補，技師會用膠柱填滿穿孔，減少水分滲入，再用胎內補片封好氣密層，防止漏氣。單從外面塞入膠條無法封好氣密層。妥善修補有機會省下換胎費用。",
+   "如果可以修补，技师会用胶柱填满穿孔，减少水分渗入，再用内补片密封气密层，防止漏气。只从外面塞入胶条无法密封气密层。正确修补有机会省下换胎费用。"
   ],
   "wait": [
-   "Driving low on air can destroy the inner structure before the outside looks damaged. A repairable leak can turn into the cost of a new tire or a sudden failure. Don’t keep driving on a flat.",
-   "胎壓不足時繼續行駛，外表還未見損壞，內部結構可能已報廢。原本可以補胎，最後可能要買新胎，甚至在行車時突然失效。輪胎沒氣便要停駛。",
-   "缺气时继续行驶，外表还看不出损伤，内部结构可能已经损坏。原本能补的轮胎最后可能需要更换，甚至在行驶中突然失效。轮胎没气就不要继续行驶。"
+   "If the tire goes flat, pull over safely and arrange help. Driving on low pressure can damage the tire from the inside before you see anything wrong. A small leak that could have been repaired can turn into a sudden failure and a tire replacement.",
+   "如輪胎已完全漏氣，請在安全地點靠邊停車並召喚救援。胎壓不足時繼續行駛，輪胎外表未見異樣，內部可能已經受損。原本可以修補的小孔，最後可能令輪胎突然失效，整條胎都要更換。",
+   "如果轮胎已经没气，请安全靠边停车并联系救援。胎压不足时继续行驶，轮胎外表还看不出异常，内部可能已经受损。原本可以修补的小孔，最后可能导致轮胎突然失效，整条轮胎都要更换。"
   ],
   "short": "Tire repair",
   "tags": [
@@ -699,19 +699,19 @@ const catalog = [
    "空气流量传感器测量进入发动机的空气量，发动机电脑据此计算合适的喷油量。"
   ],
   "why": [
-   "Dust or oily residue can coat the sensing element and distort the reading. Live readings and an inspection help distinguish contamination from an air leak or an electrical fault.",
-   "灰塵或油垢附在感應元件上，可能令讀數失準。技師可透過即時數據和檢查，分辨原因是污垢、進氣系統漏氣，還是電路故障。",
-   "灰尘或油污附着在感应元件上，可能导致读数失准。技师可以通过实时数据和检查，分辨原因是污垢、进气系统漏气还是电路故障。"
+   "Dust or oil on the sensor can throw off its readings. A technician can compare the readings at idle and under acceleration with what your engine should show. An air leak or a wiring fault can look similar, so a fault code alone isn’t enough.",
+   "感應器沾上灰塵或油污，讀數可能會失準。技師會比較引擎在怠速和加速時的讀數是否符合規格。進氣系統漏氣或線路故障也可能有類似情況，單靠故障碼未能確定原因。",
+   "传感器沾上灰尘或油污，读数可能会失准。技师会对照标准值，检查发动机怠速和加速时的读数。进气系统漏气或线路故障也可能出现类似情况，单靠故障码无法确定原因。"
   ],
   "benefit": [
-   "If the sensor design allows cleaning, removing residue may restore accurate readings and save the cost of a replacement. A properly sealed air filter helps keep dust from returning.",
-   "如果感應器適合清潔，清除污垢後讀數可能恢復正常，省下更換零件的費用。裝妥空氣濾芯也有助防止灰塵再次進入。",
-   "如果传感器允许清洁，去除污垢后读数可能恢复正常，省下更换零件的费用。正确安装空气滤芯也有助于防止灰尘再次进入。"
+   "If the manufacturer permits cleaning, removing residue may restore an accurate reading. A repeat test helps confirm the fix. When readings return to normal, you may avoid the cost of a new sensor.",
+   "若車廠容許清潔，清除污垢後，感應器的讀數有機會恢復正常。技師可再測試一次，確認問題有否解決。如果讀數回復正常，便可能省下更換感應器的費用。",
+   "如果厂家允许清洁，清除污垢后，传感器的读数可能恢复正常。技师可以再次检测，确认问题是否解决。如果读数恢复正常，就有机会省下更换传感器的费用。"
   ],
   "wait": [
-   "An incorrect air reading can leave the engine running rough or hesitating as you accelerate. If the reading stays out of range after cleaning, the underlying fault still needs diagnosis.",
-   "讀數失準可能令引擎運轉不穩，加速時反應遲緩。清潔後若讀數仍然異常，便要進一步找出故障原因。",
-   "读数失准可能导致发动机运转不稳，加速时反应迟缓。如果清洁后读数仍然异常，就需要进一步查明原因。"
+   "With the wrong air reading, the engine may hesitate when you press the accelerator or use more fuel than usual. If the reading stays off after cleaning, further testing can identify a damaged sensor or another fault.",
+   "進氣量讀數失準，踩油門時引擎可能反應較慢，耗油量也可能增加。若清潔後讀數仍有偏差，便要進一步檢查感應器有否損壞，或是否另有故障。",
+   "进气量读数失准，踩油门时发动机可能反应迟缓，油耗也可能增加。如果清洁后读数仍有偏差，就需要进一步检查传感器是否损坏，或是否另有故障。"
   ],
   "short": "MAF sensor",
   "tags": [
@@ -745,19 +745,19 @@ const catalog = [
    "节气门内的阀片通过转动控制发动机的进气量。发动机怠速时阀片几乎关闭，只留一道窄缝让空气通过。"
   ],
   "why": [
-   "Even a thin ring of deposits around the edge can obstruct that gap. Uneven idling or stalling as you come to a stop can be reasons to inspect it.",
-   "閥片邊緣即使只有薄薄一圈積垢，也可能阻礙氣流。怠速不穩或停車時引擎熄火，都可能與此有關。",
-   "即使阀片边缘只有薄薄一圈积垢，也可能阻碍气流。怠速不稳或停车时发动机熄火，都可能与此有关。"
+   "If the engine shakes at a red light but smooths out when you accelerate, a technician can check the narrow gap around the plate. Cleaning makes sense when deposits block that gap and tests link the restriction to the uneven idle.",
+   "等紅燈時引擎抖動，踩油門後卻回復平穩？技師可以檢查節氣門閥片四周的窄縫。如果積垢阻礙進氣，測試也證實這是怠速不穩的原因，就值得清潔。",
+   "等红灯时发动机抖动，踩油门后却恢复平稳？技师可以检查节气门阀片四周的窄缝。如果积垢阻碍进气，检测也证实这是怠速不稳的原因，就值得清洁。"
   ],
   "benefit": [
-   "Cleaning the plate and its housing clears the air passage. If deposits caused the problem, this can smooth out the idle and avoid replacing the throttle body.",
-   "清潔閥片和內壁可讓氣流更順暢。如果問題源於積垢，清潔便有機會令怠速回復平穩，省下更換整個節氣門的費用。",
-   "清洁阀片和内壁可以让气流更顺畅。如果问题源于积垢，清洁就可能让怠速恢复平稳，省下更换整个节气门的费用。"
+   "Cleaning the edge of the plate and the surface it closes against lets air pass through the gap again. If the parts still work properly, that can steady the idle and save the cost of a new throttle body.",
+   "清潔閥片邊緣及旁邊的內壁，空氣便能再次順暢通過窄縫。若各個部件仍運作正常，清潔後怠速有機會回復平穩，省下更換整個節氣門的費用。",
+   "清洁阀片边缘和旁边的内壁，空气就能重新顺畅通过窄缝。如果各部件仍能正常工作，清洁后怠速有望恢复平稳，省下更换整个节气门的费用。"
   ],
   "wait": [
-   "With a restricted passage, the engine can keep stumbling or become harder to start. Stalling needs prompt diagnosis. A damaged throttle motor or sensor requires a different repair.",
-   "氣道持續受阻，引擎可能運轉不順，甚至難以啟動。如果引擎熄火，應盡快檢查。節氣門摩打或感應器故障則需要另行維修。",
-   "气道持续受阻，发动机可能运转不畅，甚至难以启动。如果发动机熄火，应尽快检查。节气门电机或传感器故障则需要另行维修。"
+   "With too little air at idle, the engine may keep stumbling as you slow to a stop. If it stalls, have it checked promptly. Cleaning won’t repair a faulty motor or sensor.",
+   "怠速時進氣不足，每次減速停車時引擎都可能抖動。若引擎自行熄火，請盡快安排檢查。若是節氣門馬達或感應器故障，單靠清潔無法修復。",
+   "怠速时进气不足，每次减速停车时发动机都可能抖动。如果发动机自行熄火，请尽快安排检查。如果是节气门电机或传感器故障，单靠清洁无法修复。"
   ],
   "short": "Throttle body",
   "tags": [
@@ -791,19 +791,19 @@ const catalog = [
    "冷却液把发动机的热量带到散热器，里面的添加剂还有助于防止金属管道、散热器和水泵腐蚀。"
   ],
   "why": [
-   "Those additives wear out over time. The vehicle’s service schedule helps determine when a change is due. Contamination may call for a flush. A falling level needs a separate leak check.",
-   "添加劑的保護作用會隨時間減弱。更換時間視乎車廠的保養週期，冷卻液受污染時可能需要沖洗系統。液位持續下降則要另行檢查有否滲漏。",
-   "添加剂的保护作用会随时间减弱。更换时间取决于车辆保养周期，冷却液受污染时可能需要冲洗系统。液位持续下降则需另行检查是否泄漏。"
+   "Coolant can lose its corrosion protection with age even when the reservoir looks full. Follow your vehicle’s replacement schedule. If the level keeps dropping or the coolant looks oily, have the cause checked first. Contamination may call for a flush after repairs.",
+   "即使副水箱的液位正常，冷卻液的防鏽能力亦會隨時間減弱。應按車廠保養表更換。若液位持續下降或冷卻液表面有油漬，要先查明原因。若系統受到污染，修妥後可能還要沖洗。",
+   "即使储液壶里的液位正常，冷却液的防腐能力也会随时间减弱。应按车辆保养手册更换。如果液位持续下降或冷却液表面有油迹，应先查明原因。系统受污染时，修好后可能还需要冲洗。"
   ],
   "benefit": [
-   "A technician drains the old coolant. Refilling with the correct coolant mixture restores corrosion and freeze protection, helping protect the pump and radiator.",
-   "技師排走舊冷卻液。加入規格和濃度合適的冷卻液，有助恢復防鏽和防凍能力，保護水泵及水箱。",
-   "技师排出旧冷却液。加入规格和浓度合适的冷却液，有助于恢复防腐和防冻能力，保护水泵和散热器。"
+   "A top-up raises the level but leaves most of the old coolant in circulation. Draining and refilling with the right type and concentration renews freeze and corrosion protection. This helps the radiator shed heat and protects the water pump.",
+   "補充冷卻液可以提高液位，但大部分舊液仍在系統內循環。排走舊液，再加入規格及濃度合適的冷卻液，可恢復防凍和防鏽能力，有助水箱散熱及保護水泵。",
+   "补充冷却液可以提高液位，但大部分旧液仍在系统内循环。排出旧液，再加入规格和浓度合适的冷却液，可以恢复防冻和防腐能力，有助于散热器散热并保护水泵。"
   ],
   "wait": [
-   "Corrosion debris can damage a water pump seal or block narrow passages. Loss of cooling can lead to expensive engine damage. If the engine overheats, stop safely and get help. Never open a hot cooling system.",
-   "鏽屑可能損壞水泵密封圈或堵塞狹窄的管道。散熱不足可令引擎過熱，帶來高昂的維修費。引擎過熱時請安全停車求助，切勿在高溫下打開冷卻系統的蓋子。",
-   "锈屑可能损坏水泵密封圈或堵塞狭窄的管道。散热不足可能导致发动机过热，带来高昂的维修费用。发动机过热时请安全停车求助，切勿在高温下打开冷却系统的盖子。"
+   "If your engine overheats, pull over safely and get help. Never open a hot cooling system. Rust and debris can clog narrow passages or damage the water pump seal. If coolant leaks out or stops circulating, overheating can cause serious engine damage.",
+   "若引擎過熱，請在安全位置停車求助。冷卻系統仍然高溫時，切勿打開水箱蓋或副水箱蓋。鏽屑可能堵塞狹窄的水道，亦可能損壞水泵的密封圈。冷卻液流失或停止循環，可令引擎過熱，造成嚴重損壞。",
+   "如果发动机过热，请在安全地点停车求助。冷却系统仍然很热时，切勿打开散热器盖或储液壶盖。锈屑可能堵塞狭窄的水道或损坏水泵密封圈。冷却液流失或停止循环，可能导致发动机过热，造成严重损坏。"
   ],
   "short": "Coolant service",
   "tags": [
@@ -837,19 +837,19 @@ const catalog = [
    "前照灯照亮前方道路。刹车灯和转向灯让其他司机提前知道你正在减速或准备转向。"
   ],
   "why": [
-   "A failed rear light can be hard to spot from the driver’s seat. A light check identifies which lamp is out and whether a replaceable bulb, socket or integrated LED unit needs attention.",
-   "坐在駕駛席不容易察覺車尾的燈已熄滅。檢查可找出失靈的車燈，分辨問題出在可更換的燈泡、燈座還是一體式 LED 燈組。",
-   "坐在驾驶位不容易察觉车尾的灯已经不亮了。检查可以找出失灵的车灯，分辨问题出在可更换的灯泡、灯座还是一体式 LED 灯组。"
+   "You can’t easily see a failed brake light from the driver’s seat. When a lamp stays dark, a technician can check the bulb, socket and power supply. A new bulb helps if the old one burned out. A corroded socket or wiring fault needs a different repair.",
+   "坐在駕駛席，很難察覺煞車燈失靈。車燈不亮時，技師可檢查燈泡、燈座和供電。若燈泡燒掉，換上新燈泡便可。若燈座受腐蝕或線路有問題，單換燈泡就無法解決。",
+   "坐在驾驶位，很难发现刹车灯失灵。车灯不亮时，技师可以检查灯泡、灯座和供电。如果灯泡烧坏，换上新灯泡就能解决。如果灯座受到腐蚀或线路有故障，单换灯泡就没用。"
   ],
   "benefit": [
-   "When a replaceable bulb has burned out, a new bulb restores the light without the cost of a whole lamp. Some sealed LED lights require replacement as a unit.",
-   "如果只是可更換的燈泡燒掉，換上新燈泡便能恢復照明，省下更換整套車燈的費用。部分密封式 LED 車燈則需要整組更換。",
-   "如果只是可更换的灯泡烧坏了，换上新灯泡就能恢复照明，省下更换整套车灯的费用。部分密封式 LED 车灯则需要整组更换。"
+   "Replacing a burnt-out bulb with the specified type restores the light and can save you the cost of a whole lamp. Some sealed LED lamps have no separate bulb and need a complete unit. A final check confirms the light works when it should.",
+   "換上符合規格的燈泡，便可恢復照明，省下更換整組車燈的費用。部分密封式 LED 車燈沒有獨立燈泡，需要整組更換。完工後再測試，便能確認車燈在需要時正常亮起。",
+   "换上符合规格的灯泡就能恢复照明，省下更换整个灯组的费用。部分密封式 LED 车灯没有独立灯泡，需要更换整个灯组。完工后再测试，就能确认车灯在需要时正常亮起。"
   ],
   "wait": [
-   "An unlit headlight reduces what you can see at night. A failed brake light or turn signal can give the driver behind you less time to react, especially in heavy rain or traffic.",
-   "頭燈失靈會影響夜間視野。煞車燈或方向燈失靈，可能令後車司機少了反應時間，尤其在大雨或交通繁忙時。",
-   "前照灯失灵会影响夜间视野。刹车灯或转向灯失灵，可能让后车司机来不及反应，尤其是在大雨或交通繁忙时。"
+   "A failed headlight can make a pedestrian at the edge of the road harder to see at night. A brake light or turn signal that stays dark gives other drivers less warning, especially in heavy rain. Have the fault fixed before driving in poor visibility.",
+   "頭燈失靈，夜間就較難看見路旁的行人。煞車燈或方向燈不亮，其他司機也少了反應時間，大雨時尤其明顯。請先修好車燈，才在能見度低的環境下駕駛。",
+   "前照灯失灵，夜间就更难看清路边的行人。刹车灯或转向灯不亮，其他司机也少了反应时间，大雨天尤其明显。请先修好车灯，再在能见度低的环境下驾驶。"
   ],
   "short": "Light bulbs",
   "tags": [
@@ -883,19 +883,19 @@ const catalog = [
    "发动机燃烧燃油时需要吸入空气。这个滤芯负责拦截沙尘，保护发动机。车内出风口的空气则由另一个空调滤芯过滤。"
   ],
   "why": [
-   "Dust gradually fills the folds and restricts airflow. Driving on dusty roads can load a filter sooner. A torn filter or a loose seal can let dirt bypass it altogether.",
-   "灰塵會逐漸填滿濾芯的摺位，阻礙進氣。經常駛經多塵路段，濾芯可能更快堵塞。濾芯破損或邊緣密封不良，沙塵就可能繞過濾芯進入引擎。",
-   "灰尘会逐渐填满滤芯的褶皱，阻碍进气。经常行驶在多尘路段，滤芯可能更快堵塞。滤芯破损或边缘密封不严，沙尘就可能绕过滤芯进入发动机。"
+   "Follow your vehicle’s replacement schedule, with earlier checks if you drive on dusty roads. A filter packed with grit can restrict airflow. A tear or a damaged seal creates a different problem by letting dirt slip around the filter.",
+   "請按車廠的保養時間表更換引擎空氣濾芯。經常走多塵的路段，就要提早檢查。積滿沙塵的濾芯會阻礙進氣。濾材撕裂或密封邊破損，沙塵則可直接進入引擎。",
+   "请按车辆保养手册更换发动机空气滤芯。经常走灰尘多的路段，就要提前检查。积满沙尘的滤芯会阻碍进气。如果滤材破裂或密封边损坏，沙尘就能绕过滤芯进入发动机。"
   ],
   "benefit": [
-   "Replacing a restricted filter can restore acceleration when the engine needs more air, such as on a highway ramp. Seating the filter correctly also protects the airflow sensor from dirt.",
-   "換掉堵塞的濾芯，在駛上高速公路等需要大量進氣的時候，有助恢復加速表現。妥善安裝濾芯也有助保護空氣流量感應器。",
-   "更换堵塞的滤芯，有助于在驶上高速公路等需要大量进气的时候恢复加速表现。正确安装滤芯也有助于保护空气流量传感器。"
+   "Replacing a clogged filter can help the engine pull more strongly as you merge onto a highway. A snug seal around the new filter helps keep abrasive grit out of the engine.",
+   "換走堵塞的濾芯，有助恢復加速時的動力，駛入高速公路時尤其容易感受到。新濾芯的邊緣裝得貼合，還能阻隔會磨損引擎的沙粒。",
+   "换掉堵塞的滤芯，有助于恢复加速时的动力，驶入高速公路时尤其容易感受到。新滤芯边缘密封严实，还能挡住会磨损发动机的沙粒。"
   ],
   "wait": [
-   "A blocked filter can leave the car feeling sluggish under load. Grit getting past a damaged or poorly sealed filter can contaminate the sensor and accelerate wear inside the engine.",
-   "濾芯堵塞會令車輛在上斜等負荷較高的情況下顯得乏力。沙塵若從破損或密封不良的濾芯旁進入，可能弄髒感應器，並加快引擎內部磨損。",
-   "滤芯堵塞可能导致车辆在爬坡等负荷较高的情况下动力不足。沙尘如果从破损或密封不严的滤芯旁进入，可能弄脏传感器，并加快发动机内部磨损。"
+   "You may notice the loss of power most on hills, when the engine needs more air. If grit gets past a damaged filter, it can wear the surfaces inside the cylinders each time the pistons move.",
+   "上斜時引擎需要更多空氣，進氣受阻會令車輛更吃力。若沙粒穿過破損的濾芯進入汽缸，活塞來回移動時便可能磨損汽缸內壁。",
+   "上坡时发动机需要更多空气，进气受阻会让车辆更吃力。如果沙粒穿过破损的滤芯进入气缸，活塞来回运动时就可能磨损气缸内壁。"
   ],
   "short": "Engine air filter",
   "tags": [
@@ -1039,116 +1039,142 @@ const catalog = [
    "仪表台后面的蒸发器为空气降温。空气经过冰冷的翅片时，水分会凝结在表面，就像冰饮杯上的水珠。"
   ],
   "why": [
-   "A musty smell when you switch on the fan can come from damp dust and pollen trapped on the coil. Moisture gives mould and bacteria a place to grow. A fresh cabin filter alone won’t clean the coil.",
-   "開風扇時有霉味，可能是蒸發器上積聚了潮濕的灰塵和花粉，讓霉菌和細菌滋生。單換冷氣隔塵網清不到蒸發器。",
-   "打开风扇时有霉味，可能是蒸发器上积聚了潮湿的灰尘和花粉，让霉菌和细菌滋生。只换空调滤芯清洁不到蒸发器。"
+   "If a musty smell returns each time you switch on the A/C, the technician can check the cabin filter, the drain and the cold coil. Damp dust on the coil can support bacteria and mould. Changing the filter won’t remove buildup that’s already on the coil.",
+   "每次開冷氣都有一陣霉味，技師可以先檢查隔塵網、排水管和蒸發器。積在蒸發器上的濕塵容易滋生細菌和霉菌，單換隔塵網清不掉這些積垢。",
+   "每次开空调都有一股霉味，技师可以先检查空调滤芯、排水管和蒸发器。积在蒸发器上的湿灰尘容易滋生细菌和霉菌，单换滤芯清不掉这些积垢。"
   ],
   "benefit": [
-   "A technician checks the drain and treats the evaporator with a compatible cleaner. Removing debris at the source can reduce odour and restore airflow. Some packages include a separate disinfectant for the surfaces listed on its label.",
-   "技師檢查排水口，再用合適的清潔劑清洗蒸發器。清走污垢有助減少異味、恢復風量。部分服務另用消毒劑處理標籤指定的表面。",
-   "技师检查排水口，再用合适的清洁剂清洗蒸发器。清除污垢有助于减少异味、恢复风量。部分服务另用消毒剂处理标签指定的表面。"
+   "If the smell comes from the coil, cleaning its fins with a product made for that surface can reduce the odour at its source. Clearing a blocked drain lets the water escape instead of collecting behind the dashboard.",
+   "如果氣味來自蒸發器，技師可用合適的清潔劑清洗散熱片，從源頭減少異味。若排水管堵塞，疏通後冷凝水就能排走，避免積在儀錶板後面。",
+   "如果气味来自蒸发器，技师可用合适的清洁剂清洗翅片，从源头减少异味。如果排水管堵塞，疏通后冷凝水就能排出去，避免积在仪表台后面。"
   ],
   "wait": [
-   "More debris can restrict airflow and leave the smell coming back every time you start the car. If the air stays warm or the carpet gets wet, the system needs a separate check for a cooling or drainage fault.",
-   "污垢越積越多，風量可能減弱，每次開車都可能再聞到異味。若冷氣一直吹暖風或地氈濕了，還要檢查製冷或排水系統。",
-   "污垢越积越多，风量可能减弱，每次开车都可能再次闻到异味。如果空调一直吹暖风或地毯潮湿，还要检查制冷或排水系统。"
+   "As long as moisture and dirt remain, the smell can keep coming back. A wet carpet can point to a drainage problem or a leak. If the air blows warm, the A/C system needs a separate check.",
+   "只要濕氣和污垢還在，霉味就可能反覆出現。若車廂地氈濕了，要檢查排水管或滲水位置。若冷氣吹暖風，則要另外檢查冷氣系統的製冷功能。",
+   "只要湿气和污垢还在，霉味就可能反复出现。如果车内地毯湿了，需要排查排水不畅或漏水的问题。如果空调吹暖风，还要另外检查空调的制冷功能。"
   ]
  },
  {
- "key": "of",
- "names": [
-  "Engine oil flush",
-  "引擎機油系統清洗",
-  "发动机油路清洗"
- ],
- "short": "Oil flush",
- "cut": [
-  "oil flush",
-  "清洗",
-  "清洗"
- ],
- "tags": [
-  [
-   "Oil filter",
-   "機油濾芯",
-   "机油滤芯"
+  "key": "of",
+  "names": [
+   "Engine oil flush",
+   "引擎機油系統清洗",
+   "发动机油路清洗"
   ],
-  [
-   "Oil flow",
-   "機油流向",
-   "机油流向"
+  "short": "Oil flush",
+  "cut": [
+   "oil flush",
+   "清洗",
+   "清洗"
+  ],
+  "tags": [
+   [
+    "Oil filter",
+    "機油濾芯",
+    "机油滤芯"
+   ],
+   [
+    "Oil flow",
+    "機油流向",
+    "机油流向"
+   ]
+  ],
+  "what": [
+   "Engine oil carries heat and debris away from moving parts. An oil change drains the old oil and replaces the filter. A flush adds a cleaning step to loosen material inside the engine before the oil is replaced.",
+   "機油帶走活動零件的熱量和雜質。換油是排出舊油及更換濾芯。清洗服務還會在換油前嘗試清除引擎內的沉積物。",
+   "机油带走运动部件的热量和杂质。换油是排出旧油并更换滤芯。清洗服务还会在换油前尝试清除发动机内的沉积物。"
+  ],
+  "why": [
+   "Frequent short trips can leave fuel and moisture in the oil, so the time limit for oil changes still matters. Short trips alone don’t call for a flush. If a technician finds thick sludge, the first step is to check oil flow and find the cause.",
+   "經常短途行駛，燃油和水分可能留在機油裏，即使行車里數少也要按時換油。單憑短途行駛無法判斷是否需要清洗。若發現厚厚的油泥，技師應先檢查機油循環，找出成因。",
+   "经常跑短途，燃油和水分可能留在机油里，即使里程少也要按时换油。单凭短途行驶无法判断是否需要冲洗。如果发现厚厚的油泥，技师应先检查机油循环，找出原因。"
+  ],
+  "benefit": [
+   "For routine care, use the specified oil and a new filter. If deposits are restricting flow, targeted cleaning may help oil reach moving parts again. A flush is appropriate only if the manufacturer allows it for that engine and condition.",
+   "日常保養使用符合規格的機油並更換機油濾芯即可。若積垢阻礙機油流動，清理堵塞位置有助機油重新流到活動零件。只有車廠容許在這款引擎和這種情況下沖洗，才適合做這項服務。",
+   "日常保养使用符合规格的机油并更换机油滤芯即可。如果积垢阻碍机油流动，清理堵塞位置有助于让机油重新流到运动部件。只有厂家允许在这款发动机和这种情况下冲洗，才适合做这项服务。"
+  ],
+  "wait": [
+   "Heavy sludge can block the screen where the pump draws in oil. Without enough oil, the bearings can wear rapidly. If the oil pressure light comes on while driving, pull over safely, switch off the engine and arrange assistance.",
+   "油泥積聚過多，可能堵塞機油泵吸油口的濾網。軸承缺乏潤滑就會迅速磨損。若行車時機油壓力警告燈亮起，請在安全位置停車，關掉引擎並求助。",
+   "油泥积聚过多，可能堵塞机油泵吸油口的滤网。轴承缺少润滑就会迅速磨损。如果行驶中机油压力警告灯亮起，请安全靠边停车，关闭发动机并寻求帮助。"
   ]
- ],
- "what": [
-  "Engine oil carries heat and debris away from moving parts. An oil change drains the old oil and replaces the filter. A flush adds a cleaning step to loosen material inside the engine before the oil is replaced.",
-  "機油帶走活動零件的熱量和雜質。換油是排出舊油及更換濾芯。清洗服務還會在換油前嘗試清除引擎內的沉積物。",
-  "机油带走运动部件的热量和杂质。换油是排出旧油并更换滤芯。清洗服务还会在换油前尝试清除发动机内的沉积物。"
- ],
- "why": [
-  "Short trips from cold can leave fuel and moisture in the oil because it rarely stays hot long enough for them to evaporate. That’s why the time limit on oil changes still matters when you drive very little.",
-  "經常冷車短途行駛，機油未必有足夠時間升溫，燃油和水分容易留在油中。即使里數低，也要留意換油的時間上限。",
-  "经常冷车短途行驶，机油可能没有足够时间升温，燃油和水分容易留在油中。即使里程低，也要注意换油的时间上限。"
- ],
- "benefit": [
-  "Fresh oil of the specified grade and a new filter help protect bearings and other moving parts. If sludge is visible, a technician can check oil flow and find the cause before deciding how to remove it.",
-  "按規格換上新機油和濾芯，有助保護軸承和其他活動零件。若發現油泥，技師可先檢查油路及成因，再決定如何處理。",
-  "按规格换上新机油和滤芯，有助于保护轴承和其他运动部件。若发现油泥，技师可先检查油路及成因，再决定如何处理。"
- ],
- "wait": [
-  "Heavy sludge can block the oil pickup and starve bearings of lubrication. Routine engine flushes aren’t recommended. Contaminated flushing equipment can damage an engine. If the oil pressure light comes on while driving, pull over safely and switch off the engine.",
-  "大量油泥可能堵塞吸油口，令軸承缺油。不建議定期沖洗引擎油路。受污染的清洗設備可能損壞引擎。油壓警示燈亮起時請安全停車並關掉引擎。",
-  "大量油泥可能堵塞吸油口，导致轴承缺油。不建议定期冲洗发动机油路。受污染的清洗设备可能损坏发动机。油压警示灯亮起时请安全停车并关闭发动机。"
- ]
-},
-{
- "key": "ba",
- "names": [
-  "12 V battery replacement",
-  "更換 12 V 電池",
-  "更换 12 V 蓄电池"
- ],
- "short": "Battery replacement",
- "tags": [
-  [
-   "12 V battery",
+ },
+ {
+  "key": "ba",
+  "names": [
+   "12 V battery replacement",
+   "更換 12 V 電池",
+   "更换 12 V 蓄电池"
+  ],
+  "short": "Battery replacement",
+  "tags": [
+   [
+    "12 V battery",
+    "12 V 電池",
+    "12 V 蓄电池"
+   ],
+   [
+    "Battery tester",
+    "電池測試儀",
+    "蓄电池测试仪"
+   ]
+  ],
+  "cut": [
+   "replacement",
    "12 V 電池",
    "12 V 蓄电池"
   ],
-  [
-   "Battery tester",
-   "電池測試儀",
-   "蓄电池测试仪"
+  "what": [
+   "The 12 V battery powers the car’s electronics and, in many vehicles, the starter motor. Cold cranking amps (CCA) describe how much current a starting battery can supply in the cold. The number on the battery label is its rating. A shop tester estimates what it can deliver today.",
+   "12 V 電池為車內電子系統供電，亦為許多車型的起動摩打提供電力。冷啟動電流（CCA）代表起動電池在低溫下的供電能力。電池標籤列出額定值，測試儀則估算電池現時可提供的電流。",
+   "12 V 蓄电池为车内电子系统供电，也为许多车型的起动机提供电力。冷启动电流（CCA）表示启动电池在低温下的供电能力。电池标签列出额定值，测试仪则估算电池目前能提供的电流。"
+  ],
+  "why": [
+   "Compare the tested CCA with the rating on the battery label. A low reading alone can’t tell you whether the battery is worn out. Short trips can leave it undercharged. Check the connections and charging system, then recharge and retest if the tester calls for it.",
+   "把實測的冷啟動電流（CCA）跟電池標籤上的額定值比較。單憑讀數偏低，未能判斷電池是否已經老化。經常短途行駛也可能令電池充電不足。先檢查接線和充電系統，如測試儀提示要充電，便應充電後再測試。",
+   "把实测的冷启动电流（CCA）与电池标签上的额定值比较。单凭读数偏低，还不能判断电池是否已经老化。经常短途行驶也可能让电池充电不足。先检查接线和充电系统，如果测试仪提示需要充电，应充电后再测试。"
+  ],
+  "benefit": [
+   "If a fully charged battery still fails a starting power test, another boost may get you home but leave you stuck again tomorrow. A replacement that meets your vehicle’s specifications restores the power needed to start, especially on a cold morning.",
+   "電池充滿電後，若測試仍顯示起動電力不足，今次借電或許能讓你回家，明天卻可能再次無法起動。換上符合車廠規格的電池，有助恢復起動所需的電力，寒冷的早上尤其重要。",
+   "如果电池充满电后测试仍显示启动能力不足，这次搭电也许能让你开回家，明天却可能再次无法启动。换上符合车辆规格的电池，有助于恢复启动所需的电力，寒冷的早晨尤其重要。"
+  ],
+  "wait": [
+   "A weak battery can leave you needing roadside help after your next stop. If the battery warning light comes on while driving, pull over safely and get help. The charging system may have failed. A new battery alone won’t fix that problem.",
+   "電池太弱，下次停車後可能無法再起動，要召喚道路救援。若行駛期間電池警示燈亮起，請在安全地點靠邊停車並求助。這可能是充電系統故障，單換電池無法解決。",
+   "电池过弱，下次停车后可能无法再次启动，需要道路救援。如果行驶中电池警告灯亮起，请安全靠边停车并求助。这可能是充电系统故障，单换电池无法解决。"
   ]
- ],
- "cut": [
-  "replacement",
-  "12 V 電池",
-  "12 V 蓄电池"
- ],
- "what": [
-  "The 12 V battery powers the car’s electronics and, in many vehicles, the starter motor. Cold cranking amps (CCA) describe how much current a starting battery can supply in the cold. The number on the battery label is its rating. A shop tester estimates what it can deliver today.",
-  "12 V 電池為車內電子系統供電，亦為許多車型的起動摩打提供電力。冷啟動電流（CCA）代表起動電池在低溫下的供電能力。電池標籤列出額定值，測試儀則估算電池現時可提供的電流。",
-  "12 V 蓄电池为车内电子系统供电，也为许多车型的起动机提供电力。冷启动电流（CCA）表示启动电池在低温下的供电能力。电池标签列出额定值，测试仪则估算电池目前能提供的电流。"
- ],
- "why": [
-  "A slow start can point to a weak battery, a poor connection or a charging problem. Short trips can leave a healthy battery undercharged. If the tester calls for a recharge, charge and retest before deciding on replacement.",
-  "起動緩慢可能與電池老化、接點鬆脫或充電系統有關。經常短途行駛，即使電池狀態良好，亦可能充電不足。如測試儀提示先充電，應充電後再測試，才決定是否更換。",
-  "启动缓慢可能与电池老化、接触不良或充电系统故障有关。经常短途行驶，即使电池状况良好，也可能充电不足。如果测试仪提示先充电，应充电后重新测试，再决定是否更换。"
- ],
- "benefit": [
-  "When a test confirms the battery can no longer supply enough starting current, a correctly specified replacement helps restore reliable starts, especially on cold mornings.",
-  "若測試確認電池已無法提供足夠的起動電流，更換規格合適的電池有助車輛順利起動，尤其在寒冷的早上。",
-  "如果测试确认电池已无法提供足够的启动电流，更换规格合适的电池有助于车辆顺利启动，尤其是在寒冷的早晨。"
- ],
- "wait": [
-  "A weak battery can leave you needing a boost or roadside assistance. A battery warning light while driving can indicate a charging system fault. Replacing the battery alone won’t fix that fault.",
-  "電池太弱可能令車輛無法起動，需要借電或召喚道路救援。行駛時亮起電池警示燈可能代表充電系統故障，單靠更換電池無法解決。",
-  "电池过弱可能导致车辆无法启动，需要搭电或道路救援。行驶中电池警告灯亮起可能表示充电系统故障，单靠更换电池无法解决。"
- ]
-}
+ }
 ];
 // Routine service covers four wheels. Keep the old axle-specific service
 // entries for previously sent customer links only.
+const serviceQuestions={
+ cf:["Why replace the filter if the fan still works?","風扇還在轉，為何要換冷氣濾芯？","风扇还在转，为什么要换空调滤芯？"],
+ fd:["Why change the oil if the gears sound fine?","齒輪沒有異響，為何仍要換油？","齿轮没有异响，为什么还要换油？"],
+ rd:["Why does the rear differential need its own oil change?","後差速器為何要另外換油？","后差速器为什么要单独换油？"],
+ me:["How can you tell if carbon buildup is the cause?","怎樣判斷是否積碳引起問題？","怎么判断问题是不是积碳引起的？"],
+ sp:["Why replace spark plugs if the engine still starts?","引擎仍能起動，為何要換火花塞？","发动机还能启动，为什么要换火花塞？"],
+ bf:["Why change the fluid if the brakes feel fine?","煞車感覺正常，為何要換煞車油？","刹车感觉正常，为什么要换刹车油？"],
+ bt:["Why replace the tensioner too?","為何連皮帶張緊器也要換？","为什么还要更换皮带张紧器？"],
+ db:["Can a belt wear out at low mileage?","行車里數少，皮帶也會損壞嗎？","里程低，皮带也会损坏吗？"],
+ ti:["Why replace a tire that still holds air?","輪胎沒有漏氣，為何要換？","轮胎不漏气，为什么要换？"],
+ tr:["Can this puncture be repaired safely?","這個破洞可以安全修補嗎？","这个破洞能安全修补吗？"],
+ ma:["How can you tell if the sensor needs cleaning?","怎樣判斷感應器是否需要清潔？","怎么判断传感器是否需要清洁？"],
+ tb:["When can cleaning fix a rough idle?","甚麼情況下清潔能改善怠速不穩？","什么情况下清洁能改善怠速不稳？"],
+ co:["Why change coolant if the tank is full?","水箱副水壺液位正常，為何仍要換冷卻液？","储液罐液位正常，为什么还要换冷却液？"],
+ lb:["Is it the bulb or the whole lamp?","只需換燈泡，還是要換整組車燈？","只需换灯泡，还是要换整个车灯总成？"],
+ ef:["When does the engine need a new air filter?","引擎空氣濾芯何時要換？","什么时候该换发动机空气滤芯？"],
+ ac:["Why does the musty smell keep coming back?","為何冷氣總是有霉味？","为什么空调总是有霉味？"],
+ of:["When is a regular oil change enough?","甚麼情況下只需正常換機油？","什么情况下只需正常换机油？"],
+ ba:["Would recharging the battery be enough?","把電池充滿就可以了嗎？","给蓄电池充满电就够了吗？"],
+ bs:["Why service the brakes if the pads look fine?","煞車皮看來還很厚，為何要保養煞車？","刹车片看着还很厚，为什么要保养刹车？"],
+ fm:["Why machine the rotors when replacing the pads?","更換煞車皮時，為何要車削煞車碟？","换刹车片时，为什么要车削刹车盘？"],
+ fr:["Why can’t we just machine the rotors?","為何不能把煞車碟車平再用？","为什么不能把刹车盘车平再用？"]
+};
+serviceQuestions.rr=serviceQuestions.fr;
+serviceQuestions.rm=serviceQuestions.fm;
+serviceQuestions.fb=serviceQuestions.rb=serviceQuestions.bs;
 const brakeChoices={
  fm:"Brake pads + rotor machining (front)",
  rm:"Brake pads + rotor machining (rear)",
@@ -1165,10 +1191,10 @@ catalog.push({
   "踩下刹车时，四个车轮都会减速。松开踏板后，刹车应该放开。技师会检查四轮刹车的磨损，清洁活动部件，并按厂家要求润滑指定位置。"
  ],
  why:[
-  "Road salt, moisture and dirt can make brake parts stick. On a disc brake, a small pin helps the caliper slide. If that pin sticks, one pad can keep rubbing the disc even when you’re off the brakes.",
-  "路鹽、濕氣及污垢會令煞車部件卡住。碟式煞車靠導銷讓卡鉗滑動，若導銷卡住，鬆開煞車後，一側煞車皮可能仍然磨擦煞車碟。",
-  "道路盐分、湿气和污垢会让刹车部件卡住。盘式刹车靠导向销让卡钳滑动。如果导向销卡住，松开刹车后，一侧刹车片可能仍在摩擦刹车盘。"
- ],
+   "The pad you can see through the wheel may look thick while the one behind the disc wears down. Road salt and moisture can make a caliper’s sliding pins stick. That can keep the inner pad rubbing long after you release the pedal.",
+   "從輪圈望進去，外側的煞車皮可能仍很厚，碟後的內側煞車皮卻已磨薄。路鹽和濕氣可能令卡鉗導銷卡住，即使已鬆開腳踏，內側煞車皮仍然磨着煞車碟。",
+   "从轮毂外面看，外侧刹车片可能还很厚，盘后面的内侧刹车片却已磨薄。道路盐分和湿气可能让卡钳导向销卡住，即使已经松开踏板，内侧刹车片仍然摩擦刹车盘。"
+  ],
  benefit:[
   "Keeping the hardware moving freely helps the brakes release evenly and can extend pad and rotor life. Machining rotors or replacing worn parts is a separate repair.",
   "讓配件活動順暢，有助煞車均勻放開，減少煞車皮和煞車碟提早磨損。車削煞車碟或更換零件屬另外的維修項目。",
@@ -1203,15 +1229,15 @@ for(const [base,side,tc,sc,machine,replace] of [
    "刹车片夹紧刹车盘，使车轮减速。技师会更换左右"+sc+"的刹车片，并用车床从原有刹车盘的两面各削去一薄层金属。"
   ],
   why:[
-   "Shallow grooves or uneven thickness can leave new pads pressing unevenly. Resurfacing is suitable only if the manufacturer allows it, the rotors are sound and measurements show they’ll still meet thickness limits after machining.",
-   "淺坑紋或厚薄不均會令新煞車皮受力不均。只有車廠允許、碟身完好，而且量度後確定車削後的厚度仍符合規格，才適合車削。",
-   "浅沟槽或厚薄不均会使新刹车片受力不均。只有厂家允许、盘体完好，且测量后确认车削后的厚度仍符合规定，才适合车削。"
-  ],
+    "Once the pads reach their wear limit, they need replacing. A shallow groove or an uneven rotor can keep new pads from sitting flat. A smooth rotor that already meets the vehicle’s specifications may need no cutting at all.",
+    "煞車皮磨至使用極限就要更換。若煞車碟有淺坑紋或厚薄不均，新煞車皮便可能無法平貼。若碟面平整而且各項量度都符合車廠規格，便未必需要車削。",
+    "刹车片磨到使用极限就要更换。如果刹车盘有浅沟槽或厚薄不均，新刹车片可能无法贴合。若盘面平整且各项测量都符合厂家规定，就可能无需车削。"
+   ],
   benefit:[
-   "A smooth, even surface helps the new pads make consistent contact. Reusing sound rotors can save the cost of buying new ones.",
-   "平整的碟面有助新煞車皮均勻貼合。繼續使用狀況良好的煞車碟，還可省下購買新碟的費用。",
-   "平整的盘面有助于新刹车片均匀贴合。继续使用状况良好的刹车盘，还可省下购买新盘的费用。"
-  ],
+    "Machining can give new pads an even surface to grip and save the cost of new rotors. The technician checks both faces and measures each disc. The manufacturer must allow machining, and the rotor must still meet the minimum thickness after the cut.",
+    "車削可令新煞車皮均勻貼合碟面，省下更換煞車碟的費用。技師會檢查每隻碟的兩面並量度厚度。只有車廠容許車削，而且車平後仍符合最低厚度要求，才適合這樣做。",
+    "车削能让新刹车片均匀贴合盘面，省下更换刹车盘的费用。技师会检查每个盘的两面并测量厚度。只有厂家允许车削，而且车平后仍满足最低厚度要求，才适合这样做。"
+   ],
   wait:[
    "If the pads wear through, the metal backing can cut grooves too deep to machine out. You may then need new rotors. If you hear grinding or braking feels weak, stop safely and arrange assistance.",
    "煞車皮一旦磨光，金屬底板可能在碟面刮出深坑，屆時車削也無法修復，可能要更換煞車碟。若聽到金屬磨擦聲或制動力減弱，請安全停車並求助。",
@@ -1227,22 +1253,94 @@ for(const [base,side,tc,sc,machine,replace] of [
    "刹车片夹紧刹车盘，靠摩擦使车轮减速，同时产生热量。技师会将左右"+sc+"的刹车片和刹车盘一并换新。"
   ],
   why:[
-   "New pads alone can’t fix a rotor with a deep crack or too little metal. Deep grooves may also require replacement if smoothing them would leave too little metal to meet the manufacturer’s thickness limit.",
-   "若煞車碟有深裂紋或過薄，單換煞車皮無法解決問題。若碟面坑紋太深，車平後的厚度會低於車廠規定，也需要換碟。",
-   "若刹车盘有深裂纹或过薄，单换刹车片无法解决问题。若盘面沟槽太深，车平后的厚度会低于厂家规定，也需要换盘。"
-  ],
+    "Light surface rust often clears with normal braking. Deep rust pits or grooves can leave too little smooth metal for the pad to grip. Machining removes metal from both sides. If cutting deep enough to restore the surface would leave the rotor below the manufacturer’s minimum thickness after machining, it needs replacing.",
+    "表面薄薄的浮鏽通常會在正常煞車時磨走。若鏽蝕已形成深坑或碟面有深槽，煞車皮便可能無法充分貼合。車削要從碟的兩面削走金屬。若要車平這些坑紋，剩下的厚度便會低於車廠規定的車削後最低厚度，就必須換碟。",
+    "表面薄薄的浮锈通常会在正常刹车时磨掉。如果锈蚀已形成深坑或盘面有深槽，刹车片就可能无法充分贴合。车削需要从盘的两面削去金属。若磨平这些坑槽后，剩余厚度会低于厂家规定的车削后最低厚度，就必须换盘。"
+   ],
   benefit:[
-   "New rotors give the pads even surfaces to grip and restore the metal thickness that helps absorb heat during braking.",
-   "新煞車碟讓煞車皮均勻貼合，並恢復原有的碟身厚度，有助吸收煞車時產生的熱力。",
-   "新刹车盘让刹车片均匀贴合，并恢复原有的盘体厚度，有助于吸收刹车时产生的热量。"
-  ],
+    "The technician checks both faces and measures the thinnest area. A disc can still be above its discard limit yet have too little metal left for another cut. New rotors give the pads a flat surface to grip and enough metal to absorb heat. Pads at their wear limit need replacing too.",
+    "技師會檢查碟的兩面並量度最薄的位置。即使還未薄至報廢極限，也未必有足夠厚度再車一次。新碟讓煞車皮平貼，亦有足夠厚度吸收煞車時產生的熱力。已磨至使用極限的煞車皮也要更換。",
+    "技师会检查盘的两面并测量最薄的位置。即使尚未达到报废极限，也可能没有足够的厚度再车削一次。新盘让刹车片平稳贴合，也有足够的厚度吸收刹车时产生的热量。磨到使用极限的刹车片也要更换。"
+   ],
   wait:[
-   "A rotor worn too thin can overheat more easily, and braking may weaken. If a rotor has a deep crack or has reached its discard limit, or you hear grinding or feel reduced braking, stop safely and arrange a tow.",
-   "過薄的煞車碟較易過熱，制動力可能減弱。若煞車碟有深裂紋或薄至報廢限度，或聽到金屬磨擦聲、感到制動力減弱，請安全停車並安排拖車。",
-   "过薄的刹车盘更容易过热，制动力可能减弱。若刹车盘有深裂纹或薄至报废限度，或听到金属摩擦声、感到制动力减弱，请安全停车并安排拖车。"
-  ]
+    "An uneven surface can wear new pads unevenly. A thin rotor heats up faster and braking can weaken. A deep crack or a disc at its discard limit calls for replacement. If either is found, or you hear grinding or feel braking weaken, stop safely and arrange a tow.",
+    "碟面不平會令新煞車皮磨損不均。過薄的碟升溫較快，制動力可能減弱。煞車碟若有深裂紋或已薄至報廢極限，就要更換。若發現上述情況，或聽到金屬磨擦聲、感到制動力減弱，請安全停車並安排拖車。",
+    "盘面不平会让新刹车片磨损不均。过薄的盘升温更快，制动力可能减弱。刹车盘若有深裂纹或已达到报废极限，就要更换。若发现上述情况，或听到金属摩擦声、感到制动力减弱，请安全停车并安排拖车。"
+   ]
  });
 }
+// Keep invalid edits out of the field. Don't salvage digits from a mixed
+// paste (e.g. 12.5, 1e5). Reject the edit together, including on mobile.
+function guardEntry(input,normalize,warning){
+ const message=document.createElement("span");
+ message.className="lane-input-hint";
+ message.setAttribute("role","status");
+ message.hidden=true;
+ let last="",start=0,end=0;
+ const save=()=>{
+  last=input.value;start=input.selectionStart??last.length;end=input.selectionEnd??start;
+  message.textContent="";message.hidden=true;
+ };
+ function reject(e){
+  e?.preventDefault();
+  message.hidden=false;message.textContent=warning;
+ }
+ const sync=()=>{
+  const value=normalize(input.value);
+  if(value===null){
+   input.value=last;input.setSelectionRange?.(start,end);
+   reject();return false;
+  }
+  if(value!==input.value)input.value=value;
+  save();return true;
+ };
+ // The body of the label is present after creation for static fields.
+ input.after?.(message);
+ input.onbeforeinput=e=>{
+  if(e.isComposing)return;
+  if(normalize(input.value)!==null)save();
+  if(e.data==null||!e.inputType?.startsWith("insert"))return;
+  const next=last.slice(0,start)+e.data+last.slice(end);
+  if(normalize(next)===null&&e.cancelable!==false)reject(e);
+ };
+ input.onpaste=e=>{
+  const raw=e.clipboardData?.getData("text/plain");
+  if(raw==null)return;
+  save();
+  const next=last.slice(0,start)+raw+last.slice(end),value=normalize(next);
+  if(value===null)return reject(e);
+  if(next!==value){
+   e.preventDefault();input.value=value;
+   const pos=Math.max(0,value.length-last.length+end);
+   input.setSelectionRange?.(pos,pos);input.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+ };
+ input.ondrop=e=>{
+  const data=e.dataTransfer?.getData("text/plain");
+  if(data!=null&&normalize(data)===null)reject(e);
+ };
+ const change=input.oninput;
+ input.oninput=e=>{
+  if(e?.isComposing)return;
+  if(sync())change?.(e);
+ };
+ input.oncompositionend=()=>{if(input.value!==last)input.oninput()};
+ input.onchange=()=>{if(input.value!==last)input.oninput()};
+ save();
+ return save;
+}
+function wholeNumber(input,limit,language=0){
+ input.inputMode="numeric";input.spellcheck=false;input.autocomplete="off";
+ input.pattern="[0-9]{1,"+limit+"}";
+ // Browser maxlength truncation happens before an input handler can validate a paste.
+ return guardEntry(input,raw=>{
+  const s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));
+  if(s.length<=limit&&/^[0-9]*$/.test(s))return s;
+  if(limit===7&&/^\d{1,3}(?:,\d{3}){1,2}$/.test(s)&&s.length<=9)return s.replaceAll(",","");
+  return null;
+ },["Use up to "+limit+" digits. The entry was left unchanged.","請輸入最多 "+limit+" 位數字，原有數值未有更改。","请输入最多 "+limit+" 位数字，原有数值未更改。"][language]);
+}
+
 // CCA is a comparison against the installed battery's label. A review flag
 // is not a diagnosis. Use integer comparisons before rounding for display.
 function batteryTest(d){

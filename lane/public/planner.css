@@ -106,3 +106,5 @@
 #lane-example .mx .mx-remove{background:none;border:none;text-decoration:underline;font-size:13px;color:var(--violet);margin-left:8px}
 #lane-example .mx-tag,#lane-example .mx-side select,#lane-example .mx-report h2{overflow-wrap:anywhere;min-width:0}
 #lane-example .mx-timing:empty{display:none}
+
+.lane-input-hint:not([hidden]){display:block;grid-column:1/-1;color:#853e08;font-size:.82rem;font-weight:600;line-height:1.4;margin-top:.3rem;white-space:normal}

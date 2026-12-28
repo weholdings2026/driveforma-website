@@ -377,7 +377,8 @@
   set("caption",active==="bs"?["All four wheels","四輪","四轮"][l]:labels[axle][l]);
   set("what",item.what[l]);showBattery(l);
   for(const key of ["why","benefit","wait"]){
-   set(key+"-title",labels[key][l]);set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
+   set(key+"-title",key==="why"?serviceQuestions[active][l]:labels[key][l]);
+   set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
   }
   window.LanePlanner.topic(get("timing"),active,l,selected.year,models[selected.model]||"",library);
   get("continue").hidden=ids.length===1;

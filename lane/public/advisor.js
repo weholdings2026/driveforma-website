@@ -232,6 +232,7 @@ function sms(d,href){
    $("name").value=d.name;
    $("cca-rated").value=d.cca?.[0]??"";
    $("cca-tested").value=d.cca?.[1]??"";
+   for(const reset of remember)reset();
    vehicleFields();
    refresh();
  }
@@ -332,11 +333,17 @@ function sms(d,href){
  function clearBattery(){
   delete d.cca;
   $("cca-rated").value=$("cca-tested").value="";
+  for(const reset of remember)reset();
  }
  $("cca-rated").oninput=$("cca-tested").oninput=()=>{
   d.cca=[$("cca-rated").value,$("cca-tested").value];
   dirty();refresh(false);
  };
+ const remember=[
+  wholeNumber($("cca-rated"),4),wholeNumber($("cca-tested"),4),
+  guardEntry($("name"),s=>s.length<=48&&/^[\p{L}\p{M} '’·.\-　]*$/u.test(s)?s:null,
+   "Use letters, spaces and name punctuation only.")
+ ];
  $("clear").onclick=()=>{d.items.clear();clearBattery();dirty();refresh()};
  $("reset").onclick=()=>{d.model=d.name=d.year="";d.missing=false;clearBattery();dirty();select(d)};
  const pasteClose=()=>{$("paste-box").hidden=true;$("paste").value="";$("notice").textContent=""};
