@@ -9,6 +9,20 @@ async function tests(files,origin="https://preview.example"){
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
  for(const {row,rules,scope} of [
+ {"row":{"market":"CA","make":"Subaru","model":"Forester Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","gear":"AV6","drive":"AWD","kind":"HEV","year":2026},"rules":{"visit":[10000,6],"oil":[10000,6],"oilSevere":[5000,3],"rotate":[10000,6]}},
+
+ {"row":{"market":"CA","make":"Kia","model":"Rio","engine":"1.6 L · 4 cyl","gear":"A4","drive":"","kind":"","year":2007},"rules":{"oil":[6000,6],"at":[32000,16]}},
+ {"row":{"market":"CA","make":"Kia","model":"Rio","engine":"1.6 L · 4 cyl","gear":"A4","drive":"","kind":"","year":2008},"rules":{"rotate":[12000,0],"brakeFluid":[64000,32]}},
+ {"row":{"market":"CA","make":"Kia","model":"Magentis","engine":"2.4 L · 4 cyl","gear":"A4","drive":"","kind":"","year":2006},"rules":{"oil":[8000,4],"at":[56000,28]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Elantra","engine":"1.4 L · 4 cyl · Turbo","gear":"Automatic (AM7)","drive":"FWD","kind":"","year":2018},"rules":{"oil":[6000,12],"oilSevere":[3000,6],"air":[18000,36],"cabin":[6000,12],"rotate":[6000,0],"plug":[42000,0],"beltCheck":[60000,72,12000,24],"cool":[120000,120,30000,24]}},
+ {"row":{"market":"US","make":"Jaguar","model":"XF","engine":"4.2 L · 8 cyl","gear":"Automatic (S6)","drive":"RWD","kind":"","year":2010},"rules":{"visit":[10000,12,0,0]}},
+ {"row":{"market":"CA","make":"Jaguar","model":"F-TYPE Project 7 Convertible","engine":"5.0 L · 8 cyl","gear":"AS8","drive":"","kind":"","year":2016},"rules":{},"scope":"monitor"},
+ {"row":{"market":"CA","make":"Aston Martin","model":"V8 Vantage","engine":"4.3 L · 8 cyl","gear":"M6","drive":"","kind":"","year":2007},"rules":{"visit":[1500,3,0,0],"oil":[16000,12],"air":[48000,36]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"DBS","engine":"5.9 L · 12 cyl","gear":"M6","drive":"","kind":"","year":2011},"rules":{"visit":[16000,12]}},
+ {"row":{"market":"CA","make":"Aston Martin","model":"DB11 V12","engine":"5.2 L · 12 cyl","gear":"A8","drive":"","kind":"","year":2017},"rules":{"visit":[16093,12]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"V8 Vantage S","engine":"4.7 L · 8 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2016},"rules":{"visit":[10000,12]}},
+ {"row":{"market":"US","make":"Aston Martin","model":"V8 Vantage ASM","engine":"4.3 L · 8 cyl","gear":"Automatic (S6)","drive":"RWD","kind":"","year":2007},"rules":{"visit":[1000,3,0,0],"oil":[10000,12],"air":[30000,36]}},
+
  {"row":{"market":"CA","make":"Maserati","model":"MC20 Spyder","engine":"3.0 L · 6 cyl","gear":"AS8","drive":"","kind":"","year":2023},"rules":{"visit":[15000,12]}},
  {"row":{"market":"US","make":"Maserati","model":"MC20 Spyder","engine":"3.0 L · 6 cyl · Turbo","gear":"Automatic (S8)","drive":"RWD","kind":"","year":2023},"rules":{"visit":[9320,12]}},
 

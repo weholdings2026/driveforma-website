@@ -2051,4 +2051,8 @@
     return found({visit:[5000,0,10000,0]},book,"specific","For the X55 with the A156T2H engine, the dashboard counts down to 5,000 km for the first visit, then 10,000 km between visits. Check the Mexican service booklet for earlier dates or severe use.|搭載 A156T2H 引擎的 X55 首次保養提示為 5,000 公里，之後每隔 10,000 公里保養。請查閱墨西哥保養手冊確認較早的日期或嚴苛使用要求。|搭载 A156T2H 发动机的 X55 首次保养提示为 5,000 公里，之后每隔 10,000 公里保养。请查阅墨西哥保养手册确认较早的日期或严苛使用要求。",{sources:[book,"https://www.baicmexico.com/static/agency-go-virtual/Motornation/Baic/X55/2025/Ficha_Tecnica_X55_2025.pdf",hub]});
    }
   }
+  if(ca&&b==="Subaru"&&y===2026&&kind==="HEV"&&engine.startsWith("2.5 ")&&r.gear==="AV6"&&/^(CROSSTREK|FORESTER) HYBRID AWD$/.test(s)){
+   const booklet="https://viewer.joomag.com/2026-subaru-hybride-livret-de-garantie/0226668001761240872/p";
+   return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6]},booklet+"27","specific","Canadian e-Boxer models. For severe use the oil and filter interval drops to 5,000 km or three months. In very humid or mountainous regions, replace brake fluid every 20,000 km or 15 months. See notes 1 and 5 in the French hybrid booklet.|加拿大 e-Boxer 車型在嚴苛條件下，每 5,000 公里或三個月更換機油及濾芯。在高濕度或山區，每 20,000 公里或 15 個月更換煞車油。請參閱法文油電版手冊註 1、5。|加拿大 e-Boxer 车型在严苛条件下，每 5,000 公里或三个月更换机油及滤芯。在高湿度或山区，每 20,000 公里或 15 个月更换制动液。请参阅法文混动版手册注 1、5。",{sources:[booklet+"26",booklet+"27",booklet+"28",guide].filter(Boolean)});
+  }
 });

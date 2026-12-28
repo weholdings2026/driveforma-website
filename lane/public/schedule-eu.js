@@ -1378,4 +1378,34 @@
    const d=ca?15000:9320;
    return found({visit:[d,12]},y===2023?"https://www.manualslib.com/manual/3677379/Maserati-Mc20-2023.html#page=240":"https://www.manualslib.com/manual/2728366/Maserati-Mc20-2022.html#page=234","specific","The MC20 service plan lists 12 visits. Track the annual date even if the distance reminder stays off. Follow any earlier oil change request.|MC20 保養表列出 12 次保養。即使未達指定里程，也請記下每年的保養日期。若提早出現換機油提示，請依提示更換。|MC20 保养表列出 12 次保养。即使未达指定里程，也请记下每年的保养日期。若提前出现换机油提示，请按提示更换。",{marks:{visit:Array.from({length:12},(_,i)=>[d*(i+1),12*(i+1)])}});
   }
+  // American editions of the Aston Martin Owner’s Guide, Service / Service periods.
+  // Use the printed metric interval when available. Later editions give only miles.
+  if((us||ca)&&b==="Aston Martin"&&!kind){
+   const v8=/8 cyl/.test(engine),v12=/12 cyl/.test(engine),size=parseFloat(engine);
+   if(y===2007&&v8&&size===4.3&&/^V8 VANTAGE(?: ASM)?$/.test(s)){
+    return found({visit:[us?1000:1500,3,0,0],oil:[us?10000:16000,12],air:[us?30000:48000,36]},"https://manuals.plus/m/3f6a0e694895b202088e4a97d97b010dcdca0591337012458d920a612ecab63c","specific","The first inspection is a separate visit. For extreme environments, the engine air filters are due at 20,000 miles (32,000 km) or two years, whichever comes first.|首次檢查另計。極端環境下，引擎空氣濾芯每 32,000 公里（20,000 英里）或兩年更換，以先到者為準。|首次检查另计。极端环境下，发动机空气滤芯每 32,000 公里（20,000 英里）或两年更换，以先到者为准。");
+   }
+   const printed=(v12&&size===5.9&&s==="DBS"&&y===2011)?"https://manuals.plus/m/157bdccdf7dc53cfc1391d403f3e12d045cb4dd052f88818c54ce42463179fd8":
+      v8&&size===4.7&&s==="V8 VANTAGE"&&y===2011?"https://manuals.plus/m/fa839694884e2f105b804d19b8dae4cf06868583a39745aa50af26e6d2aa7458":
+      v12&&size===5.9&&s==="RAPIDE"&&y===2010?"https://manuals.plus/m/7a2034ec32d6ab00d5906e5e752d8eadc309b55cf9393b874c80af62c5ee198e":"";
+   const miles=v12&&size===5.9&&s==="RAPIDE"&&y===2011?"https://manuals.plus/m/d3c64236d25584d10bb7ce28ae9c0c7460e4b969268edec92b1d96b4082e2652":
+      v12&&size===5.9&&s==="VIRAGE"&&y===2012?"https://manuals.plus/m/711c76901ff4509cd25c025b3fda281b643d086bce5525c87be8408566ca7cd9":
+      v12&&size===5.9&&s==="DB9"?({2013:"https://manuals.plus/m/11d99056f85ac5e31abf91a29943c4a9f0c04ed817b4d9ffe3b77ebd233ffa65",2014:"https://manuals.plus/m/11fd384a19385c8523fe53a926cf021182ec96685b033ee156bb799bcbba7951",2015:"https://manuals.plus/m/54f3c30fc869ba7deb6d6e046543a25d481221c89fe229cd8f73aff0ddea19d9"})[y]:
+      v8&&size===4.7&&/^V8 VANTAGE(?: S)?$/.test(s)?({2013:"https://manuals.plus/m/c61b046a6bf0571a80dc9bf68b3f01798011f5f98882ba9a54da6e806b49e322",2015:"https://manuals.plus/m/dd585e97b87ac1f5a3a14713814bbc946d6122d7edc27f2cf5c8ad67c3f8b295",2016:"https://manuals.plus/m/25a54ac6afdb360d913ee738137c0d589efc02b87129e33bd6018faacb11bbca"})[y]:
+      v12&&size===5.2&&s==="DB11 V12"&&y===2017?"https://manuals.plus/m/a748e6434433d2e1412f0e934d8504b5128fabd26da019bef6922ee387a5f0ca":
+      v12&&size===6&&s==="VANQUISH"&&y===2017?"https://manuals.plus/m/bf6ad007758780acca2c904f9ab881c4f03c53dba96e7d89c888049ab98a2655":"";
+   if(printed||miles){
+    const message=ca&&miles?"The North American guide lists 10,000 miles, approximately 16,093 km. Use any earlier limit printed in your service booklet. Each visit has its own checklist.|北美版手冊列出 10,000 英里，約 16,093 公里。若保養冊列出更早期限，請以該期限為準。每次保養的項目不同。|北美版手册列出 10,000 英里，约 16,093 公里。若保养册列出更早期限，请以该期限为准。每次保养的项目不同。":"The Service section of the North American owner’s guide lists the work for each visit. Track the annual date even if you drive very little.|北美版車主手冊的保養章節列出各次保養項目。行車里程少也請留意每年的到期日。|北美版车主手册的保养章节列出各次保养项目。行驶里程少也请留意每年的到期日。";
+    return found({visit:[us?10000:printed?16000:16093,12]},printed||miles,"specific",message);
+   }
+  }
+  // MY2010 US sales manual Service & Assurance: first required maintenance AT separate V8 limits.
+  if(us&&b==="Jaguar"&&y===2010&&s==="XF"&&!kind&&parseFloat(engine)===4.2){
+    return found({visit:[10000,12,0,0]},"https://www.auto-brochures.com/makes/Jaguar/XF/Jaguar_US%20XF_2010.pdf","specific","For the US 2010 XF 4.2, Jaguar specifies the first required visit at 10,000 miles or 12 months. This covers the first visit only. Check the US Passport to Service for later visits.|美規 2010 年款 XF 4.2 的首次保養為 10,000 英里或 12 個月，以較早者為準。此處僅列首次保養，後續請查閱美國版《Passport to Service》。|美规 2010 年款 XF 4.2 的首次保养为 10,000 英里或 12 个月，以较早者为准。此处仅列首次保养，后续请查阅美国版《Passport to Service》。");
+  }
+  // The archive links from an E-Pace index to the 2014–2018 F-Type X152 manual.
+  if(ca&&b==="Jaguar"&&y===2016&&s==="F-TYPE PROJECT 7 CONVERTIBLE"&&!kind&&parseFloat(engine)===5&&r.gear==="AS8"){
+   const service="https://www.jaguar.com/en-ca/jdx/ownership/servicing/index.html";
+   return found({},service,"monitor","On the 2016 F-TYPE Project 7, look for the service countdown when you start the car. Arrange service when prompted or at an earlier limit in your Canadian Passport to Service.|2016 年款 F-TYPE Project 7 啟動時可查看保養倒數提示。請依提示或加拿大版《Passport to Service》列出的期限安排保養，以較早者為準。|2016 年款 F-TYPE Project 7 启动时可查看保养倒数提示。请依提示或加拿大版《Passport to Service》列出的期限安排保养，以较早者为准。",{sources:[service,"https://lemon-manuals.la/Jaguar/2021/E-Pace%20300%20Sport/Repair%20and%20Diagnosis/External%20Pages/Different%20car/Section%2096%20%28Information%20%26%20Message%20Center%20--%20F-Type%2FX152%29/Information%20And%20Message%20Center/Description%20And%20Operation/Description/Service%20Interval%20Indicator/","https://lemon-manuals.la/Jaguar/2016/F-Type%20Project%207/Repair%20and%20Diagnosis%20%28Single%20Page%29/Electrical/Component%20Locations%20-%20F-Type/",guide].filter(Boolean)});
+  }
 });

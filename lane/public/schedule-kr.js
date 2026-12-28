@@ -2330,4 +2330,18 @@
    }
   }
 
+  if(us&&b==="Hyundai"&&y===2018&&s==="ELANTRA"&&parseFloat(engine)===1.4&&!kind&&/AM7/.test(r.gear))return found({oil:[6000,12],oilSevere:[3000,6],air:[18000,36],cabin:[6000,12],rotate:[6000,0],plug:[42000,0],beltCheck:[60000,72,12000,24],cool:[120000,120,30000,24]},"https://www.dezosmanuals.com/wp-content/uploads/2021/07/2018-Hyundai-Elantra-ADA-OM.pdf#page=487","specific","Kappa 1.4 T-GDI, pp. 7-14 to 7-18. Under specified severe conditions such as towing or driving on salted roads, replace dual-clutch transmission fluid every 72,000 miles.|Kappa 1.4 T-GDI，第 7-14 至 7-18 頁。在拖曳或行駛於撒鹽道路等指定的嚴苛條件下，每 72,000 英里更換雙離合器變速箱油。|Kappa 1.4 T-GDI，第 7-14 至 7-18 页。在拖曳或行驶于撒盐道路等指定的严苛条件下，每 72,000 英里更换双离合器变速箱油。");
+
+  if(ca&&b==="Kia"&&!kind){
+   const rio=s==="RIO"&&(y===2007||y===2008)&&/^1\.6\b/.test(engine)&&/^(A4|M5)$/.test(r.gear);
+   const mag=s==="MAGENTIS"&&y===2006&&/^2\.[47]\b/.test(engine)&&r.gear==="A4";
+   if(rio||mag){
+    const url=mag?"https://manuals.plus/m/9e201d3ee498c89488cd79fee7bd4861cac2d653aef9bab807f9d53ae65b75d2.pdf#page=179":y===2007?"https://manuals.plus/m/2ad8cbad64093810fdcc7891e6f9ba7c8d162a7ce9aa2f00ef7bf52f1f52fc8f.pdf#page=181":"https://manuals.plus/m/50736ccc539640004e06b83eb262d0f43ced8d964748baaf68b68a536d53a81e.pdf#page=179";
+    const q={oil:mag?[8000,4]:[6000,6],air:[48000,24],cool:[48000,24],brakeFluid:[64000,32],rotate:[12000,0],plug:mag?[96000,48]:[48000,24]};
+    if(r.gear==="M5")q.mt=[32000,16];
+    else q.at=mag?[56000,28]:[32000,16];
+    return found(q,url,"specific","Selected items from the archived Canadian Kia manual. The chart also marks timing belt replacement at 96,000 km or 48 months, whichever comes first. Check the manual for inspections and dusty conditions.|節錄自存檔的加拿大 Kia 車主手冊。正時皮帶列於 96,000 公里或 48 個月更換，以先到者為準。檢查項目及多塵環境的保養請參閱手冊。|节录自存档的加拿大 Kia 车主手册。正时皮带列于 96,000 公里或 48 个月更换，以先到者为准。检查项目及多尘环境的保养请参阅手册。");
+   }
+  }
+
 });
