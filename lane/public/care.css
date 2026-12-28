@@ -1,0 +1,146 @@
+/* Preventive care stories */
+#lane-example .lc-actions{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:25px}
+#lane-example .lc-actions .lane-cta{margin:0;padding-inline:18px}
+#lane-example #ln-lights-cta{background:transparent;border:1px solid #b5b1dc;color:var(--violet)}
+#lane-example #ln-lights-cta:hover{background:#eeebff;border-color:var(--violet)}
+#lane-example .lane-showcase .lc-scene{overflow:hidden;display:block;margin:6px auto 0}
+#lane-example .lc-caption{display:flex;align-items:center;gap:17px;padding:16px 22px;background:#0f1f2d;color:#f5f6ff;font-size:15px;font-weight:500;line-height:1.45;min-height:98px}
+#lane-example .lc-dots{display:flex;gap:5px;flex-shrink:0}
+#lane-example .lc-dots i{display:block;width:6px;height:6px;background:#717894;border-radius:5px}
+#lane-example .lc-dots .here{width:16px;background:#ffce78}
+#lane-example .lc-star,#lane-example .lc-lens,#lane-example .lc-drop{transform-box:fill-box;transform-origin:center}
+/* Dashboard. The illustration moves. The actual warning symbols stay still. */
+#lane-example #ln-lights{padding-bottom:clamp(44px,6vw,84px)}
+#lane-example .wl-top{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:clamp(32px,4vw,56px) 0 27px}
+#lane-example .wl-top h1{font-size:clamp(42px,5.1vw,65px);letter-spacing:-.062em;line-height:1.08;margin:13px 0 15px}
+#lane-example #ln-wl-intro{font-size:clamp(16px,1.45vw,19px);line-height:1.5;letter-spacing:-.015em;color:#40515d;max-width:60ch}
+#lane-example .wl-dash{width:27%;flex:none;margin-right:2%;max-width:279px}
+#lane-example #ln-wl-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px;border-block:1px solid #d9d9d3}
+#lane-example #ln-wl-tools .ln-searchbox{flex:1 1 280px;min-height:50px}
+#lane-example #ln-wl-query{appearance:none;border:none;outline:0;min-height:44px;width:100%;flex:1;padding:0;font:inherit;font-size:16px;background:transparent;color:var(--night)}
+#lane-example #ln-wl-query::-webkit-search-cancel-button{display:none}
+#lane-example #ln-wl-clear{border:none;font-size:21px;color:var(--muted);background:none;flex-shrink:0}
+#lane-example #ln-wl-filters{display:flex;gap:6px;flex-wrap:wrap}
+#lane-example #ln-wl-filters button{min-height:44px;border-color:#dedde4;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px}
+#lane-example #ln-wl-filters button[aria-pressed=true]{background:#19283a;color:white;border-color:#19283a}
+#lane-example #ln-wl-filters button[class^="wl-"]:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 1px #14253845}
+.wl-red{--lamp:#ff6d65}.wl-amber{--lamp:#ffbe41}.wl-green{--lamp:#4dd99a}.wl-blue{--lamp:#60b0ff}.wl-white{--lamp:#fff}
+#lane-example .wl-info{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 0 23px;color:var(--muted);font-size:14px;line-height:1.6}
+#lane-example #ln-wl-note{max-width:89ch}
+#lane-example #ln-wl-total{white-space:nowrap;color:var(--violet);font-weight:700;flex-shrink:0}
+#lane-example #ln-wl-empty,#lane-example #ln-wl-loading{margin-block:32px;padding:24px;border-radius:17px;background:#efedf8;font-size:17px}
+#lane-example .wl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#lane-example .wl-card{padding:20px 21px 6px;border:1px solid #e0dfe2;border-radius:20px;background:#fff;box-shadow:0 4px 15px #20213605}
+#lane-example .wl-card:has(details[open]){border-color:#bab3ed;box-shadow:0 8px 28px #413c9212}
+#lane-example .wl-face{display:flex;align-items:center;gap:15px}
+#lane-example .wl-screen{width:76px;height:68px;flex:none;display:grid;place-items:center;border-radius:15px;background:radial-gradient(ellipse at 50% 15%,#2b3b57,#0f1e2d);box-shadow:inset 0 0 0 2px #152537,0 2px 5px #13182f16}
+#lane-example .wl-lamp{width:58px;height:auto;color:var(--lamp);filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 33%,transparent))}
+#lane-example .wl-name h2{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.04em;font-weight:680;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+#lane-example .wl-colour{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-weight:550}
+#lane-example .wl-action{margin:16px 0 14px;font-size:16px;line-height:1.5;letter-spacing:-.01em;color:#253741}
+#lane-example .wl-detail{border-top:1px solid #e6e6ea}
+#lane-example .wl-detail summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:640;padding-block:12px;color:var(--violet);line-height:1.45;min-height:48px}
+#lane-example .wl-detail summary::-webkit-details-marker{display:none}
+#lane-example .wl-detail summary:after{content:"+";font:22px/1 system-ui}
+#lane-example .wl-detail[open] summary:after{content:"−"}
+#lane-example .wl-detail summary:focus-visible{outline:3px solid #8982e5;outline-offset:2px;border-radius:4px}
+#lane-example .wl-detail p{color:#40515d;line-height:1.6;font-size:15px;margin:0 0 14px}
+#lane-example .wl-copy{margin-bottom:12px;min-height:44px;color:var(--hover);background:#f6f5ff}
+#lane-example .wl-feedback:not(:empty){display:block;margin-bottom:14px;overflow-wrap:anywhere;color:var(--muted);font-size:14px;user-select:all}
+#lane-example .wl-single{display:block;max-width:720px;margin-inline:auto}
+#lane-example #ln-wl-all{width:max-content;max-width:100%;display:flex;margin-inline:auto}
+#lane-example #ln-lights:has(.wl-single) .wl-top{padding-bottom:0}
+#lane-example #ln-lights:has(.wl-single) .wl-dash{width:17%}
+@media(min-width:1061px){
+ #lane-example .wl-grid:not(.wl-single) .wl-action{min-height:6em}
+ #lane-example .wl-single .wl-screen{width:105px;height:90px}
+ #lane-example .wl-single .wl-lamp{width:78px}
+ #lane-example .wl-single .wl-name h2{font-size:30px}
+ #lane-example .wl-single .wl-action{font-size:19px}
+}
+@media(max-width:1060px){
+ #lane-example .wl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lane-example #ln-wl-filters{flex:1 1 auto}
+ #lane-example #ln-wl-filters button{flex:1 1 auto}
+}
+@media(min-width:781px) and (max-width:960px){
+ #lane-example .lc-actions .lane-cta{font-size:14px;padding:12px}
+}
+@media(max-width:780px){
+ #lane-example .wl-grid{grid-template-columns:1fr;gap:13px}
+ #lane-example .wl-top{display:block;position:relative;padding-top:31px}
+ #lane-example .wl-top h1{font-size:clamp(32px,7vw,44px);margin-top:9px}
+ #lane-example .wl-top :is(h1,.lane-kicker){max-width:72%}
+ #lane-example .wl-dash{position:absolute;top:38px;right:0;margin:0;width:26%}
+ #lane-example #ln-wl-tools{gap:12px;padding-block:13px}
+ #lane-example #ln-wl-filters{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+ #lane-example #ln-wl-filters button{padding-inline:5px}
+ #lane-example .wl-info{display:block;padding:14px 0}
+ #lane-example #ln-wl-total{display:block;margin-top:9px}
+ #lane-example .wl-card{padding:17px 17px 5px}
+ #lane-example .wl-action{margin-top:13px}
+ #lane-example .lc-caption{font-size:14px;gap:12px;padding:14px 17px}
+ #lane-example .lc-actions{margin-top:20px;gap:8px}
+ #lane-example .lc-actions .lane-cta{padding-inline:11px;font-size:clamp(13px,3.7vw,15px);flex:1 1 auto}
+ #lane-example #ln-lights:has(.wl-single) .wl-dash{width:26%}
+}
+@media(max-width:364px){
+ #lane-example .lc-actions .lane-cta{flex:1 0 100%}
+ #lane-example .wl-face{gap:11px}
+ #lane-example .wl-screen{width:62px;height:60px}
+ #lane-example .wl-lamp{width:50px}
+ #lane-example .lc-dots{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lane-example .lc-lift{animation:lc-lift 4.6s ease-in-out}
+ #lane-example .lc-lens{animation:lc-lens 4.6s ease-in-out}
+ #lane-example .lc-check{animation:lc-pop .36s ease-out backwards}
+ #lane-example .lc-check-0{animation-delay:.8s}
+ #lane-example .lc-check-1{animation-delay:1.65s}
+ #lane-example .lc-check-2{animation-delay:2.5s}
+ #lane-example .lc-star{animation:lc-twinkle 1.5s ease-in-out 3}
+ #lane-example .lc-flow{animation:lc-flow 2.2s linear 2}
+ #lane-example .lc-grit{animation:lc-sift 1.1s ease-out 4}
+ #lane-example .lc-drop{animation:lc-float 2.2s ease-in-out 2}
+ #lane-example .lc-piston{animation:lc-pump 1.1s ease-in-out 4}
+ #lane-example .lc-car{animation:lc-bob .75s ease-in-out 6}
+ #lane-example .lc-car .lc-wheel{animation:lc-wheel 1s linear 4}
+ #lane-example .lc-trees{animation:lc-trees 4.5s linear}
+ #lane-example .lc-sign{animation:lc-sign 4.5s ease-in-out}
+ #lane-example .lc-road{animation:lc-road 1.5s linear 3}
+ #lane-example .wl-needle{transform-origin:143px 116px;animation:wl-start 2.2s ease-in-out}
+ #lane-example .wl-eyes{transform-origin:143px 105px;animation:wl-blink 2s ease 2}
+ #lane-example .wl-rays{animation:lc-pop .45s .55s ease-out backwards}
+}
+@keyframes lc-lift{0%{transform:translateY(36px)}30%,85%{transform:translateY(-7px)}}
+@keyframes lc-lens{0%,27%{opacity:0;translate:38px 36px}40%{opacity:1;translate:-12px -2px}67%{translate:8px -18px}85%{translate:-5px -8px}}
+@keyframes lc-pop{0%{opacity:0;translate:0 6px}100%{opacity:1;translate:0 0}}
+@keyframes lc-twinkle{50%{opacity:.25;scale:.6}}
+@keyframes lc-flow{to{stroke-dashoffset:-180}}
+@keyframes lc-sift{0%{opacity:0;transform:translateX(-9px)}30%{opacity:1}100%{transform:translateX(6px)}}
+@keyframes lc-float{50%{translate:0 -9px}}
+@keyframes lc-pump{50%{transform:translateY(-19px)}}
+@keyframes lc-bob{50%{transform:translateY(-2px)}}
+@keyframes lc-wheel{to{transform:rotate(360deg)}}
+@keyframes lc-trees{to{transform:translateX(-232px)}}
+@keyframes lc-sign{0%{transform:translateX(41px)}}
+@keyframes lc-road{to{stroke-dashoffset:-576}}
+@keyframes wl-start{0%{transform:rotate(-114deg)}52%{transform:rotate(23deg)}76%{transform:rotate(-13deg)}}
+@keyframes wl-blink{0%,55%,85%,100%{transform:scaleY(1)}66%{transform:scaleY(.12)}}
+#lane-example #ln-lights:has(.wl-single) .wl-top{max-width:720px;margin-inline:auto;padding-bottom:22px}
+#lane-example #ln-lights:lang(zh) #ln-wl-question{margin-right:-.23em}
+#lane-example #ln-lights:lang(zh) #ln-wl-title{letter-spacing:-.025em}
+
+#lane-example .wl-view{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none}
+#lane-example #ln-wl-mode{color:var(--violet);min-height:44px}
+#lane-example .wl-tiles{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:24px 13px}
+#lane-example .wl-tile{display:grid;gap:8px;justify-items:center;text-align:center;color:var(--night);text-decoration:none;border-radius:15px}
+#lane-example .wl-tile-name{font-size:14px;font-weight:620;line-height:1.28;overflow-wrap:anywhere}
+#lane-example .wl-tile:hover{color:var(--violet)}
+#lane-example .wl-tile:hover .wl-screen{outline:3px solid #aea4ff}
+@media(max-width:780px){
+ #lane-example .wl-view{margin-top:11px}
+ #lane-example #ln-wl-total{margin-top:0}
+ #lane-example .wl-tiles{grid-template-columns:repeat(auto-fill,minmax(89px,1fr));gap:19px 8px}
+ #lane-example .wl-tile-name{font-size:13px}
+}

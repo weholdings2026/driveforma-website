@@ -62,9 +62,9 @@
   "减少日后的维修费用"
  ],
  "a2": [
-  "A worn part can damage the parts around it. For example, replacing brake pads before they wear through can save you the cost of replacing the rotors too.",
-  "一個零件磨損，可能連帶損壞其他零件。例如在煞車皮磨盡前更換，就有機會保住仍可使用的煞車碟，省下一筆維修費。",
-  "一个零件磨损，可能连带损坏其他零件。例如在刹车片磨光前更换，就有机会保住仍可使用的刹车盘，省下一笔维修费。"
+  "A stuck caliper slide pin can leave a brake pad rubbing after you lift your foot. Cleaning and lubricating the pins helps prevent uneven wear and may save you the cost of replacing a caliper early.",
+  "清潔及潤滑煞車卡鉗的導銷，有助鬆開煞車時讓煞車皮順利回位。導銷卡住會令煞車皮持續摩擦、過熱和提早磨損。及早保養有機會省下更換卡鉗的費用。",
+  "清洁并润滑刹车卡钳的导向销，有助于松开刹车时让刹车片顺利回位。导向销卡滞可能导致刹车片持续摩擦、过热和过早磨损。及时保养有机会省下更换卡钳的费用。"
  ],
  "q3": [
   "Stay on the road",
@@ -80,20 +80,10 @@
   "Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.",
   "Lane 是 DriveForma 提供的獨立指南，與維修中心或汽車製造商並無隸屬關係。維修中心負責診斷和報價，Lane 解說服務顧問所選的項目。",
   "Lane 是 DriveForma 提供的独立指南，与维修店或汽车制造商没有隶属关系。维修店负责诊断和报价，Lane 讲解服务顾问选择的项目。"
- ],
- "data": [
-  "You can read a guide without giving us your name or contact details. Lane doesn’t store a customer profile or service history.",
-  "你毋須提供姓名或聯絡資料就能閱讀指南。Lane 不會儲存客戶檔案或車輛保養紀錄。",
-  "您无需提供姓名或联系方式即可阅读指南。Lane 不会保存客户档案或车辆保养记录。"
- ],
- "privacy-top": [
-  "How Lane handles information",
-  "Lane 如何處理資料（英文）",
-  "Lane 如何处理信息（英文）"
  ]
 };
- const samples=["fd","cf","sp"];
- const sampleTitles=[["Front differential","前差速器","前差速器"],["Cabin air filter","冷氣隔塵網","空调滤芯"],["Spark plugs","火花塞","火花塞"]];
+ const lightsTitle=["Dashboard lights","儀錶燈號","仪表灯号"];
+ let lightMode=false,lightKey="",lightsLoading=false;
  const privacy=["Privacy Policy","私隱政策（英文）","隐私政策（英文）"];
  const libraryLabel=["Service library","保養項目一覽","保养项目一览"];
  let feature=0,library=false;
@@ -105,9 +95,12 @@
   switchers.forEach((b,x)=>b.setAttribute("aria-pressed",String(l===x)));
   set("powered",labels.powered[l]);set("privacy",privacy[l]);
   get("langs").setAttribute("aria-label",["Language","語言","语言"][l]);
-  get("home-link").hidden=!selected;
-  get("note").hidden=!!selected;
-  get("privacy-top").hidden=!!selected;
+  get("home-link").hidden=!selected&&!lightMode;
+  get("note").hidden=!!selected||lightMode;
+  for(const id of ["lights-link","lights-cta"]){
+   set(id,lightsTitle[l]);get(id).href="#lights"+(l?"-"+labels.langs[l]:"");
+  }
+  get("lights-link").hidden=lightMode&&!lightKey;
   get("browse").hidden=!!selected;
   get("browse").href=libraryLink("",l);
   set("browse",words.try[l]);
@@ -120,13 +113,43 @@
   set("home-link",["About Lane","關於 Lane","关于 Lane"][l]);
  }
  function showExample(){
-  const item=source.get(samples[feature]),l=language;
-  set("demo-title",sampleTitles[feature][l]);
-  get("demo-art").innerHTML=draw(item,l);
-  set("tag-a",item.tags[0][l]);set("tag-b",item.tags[1][l]);
-  get("demo-prev").setAttribute("aria-label",["Previous example","上一個範例","上一个示例"][l]);
-  get("demo-next").setAttribute("aria-label",["Next example","下一個範例","下一个示例"][l]);
-  get("demo").href=libraryLink(samples[feature],l);
+  const l=language,story=laneCare.stories[feature];
+  set("demo-title",story.title[l]);
+  get("demo-art").innerHTML=laneCare.drawStory(feature,l);
+  set("story-text",story.text[l]);
+  get("dots").replaceChildren(...laneCare.stories.map((_,i)=>make("i",i===feature?"here":"")));
+  get("demo-prev").setAttribute("aria-label",["Previous story","上一段動畫","上一个动画"][l]);
+  get("demo-next").setAttribute("aria-label",["Next story","下一段動畫","下一个动画"][l]);
+  get("demo").href=libraryLink("",l);
+ }
+ function lights(reset=true){
+  const l=language,body=get("wl-body"),status=get("wl-loading");
+  mast(l);
+  document.title=lightsTitle[l]+" · lane. by DriveForma";
+  if(window.LaneLights){
+   if(!window.LaneLights.open(l,lightKey,reset)){
+    get("shell").hidden=true;get("incomplete").hidden=false;body.hidden=true;
+    document.title="Incomplete service link · lane. by DriveForma";return;
+   }
+   body.hidden=false;status.hidden=true;
+   window.history?.replaceState?.(null,"",window.LaneLights.hashFor(lightKey,l));
+   return;
+  }
+  body.hidden=true;status.hidden=false;
+  status.textContent=["Loading dashboard lights…","正在載入燈號…","正在加载灯号…"][l];
+  if(lightsLoading)return;
+  lightsLoading=true;
+  const script=make("script");script.src="/lane/lights.js";
+  script.onerror=()=>{
+   lightsLoading=false;
+   status.textContent=["Unable to load the guide. Refresh to retry.","未能載入指南，請重新整理。","无法加载指南，请刷新重试。"][language];
+  };
+  script.onload=()=>{
+   lightsLoading=false;
+   if(!window.LaneLights){script.onerror();return}
+   if(lightMode)lights();
+  };
+  document.head.append(script);
  }
  function landing(){
   mast(language);
@@ -134,12 +157,12 @@
   for(const [id,t] of Object.entries(words))set(id,t[language]);
   showExample();
  }
- get("demo-prev").onclick=()=>{feature=(feature+samples.length-1)%samples.length;showExample()};
- get("demo-next").onclick=()=>{feature=(feature+1)%samples.length;showExample()};
+ get("demo-prev").onclick=()=>{feature=(feature+laneCare.stories.length-1)%laneCare.stories.length;showExample()};
+ get("demo-next").onclick=()=>{feature=(feature+1)%laneCare.stories.length;showExample()};
 
  const switchers=labels.buttons.map((label,i)=>{
    const btn=make("button");btn.type="button";btn.textContent=label;btn.lang=labels.locale[i];
-   btn.onclick=()=>{language=i;selected?move(active):landing()};get("langs").append(btn);return btn;
+   btn.onclick=()=>{language=i;if(lightMode)lights(false);else if(selected)move(active);else landing()};get("langs").append(btn);return btn;
  });
  // Display names and search aliases are independent of the link encoding order.
  const directory={
@@ -295,19 +318,27 @@
   const home=!hash;
   input.value="";expanded=false;matching=[];
   library=!!demo;
+  const lightRoute=hash.match(/^#lights(?:-[a-z]+)*$/);
+  const parts=lightRoute?hash.split("-").slice(1):[];
+  const localeIndex=labels.langs.indexOf(parts[parts.length-1]);
+  if(localeIndex>0)parts.pop();
+  lightMode=!!lightRoute;
+  lightKey=parts.join("-");
+  get("lights").hidden=!lightMode;
+  if(!lightMode)get("wl-grid").replaceChildren();
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
-   const initial=demo[1]||samples[0];
-   feature=Math.max(0,samples.indexOf(initial));
+   const initial=demo[1]||"fd";
    const ordered=[initial,...order.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
-  }else selected=decodeGuide(hash);
+  }else selected=lightMode?null:decodeGuide(hash);
   get("robots").content=home?"index,follow":"noindex,nofollow,noarchive";
-  get("shell").className=home?"lane-landing":library?"client lane-library":"client";
-  get("shell").hidden=!home&&!selected;
-  get("home").hidden=!home;get("client").hidden=!selected;get("incomplete").hidden=home||!!selected;
+  get("shell").className=home||lightMode?"lane-landing":library?"client lane-library":"client";
+  get("shell").hidden=!home&&!selected&&!lightMode;
+  get("home").hidden=!home;get("client").hidden=!selected;get("incomplete").hidden=home||!!selected||lightMode;
   get("art").replaceChildren();get("demo-art").replaceChildren();
   if(home)landing();
+  else if(lightMode){language=Math.max(0,localeIndex);lights()}
   else if(selected){language=selected.lang;active=selected.items.keys().next().value;render()}
   else{document.documentElement.lang="en-CA";document.title="Incomplete service link · lane. by DriveForma"}
   window.scrollTo(0,0);

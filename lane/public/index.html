@@ -13,8 +13,10 @@
 <link rel="canonical" href="https://driveforma.ai/lane">
 <link rel="stylesheet" href="/lane/guide.css">
 <link rel="stylesheet" href="/lane/footer.css">
+<link rel="stylesheet" href="/lane/care.css">
 <script defer src="/lane/catalogue.js"></script>
 <script defer src="/lane/illustrations.js"></script>
+<script defer src="/lane/care.js"></script>
 <script defer src="/lane/guide.js"></script>
 </head>
 <body>
@@ -41,7 +43,10 @@
 <p class="lane-kicker" id="ln-kicker">Independent service guide</p>
 <h1 id="ln-headline"><span id="ln-title-start">Know what you’re</span> <span class="accent" id="ln-title-end">paying for.</span></h1>
 <p id="ln-intro">Lane shows you what each recommended service involves, how it helps and when it’s worth doing. Spend your time and money on the work your car needs.</p>
+<div class="lc-actions">
 <a class="lane-cta" id="ln-demo" href="#services"><span id="ln-try">Browse services</span></a>
+<a class="lane-cta" id="ln-lights-cta" href="#lights">Dashboard lights</a>
+</div>
 </div>
 <figure class="lane-showcase">
 <div class="theatre">
@@ -52,7 +57,7 @@
 </div>
 <div id="ln-demo-art"></div>
 </div>
-<figcaption class="legend"><span class="badge"><strong>A</strong><span id="ln-tag-a"></span></span><span class="badge"><strong>B</strong><span id="ln-tag-b"></span></span></figcaption>
+<figcaption class="lc-caption"><span id="ln-story-text"></span><span class="lc-dots" id="ln-dots" aria-hidden="true"></span></figcaption>
 </figure>
 </div>
 <section class="lane-money" aria-labelledby="ln-money">
@@ -60,10 +65,58 @@
 <p id="ln-prompt">An oil change is only part of the job. Your mileage, driving habits and service history help determine what else needs attention and when.</p>
 <ol>
 <li><h3 id="ln-q1">Help parts last longer</h3><p id="ln-a1">Fluids throughout your car protect moving parts and help prevent corrosion. As those fluids age, parts can wear out faster, even when the car still feels fine.</p></li>
-<li><h3 id="ln-q2">Keep repair costs down</h3><p id="ln-a2">A worn part can damage the parts around it. For example, replacing brake pads before they wear through can save you the cost of replacing the rotors too.</p></li>
+<li><h3 id="ln-q2">Keep repair costs down</h3><p id="ln-a2">A stuck caliper slide pin can leave a brake pad rubbing after you lift your foot. Cleaning and lubricating the pins helps prevent uneven wear and may save you the cost of replacing a caliper early.</p></li>
 <li><h3 id="ln-q3">Stay on the road</h3><p id="ln-a3">Spotting a worn belt or a slow tire leak early gives you time to plan a repair. Left unchecked, either could leave you waiting for a tow.</p></li>
 </ol>
 </section>
+</section>
+<section id="ln-lights" class="client-body" hidden aria-labelledby="ln-wl-title">
+<p id="ln-wl-loading" role="status">Loading dashboard lights…</p>
+<div id="ln-wl-body" hidden>
+<div class="wl-top lane-pitch">
+<div>
+<p class="lane-kicker" id="ln-wl-kicker">Dashboard lights</p>
+<h1 id="ln-wl-title" tabindex="-1"><span id="ln-wl-question">What’s that</span> <span id="ln-wl-highlight" class="accent">light?</span></h1>
+<p id="ln-wl-intro"></p>
+</div>
+<svg class="wl-dash" aria-hidden="true" viewBox="0 0 286 148" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<defs>
+<linearGradient id="wl-plum" x2="0" y2="1"><stop stop-color="#4c5883"/><stop offset="1" stop-color="#122336"/></linearGradient>
+<linearGradient id="wl-car" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#d6dbff"/><stop offset="1" stop-color="#8e84ee"/></linearGradient>
+</defs>
+<path d="M7 112C20 39 67 3 143 3S266 39 279 112Q280 130 258 130H28Q6 130 7 112Z" fill="url(#wl-plum)" stroke="#122035"/>
+<path d="M64 114A79 79 0 0 1 222 114" stroke="#6f77bd" stroke-width="6"/>
+<path d="M143 14v12" transform="rotate(-90 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-78.75 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-67.5 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-56.25 143 115)" stroke="#b9b8ff"/><path d="M143 14v12" transform="rotate(-45 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-33.75 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-22.5 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(-11.25 143 115)" stroke="#b9b8ff"/><path d="M143 14v12" transform="rotate(0 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(11.25 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(22.5 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(33.75 143 115)" stroke="#b9b8ff"/><path d="M143 14v12" transform="rotate(45 143 115)" stroke="#b9b8ff"/><path d="M143 14v7" transform="rotate(56.25 143 115)" stroke="#ffc36a"/><path d="M143 14v7" transform="rotate(67.5 143 115)" stroke="#ffc36a"/><path d="M143 14v7" transform="rotate(78.75 143 115)" stroke="#ffc36a"/><path d="M143 14v12" transform="rotate(90 143 115)" stroke="#ffc36a"/>
+<g class="wl-needle"><path d="M143 116L202 55" stroke="#ffb753" stroke-width="5"/></g>
+<ellipse cx="143" cy="138" rx="76" ry="6" fill="#1a2351" opacity=".13"/>
+<g stroke="#0d1a33">
+<rect x="86" y="104" width="23" height="34" fill="#344366" rx="7"/>
+<rect x="177" y="104" width="23" height="34" fill="#344366" rx="7"/>
+<path d="M81 89H205" stroke-width="13"/><path d="M81 87H205" stroke="#c8ccff" stroke-width="6"/>
+<path d="M84 106L97 88L109 65Q114 58 143 58T177 65L189 88L202 106V118Q202 130 189 130H97Q84 130 84 118Z" fill="url(#wl-car)"/>
+<path d="M106 88L116 69Q143 65 170 69L180 88Z" fill="#425583"/><path d="M129 71L117 84M138 71L126 84" stroke="#92c5ee"/>
+<g fill="#ffdb77"><rect x="92" y="101" width="20" height="11" rx="5"/><rect x="174" y="101" width="20" height="11" rx="5"/></g>
+<g class="wl-eyes" fill="#152442"><ellipse cx="128" cy="105" rx="3" ry="5"/><ellipse cx="158" cy="105" rx="3" ry="5"/></g>
+<path d="M137 113Q143 121 149 113"/>
+</g>
+<path d="M71 98L60 90M69 108H53M215 98L226 90M217 108H233" class="wl-rays" stroke="#ffce7d"/>
+</svg>
+</div>
+<div id="ln-wl-tools">
+<div class="ln-searchbox"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="ln-wl-query" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Search dashboard lights" aria-controls="ln-wl-grid">
+<button type="button" id="ln-wl-clear" aria-label="Clear search" hidden>×</button>
+</div>
+<div id="ln-wl-filters" role="group" aria-label="Filter by colour"></div>
+</div>
+<div class="wl-info" id="ln-wl-info">
+<p id="ln-wl-note"></p>
+<div class="wl-view"><span id="ln-wl-total" role="status" aria-live="polite"></span><button id="ln-wl-mode" type="button" aria-controls="ln-wl-grid">Match by shape</button></div>
+</div>
+<p id="ln-wl-empty" hidden></p>
+<div class="wl-grid" id="ln-wl-grid"></div>
+<a id="ln-wl-all" class="lane-cta" href="#lights" hidden>See all dashboard lights</a>
+</div>
 </section>
 <section id="ln-client" hidden>
 <aside id="ln-directory" aria-labelledby="ln-directory-title" hidden>
@@ -129,7 +182,7 @@
 <h2 id="ln-explore">Explore</h2>
 <a id="ln-home-link" href="/lane">About Lane</a>
 <a id="ln-browse" href="#services">Browse services</a>
-<a class="policy-link" id="ln-privacy-top" href="/privacy.html#lane">How Lane handles information</a>
+<a id="ln-lights-link" href="#lights">Dashboard lights</a>
 </nav>
 <div class="ln-sibling">
 <h2 id="ln-more">Also by DriveForma</h2>
@@ -139,8 +192,7 @@
 </a>
 </div>
 </div>
-<div id="ln-note" class="lane-note"><p id="ln-about">Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.</p>
-<p id="ln-data">You can read a guide without giving us your name or contact details. Lane doesn’t store a customer profile or service history.</p></div>
+<div id="ln-note" class="lane-note"><p id="ln-about">Lane is an independent guide from DriveForma, unaffiliated with your repair shop or vehicle manufacturer. Your shop provides the diagnosis and estimate. Lane explains the services your advisor selects.</p></div>
 <div class="ln-bottom">
 <a href="https://driveforma.ai/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer"><img src="/brand-assets/driveforma-wordmark-dark.svg" alt="DriveForma" width="198" height="32"></a>
 <div><nav class="lane-legal" aria-label="Legal"><a id="ln-privacy" href="/privacy.html#lane">Privacy Policy</a><a id="ln-terms" href="/terms.html">Terms of Service</a></nav>

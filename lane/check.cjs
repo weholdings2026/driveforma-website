@@ -17,6 +17,10 @@ async function tests(files,origin="https://preview.example"){
   const window={location:{hash,origin,pathname,replace:url=>{window.redirect=url}},addEventListener:(n,f)=>window[n]=f,scrollTo(){}};
   const nav={clipboard:{writeText:async t=>{nav.text=t}}};
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
+  doc.head={append:script=>{
+   ok(script.src==="/lane/lights.js","fixed catalogue URL");
+   new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
+  }};
   new Function('window','document','navigator',js)(window,doc,nav);
   return {get,window,nav,click:id=>{ok(!get(id).disabled,id+" disabled");return get(id).onclick()},sel:(id,v)=>{get(id).value=v;get(id).onchange()}};
  }
@@ -33,7 +37,11 @@ async function tests(files,origin="https://preview.example"){
  ok(h("tagline").textContent==="Car service, explained.","Lane footer tagline");
  const links=[...files["index.html"].matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map(m=>m[1]);
  ok(links.every(body=>!/[→↗]/.test(body)&&!/(?:Browse services<\/span>|driveforma\.ai)<svg/.test(body)),"no decorative link arrows");
- ok(h("demo").href==="#services"&&h("demo-art").innerHTML.includes("Front differential"),"opening example");
+ ok(h("demo").href==="#services"&&h("demo-art").innerHTML.includes("lc-lift"),"preventive maintenance first");
+ ok(!home.window.LaneLights,"landing avoids loading the warning catalogue");
+ ok(!footer.includes("ln-privacy-top")&&footer.split('href="/privacy.html#lane"').length===2,"one legal link");
+ ok(h("a2").textContent.includes("caliper slide pin"),"brake servicing benefit");
+ const stories=[["Catch wear early","及早發現磨損","及早发现磨损"],["Keep grit out","隔走油中雜質","滤掉油中杂质"],["Go the distance","讓愛車走得更遠","让爱车跑得更远"]];
  for(let l=0;l<3;l++){
   h("langs").children[l].onclick();
   const cn=["Know what you’re","保養費，","保养费，"][l];
@@ -42,17 +50,76 @@ async function tests(files,origin="https://preview.example"){
   ok(!h("note").hidden&&!h("browse").hidden&&h("home-link").hidden,"footer on landing");
   ok(h("copyright").textContent.includes("2027")||new Date().getFullYear()>2027,"2027 brand year");
   ok(h("q1").textContent===["Help parts last longer","延長零件壽命","延长零件寿命"][l]&&!files["index.html"].includes("ln-topic1"),"benefit headings without unrelated links");
-  for(const name of [["Front differential","前差速器","前差速器"],["Cabin air filter","冷氣隔塵網","空调滤芯"],["Spark plug","火花塞","火花塞"]]){
+  const suffix=["","-tc","-sc"][l];
+  ok(h("lights-cta").href==="#lights"+suffix&&h("lights-link").href===h("lights-cta").href,"lights CTA and footer");
+  for(const [i,name] of stories.entries()){
+   ok(h("demo-title").textContent===name[l]&&h("story-text").textContent.length>12,"story translation");
+   const art=h("demo-art").innerHTML;
+   ok(art.includes('role="img"')&&art.includes(["lc-lift","lc-piston","lc-road"][i])&&!art.includes("undefined"),"story illustration");
+   ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(h("art").innerHTML.includes(name[l])&&h("list").children.length===17&&!h("pager").hidden,"library opens at selected item");
+   ok(h("art").innerHTML.includes(apiNames.get("fd")[l])&&h("list").children.length===17&&!h("pager").hidden,"library opens at default topic");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
    home.click("ln-demo-next");
   }
  }
- home.click("ln-demo-prev");ok(h("demo-title").textContent==="火花塞","carousel wraps");
+ home.click("ln-demo-prev");ok(h("demo-title").textContent===stories[2][2],"carousel wraps");
+ const go=hash=>{home.window.location.hash=hash;home.window.hashchange()};
+ const cards=()=>h("wl-grid").children;
+ const lightSearch=q=>{h("wl-query").value=q;h("wl-query").oninput();return cards().map(c=>c.attrs["data-light"])};
+ for(const [l,suffix] of ["","-tc","-sc"].entries()){
+  go("#lights"+suffix);
+  ok(!h("lights").hidden&&!h("wl-body").hidden&&h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"dashboard route");
+  ok(h("langs").children[l].attrs["aria-pressed"]==="true"&&h("browse").href==="#services"+suffix,"dashboard locale");
+  const all=[...cards()];
+  ok(all.length===48&&new Set(all.map(c=>c.attrs["data-light"])).size===48,"distinct dashboard lights");
+  const artwork=new Set();
+  for(const card of all){
+   const id=card.attrs["data-light"],[face,action,detail]=card.children;
+   const svg=face.children[0].innerHTML;
+   ok(svg.includes("<svg")&&!/undefined|NaN|<script|<animate/i.test(svg),"steady symbol "+id);
+   artwork.add(svg);
+   const title=face.children[1].children[0].textContent;
+   ok(title.length>1&&action.textContent.length>=10&&detail.children[1].textContent.length>=12,"action and meaning "+id);
+   ok(l===0||[title,action.textContent,detail.children[1].textContent].every(t=>/[\u3400-\u9fff]/.test(t)),"locale "+id);
+   await detail.children[2].onclick();
+   const route="#lights-"+id+suffix;
+   ok(home.nav.text===guideURL+route,"copy clean URL "+route);
+   go(route);
+   ok(cards().length===1&&cards()[0].attrs["data-light"]===id&&cards()[0].children[2].open,"individual light "+route);
+   ok(cards()[0].children[0].children[1].children[0].textContent===title&&h("wl-all").href==="#lights"+suffix,"shared locale "+id);
+  }
+  ok(artwork.size===all.length,"distinct artwork");
+ }
+ go("#lights");
+ for(const [q,id] of [["yellow light with the exclamation mark","tpms"],["黃燈感嘆號","master"],["胎压","tpms"],["紅色圓圈","brake"],["!","master"],["tpm","tpms"],["CEL","cel"],["misfire","cel"],["check engine flashing","cel"],["ABS","abs"],["SRS","srs"],["battery","charge"],["blue thermometer","cold"],["squiggly","traction"],["turtle","turtle"],["ABS light","abs"],["blinking horseshoe","tpms"]]){
+  ok(lightSearch(q).includes(id),"light lookup "+q);
+ }
+ ok(!lightSearch("qqzz").length&&!h("wl-empty").hidden,"dashboard empty state");
+ home.click("ln-wl-clear");ok(cards().length===48,"restore lamps");
+ h("wl-filters").children[1].onclick();ok(cards().length<48&&cards().every(c=>c.children[0].children[0].innerHTML.includes("wl-red")),"colour filter");
+ lightSearch("triangle");h("langs").children[1].onclick();
+ ok(cards().length===1&&cards()[0].attrs["data-light"]==="master"&&h("wl-query").value==="triangle","retain search and colour on translation");
+ go("#lights");
+ home.click("ln-wl-mode");
+ ok(cards().length===48&&cards()[0].href==="#lights-cel","shape gallery");
+ lightSearch("tpm");ok(cards().length===1&&cards()[0].href==="#lights-tpms","filter symbols by shape");
+ h("langs").children[1].onclick();
+ ok(cards()[0].href==="#lights-tpms-tc","localized shape link");
+ go(cards()[0].href);ok(cards()[0].attrs["data-light"]==="tpms"&&cards()[0].children[2].open,"shape opens detail");
+ go(h("wl-all").href);ok(cards().length===48&&cards()[0].href==="#lights-cel-tc","back to all symbols");
+ home.click("ln-wl-mode");ok(cards()[0].attrs["data-light"]==="cel","back to actions");
+ go("#lights-cel");
+ ok(cards()[0].children[1].textContent.includes("Flashing")&&cards()[0].children[2].children[1].textContent.includes("catalytic converter"),"flashing CEL is actionable");
+ go("#lights-tpms");
+ ok(cards()[0].children[2].children[1].textContent.includes("monitor fault"),"TPMS states");
+ go("#lights-unknown");ok(h("shell").hidden&&!h("incomplete").hidden,"unknown light");
+ go("");ok(!h("home").hidden&&h("lights").hidden,"leave dashboard");
+ const direct=run("index.html","#2E25M9FRK3");
+ ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
   ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===17,"compatible "+hash);
@@ -138,7 +205,7 @@ async function tests(files,origin="https://preview.example"){
   ok(anchors.length===2 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
   ok(!files[page].includes('>driveforma.ai<')&&/<a [^>]*href="https:\/\/driveforma\.ai\/"[^>]*><img src="\/brand-assets\/driveforma-wordmark-dark\.svg"/.test(files[page]),"DriveForma wordmark is the home link");
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
  return {checks,roundtrips:n,sample};
