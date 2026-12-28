@@ -1216,4 +1216,19 @@
     }
   }
 
+  if(ca&&b==="Porsche"&&y===2025&&!kind&&parseFloat(engine)===4&&/6 cyl/i.test(engine)){
+   const page={"718 BOXSTER GTS":"https://www.porsche.com/canada/en/models/718/718-models/718-boxster-gts-4/","718 CAYMAN GTS":"https://www.porsche.com/canada/en/models/718/718-models/718-cayman-gts-4/","718 GT4 RS":"https://www.porsche.com/canada/en/models/718/718-cayman-gt4-rs/718-cayman-gt4-rs/","718 SPYDER RS":"https://www.porsche.com/canada/en/models/718/718-spyder-rs/718-spyder-rs/"}[s];
+   if(page)return found({visit:[15000,12]},page,"specific","Porsche Canada lists the main service at 15,000 km or one year, whichever comes first. Follow any earlier reminder and check the maintenance booklet for work specific to your car and how you drive it.|加拿大保時捷列出的主要保養週期為每 15,000 公里或一年，以先到者為準。如車上提早發出提示，請按提示保養，並查閱保養手冊了解適用於車型和駕駛方式的項目。|加拿大保时捷列出的主要保养周期为每 15,000 公里或一年，以先到者为准。若车辆提前发出提示，请按提示保养，并查阅保养手册了解适用于车型和驾驶方式的项目。");
+  }
+  if((ca||us)&&b==="Bentley"&&!kind){
+   const litres=parseFloat(engine);
+   if(s==="CONTINENTAL GT"&&y>=2005&&y<=2010&&litres===6&&/12 cyl/i.test(engine)&&/^(AS6|Automatic \(S6\))$/.test(r.gear)){
+    const book="https://www.slideshare.net/slideshow/bentley-continental-gt-2004-fuse-manualpdf/267403700",workshop="https://www.scribd.com/document/561917345/D3E8034EED3-Maintenance",index="https://bentleymotors-us.erwin-store.com/erwin/showArticleProperties.do?articleId=165857";
+    return found({oil:[us?10000:16000,12],brakeFluid:[us?20000:32000,24]} ,book,"specific","Bentley’s first-generation Continental GT handbook lists an oil and filter change at every A service and a brake fluid change at each B service. Check the original service book for the first running-in visit and the other checks on each visit.|賓利第一代 Continental GT 手冊列明，每次 A 保養更換機油和機油濾芯，每次 B 保養更換煞車油。磨合期首次保養及其他檢查項目請查閱原車保養手冊。|宾利第一代 Continental GT 手册列明，每次 A 保养更换机油和机油滤芯，每次 B 保养更换刹车油。磨合期首次保养及其他检查项目请查阅原车保养手册。",{sources:[book,workshop,index,guide].filter(Boolean)});
+   }
+   if((litres===6.7||litres===6.8)&&/8 cyl/i.test(engine)){
+    const page=y>=2007&&y<=2009&&/^ARNAGE(?: RL| LWB)?$/.test(s)?"https://www.auto-brochures.com/makes/Bentley/arnage/Bentley_int%20Arnage_2007.pdf":y>=2007&&y<=2009&&s==="AZURE"?"https://www.auto-brochures.com/makes/Bentley/azure/Bentley_int%20Azure_2007.pdf":y>=2009&&y<=2010&&s==="BROOKLANDS"?"https://www.auto-brochures.com/makes/Bentley/brookland/Bentley_int%20Brookland_2007.pdf":"";
+    if(page)return found({visit:[us?10000:16093,12]},page,"specific","Bentley’s international model brochure lists a service every 10,000 miles or 12 months. The kilometre figure is approximate. Check your service book for any local differences and the work due at each visit.|賓利國際版車型資料列明，每 10,000 英里或 12 個月保養一次。公里數為換算約數。請查閱原車保養手冊，核對當地要求及每次保養的項目。|宾利国际版车型资料列明，每 10,000 英里或 12 个月保养一次。公里数为换算约数。请查阅原车保养手册，核对当地要求及每次保养的项目。");
+   }
+  }
 });

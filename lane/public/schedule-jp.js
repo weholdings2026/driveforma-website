@@ -1982,4 +1982,13 @@
   }
   if(us&&b==="Honda"&&y===2014&&kind==="PHEV"&&s==="ACCORD PLUG-IN HYBRID")return found({},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V1414OM/enu/3V1414OM.PDF#page=370","monitor","Use the Maintenance Minder menu to check remaining oil life and the service codes for your plug-in hybrid. The maintenance section starts on page 369.|打開保養提示選單，查看插電式混合動力車的機油剩餘壽命和保養代碼。詳見手冊第 369 頁。|打开保养提示菜单，查看插电式混合动力车的机油剩余寿命和保养代码。详见手册第 369 页。");
   if(us&&b==="Honda"&&kind==="HEV"&&s==="CIVIC 5DR"&&y===2027)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT502727IOM/enu/details/131272047-12935.html","monitor",minder);
+  if(us&&b==="Toyota"&&s==="GR 86"&&y===2025&&!kind&&engine.startsWith("2.4 L")&&r.drive==="RWD"){
+   return found({oil:[7500,7.5],oilSevere:[3750,3],cabin:[15000,15],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],brakes:[15000,15],cool:[135000,132,75000,72]},"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-25_86/pdf/T-MMS-25_86.pdf#page=38","specific","The shorter oil interval applies to repeated short trips below freezing and the special conditions in the guide. Follow the earlier of the mileage or time shown.|低溫結冰時頻繁短程行駛，或符合手冊列出的特殊工況，請使用較短的換油週期。以里程或時間先到者為準。|气温低于冰点时频繁短途行驶，或符合手册列出的特殊工况，请使用较短的换油周期。以里程或时间先到者为准。");
+  }
+  if(us&&b==="Toyota"&&s==="GR SUPRA"&&y===2026&&r.drive==="RWD"&&engine.startsWith("3.0 L")&&!kind){
+   return found({oilLimit:[10000,12],oilSevere:[5000,6],brakeFluid:[0,36,0,24]},"https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","monitor","Use the oil reminder if earlier. Dirt or dusty roads and repeated trips under five miles in freezing weather shorten the oil interval. Brake fluid is due after three years, then every two.|如換油提示較早出現，請提前更換。泥路、多塵道路，或在冰點以下頻繁行駛少於五英里，均須縮短換油週期。煞車油首次於三年更換，之後每兩年更換。|如换油提示较早出现，请提前更换。土路、多尘道路，或在冰点以下频繁行驶少于五英里，均须缩短换油周期。制动液首次于三年更换，之后每两年更换。",{sources:["https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","https://www.toyota.com/owners/warranty-owners-manuals/vehicle/supra/2026"]});
+  }
+  if(ca&&b==="Subaru"&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&y===2014){
+   return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2014-xv-crosstrek-hybrid-warranty-maintenance-book/0144789001389210518/p26","specific","The Canadian hybrid booklet lists these visits through 100,000 km or 60 months. Check the A, B, C and D service lists and the booklet for later visits.|加拿大混合動力車保養簿列出首 100,000 公里或 60 個月的保養時間。請查看 A、B、C、D 項目及後續保養規定。|加拿大混合动力车保养手册列出前 100,000 公里或 60 个月的保养时间。请查看 A、B、C、D 项目和后续保养规定。");
+  }
 });

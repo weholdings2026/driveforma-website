@@ -1875,4 +1875,147 @@
     }
   }
 
+
+  // Exact US workshop books. Separate the model-year 2006 Optima generations by VIN.
+  if(us&&b==="Kia"&&y>=2005&&y<=2013&&(!kind||kind==="HEV")){
+   const books={"2005 Amanti 3.5":["Amanti V6-3.5L",0,[7500],
+    "oil"],
+    "2005 Optima 2.4":["Optima L4-2.4L",1,[7500]],
+    "2012 Optima 2.4":["Optima L4-2.4L",2,[7500,15000]],
+    "2009 Optima 2.4":["Optima L4-2.4L",3,[7500]],
+    "2006 Optima 2.4":["Optima L4-2.4L VIN 6",4,[7500]],
+    "2008 Optima 2.4":["Optima L4-2.4L",5,[7500,15000]],
+    "2006 Optima (2006 New Model) 2.4":["Optima L4-2.4L VIN 3",6,[7500]],
+    "2012 Optima Hybrid 2.4":["Optima L4-2.4L Hybrid",7,[7500,15000]],
+    "2006 Optima (2006 New Model) 2.7":["Optima V6-2.7L VIN 4",6,[7500]],
+    "2006 Optima 2.7":["Optima V6-2.7L VIN 8",4,[7500]],
+    "2010 Optima 2.7":["Optima V6-2.7L",3,[7500]],
+    "2006 Rio 1.6":["Rio L4-1.6L",8,[7500],
+    "both"],
+    "2012 Rio 1.6":["Rio L4-1.6L",5,[7500,15000]],
+    "2010 Rio 1.6":["Rio L4-1.6L",6,[7500]],
+    "2011 Rio 1.6":["Rio L4-1.6L",6,[7500]],
+    "2012 Sorento 2WD 3.5":["Sorento 2WD V6-3.5L",5,[7500,15000]],
+    "2005 Sorento 4WD 3.5":["Sorento 4WD V6-3.5L",0,[7500]],
+    "2006 Sorento 4WD 3.5":["Sorento 4WD V6-3.5L",9,[7500]],
+    "2006 Spectra 2.0":["Spectra L4-2.0L",10,[7500],
+    "rotate"],
+    "2007 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L",6,[7500]],
+    "2008 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L",6,[7500]],
+    "2011 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L Turbo",11,[7500]],
+    "2005 Sportage 2WD 2.7":["Sportage 2WD V6-2.7L",0,[7500]],
+    "2008 Sportage 2WD 2.7":["Sportage 2WD V6-2.7L",6,[7500]],
+    "2007 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L",6,[7500]],
+    "2010 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L",6,[7500]],
+    "2005 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",0,[7500]],
+    "2006 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",9,[7500]],
+    "2010 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",6,[7500]],
+    "2009 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",6,[7500]],
+    "2008 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",6,[7500]],
+    "2006 Sedona 3.8":["Sedona V6-3.8L",12,[7500]],
+    "2008 Sedona 3.8":["Sedona V6-3.8L",6,[7500]],
+    "2010 Sedona 3.8":["Sedona V6-3.8L",13,[7500],
+    "rotate"],
+    "2008 Rondo 2.4":["Rondo L4-2.4L",6,[7500]],
+    "2009 Rondo 2.4":["Rondo L4-2.4L",6,[7500]],
+    "2007 Sorento 2WD 3.8":["Sorento 2WD V6-3.8L",6,[7500]],
+    "2008 Sorento 2WD 3.8":["Sorento 2WD V6-3.8L",6,[7500]],
+    "2008 Sorento 4WD 3.8":["Sorento 4WD V6-3.8L",6,[7500]],
+    "2009 Borrego 4WD 3.8":["Borrego 4WD V6-3.8L",14,[7500]],
+    "2009 Borrego 4WD 4.6":["Borrego 4WD V8-4.6L",15,[7500,15000]],
+    "2010 Forte 2.0":["Forte L4-2.0L",6,[7500]],
+    "2011 Forte 2.4":["Forte L4-2.4L",6,[7500]],
+    "2010 Soul 1.6":["Soul L4-1.6L",5,[7500,15000]],
+    "2012 Soul 1.6":["Soul L4-1.6L",5,[7500,15000]],
+    "2011 Optima 2.0":["Optima L4-2.0L Turbo",11,[7500]],
+    "2012 Optima 2.0":["Optima L4-2.0L Turbo",16,[7500,15000]],
+    "2011 Sportage 2WD 2.4":["Sportage 2WD L4-2.4L",3,[7500]],
+    "2012 Sportage 2WD 2.4":["Sportage 2WD L4-2.4L",2,[7500,15000]],
+    "2013 Sportage 4WD 2.4":["Sportage 4WD L4-2.4L",3,[7500]],
+    "2012 Sorento 4WD 3.5":["Sorento 4WD V6-3.5L",5,[7500,15000]],
+    "2006 Amanti 3.5":["Amanti V6-3.5L",9,[7500],
+    "oil"],
+    "2006 Sportage 2WD 2.7":["Sportage 2WD V6-2.7L",9,[7500]],
+    "2007 Rondo 2.7":["Rondo V6-2.7L",6,[7500]],
+    "2009 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L",6,[7500]],
+    "2010 Optima 2.4":["Optima L4-2.4L",3,[7500]],
+    "2010 Rondo 2.7":["Rondo V6-2.7L",14,[7500]],
+    "2010 Soul 2.0":["Soul L4-2.0L",5,[7500,15000]],
+    "2010 Sportage 2WD 2.7":["Sportage 2WD V6-2.7L",6,[7500]],
+    "2011 Forte 2.0":["Forte L4-2.0L",6,[7500]],
+    "2011 Optima Hybrid 2.4":["Optima L4-2.4L Hybrid",7,[7500,15000]],
+    "2011 Sedona 3.5":["Sedona V6-3.5L",5,[7500,15000]],
+    "2012 Sedona 3.5":["Sedona V6-3.5L",5,[7500,15000]],
+    "2013 Forte 2.0":["Forte L4-2.0L",6,[7500]],
+    "2013 Forte 2.4":["Forte L4-2.4L",5,[7500,15000]],
+    "2013 Soul 1.6":["Soul L4-1.6L",5,[7500,15000]],
+    "2013 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L Turbo",16,[7500,15000]],
+    "2005 Sedona 3.5":["Sedona V6-3.5L",8,[22500,30000]],
+    "2006 Sorento 2WD 3.5":["Sorento 2WD V6-3.5L",9,[22500,30000]],
+    "2009 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L",6,[15000,22500]],
+    "2011 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L Turbo",16,[22500,30000,45000]],
+    "2012 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L Turbo",16,[15000,52500,60000]],
+    "2007 Sportage 4WD 2.7":["Sportage 4WD V6-2.7L",6,[22500,30000]],
+    "2009 Sedona 3.8":["Sedona V6-3.8L",6,[22500,30000]],
+    "2008 Sorento 4WD 3.3":["Sorento 4WD V6-3.3L",6,[22500,30000]],
+    "2007 Sorento 4WD 3.8":["Sorento 4WD V6-3.8L",6,[15000,22500]],
+    "2010 Forte 2.4":["Forte L4-2.4L",5,[15000,45000,52500]],
+    "2005 Sorento 2WD 3.5":["Sorento 2WD V6-3.5L",0,[30000,37500]],
+    "2005 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L",0,[22500,30000]],
+    "2007 Amanti 3.8":["Amanti V6-3.8L",6,[45000,52500]],
+    "2007 Optima 2.7":["Optima V6-2.7L VIN 4",6,[22500,30000]],
+    "2009 Sorento 2WD 3.3":["Sorento 2WD V6-3.3L",14,[22500,30000]],
+    "2009 Sorento 4WD 3.3":["Sorento 4WD V6-3.3L",14,[22500,30000]],
+    "2009 Spectra 2.0":["Spectra L4-2.0L",6,[30000,37500]],
+    "2010 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L",6,[30000,37500]],
+    "2011 Soul 2.0":["Soul L4-2.0L",5,[15000,30000,37500]],
+    "2012 Sportage 2WD 2.0":["Sportage 2WD L4-2.0L Turbo",17,[15000]],
+    "2013 Optima 2.4":["Optima L4-2.4L",2,[30000,37500,45000]],
+    "2013 Sportage 4WD 2.0":["Sportage 4WD L4-2.0L Turbo",16,[30000,37500,45000]]};
+   const family=model.replace(/ (?:Koup|5|Eco dynamics|Eco)$/i,"");
+   const book=books[y+" "+family+" "+engine.split(" ")[0]];
+   if(book){
+    const [name,id,marks,half]=book;
+    const profiles=[{"oil":[7500,0]},
+     {"oil":[7500,12]},
+     {"oil":[7500,6],"rotate":[7500,12],"cabin":[15000,12]},
+     {"oil":[7500,6],"rotate":[7500,12]},
+     {"oil":[7500,12],"rotate":[7500,6]},
+     {"oil":[7500,6],"rotate":[7500,6],"cabin":[15000,12]},
+     {"oil":[7500,6],"rotate":[7500,6]},
+     {"oil":[7500,12],"rotate":[7500,12],"cabin":[15000,12]},
+     {"oil":[7500,0],"rotate":[7500,0]},
+     {"oil":[7500,0],"rotate":[7500,6]},
+     {"oil":[7500,12],"rotate":[7500,0]},
+     {"rotate":[7500,12]},
+     {"rotate":[7500,6]},
+     {"oil":[7500,6],"rotate":[7500,0]},
+     {"oil":[7500,6]},
+     {"oil":[7500,6],"cabin":[15000,12]},
+     {"rotate":[7500,12],"cabin":[15000,12]},
+     {"cabin":[15000,12]}];
+    const root="https://charm.li/Kia/"+y+"/"+encodeURIComponent(name)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
+    const sources=marks.map(mi=>root+mi+"%20MI%20or%20"+Math.round(mi*1.6)+"%20KM/");
+    sources.push(guide);
+    const note="Selected U.S. Kia service intervals from the Operation CHARM workshop manual archive. Check your owner’s manual for severe use, earlier limits and equipment differences.|資料節錄自 Operation CHARM 存檔的美國 Kia 維修手冊。請查閱原廠車主手冊，核對嚴苛使用條件、較早的保養期限和配備差異。|资料节录自 Operation CHARM 存档的美国 Kia 维修手册。请查阅原厂车主手册，核对严苛使用条件、较早的保养期限和配备差异。";
+    const limits=half==="both"?["Change oil and rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油及調換輪胎。","即使里程较低，也应在 7 个半月内更换机油及调换轮胎。"]:half==="oil"?["Change oil by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油。","即使里程较低，也应在 7 个半月内更换机油。"]:half==="rotate"?["Rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內調換輪胎。","即使里程较低，也应在 7 个半月内调换轮胎。"]:null;
+    const intervals=profiles[id];
+    if(half==="both"||half==="oil")intervals.oil[1]=7.5;
+    if(half==="both"||half==="rotate")intervals.rotate[1]=7.5;
+    return found(intervals,sources[0],"specific",limits?note.split("|").map((x,i)=>limits[i]+" "+x).join("|"):note,{sources});
+   }
+  }
+  if(us&&b==="Kia"&&kind==="HEV"&&/^Seltos Hybrid /.test(model)&&y===2027)
+   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0],plug:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_seltoshev_ffg.pdf#page=115","specific","Kia’s US Seltos Hybrid quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Seltos Hybrid 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Seltos Hybrid 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+
+
+  if(us&&b==="Hyundai"){
+    const litre=parseFloat(engine);
+    if(y===2011&&s==="SONATA"&&litre===2&&/Turbo/i.test(engine))return found({oil:[3000,6,4800,6]},"https://manuals.plus/m/4f28748548a579da684c708c90f00a36809dd11f17794e70f7054ff39528d8c3","specific",basic);
+    if(y===2022&&s==="SONATA"&&litre===2.5&&/Turbo/i.test(engine))return found({oil:[8000,12],air:[24000,36],rotate:[8000,0],plug:[96000,0],cool:[120000,120,30000,24],beltCheck:[48000,72,8000,12]},"https://manuals.plus/m/105891293384ad3d6f22cdc49a5319f855ba14a61eaf645ada40cde779c341eb","specific",basic);
+    if(y===2023&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&litre===1.6)return found({oil:[8000,12],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:[120000,120,24000,24],cabin:[16000,24]},"https://manuals.plus/m/f2e17fdea7e225449418d9998b8aef5d91dc227fdfcc1845e517dcfafb4b0cd4","specific","The coolant row covers the engine. The plug-in hybrid’s separate inverter coolant needs replacement every 35,000 miles or 36 months. Replace the hybrid starter-generator belt every 64,000 miles or 48 months.|冷卻液項目指引擎。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換一次。混合動力啟動發電機皮帶每 64,000 英里或 48 個月更換一次。|冷却液项目指发动机。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换一次。混合动力启动发电机皮带每 64,000 英里或 48 个月更换一次。");
+    if(y===2025&&s==="ELANTRA"&&!kind&&[1.6,2].includes(litre))return found({oil:[8000,12],...(litre===2?{oilSevere:[5000,6]}:{}),air:[24000,36],rotate:[8000,12],beltCheck:[48000,72,8000,12],plug:[litre===1.6?48000:96000,0],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantra.pdf#page=435","specific",basic);
+    if(y===2019&&s==="IONIQ ELECTRIC"&&kind==="BEV")return found({rotate:[5000,4],cool:[120000,96,30000,24],cabin:[15000,12]},"https://www.carmanualsonline.info/amp/hyundai-ioniq-electric-2019-owner-s-manual/41","specific",basic);
+    if(s==="TUCSON FUEL CELL"&&kind==="FCEV"&&(y===2016||y===2017))return found({visit:[6500,12],cool:[130000,120,26000,24],cabin:[13000,12]},y===2016?"https://zinref.ru/avtomobili/Hyundai/291_Hyundai%20Tucson%20Fuel%20Cell_2016_en_4600_raznie_11/016.htm":"https://www.notice-facile.com/en/manual/2239047/hyundai%2Btucson-2017","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the drive motor. Replace fuel cell stack coolant every 38,000 miles or 36 months and the ion and fuel cell air filters every 6,500 miles.|按保養週期檢查有無氫氣洩漏。冷卻液項目指驅動馬達。燃料電池堆冷卻液每 38,000 英里或 36 個月更換，離子及燃料電池空氣濾芯每 6,500 英里更換。|按保养周期检查有无氢气泄漏。冷却液项目指驱动电机。燃料电池堆冷却液每 38,000 英里或 36 个月更换，离子及燃料电池空气滤芯每 6,500 英里更换。");
+  }
 });
