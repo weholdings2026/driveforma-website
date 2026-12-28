@@ -155,6 +155,10 @@ window.LaneMarket=(()=>{
   const guide=manual(c,b);
   const found=(rules,link,scope="specific",note="",more={})=>({rules,sources:[...new Set([link,guide].filter(Boolean))],scope,advice:note,...more});
   const general=(rules,link,note=basic)=>found(rules,link,"brand",note);
+  for(const rule of window.LaneSchedules||[]){
+   const result=rule(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas});
+   if(result)return result;
+  }
   if(!us&&!ca)return found({},null,"manual");
   if(ca&&hondas[b]&&!ev){
    const base=Object.keys(hondas[b]).find(k=>s===k||s.startsWith(k+" ")||s.startsWith(k+"("));

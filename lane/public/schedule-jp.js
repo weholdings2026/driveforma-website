@@ -1,0 +1,617 @@
+"use strict";
+// Resolve only a matching region, model, year and equipment group.
+(window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+
+  if(ca&&(b==="Toyota"||b==="Lexus")){
+   const ux=b==="Lexus"&&y===2025&&/^UX\s*300H\b/.test(s),van=b==="Toyota"&&y===2026&&/^SIENNA\b/.test(s)&&/LIMITED/.test(s)&&/AWD/.test(s+" "+r.drive)&&/7[ -]?PASS/.test(s);
+   if(ux||van){
+    const q=ux?{visit:[8000,6],oil:[16000,0],rotate:[8000,0],brakeFluid:[48000,0]}:{visit:[8000,6],oil:[0,12],rotate:[0,6],brakeFluid:[0,36]};
+    return found(q,ux?"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-UXH.year-2025.model-UCJDHC.maintenance-id-2638.type-milage.count-90.average-1000.pdf":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-SIH.year-2026.model-JRKE4C.maintenance-id-2851.type-age.count-35.pdf","specific","This chart shows one limit for individual jobs. Check the other limit in the Canadian service menu. Rotate only matching wheel and tire sizes.|個別項目只列出時間或里程其中一項，請在加拿大原廠保養表核對另一項上限。前後輪胎及輪圈尺寸相同才可換位。|个别项目只列出时间或里程其中一项，请在加拿大原厂保养表核对另一项上限。前后轮胎和轮毂尺寸相同才可换位。");
+   }
+  }
+  if(us&&b==="Lexus"&&!ev&&kind!=="PHEV"){
+   const v=s.replace(/[ -]/g,"").replace(/(?:AWD|4WD|2WD|RWD|FWD)$/,"");
+   const older={
+    2006:[8,"ES330 GS300 GS430 IS250 IS350 LS430 SC430"],
+    2007:[3,"ES350 GS350 GS430 IS250 IS350 LS460 LS460L SC430"],
+    2008:[0,"ES350 GS350 GS460 IS250 IS350 LS460 LS460L SC430"],
+    2010:[2,"ES350 GS350 GS460 IS250 IS350 ISF LS460 LS460L SC430"],
+    2011:[1,"ES350 GS350 GS460 LS460 LS460L"]
+   }[y];
+   const idx=older&&older[1].split(" ").includes(v)&&kind!=="HEV"?older[0]:
+    y===2011&&v==="RX450H"?7:y===2022&&v==="ES300H"?4:y===2020&&v==="LC500"?5:y===2020&&v==="LX570"?6:-1;
+   if(idx!==-1){
+    const link="https://assets.sia.toyota.com/publications/en/omms-s/"+["L-MMS-08LS460/pdf/L-MMS-08LS460.pdf","L-MMS-11ESGSLS/pdf/11ESGSLS.pdf","T-MMS-10ISESGSLSSC/pdf/10EsGsIsLsSc.pdf","07LexSMG/pdf/2007%20Lexus%20sedans%20WSG%20revised%2010-9-12.pdf","L-MMS-22ES300H/pdf/L-MMS-22ES300h.pdf","L-MMS-20LC500/pdf/L-MMS-20LC500.pdf","L-MMS-20LX570/pdf/L-MMS-20LX570.pdf","L-MMS-11RX450H/pdf/L-MMS-11RX450H.pdf","06LexSCHU_MS0009/pdf/06LexSCHU_MS0009f.pdf"][idx];
+    const annual=[4,6,7].includes(idx),shortCabin=/^(LS|SC)/.test(v)||y===2006&&/^(GS|IS350)/.test(v)||idx===4||idx===5;
+    const q={oil:annual?[10000,12]:[5000,6],air:[30000,36],cabin:shortCabin?[10000,12]:[30000,36],brakeFluid:[30000,36],cool:[100000,120,50000,60]};
+    if(idx!==5&&v!=="ISF")q.rotate=[5000,6];
+    if(annual)q.oilSevere=[5000,6];
+    if(idx!==6)q.plug=/^(GS300|GS350|GS460|IS|LS460|LC500)/.test(v)?[60000,72]:[120000,144];
+    if(v==="ISF")q.rearDiff=[60000,72];
+    if(/^(GS430|SC430|LS430|ES330)$/.test(v))q.timingBelt=[90000,108];
+    if(idx===4||idx===7)q.inverter=[150000,180,50000,60];
+    return found(q,link,"specific","Rotate tires only when front and rear wheel and tire sizes match. Follow the extra service steps in the guide if you regularly tow or drive on dirt roads.|前後輪胎及輪圈尺寸相同才可換位。經常拖車或行駛泥路時，請按手冊加做相應保養。|前后轮胎和轮毂尺寸相同才可换位。经常拖车或在土路行驶时，请按手册增加相应保养。");
+   }
+  }
+  // Honda and Acura. Exact body, powertrain and year references, no inferred mileage.
+  if((us||ca)&&(b==="Honda"||b==="Acura")&&(!kind||kind==="HEV"||kind==="PHEV")){
+   const family=(b==="Honda"?/^(CR-V|ACCORD|CIVIC|ODYSSEY|INSIGHT|RIDGELINE|PILOT|PASSPORT|HR-V|FIT|CLARITY|ELEMENT|S2000)\b/:/^(RL|RDX|MDX|TL|TSX|ILX|TLX|RLX|ADX|NSX|INTEGRA)\b/).exec(s)?.[1];
+   const variant=family==="CIVIC"&&/TYPE[ -]?R\b/.test(s)?" TYPE R":family==="CIVIC"&&/HATCH|5[ -]?D/.test(s)?" HATCH":(family==="CIVIC"||family==="ACCORD")&&/COUPE|2[ -]?D/.test(s)?" COUPE":"";
+   const power=kind==="PHEV"?" PHEV":kind==="HEV"?" HEV":"";
+   // Canadian tables below already cover most models. Only fill independently checked gaps.
+   if(family&&!/CROSSTOUR|\bGX\b|\bCNG\b|NATURAL GAS/.test(s)&&(us||family==="TL"||family==="CLARITY"||family==="RIDGELINE"&&(y===2023||y===2025))){
+    const roots=["https://techinfo.honda.com/rjanisis/pubs/","https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F","https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F","https://"];
+    const docs={
+    "CR-V":{"2009":"0om/WA0909/WA0909OM.pdf","2014":"0OM/0A1414/0A1414.pdf","2017":"12017%2FCR-V%2F2017_CR-V_Maintenance_Minder_System.pdf","2018":"12018%2FCR-V%2F2018_CR-V_Maintenance_Minder_System.pdf","2019":"12019%2FCR-V%2F2019_CR-V_Maintenance_Minder_System.pdf","2020":"12020%2FCR-V%2F2020_CR-V_Maintenance_Minder_System.pdf","2021":"12021%2FCR-V%2F2021_CR-V_Maintenance_Minder_System.PDF","2022":"12022%2FCR-V%2F2022_CR-V_Maintenance_Minder_System.pdf","2023":"0om/ah/a3a02323iom/enu/details/131240047-391987.html","2024":"0OM/AH/A3A02424IOM/enu/details/131240047-391987.html","2025":"0OM/AH/A3A02525IOM/enu/details/131240047-391987.html","2026":"0OM/AH/A3A02626IOM/enu/details/131287047-391987.html"},
+    "CR-V HEV":{"2023":"0om/ah/a3d42323iom/enu/details/131229047-12935.html","2024":"0OM/AH/A3D42424IOM/enu/details/131229047-12935.html","2025":"0om/ah/a3d42525iom/enu/details/131229047-12935.html","2026":"0OM/AH/A3D42626IOM/enu/details/131288047-407905.html"},
+    "ACCORD":{"2007":"3www.acura.com/assets/OWNERLINK/Model/own_man/honda/2007_Accord_Sedan.pdf","2011":"0om/ta1111/ta1111om.pdf","2012":"0om/A51212/A51212OM.pdf","2013":"0OM/AH/A2A1313OM/enu/2A1313OM.pdf","2018":"12018%2FAccord+Sedan%2F2018_ACCORD_4D_Maintenance_Minder.pdf","2019":"12019%2FAccord+Sedan%2F2019_Accord_4D_Maintenance_Minder.pdf","2020":"12020%2FAccord+Sedan%2F2020_Accord_4D_Maintenance_Minder.pdf","2022":"12022%2FAccord+Sedan%2F2022_Accord_4D_Maintenance_Minder.pdf","2023":"0OM/AH/A30A2323IOM/enu/details/131236047-12935.html","2024":"0OM/AH/A30A2424IOM/enu/details/131236047-12935.html","2025":"0OM/AH/A30A2525IOM/enu/details/131236047-12935.html","2026":"0OM/AH/A30A2626IOM/enu/details/65fa3f1994ee98-73174027.html"},
+    "ACCORD COUPE":{"2007":"3www.acura.com/assets/OWNERLINK-Temp/OWNERLINK/Model/own_man/honda/2007_Accord_Coupe.pdf","2011":"0om/a51111/a51111om.pdf"},
+    "ACCORD HEV":{"2017":"12017%2FAccord+Hybrid%2F2017_AccordHybrid_Maintenance_Minder_System.pdf","2018":"12018%2FAccord+Sedan%2F2018_ACCORD_FHEV_Maintenance_Minder.pdf","2019":"12019%2FAccord+Sedan%2F2019_Accord_FHEV_Maintenance_Minder.pdf","2021":"12021%2FAccord+Sedan%2F2021_Accord_FHEV_Maintenance_Minder.pdf","2022":"12022%2FAccord+Sedan%2F2022_Accord_FHEV_Maintenance_Minder.pdf","2023":"0OM/AH/A30B2323IOM/enu/details/131245047-522621.html","2024":"0om/ah/a30b2424iom/enu/details/131245047-522621.html","2025":"0OM/AH/A30B2525IOM/enu/details/131245047-522621.html","2026":"0OM/AH/A30B2626IOM/enu/details/6847bdc43fde97-25530563.html"},
+    "CIVIC":{"2009":"0OM/NA0909/NA0909OM.pdf","2016":"12016%2FCivic+Sedan%2F2016_CIVIC_4D_Maintenance_Minder.pdf","2017":"12017%2FCivic+Sedan%2F2017_CIVIC_4D_Maintenance_Minder.pdf","2018":"12018%2FCivic+Sedan%2F2018_Civic_4D_Maintenance_Minder.pdf","2019":"12019%2FCivic+Sedan%2F2019_Civic_4D_Maintenance_Minder.pdf","2020":"12020%2FCivic+Sedan%2F2020_Civic_4D_Maintenance_Minder_System.pdf","2021":"12021%2FCivic+Sedan%2F2021_Civic_4D_Maintenance_Minder_System.pdf","2022":"0om/ah/at202222iom/enu/details/131229047-12935.html","2023":"0OM/AH/AT202323IOM/enu/details/131229047-12935.html","2024":"0om/ah/at202424iom/enu/details/131229047-12935.html","2025":"0OM/AH/AT202525IOM/enu/details/131265047-12935.html","2026":"0OM/AH/AT202626IOM/enu/details/131265047-12935.html","2027":"0OM/AH/AT202727IOM/enu/details/131265047-12935.html"},
+    "CIVIC HEV":{"2007":"0OM/ANC070/ANC0707OM.pdf","2025":"0OM/AH/AT542525IOM/enu/details/131266047-12935.html","2026":"0OM/ah/AT542626IOM/enu/details/131266047-12935.html","2027":"0OM/AH/AT542727IOM/enu/details/131266047-12935.html"},
+    "CIVIC COUPE":{"2017":"12017%2FCivic+Coupe%2F2017_Civic_2D_Maintenance_Minder_System.pdf","2019":"12019%2FCivic+Si+Coupe%2F2019_Civic_2D_Maintenance_Minder_System.pdf","2020":"12020%2FCivic+Coupe%2F2020_Civic_2D_Maintenance_Minder_System.pdf"},
+    "CIVIC HATCH":{"2017":"0QS/AH/ATGG1717OG/enu/ATGG1717OG.pdf","2018":"0QS/AH/ATGG1818OG/enu/ATGG1818OG.PDF","2019":"12019%2FCivic+Hatchback%2F2019_Civic_5D_Maintenance_Minder.pdf","2020":"12020%2FCivic+Hatchback%2F2020_Civic_5D_Maintenance_Minder.pdf","2021":"12021%2FCivic+Hatchback%2F2021_Civic_5D_Maintenance_Minder.pdf","2022":"12022%2FCivic+Hatchback%2F2022_Civic_5D_Maintenance_Minder.pdf","2025":"0OM/AH/AT402525IOM/enu/details/131271047-12935.html","2026":"0om/ah/at402626iom/enu/details/131271047-12935.html","2027":"0OM/AH/AT402727IOM/enu/details/131271047-12935.html"},
+    "CIVIC HATCH HEV":{"2025":"0OM/AH/AT502525IOM/enu/details/131272047-12935.html","2026":"0OM/AH/AT502626IOM/enu/details/131272047-12935.html"},
+    "CIVIC TYPE R":{"2017":"12017%2FCivic+Type+R%2FMY17_Civic_Type_R_Maintenance_Minder_System.pdf","2018":"12018%2FCivic+Type+R%2FMY18_Civic_Type_R_Maintenance_Minder_System.pdf","2019":"12019%2FCivic+Type+R%2F2019_Civic_Type_R_Maintenance_Minder.pdf","2021":"12021%2FCivic+Type+R%2F2021_Civic_Type_R_Maintenance_Minder_System.pdf"},
+    "ODYSSEY":{"2005":"0OM/AH/AHJ0505OM/enu/HJ0505OM.pdf","2008":"0om/AHH080/AHH0808OM.pdf","2010":"0om/hh1010/hh1010om.pdf","2018":"12018%2FOdyssey%2FMY18_Odyssey_Maintenance_Minder_System.pdf","2019":"12019%2FOdyssey%2F2019_Odyssey_Maintenance_Minder_System.pdf","2020":"12020%2FOdyssey%2F2020_Odyssey_Maintenance_Minder_System.pdf","2021":"12021%2FOdyssey%2F2021_Odyssey_Maintenance_Minder_System.PDF","2022":"12022%2FOdyssey%2F2022_Odyssey_Maintenance_Minder_System.pdf","2023":"12023%2FOdyssey%2F2023_Odyssey_Maintenance_Minder_System.PDF","2025":"12025%2FOdyssey%2F2025_Odyssey_Maintenance_Minder_System.pdf"},
+    "INSIGHT HEV":{"2019":"12019%2FInsight%2F2019_Insight_Maintenance_Minder_System.pdf","2020":"12020%2FInsight%2F2020_Insight_Maintenance_Minder_System.pdf","2021":"12021%2FInsight%2F2021_Insight_Maintenance_Minder_System.pdf","2022":"12022%2FInsight%2F2022_Insight_Maintenance_Minder_System.pdf"},
+    "RIDGELINE":{"2006":"0om/ah/ajc0606om/enu/jc0606om.pdf","2007":"3www.acura.com/assets/OWNERLINK-Temp/OWNERLINK/Model/own_man/honda/2007_Ridgeline.pdf","2009":"0OM/JC0909/JC0909OM.pdf","2010":"0OM/JC1010/JC1010OM.pdf","2011":"0OM/JP1111/JP1111OM.pdf","2012":"0om/jc1212/jc1212om.pdf","2019":"12019%2FRidgeline%2FMY19_Ridgeline_Maintenance_Minder_System.pdf","2020":"12020%2FRidgeline%2FMY20_Ridgeline_Maintenance_Minder_System.pdf","2021":"12021%2FRidgeline%2FMY21_Ridgeline_Maintenance_Minder_System.pdf","2022":"12022%2FRidgeline%2FMY22_Ridgeline_Maintenance_Minder_System.pdf","2023":"12023%2FRidgeline%2FMY23_Ridgeline_Maintenance_Minder_System.pdf","2025":"12025%2FRidgeline%2F2025_Ridgeline_Maintenance_Minder_System.pdf"},
+    "PILOT":{"2007":"3www.acura.com/assets/OWNERLINK-Temp/OWNERLINK/Model/own_man/honda/2007_Pilot.pdf","2019":"12019%2FPilot%2F2019_Pilot_Maintenance_Minder_System.pdf","2020":"12020%2FPilot%2F2020_Pilot_Maintenance_Minder_System.pdf","2021":"12021%2FPilot%2F2021_Pilot_Maintenance_Minder_System.pdf","2022":"12022%2FPilot%2F2022_Pilot_Maintenance_Minder_System.pdf","2023":"0om/AH/AT902323IOM/enu/details/131247047-576841.html","2025":"0OM/AH/at902525iom/enu/details/131247047-576841.html","2026":"0om/ah/at902626iom/enu/details/131293047-576841.html"},
+    "PASSPORT":{"2019":"12019%2FPassport%2F2019_Passport_Maintenance_Minder.pdf","2020":"12020%2FPassport%2F2020_Passport_Maintenance_Minder.pdf","2021":"12021%2FPassport%2F2021_Passport_Maintenance_Minder.pdf","2022":"12022%2FPassport%2F2022_Passport_Maintenance_Minder.pdf","2023":"12023%2FPassport%2F2023_Passport_Maintenance_Minder.PDF","2026":"0OM/AH/A3BM2626IOM/enu/details/66446bed1da344-01432298.html","2027":"0OM/AH/A3BM2727IOM/enu/details/66446bed1da344-01432298.html"},
+    "HR-V":{"2019":"12019%2FHR-V%2F2019_HR-V_Maintenance_Minder_System.pdf","2020":"12020%2FHR-V%2F2020_HR-V_Maintenance_Minder_System.pdf","2022":"12022%2FHR-V%2F2022_HR-V_Maintenance_Minder_System.pdf","2023":"0OM/AH/A3V02323IOM/enu/details/131237047-192706.html","2024":"0om/ah/a3v02424iom/enu/details/131237047-192706.html","2025":"0OM/AH/A3V02525IOM/enu/details/131237047-192706.html","2026":"0om/ah/a3v02626iom/enu/details/131237047-192706.html","2027":"0om/ah/a3v02727iom/enu/details/131237047-192706.html"},
+    "FIT":{"2007":"3owners.honda.com/assets/OWNERLINK/Model/own_man/honda/2007_Fit.pdf","2019":"12019%2FFit%2F2019_Fit_Maintenance_Minder_System.pdf","2020":"12020%2FFit%2F2020_Fit_Maintenance_Minder_System.pdf"},
+    "CLARITY PHEV":{"2019":"12019%2FClarity+Plug-In+Hybrid%2F2019_Clarity_PHEV_Maintenance_Minder_System.pdf","2021":"12021%2FClarity+Plug-In+Hybrid%2F2021_Clarity_PHEV_Maintenance_Minder_System.pdf"},
+    "ELEMENT":{"2007":"3www.acura.com/assets/OWNERLINK-Temp/OWNERLINK/Model/own_man/honda/2007_Element.pdf","2008":"0OM/CV0808/CV0808OM.pdf","2011":"0OM/CW1111/CW1111OM.PDF"},
+    "S2000":{"2006":"0OM/AH/AS20606OM/enu/S20606OM.pdf#page=141","2009":"0OM/2A0909/2A0909OM.pdf"},
+    "RL":{"2006":"3www.acura.com/assets/OWNERLINK/Model/own_man/acura/2006_RL.pdf","2008":"0OM/AH/BJA0808OM/enu/BJA0808OM.pdf"},
+    "RDX":{"2007":"3www.acura.com/assets/OWNERLINK/Model/own_man/acura/2007_RDX.pdf","2014":"0OM/X41414/X41414OM.pdf","2019":"22019%2FRDX%2F2019_RDX_Maintenance_Minder_System.pdf","2020":"22020%2FRDX%2F2020_RDX_Maintenance_Minder_System.pdf","2021":"22021%2FRDX%2F2021_RDX_Maintenance_Minder_System.pdf","2022":"22022%2FRDX%2F2022_RDX_Maintenance_Minder_System.pdf","2023":"22023%2FRDX%2F2023_RDX_Maintenance_Minder_System.pdf","2025":"22025%2FRDX%2F2025_RDX_Maintenance_Minder_System.pdf"},
+    "MDX":{"2019":"22019%2FMDX%2F2019_MDX_Maintenance_Minder.pdf","2020":"22020%2FMDX%2F2020_MDX_Maintenance_Minder.pdf","2022":"22022%2FMDX%2F2022_MDX_Maintenance_Minder_System.pdf","2025":"22025%2FMDX%2F2025_MDX_Maintenance_Minder_System.pdf"},
+    "TL":{"2006":"0om/ah/bep0606om/enu/tl0606om.pdf","2010":"0om/BTK201/BTK2010OM.pdf","2012":"0OM/K41212/K41212OM.pdf"},
+    "TSX":{"2014":"0OM/L11414/L11414.pdf#page=230","2006":"0om/ah/bts0606om/enu/ts0606om.pdf"},
+    "ILX":{"2020":"22020%2FILX%2F2020_ILX_Maintenance_Minder.pdf","2021":"22021%2FILX%2F2021_ILX_Maintenance_Minder.pdf","2022":"22022%2FILX%2F2022_ILX_Maintenance_Minder.PDF"},
+    "TLX":{"2019":"22019%2FTLX%2F2019_TLX_Lane_Maintenance_Minder.pdf","2020":"22020%2FTLX%2F2020_TLX_Maintenance_Minder.pdf","2021":"22021%2FTLX%2F2021_TLX_Maintenance_Minder_System.pdf","2022":"22022%2FTLX%2F2022_TLX_Maintenance_Minder_System.pdf"},
+    "RLX":{"2019":"22019%2FRLX%2F2019_RLX_Maintenance_Minder.pdf","2020":"22020%2FRLX%2F2020_RLX_Maintenance_Minder.pdf"},
+    "ADX":{"2025":"0OM/AH/B3BH2525IOM/enu/details/65fa3f1994ee98-73174027.html"},
+    "NSX HEV":{"2021":"22021%2FNSX%2F2021_NSX_Maintenance_Minder.pdf","2022":"22022%2FNSX%2F2022_NSX_Maintenance_Minder.pdf"},
+    "INTEGRA":{"2023":"0om/ah/b3s52323iom/enu/details/131236047-12935.html","2024":"0OM/AH/B3S52424IOM/enu/details/131236047-12935.html","2025":"0om/ah/b3s52525iom/enu/details/131236047-12935.html","2026":"0OM/AH/B3S52626IOM/enu/details/131236047-12935.html"}
+    };
+    const source=docs[family+variant+power]?.[y];
+    if(source){
+     const link=roots[Number(source[0])]+source.slice(1);
+     const code=us?"US":family==="CLARITY"||family==="RIDGELINE"&&y===2025?"A0":"AB";
+     return found({oilLimit:[0,12],brakeFluid:[0,36]},link,"monitor",minder,family==="NSX"?{}:{code});
+    }
+   }
+  }
+  if(c==="MX"&&b==="Honda"&&(y===2025||y===2026)&&!/\bTYPE[ -]?R\b/.test(s)){
+   const name=s.replace(/^(CR|HR|BR)[ -]?V\b/,(_,base)=>base+"-V");
+   const hybrid=kind==="HEV"&&(/^CIVIC\b|^CR-V\b/.test(name)||y===2025&&/^ACCORD\b/.test(name));
+   const gas=!kind&&(/^(CIVIC|CR-V|HR-V|BR-V|CITY|ODYSSEY)\b/.test(name)||y===2025&&/^(ACCORD|PILOT)\b/.test(name));
+   if(gas||hybrid){
+    const spec={oil:[10000,12],brakeService:[10000,12]};
+    if(!(gas&&name.startsWith("CIVIC")))spec.rotate=[10000,12];
+    return found(spec,"https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf","specific","Normal driving. Follow an earlier dashboard reminder. For severe use, Honda México lists an extra oil change every 5,000 km. The oil filter follows the regular service table.|這是一般行駛的保養周期。如儀錶提早提示，請按提示保養。墨西哥本田建議在嚴苛環境下每 5,000 公里換機油，機油濾芯則按正常保養表更換。|这是常规驾驶的保养周期。如仪表提前提示，请按提示保养。墨西哥本田建议在严苛工况下每 5,000 公里换机油，机油滤芯仍按常规保养表更换。");
+   }
+  }
+  if(b==="Subaru"&&/^(ASCENT|B9 TRIBECA|BAJA|BRZ|CROSSTREK|FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX|XV CROSSTREK)\b/.test(s)){
+   if(us&&(!kind||kind==="HEV"&&y>=2025&&y<=2026&&/^(FORESTER|CROSSTREK)\b/.test(s))){
+    // Published US warranty booklets. Hybrid models have their own volumes.
+    const books={"2005":"2005_war_and_maint.pdf#page=43","2006":"2006_war_and_maint.pdf#page=43","2007":"2007_war_and_maint.pdf#page=43","2008":"2008_war_and_maint.pdf#page=44","2010":"2010_war_and_maint.pdf#page=30","2011":"2011_war_and_maint.pdf#page=30","2012":"2012_war_and_maint.pdf#page=30","2013":"2013_war_and_maint.pdf#page=34","2014":"2014_war_and_maint.pdf#page=33","2015":"2015_war_and_maint.pdf#page=30","2016":"2016_war_and_maint_101915.pdf#page=17","2017":"2017_war_and_maint_112216.pdf#page=30","2018":"2018_war_and_maint_120717.pdf#page=30","2019":"2019_war_and_maint_032019_S209_wHybridSup-2.pdf#page=29","2020":"2020_war_and_maint__020720.pdf#page=28","2021":"2021_war_and_maint__081120.pdf#page=28","2022":"2022_war_and_maint_120721.PDF#page=28","2023":"2023_war_and_maint_060822.PDF#page=28","2024":"2024_war_and_maint_041723.pdf#page=28","2025":"2025_war-_and_maint_112823b.pdf#page=28","2026":"6680519_26a_Subaru_Warranty_and_Maintenance_TEXT_HR_051925.pdf#page=28","2525":"6692719_25b_Subaru_HYBRID_Warranty_and_Maintenance_TEXT_040225_HR.pdf#page=28","2626":"6710079_26a_Subaru_HYBRID_Warranty_and_Maintenance_TEXT_060625.pdf#page=28"};
+    const book=books[kind==="HEV"?y===2025?2525:2626:y];
+    if(book){
+     const spec={air:[30000,30],brakeFluid:[30000,30]};
+     const six=/\b6 cyl\b/i.test(engine), turbo=/\bTurbo\b/i.test(engine)||/\b(WRX|STI)\b/.test(s);
+     if(y<2009)spec.cool=[30000,30];
+     else spec.cool=[137500,132,75000,72];
+     if(y>=2012||six||turbo||y===2011&&!/^IMPREZA\b/.test(s)||y===2010&&/^(LEGACY|OUTBACK)\b/.test(s))spec.plug=[60000,60];
+     if(y>=2010&&y<=2012)spec.fuelFilter=[60000,60];
+     if(y>=2015){
+      const limited=y===2019&&/\bS209\b/.test(s);
+      Object.assign(spec,{oil:limited?[3000,3]:[6000,6],rotate:[6000,6],brakes:[12000,12],cabin:[12000,12],beltCheck:[30000,30],fuelFilter:[72000,72]});
+      if(!limited)spec.oilSevere=[3000,3];
+      if(/^BRZ\b/.test(s)){
+       spec.rearDiff=[60000,48];
+       if(y<=2019&&/^Auto/i.test(r.gear))spec.at=[60000,60];
+      }
+     }
+     const advice=y>=2015?
+       "For mountain driving or high humidity, change brake fluid every 15,000 miles or 15 months. Repeated short trips, extreme cold or frequent towing can shorten oil service to 3,000 miles or 3 months. Check the booklet for other severe-use items.|多山或高濕度地區每 15,000 英里或 15 個月換煞車油。經常短途行駛、極寒或經常拖車時，機油保養可縮短至 3,000 英里或 3 個月。其他嚴苛使用項目請參閱手冊。|多山或高湿度地区每 15,000 英里或 15 个月换刹车油。频繁短途行驶、极寒天气或经常拖车时，机油保养可缩短至 3,000 英里或 3 个月。其他严苛工况项目请查手册。":
+       "Selected items only. Check the booklet for earlier oil changes, tire rotation and engine-specific work. In mountainous or humid areas, change brake fluid every 15,000 miles or 15 months. Match the coolant type to the booklet.|只列部分項目。請按手冊核對較早到期的機油保養、輪胎換位及個別引擎項目。多山或潮濕地區每 15,000 英里或 15 個月更換煞車油。請按手冊核實冷卻液類型。|仅列部分项目。请按手册核对更早到期的机油保养、轮胎换位及不同发动机的保养项目。多山或潮湿地区每 15,000 英里或 15 个月更换刹车油。请按手册核实冷却液类型。";
+     return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/"+book,"specific",advice);
+    }
+   }
+   if(ca&&!kind&&y>=2006&&y<=2011&&/^(LEGACY|OUTBACK|IMPREZA|FORESTER|(?:B9 )?TRIBECA|BAJA)\b/.test(s)){
+    const spec={oil:[6000,6],air:[24000,24],rotate:[24000,24],brakeService:[24000,24],brakeFluid:[48000,48]};
+    if(/\b6 cyl\b|\bTurbo\b/i.test(engine)||/\bWRX\b/.test(s))spec.plug=[96000,96];
+    if(/^(A\d|M\d)/i.test(r.gear)){
+     spec.rearDiff=[72000,72];
+     if(/^M/i.test(r.gear))spec.mt=[72000,72];
+     else spec.at=spec.frontDiff=[72000,72];
+    }
+    return general(spec,"https://www.subaru.ca/Content/7907/media/en-ca/download/MaintenaceGuide.pdf","Subaru Canada lists transmission and differential fluid changes at 48,000 km in severe use. Check the owner’s booklet for your exact transmission, coolant and spark plugs.|加拿大 Subaru 建議在嚴苛環境下於 48,000 公里更換變速箱及差速器油。請按車主手冊核對變速箱、冷卻液及火花塞規格。|加拿大斯巴鲁建议在严苛工况下于 48,000 公里更换变速箱和差速器油。请按车主手册核对变速箱、冷却液及火花塞规格。");
+   }
+   if(c==="MX"&&!kind&&(y===2025||y===2026)&&/^(CROSSTREK|FORESTER|OUTBACK|WRX|BRZ)\b/.test(s)){
+    return general({visit:[12000,12]},"https://subaru.com.mx/ServicioMantenimiento/");
+   }
+  }
+
+  // US whole-line annual service guides. Keep GT-R, fleet, flex-fuel, EV and separately scheduled powertrains out.
+  if(us&&(b==="Nissan"||b==="Infiniti")&&y>=2008&&y<=2016&&(!kind||kind==="HEV")){
+   const book={
+ "nissan2008": "https://owners.nissanusa.com/content/techpub/common/2008/2008-nissan-service-maintenance-guide.pdf",
+ "nissan2009": "https://owners.nissanusa.com/content/techpub/common/2009/2009-nissan-service-maintenance-guide.pdf",
+ "nissan2010": "https://owners.nissanusa.com/content/techpub/common/2010/2010_N_SMG.pdf",
+ "nissan2011": "https://owners.nissanusa.com/content/techpub/common/2011/2011-nissan-service-maintenance-guide.pdf",
+ "nissan2012": "https://owners.nissanusa.com/content/techpub/common/2012/2012-nissan-service-maintenance-guide.pdf",
+ "nissan2013": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2013/2013-nissan-service-maintenance-guide.pdf",
+ "nissan2014": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2014/2014-nissan-service-maintenance-guide.pdf",
+ "nissan2015": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2015/2015-nissan-service-maintenance-guide.pdf",
+ "nissan2016": "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/shared/2016/2016-nissan-service-maintenance-guide.pdf",
+ "infiniti2010": "https://admin.owners.infinitiusa.com/content/manualsandguides/G-Convertible/2010/2010_I_SMG.pdf",
+ "infiniti2011": "https://admin.owners.infinitiusa.com/content/manualsandguides/IPL_G_Coupe/2011/2011_I_SMG.pdf",
+ "infiniti2012": "https://admin.owners.infinitiusa.com/content/manualsandguides/IPL_G_Coupe/2012/2012-infiniti-service-maintenance-guide.pdf",
+ "infiniti2013": "https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/shared/2013/2013-infiniti-service-maintenance-guide.pdf",
+ "infiniti2014": "https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/shared/2014/2014-infiniti-service-maintenance-guide.pdf",
+ "infiniti2015": "https://admin.owners.infinitiusa.com/content/manualsandguides/common/2015/2015-infiniti-service-maintenance-guide.pdf",
+ "infiniti2016": "https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/shared/2016/2016-infiniti-service-maintenance-guide.pdf"
+}[b.toLowerCase()+y];
+   const applicable=b==="Nissan"?/^(?:ALTIMA|MAXIMA|SENTRA|VERSA|350Z|370Z|JUKE|CUBE|MURANO|PATHFINDER|FRONTIER|ROGUE|QUEST|XTERRA|TITAN|ARMADA|NV200)\b/.test(s):
+     /^(?:G25|G37|EX35|EX37|FX35|FX37|FX50|M35|M37|M45|M56|JX35|Q50|Q60|Q70|QX50|QX56|QX60|QX70|QX80)/.test(s)&&!(y===2016&&s.startsWith("Q50")&&kind!=="HEV");
+   if(book&&applicable&&!/TAXI|FFV|FLEX|E85|TITAN XD/i.test(s+" "+engine)){
+    const newer=y>=2014;
+    const rules=newer?
+     {oil:[5000,6],rotate:[5000,6],air:[30000,36],cabin:[15000,18],brakes:[10000,12],brakeLines:[10000,12],plug:[105000,126]}:
+     {oil:[7500,6],oilSevere:[3750,3],rotate:[7500,6],air:[30000,24],cabin:[15000,12],brakes:[15000,12],brakeLines:[15000,12],plug:[105000,84]};
+    if(y>=2011){
+     rules.cool=[105000,84,75000,60];
+     rules.brakeFluid=newer?[20000,24]:[30000,24];
+    }
+    if(/^(?:350Z|370Z|G37|Q50|Q60)/.test(s))delete rules.rotate;
+    if(/^(?:370Z|G37|Q60)/.test(s))delete rules.plug;
+    const note=y<2011?
+     "Standard schedule. Check the severe-use chart for earlier service. Cabin filters apply where fitted.|一般保養週期。嚴苛駕駛時請查閱原廠保養表，部分項目需提早處理。冷氣濾芯只適用於配備此零件的車款。|常规保养周期。严苛驾驶时请查阅厂家保养表，部分项目需提前处理。空调滤芯仅适用于配备该部件的车型。":
+     "Standard schedule. Coolant timing is for factory blue coolant. Cabin filters apply where fitted. Under severe use, change brake fluid every "+(newer?"10,000 miles or 12 months":"15,000 miles or 12 months")+". Check the guide for other changes.|一般週期。冷卻液週期適用於原廠藍色冷卻液。冷氣濾芯視乎配備。嚴苛駕駛時，每 "+(newer?"10,000":"15,000")+" 英里或 12 個月更換煞車油，並查看原廠保養表的其他要求。|常规周期。冷却液周期适用于原厂蓝色冷却液。空调滤芯视配置而定。严苛驾驶时，每 "+(newer?"10,000":"15,000")+" 英里或 12 个月更换制动液，并查看厂家保养表的其他要求。";
+    return found(rules,book,"specific",note);
+   }
+  }
+
+  if(b==="Mitsubishi"){
+   if(ca&&!kind&&/^OUTLANDER\b/.test(s)&&!/PHEV|PLUG.IN|SPORT/.test(s)&&y>=2022&&y<=2026){
+    const link="https://www.mitsubishi-motors.ca/en/owners/maintenance-service/service-schedules";
+    if(y===2026)return found({oil:[8000,5],rotate:[8000,0],brakes:[8000,5],brakeLines:[8000,5],atCheck:[8000,5],boots:[8000,5],airCheck:[16000,10],brakeService:[24000,15],beltCheck:[24000,15],steering:[24000,15],suspension:[24000,15],fuelLines:[24000,15],exhaust:[24000,15],kit:[24000,15]},link,"specific",
+     "A seasonal tire swap can replace the rotation. Mitsubishi lists additional fluid and spark plug intervals by VIN. Check yours before booking.|換季更換輪胎可代替輪胎換位。三菱按車身號碼列出其他油液及火嘴的更換週期，預約前請核對。|季节性换胎可代替轮胎换位。三菱按车辆识别码列出其他油液和火花塞的更换周期，预约前请核对。");
+    return found({oil:[16000,10],rotate:[8000,0],air:[48000,30],brakeFluid:[48000,30],beltCheck:[48000,30],brakeService:[24000,0],cabin:[24000,0],brakes:[16000,10],brakeLines:[16000,10],atCheck:[16000,10],boots:[16000,10],kit:[16000,10],plug:[168000,105]},link,"specific",
+     "Mitsubishi also lists the first engine coolant change at 168,000 km or 105 months, whichever comes first. Check the service chart for the other items at each visit.|三菱亦列明首次更換引擎冷卻液為 168,000 公里或 105 個月，以先到者為準。每次保養的其他項目請參閱原廠保養表。|三菱还规定首次更换发动机冷却液为 168,000 公里或 105 个月，以先到者为准。每次保养的其他项目请参阅厂家保养表。");
+   }
+   if(us&&y>=2014&&y<=2023){
+    const book=i=>"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/"+["2015%20Warranty%20Non-Turbos%20Complete.pdf","2014-Mitsubishi-Warranty-iMiEV.pdf","2016MY%20Warranty%20Booklet-Non-Turbo%20Complete.pdf","2016MY%20Warranty%20Manual%20-%20IMIEV%20Complete.pdf","2017MY%20Warranty%20Non%20Turbo%20Complete.pdf","2017-Mitsubishi-Warranty-iMiEV.pdf","2018MY%20Waranty%20Manual%20Complete.pdf","2018-Mitsubishi-Warranty-Outlander%20PHEV.pdf","2019MY%20Waranty%20Manual%20Complete.pdf","20WM_GAS_Complete.pdf","20WM_PHEV_Complete.pdf","2021-Mitsubishi-Warranty-Outlander-PHEV.pdf","21WM_Warranty.pdf","22WM_Warranty.pdf","22WM_GAS_Eclipse%20Cross%2C%20Outlander%20Sport%2C%20Mirage%2C%20Mirage%20G4.pdf","2023%20Outlander%20PHEV.pdf","2023%20Outlander%20Sport_Eclipse%20Cross_Mirage_Mirage%20G4.pdf","2022-Mitsubishi-Warranty-Outlander.pdf"][i];
+    const sport=/^OUTLANDER SPORT\b/.test(s),out=/^OUTLANDER\b/.test(s)&&!sport;
+    const electricBook={2014:1,2016:3,2017:5}[y];
+    if(kind==="BEV"&&/^I[- ]?MIEV\b/.test(s)&&electricBook)return found({coolEV:[0,240],brakeFluid:[45000,36]},book(electricBook),"specific",
+     "These are the brake fluid and motor coolant milestones. Check the guide for heater fluid and high-voltage battery inspections.|此處列出煞車油及摩打冷卻液的更換週期。暖氣系統液體及高壓電池檢查請參閱原廠保養表。|此处列出制动液和电机冷却液的更换周期。暖风系统液体和高压电池检查请参阅厂家保养表。");
+    if(out&&y===2022&&!kind&&!/PHEV|PLUG.IN/.test(s))return found({oil:[10000,12],rotate:[7500,0],cool:[105000,84,75000,60],beltCheck:[40000,48,10000,12],brakes:[10000,12],brakeLines:[10000,12],boots:[10000,12],atCheck:[10000,12],kit:[0,12],fuelLines:[20000,24],exhaust:[20000,24]},book(17),"specific",
+     "If the oil reminder appears earlier, change the oil and filter within two weeks and before another 500 miles. Check the manual for towing and dusty conditions.|如換油提示提早亮起，請在兩星期內及再行駛 500 英里前更換機油和機油濾芯。拖車及多塵路況請參閱手冊。|如换油提醒提前亮起，请在两周内且再行驶 500 英里前更换机油和机油滤芯。拖车和多尘路况请参阅手册。");
+    const phev=out&&kind==="PHEV";
+    const lancer=/^LANCER\b/.test(s)&&y<=2017&&!/EVOLUTION|RALLIART|TURBO/i.test(s+" "+engine);
+    const gas=!kind&&!/PHEV|PLUG.IN/.test(s)&&(lancer||sport||out&&y<=2021||/^MIRAGE\b/.test(s)||y>=2018&&/^ECLIPSE CROSS\b/.test(s));
+    const i=phev?{2018:7,2020:10,2021:11,2023:15}[y]:gas?{2015:0,2016:2,2017:4,2018:6,2019:8,2020:9,2021:12,2022:14,2023:16}[y]:undefined;
+    if(i!==undefined){
+     const rules={oil:[7500,6],oilSevere:[3750,3],air:[30000,24],beltCheck:[30000,24],plug:[105000,phev?0:84],cool:[120000,96,90000,72]};
+     if(!lancer&&!sport)rules.brakeFluid=[phev&&y===2023?30000:45000,36];
+     if(!lancer&&(!phev||y>=2021))rules.rotate=[7500,0];
+     return found(rules,book(i),"specific","The plug interval is for iridium plugs. Check the severe-use chart for earlier service, especially on dusty roads. Engine and electric motor coolant have separate schedules.|火嘴週期適用於銥金火嘴。多塵路況等嚴苛環境可能需提早保養，請查閱原廠保養表。引擎與電動摩打的冷卻液週期各異。|火花塞周期适用于铱金火花塞。多尘路况等严苛环境可能需要提前保养，请查阅厂家保养表。发动机与电机的冷却液周期各不相同。");
+    }
+   }
+  }
+  if(ca&&b==="Suzuki"&&!kind&&y<=2013){
+   const pdf=/^SX[- ]?4\b/.test(s)&&y>=2010?"SX4-1":/^KIZASHI\b/.test(s)&&y>=2011?"Kizashi-1":/^GRAND VITARA\b/.test(s)&&y>=2009?"Grand-Vitara":"";
+   if(pdf){
+    const rules={air:[50000,30],cabin:[50000,30],beltCheck:[50000,30],exhaust:[50000,30],fuelLines:[50000,30],brakeFluid:[100000,60],plug:[100000,60]};
+    if(pdf==="Grand-Vitara"){rules.brakes=[25000,15];rules.brakeLines=[25000,15];rules.suspension=[25000,15]}
+    return found(rules,"https://www.suzuki.ca/wp-content/uploads/"+pdf+".pdf","specific",
+     "For normal use, change engine oil and filter and rotate tires every 12,500 km or 7½ months, whichever comes first. Filter intervals assume paved roads and a fitted cabin filter. Use the severe schedule when applicable.|一般使用下，每 12,500 公里或 7 個半月更換機油及機油濾芯並將輪胎換位，以先到者為準。濾芯週期適用於鋪裝路面及配備冷氣濾芯的車款。嚴苛駕駛請參閱相應保養表。|常规使用时，每 12,500 公里或 7 个半月更换机油和机油滤芯并将轮胎换位，以先到者为准。滤芯周期适用于铺装路面和配有空调滤芯的车型。严苛驾驶请参阅相应保养表。");
+   }
+  }
+  if(c==="MX"&&[2025,2026].includes(y)&&!ev){
+   if(b==="Nissan")return general({visit:[10000,6]},"https://www.nissan.com.mx/duenos-nissan.html");
+   if(b==="Mitsubishi"&&/^(?:OUTLANDER|XPANDER|L200|MIRAGE G4)\b/.test(s))return general({visit:[10000,6]},"https://www.mitsubishi-motors.mx/propietarios/mantenimiento");
+   if(b==="Infiniti"&&y===2025&&/^QX(50|55|60|80)\b/.test(s))return general({visit:/^QX5/.test(s)?[12000,6]:[15000,12]},"https://www.infiniti.mx/content/dam/Infiniti/infinitilatam/IME-Mx/Manuales/2025_manual_beneficios_IME.pdf#page=18",
+    "These are the service visits under the 2025 maintenance programme. Check your booklet for work at each visit and for service after the programme ends.|此週期適用於 2025 保養計劃。各次保養項目及計劃結束後的安排，請參閱車主手冊。|此周期适用于 2025 保养计划。各次保养项目和计划结束后的安排，请参阅车主手册。");
+  }
+
+  // Each entry represents a separate OEM model-year lookup. Never fill missing years from neighbours.
+  if((ca||us)&&(b==="Nissan"||b==="Infiniti")&&(!kind||kind==="HEV"||kind==="PHEV")&&!/TAXI|FFV|FLEX|E85|DIESEL/i.test(s+" "+engine)){
+   const origins=["https://maintenance-schedules.infiniti.ca","https://maintenance-schedules.infinitiusa.com","https://www.infinitiusa.com","https://maintenance-schedules.nissan.ca","https://www.nissanusa.com","https://maintenance-schedules.nissanusa.com"];
+   const tails=["?LocaleID=en_CA&MakeID=68&RegionID=2","?LocaleID=en_CA&MakeID=68&ModelID=6820&RegionID=2&YearID=2009","?LocaleID=en_CA&RegionID=2","?LocaleID=en_CA&MakeID=68&ModelID=23488&YearID=2017","?LocaleID=en_CA&MakeID=68&ModelID=23487&YearID=2017","?LocaleID=en_CA&ModelID=23460&YearID=2025","?LocaleID=en_US&MakeID=68&RegionID=1","?LocaleID=en_US&MakeID=68&ModelID=6639&RegionID=1&YearID=2009","","?LocaleID=en_US&RegionID=1","?LocaleID=en_US&MakeID=68&ModelID=23459&RegionID=1&YearID=2020","?LocaleID=en_US&MakeID=68","?LocaleID=en_US&MakeID=68&ModelID=23486&RegionID=1&YearID=2018","?LocaleID=en_CA&MakeID=67&RegionID=2","?LocaleID=en_CA&MakeID=67","?LocaleID=en_CA&MakeID=67&ModelID=25863&RegionID=2&YearID=2020","?LocaleID=en_CA&MakeID=67&ModelID=33836&RegionID=2&YearID=2025","?LocaleID=en_CA&MakeID=67&ModelID=899&RegionID=2&YearID=2019","?LocaleID=en_CA&MakeID=67&ModelID=899&RegionID=2&YearID=2022","?LocaleID=en_CA&MakeID=67&ModelID=2862&RegionID=2&YearID=2009","?LocaleID=en_CA&MakeID=67&ModelID=2862&RegionID=2&YearID=2012","?LocaleID=en_CA&ModelID=23448&YearID=2019","?LocaleID=en_US&MakeID=67","?LocaleID=en_US&MakeID=67&RegionID=1","?LocaleID=en_US&MakeID=67&ModelID=2656&RegionID=1&YearID=2020","?RegionID=1","?LocaleID=en_US&MakeID=67&ModelID=891&RegionID=1&YearID=2017","?LocaleID=en_US&MakeID=67&ModelID=892&YearID=2020","?LocaleID=en_US&ModelID=892&YearID=2023","?LocaleID=en_US&MakeID=67&ModelID=21505&RegionID=1&YearID=2019","?LocaleID=en_US&MakeID=67&ModelID=22935&RegionID=1&YearID=2019","?LocaleID=en_US&MakeID=67&ModelID=893&RegionID=1&YearID=2018","?LocaleID=en_US&MakeID=67&ModelID=6615&RegionID=1&YearID=2020","?LocaleID=en_US&ModelID=899&YearID=2023","?LocaleID=en_US"];
+   const rows={"Ic":{"ex35":{"2008":[0,0,12000,6,6000,3],"2010":[0,0,12000,6,6000,3]},"fx50":{"2009":[0,1,12000,6,6000,3]},"g25":{"2011":[0,0,12000,6,6000,3]},"g35":{"2007":[0,0,12000,6,6000,3]},"g37":{"2011":[0,2,12000,6,6000,3]},"jx35":{"2013":[0,0,12000,6,6000,3]},"q50":{"2015":[0,0,8000,6],"2016":[0,0,8000,6],"2017":[0,0,16000,12],"2018":[0,0,16000,12],"2019":[0,0,16000,12],"2020":[0,0,16000,12],"2023":[0,0,16000,12],"2024":[0,0,16000,12]},"q60":{"2017":[0,3,16000,12],"2018":[0,0,16000,12],"2021":[0,0,16000,12]},"q70":{"2016":[0,0,8000,6]},"qx30":{"2017":[0,0,16000,12],"2018":[0,2,16000,12]},"qx50":{"2019":[0,0,12000,12],"2023":[0,0,12000,12],"2025":[0,0,12000,12]},"qx55":{"2022":[0,0,12000,12]},"qx60":{"2015":[0,2,8000,6],"2018":[0,0,8000,6],"2019":[0,0,8000,6],"2020":[0,0,12000,6,8000,6],"2022":[0,0,16000,12]},"qx70":{"2017":[0,4,8000,6]},"qx80":{"2014":[0,2,8000,6],"2020":[0,0,12000,6,8000,6],"2024":[0,0,12000,6,8000,6],"2025":[0,5,16000,12],"2026":[0,0,16000,12]}},"Iu":{"ex35":{"2008":[1,6,7500,6,3750,3],"2009":[2,7,7500,6,3750,3]},"fx45":{"2008":[1,8,7500,6,3750,3]},"g35":{"2005":[2,9,7500,6,3750,3],"2006":[1,6,7500,6,3750,3],"2007":[2,9,7500,6,3750,3],"2008":[1,8,7500,6,3750,3]},"g37":{"2009":[1,6,7500,6,3750,3]},"m35":{"2009":[1,6,7500,6,3750,3]},"q50":{"2017":[2,9,10000,12],"2018":[2,9,10000,12],"2019":[2,6,10000,12],"2020":[2,10,10000,12],"2021":[2,9,10000,12],"2022":[2,6,10000,12],"2023":[2,9,10000,12],"2024":[1,6,10000,12]},"q60":{"2017":[2,9,10000,12],"2018":[2,9,10000,12],"2019":[2,9,10000,12],"2020":[2,9,10000,12],"2021":[1,9,10000,12],"2022":[1,6,10000,12]},"q70":{"2019":[2,9,5000,6]},"q70l":{"2019":[1,6,5000,6]},"qx30":{"2017":[2,9,10000,12],"2018":[2,6,10000,12]},"qx50":{"2017":[1,9,5000,6],"2019":[1,6,7500,12],"2020":[1,6,7500,12],"2023":[2,6,7500,12],"2024":[2,9,7500,12],"2025":[1,11,7500,12]},"qx55":{"2022":[2,9,7500,12],"2023":[1,6,7500,12],"2024":[2,9,7500,12],"2025":[1,9,7500,12]},"qx56":{"2006":[2,9,7500,6,3750,3],"2008":[2,9,7500,6,3750,3]},"qx60":{"2018":[2,12,5000,6],"2019":[2,11,5000,6],"2020":[2,9,7500,6,5000,6],"2022":[2,9,10000,12],"2025":[1,6,7500,12]},"qx80":{"2018":[1,6,5000,6],"2019":[1,9,5000,6],"2021":[2,9,7500,6,5000,6],"2022":[2,9,7500,6,5000,6],"2023":[2,6,7500,6,5000,6],"2024":[1,6,7500,6,5000,6],"2025":[1,6,10000,12],"2026":[1,6,10000,12]}},"Nc":{"350z":{"2006":[3,13,12000,6,6000,3]},"altima":{"2011":[3,13,12000,6,6000,3],"2012":[3,2,12000,6,6000,3],"2015":[3,2,8000,6],"2016":[3,13,8000,6],"2020":[3,13,16000,12],"2021":[3,13,16000,12],"2024":[3,2,16000,12],"2025":[3,13,16000,12]},"armada":{"2021":[3,2,12000,6,8000,6]},"frontier":{"2005":[3,13,12000,6,6000,3],"2009":[3,13,12000,6,6000,3],"2010":[3,13,12000,6,6000,3],"2022":[3,14,12000,6,8000,6],"2025":[3,13,12000,6,8000,6]},"juke":{"2013":[3,2,12000,6,6000,3],"2016":[3,13,8000,6]},"kicks":{"2020":[3,15,12000,6,8000,6],"2025":[3,2,16000,12]},"kicks-play":{"2025":[3,16,12000,6,8000,6]},"maxima":{"2011":[3,13,12000,6,6000,3],"2020":[3,13,12000,6,8000,6]},"micra":{"2018":[3,2,8000,6]},"murano":{"2012":[3,13,12000,6,6000,3],"2020":[3,13,12000,6,8000,6],"2021":[3,13,12000,6,8000,6],"2025":[3,14,12000,12]},"pathfinder":{"2006":[3,13,12000,6,6000,3],"2013":[3,13,12000,6,6000,3],"2015":[3,13,8000,6],"2020":[3,14,12000,6,8000,6],"2022":[3,13,16000,12],"2025":[3,2,16000,12],"2026":[3,13,16000,12]},"qashqai":{"2017":[3,13,8000,6],"2019":[3,13,8000,6],"2020":[3,2,12000,6,8000,6],"2023":[3,14,12000,6,8000,6]},"rogue":{"2010":[3,13,12000,6,6000,3],"2020":[3,13,12000,6,8000,6],"2021":[3,13,16000,12],"2022":[3,2,16000,12],"2023":[3,2,12000,12],"2024":[3,14,12000,12],"2025":[3,13,12000,12]},"sentra":{"2008":[3,2,12000,6,6000,3],"2011":[3,13,12000,6,6000,3],"2016":[3,13,8000,6],"2017":[3,2,8000,6],"2018":[3,2,8000,6],"2019":[3,17,8000,6],"2022":[3,18,16000,12],"2023":[3,13,16000,12],"2024":[3,13,16000,12],"2025":[3,13,16000,12]},"titan":{"2020":[3,13,12000,6,8000,6]},"versa":{"2008":[3,2,12000,6,6000,3],"2009":[3,19,12000,6,6000,3],"2010":[3,13,12000,6,6000,3],"2011":[3,2,12000,6,6000,3],"2012":[3,20,12000,6,6000,3],"2014":[3,13,8000,6],"2021":[3,13,12000,6,8000,6],"2022":[3,2,12000,6,8000,6],"2023":[3,2,12000,6,8000,6],"2024":[3,13,12000,6,8000,6],"2025":[3,2,12000,6,8000,6]},"versa-note":{"2014":[3,13,8000,6],"2016":[3,13,8000,6],"2019":[3,21,8000,6]},"xterra":{"2010":[3,13,12000,6,6000,3]}},"Nu":{"altima":{"2006":[4,9,7500,6,3750,3],"2018":[4,9,5000,6],"2019":[4,8,10000,12],"2020":[5,22,10000,12],"2021":[5,23,10000,12],"2022":[5,22,10000,12],"2023":[4,9,10000,12],"2024":[4,9,10000,12],"2025":[5,9,10000,12]},"armada":{"2005":[4,9,7500,6,3750,3],"2020":[5,24,7500,6,5000,6],"2022":[5,9,7500,6,5000,6],"2023":[4,9,7500,6,5000,6],"2025":[5,23,10000,12]},"frontier":{"2005":[4,9,7500,6,3750,3],"2006":[5,23,7500,6,3750,3],"2024":[4,9,7500,6,5000,6],"2025":[5,23,7500,6,5000,6]},"kicks":{"2022":[5,9,7500,6,5000,6],"2024":[4,25,7500,6,5000,6],"2025":[5,23,10000,12],"2026":[5,23,10000,12]},"maxima":{"2017":[4,26,5000,6],"2021":[5,9,7500,6,5000,6],"2023":[4,23,7500,6,5000,6]},"murano":{"2020":[5,27,7500,6,5000,6],"2023":[4,28,7500,6,5000,6],"2025":[5,23,7500,12]},"nv1500":{"2019":[4,29,5000,6]},"nv200":{"2017":[5,8,5000,6],"2018":[5,22,5000,6],"2019":[4,30,5000,6]},"pathfinder":{"2005":[4,9,7500,6,3750,3],"2018":[5,31,5000,6],"2020":[4,8,7500,6,5000,6],"2022":[5,9,10000,12],"2023":[4,9,10000,12],"2025":[5,9,10000,12]},"rogue":{"2017":[4,8,5000,6],"2020":[5,32,7500,6,5000,6],"2021":[4,9,10000,12],"2022":[4,9,7500,12],"2023":[4,9,7500,12],"2024":[5,9,7500,12],"2025":[5,14,7500,12]},"rogue-plug-in-hybrid":{"2026":[5,23,7500,6,3750,3]},"rogue-sport":{"2018":[4,9,5000,6]},"sentra":{"2005":[4,9,7500,6,3750,3],"2019":[5,8,5000,6],"2020":[5,8,10000,12],"2021":[4,8,10000,12],"2022":[4,8,10000,12],"2023":[4,33,10000,12],"2024":[4,9,10000,12],"2025":[5,23,10000,12],"2026":[5,23,10000,12]},"titan":{"2020":[4,9,7500,6,5000,6]},"versa":{"2007":[4,9,7500,6,3750,3],"2017":[5,9,5000,6],"2018":[5,8,5000,6],"2021":[4,23,7500,6,5000,6],"2022":[4,9,7500,6,5000,6],"2023":[5,34,7500,6,5000,6],"2024":[4,9,7500,6,5000,6],"2025":[5,9,7500,6,5000,6]},"z":{"2024":[4,23,10000,12],"2025":[5,9,10000,12]}}}[b[0]+(ca?"c":"u")];
+   let slug=s.trim().toLowerCase().replace(/\s+/g,"-").replace(/-(?:awd|fwd|4wd|2wd|4x4|4x2|rwd)\b.*$/,"");
+   if(kind==="PHEV"&&/^rogue(?:-plug-in-hybrid|-phev)?$/.test(slug))slug="rogue-plug-in-hybrid";
+   if(kind==="HEV"&&s.startsWith("Q50"))slug="q50";
+   const spec=rows?.[slug]?.[y];
+   if(spec&&((!kind&&slug!=="rogue-plug-in-hybrid")||(kind==="HEV"&&slug==="q50"&&[2017,2018].includes(y))||(kind==="PHEV"&&slug==="rogue-plug-in-hybrid"))){
+    const [host,tail,d,m,sd,sm]=spec;
+    const link=origins[host]+"/maintenance-schedules/"+y+"/"+slug+"/components/engine-oil-and-filter/"+tails[tail];
+    const rules={oil:[d,m]};
+    if(sd)rules.oilSevere=[sd,sm];
+    if(us&&slug==="altima"&&y>=2019&&y<=2024||slug==="rogue"&&(ca?y>=2021&&y<=2023:y===2021)){
+     const size=parseFloat(engine);
+     if(size===2.5)rules.oil=[ca?16000:10000,12];
+     else if(size===(slug==="rogue"?1.5:2))rules.oil=[ca?12000:7500,12];
+     else return found({},null,"manual");
+    }
+    return found(rules,link,"specific","This entry covers the engine oil and filter. Follow an earlier oil reminder and check the full schedule for other work.|此處列出機油及機油濾芯的更換週期。如車輛提早提示，請按提示保養。其他項目請參閱完整保養表。|此处列出机油和机油滤芯的更换周期。如车辆提前提醒，请按提示保养。其他项目请参阅完整保养表。");
+   }
+  }
+
+  if(ca&&(b==="Toyota"||b==="Lexus")){
+   const lex=b==="Lexus",v=s.replace(/[\s-]/g,""),four=/\b4 cyl/.test(engine),six=/\b6 cyl/.test(engine);
+   if(!lex&&!ev&&[2008,2015].includes(y)&&/^(?:4RUNNER|AVALON|CAMRY|COROLLA|FJCRUISER|HIGHLANDER|MATRIX|PRIUS|RAV4|SEQUOIA|SIENNA|SOLARA|TACOMA|TUNDRA|VENZA|YARIS)/.test(v)){
+    const earlier=y===2008,q={oil:[8000,6],cabin:[16000,12],cool:earlier?[128000,96,64000,48]:[160000,120,80000,60]};
+    if(/HYBRID|PRIUS/.test(v)||kind==="HEV"||kind==="PHEV")q.inverter=q.cool.slice();
+    const truck=/^(TACOMA|4RUNNER)/.test(v);
+    if(!truck||four||six||/8 cyl/.test(engine))q.plug=earlier?(/FJCRUISER/.test(v)||truck&&six?[48000,36]:[192000,0]):(/^TACOMA/.test(v)&&six?[48000,36]:[192000,144]);
+    if(earlier){
+     Object.assign(q,{rotate:[16000,0],air:[48000,0]});
+     if(/^M\d/.test(r.gear))q.mt=[64000,48];
+     else if(/^A/.test(r.gear)||q.inverter)q.at=[96000,72];
+     if(/^(TACOMA|TUNDRA|4RUNNER|FJCRUISER|SEQUOIA)/.test(v)&&/4WD|4X4/.test(v))Object.assign(q,{frontDiff:[64000,48],rearDiff:[64000,48],transfer:[64000,48]});
+     if(/HIGHLANDERHYBRID/.test(v)||/SOLARA/.test(v)&&six||/4RUNNER|TUNDRA/.test(v)&&/4\.7 L/.test(engine))q.timingBelt=[144000,72];
+    }else Object.assign(q,{brakeFluid:[48000,36],brakeService:[32000,24]});
+    const f=earlier?"OMS1008U":"OMS1015U";
+    return found(q,"https://www.toyota.ca/content/dam/toyota/documents/manuals/en/"+f+"/"+f+".pdf#page="+(earlier?25:27),"specific","Both oil visits and full maintenance visits include an oil and filter change. Check the extra requirements for short trips, towing, dust or mountain driving. Apply equipment rules only where fitted.|換油保養及全面保養均包括更換機油和濾芯。短途、拖車、多塵或山路行車另有要求，請按車輛配備查閱手冊。|换油保养和全面保养均包括更换机油和滤芯。短途、拖车、多尘或山路行驶另有要求，请按车辆配置查阅手册。");
+   }
+   // Canadian generated schedules show either distance or age. Do not infer the other axis from sample dates.
+   const id=lex?(
+    y===2022&&/^NX350H/.test(v)?2316:
+    y===2022&&/^RX450H(?:AWD)?$/.test(v)?2201:
+    y===2023&&/^IS300/.test(v)&&r.drive==="AWD"&&six?2381:
+    y===2025&&/^RX450H\+/.test(v)?2735:
+    y===2015&&/^RX350(?:AWD|4WD|FWD)?$/.test(v)?1320:0
+   ):(
+    y===2024&&/^4RUNNER/.test(v)?2550:
+    y===2021&&/^TACOMA/.test(v)&&/DOUBLECAB/.test(v)&&/4WD|4X4/.test(v)&&/^A\w?6$/.test(r.gear)&&six?2162:
+    y===2024&&/^RAV4HYBRID(?:XLE|LE)AWD$/.test(v)?(v.includes("XLE")?2577:2579):
+    y===2024&&/^RAV4(PRIME|PLUGINHYBRID)XSEAWD$/.test(v)?2591:
+    y===2025&&/^COROLLAHYBRIDLE$/.test(v)?2657:
+    y===2025&&v==="COROLLALE"&&/^AV/.test(r.gear)?2663:
+    y===2025&&v==="BZ4XXLEAWD"?2736:
+    y===2026&&v==="BZXLEFWD"?2800:0
+   );
+   if(id){
+    const chart={"1320":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RX.year-2015.model-BK1BAT.maintenance-id-1320.type-age.count-120.pdf","2162":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-CP4.year-2021.model-DZ5BNT.maintenance-id-2162.type-milage.count-5000.average-1.pdf","2201":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXH.year-2022.model-BGMCAC.maintenance-id-2201.type-milage.count-560.average-1333.pdf","2316":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-NXH.year-2022.model-BKCEZC.maintenance-id-2316.type-milage.count-0.average-1000.pdf","2381":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-IS.year-2023.model-A81F2T.maintenance-id-2381.type-milage.count-1000.average-1333.pdf","2550":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RNR.year-2024.model-BU5JRA.maintenance-id-2550.type-milage.count-0.average-1600.pdf","2577":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAH.year-2024.model-RWRFVC.maintenance-id-2577.type-milage.count-16.average-1333.pdf","2579":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAH.year-2024.model-BWRFVC.maintenance-id-2579.type-milage.count-39800.average-1333.pdf","2591":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAP.year-2024.model-GB4FVT.maintenance-id-2591.type-milage.count-7.average-1333.pdf","2657":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-COH.year-2025.model-BCMFEC.maintenance-id-2657.type-milage.count-24000.average-1333.pdf","2663":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-COR.year-2025.model-BPRBLC.maintenance-id-2663.type-milage.count-8400.average-1333.pdf","2735":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXP.year-2025.model-CJMGAC.maintenance-id-2735.type-milage.count-30.average-1333.pdf","2736":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-BZ4.year-2025.model-BZABAE.maintenance-id-2736.type-milage.count-50.average-1333.pdf","2800":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-BZ4.year-2026.model-BZFXLE.maintenance-id-2800.type-milage.count-0.average-1000.pdf"};
+    const q={visit:[8000,6]};
+    if(id===1320)Object.assign(q,{oil:[0,6],cabin:[0,12],air:[0,24],brakeService:[0,24],brakeFluid:[0,24]});
+    else{
+     q.brakeFluid=[48000,0];
+     if(![2736,2800].includes(id))q.oil=[16000,0];
+     if(![2381].includes(id))q.rotate=[8000,0];
+     if([2201,2381,2162].includes(id))q.plug=[96000,0];
+    }
+    return found(q,chart[id],"specific","Use the intervals in the Canadian chart. Its example dates are estimates. Check the other time or distance limit in the manufacturer’s planner. Rotate only compatible wheels and tires.|按加拿大保養表的週期安排，表內日期只屬示例。請在原廠保養計劃核對另一項時間或里數上限。只為規格相容的輪胎及輪圈換位。|按加拿大保养表的周期安排，表内日期仅为示例。请在原厂保养计划中核对另一项时间或里程上限。只对规格相容的轮胎和轮毂进行换位。");
+   }
+  }
+  // Only editions individually checked against the US warranty and maintenance guides.
+  if(us&&["Toyota","Scion","Lexus"].includes(b)&&y>=2005&&y<=2026){
+   const yy=String(y).slice(-2),v=s.replace(/[-\s]/g,""),six=/\b6 cyl/.test(engine),four=/\b4 cyl/.test(engine),eight=/\b8 cyl/.test(engine);
+   const ph=kind==="PHEV"||/PRIME|PLUGIN|PHEV/.test(v),hv=kind==="HEV"||/HYBRID/.test(s);
+   const editions={"T09Corolla":"09%20Corolla%20SMG%20123138%20Eng%201st%20Print.pdf","T10Corolla":"2010_Corolla_WMG_lr.pdf","T11Corolla":1,"T20CorollaHV":1,"T21CorollaHV":1,"T23CorollaHV":1,"T24CorollaHV":1,"T25CorollaHV":1,"T19CorollaHatchback":1,"T21CorollaHatchback":"T-MMS-21CorollaHB.pdf","T20CorollaHB":1,"T22CorollaHB":1,"T23CorollaHB":1,"T22CorollaCross":1,"T23CorollaCross":1,"T24CorollaCross":1,"T23CorollaCrossHV":1,"T24CorollaCrossHV":1,"T10Camry":"2010_Camry_WMG_0W20_lr.pdf","T11Camry":"2011_Camry_WMG_lr.pdf","T20Camry":1,"T09CamryHV":"09%20Camry%20Hybrid%20SMG%20125060%20Eng%201stPrint.pdf","T10CamryHV":"2010_Camry%20Hybrid_WMG_lr.pdf","T11CamryHV":1,"T14CamryHV":"2014_Toyota_CamryHV_WMG_lr.pdf","T15CamryHV":"2015_Toyota_Camry%20Hybrid_WMG_lr.pdf","T17CamryHV":1,"T18CamryHV":1,"T19CamryHV":1,"T22CamryHV":1,"T23CamryHV":1,"T24CamryHV":1,"T09RAV4":"09%20Rav4%20SMG_166944_EN_2ndprint.pdf","T10RAV4":"2010_RAV4_WMG_lr.pdf","T11RAV4":1,"T17RAV4":1,"T17RAV4HV":1,"T18RAV4HV":1,"T19RAV4HV":1,"T20RAV4HV":1,"T21RAV4HV":1,"T22RAV4HV":1,"T24RAV4HV":1,"T21RAV4Prime":1,"T23RAV4Prime":1,"T08Prius":1,"T09Prius":"09%20Prius%20SMG%20127073%20EN%201st%20Print.pdf","T11Prius":1,"T12Prius":"2012_Toyota_Prius_WMG.pdf","T13Prius":"2013_Toyota_Prius_WMG.pdf","T14Prius":"2014_Toyota_Prius_WMG_lr.pdf","T15Prius":"2015_Toyota_Prius_WMG.pdf","T17Prius":1,"T18Prius":1,"T20Prius":1,"T21Prius":1,"T24Prius":1,"T25Prius":1,"T12PriusC":"2012_Toyota_Prius_C_WMG.pdf","T14PriusC":"2014_Toyota_Prius%20c_WMG_lr.pdf","T15PriusC":"2015_Toyota_Prius%20c_WMG_lr.pdf","T17Priusc":1,"T18Priusc":1,"T19Priusc":1,"T12PriusV":"2012_Toyota_Prius-V_WMG.pdf","T13PriusV":"2013_Toyota_Prius%20v_WMG_lr.pdf","T17PriusV":1,"T12PriusPHV":"2012_Toyota_Prius_PHV_WMG_lr.pdf","T22PriusPHV":1,"T25PriusPHV":1,"T17PriusPrime":1,"T18PriusPrime":1,"T19PriusPrime":1,"T20PriusPrime":1,"T23PriusPrime":1,"T24PriusPrime":1,"T094Runner":"09%204Runner%20SMG%20127072.pdf","T104Runner":"2010_4Runner_WMG_0W20_lr.pdf","T174Runner":1,"T184Runner":1,"T194Runner":1,"T204Runner":1,"T214Runner":1,"T224Runner":1,"T244Runner":1,"T254Runner":1,"T08Highlander":1,"T10Highlander":"2010_Highlander_WMG_lr_7_10.pdf","T12Highlander":"2012_Toyota_Highlander_WMG_lr.pdf","T13Highlander":"2013_Toyota_Highlander_WMG.pdf","T15Highlander":"2015_Toyota_Highlander_WMG.pdf","T16Highlander":1,"T17Highlander":1,"T18Highlander":1,"T19Highlander":1,"T20Highlander":1,"T23Highlander":1,"T25Highlander":1,"T08HighlanderHV":1,"T10HighlanderHV":"2010_Highlander%20Hybrid_WMG_lr.pdf","T12HighlanderHV":"2012_Toyota_HighlanderHybrid_WMG_lr2.pdf","T16HighlanderHV":1,"T17HighlanderHV":1,"T18HighlanderHV":1,"T19HighlanderHV":1,"T20HighlanderHV":1,"T24HighlanderHV":1,"T25HighlanderHV":1,"T24GrandHighlanderHV":1,"T23Crown":1,"T25Crown":1,"T11Avalon":1,"T14Avalon":"2014_Toyota_Avalon_WMG_lr.pdf","T17Avalon":"2017_Toyota_Avalon_WMG_lr.pdf","T18Avalon":1,"T19Avalon":1,"T20Avalon":1,"T15AvalonHV":"2015_Toyota_Avalon%20Hybrid_WMG_lr.pdf","T20AvalonHV":1,"T08Sienna":1,"T10Sienna":"2010_Sienna_WMG_lr.pdf","T11Sienna":1,"T12Sienna":"2012_Toyota_Sienna_WMG_LR2.pdf","T13Sienna":"2013_Toyota_Sienna_WMG.pdf","T14Sienna":"2014_Toyota_Sienna_WMG_lr.pdf","T15Sienna":"2015_Toyota_Sienna_WMG.pdf","T16Sienna":"2016_Toyota_Sienna_WMG.pdf","T17Sienna":1,"T18Sienna":1,"T19Sienna":1,"T20Sienna":1,"T21SiennaHV":1,"T22SiennaHV":1,"T23SiennaHV":1,"T09Venza":"09%20Venza%20WMG%20V1%2011-08%20165903.pdf","T11Venza":1,"T12Venza":"2012_Toyota_Venza_WMG.pdf","T13Venza":"2013_Toyota_Venza_WMG.pdf","T24Venza":1,"T21VenzaHV":1,"T22VenzaHV":1,"T08Tacoma":1,"T09Tacoma":"09%20Tacoma%20SMG%20149507_2nd%20print.pdf","T12Tacoma":"2012_Toyota_Tacoma_WMG.pdf","T13Tacoma":"2013_Toyota_Tacoma_WMG.pdf","T14Tacoma":"2014_Toyota_Tacoma_WMG_lr.pdf","T15Tacoma":"2015_Toyota_Tacoma_WMG.pdf","T16Tacoma":1,"T17Tacoma":1,"T18Tacoma":1,"T19Tacoma":1,"T20Tacoma":1,"T21Tacoma":1,"T22Tacoma":1,"T23Tacoma":1,"T24Tacoma":1,"T24TacomaHV":1,"T25TacomaHV":1,"T08Tundra":1,"T22Tundra":1,"T24Tundra":1,"T25Tundra":1,"T22TundraHV":1,"T23TundraHV":1,"T24TundraHV":1,"T24LandCruiser":1,"T25LandCruiser":1,"T24SequoiaHV":1,"T26SequoiaHV":1,"T22Sequoia":1,"T09Yaris":"09%20Yaris%20SMG%20127067%20EN%201st%20Print.pdf","T10Yaris":"2010_Yaris_WMG_lr.pdf","T12Yaris":"2012_Toyota_Yaris_WMG.pdf","T13Yaris":"2013_Toyota_Yaris_WMG.pdf","T14Yaris":"2014_Toyota_Yaris_WMG_lr.pdf","T15Yaris":"2015_Toyota_Yaris_WMG.pdf","T16Yaris":"T-MMS-Yaris.pdf","T18Yaris":1,"T19Yaris":1,"T08Matrix":1,"T09Matrix":"09%20Matrix%20SMG%20123137%20Eng%201st%20ptg.pdf","T10Matrix":"2010_Matrix_WMG_lr.pdf","T11Matrix":1,"T18CHR":"T-MMS-18C-HR.pdf","T19CHR":1,"T20CHR":1,"T21CHR":1,"T24bZ4X":1,"T23_bZ4X":1,"T22Mirai":1,"T23Mirai":1,"L14RX350":"MY14_Lexus%20RX%20350_WSG_lr.pdf","L16RX350":1,"L17RX350":1,"L18RX350":1,"L19RX350":1,"L20RX350":1,"L21RX350":1,"L22RX350":1,"L23RX350":1,"L24RX350":1,"L22RX450h":1,"L24RX450h":1,"L23RX350H":1,"L24RX500H":1,"L15CT200H":1,"L15RC350":1,"L16IS300350":1,"L18IS300350":"L-MMS-18IS300AWDIS350.pdf","L21IS300350":1,"L18IS300":1,"L19IS300":1,"L22IS300":1,"L17NX200T":"L-MMS-17NX20TH.pdf","L19NX300":1,"L20NX300":1,"L21NX300":1,"L22NX350h":1,"L23NX350H":1,"L24NX450h":1,"L24NX250NX350":1,"L19UX250h":1,"L22UX200":1,"L18ES350":1,"L19ES350":1,"L20ES350":1,"L21ES350":1,"L23ES350":1,"L24ES250ES350":1,"L21ES300h":1,"L23ES300H":"L-MMS-23ES300h.pdf","L22GX460":1,"L23GX460":1,"L22LX600":1,"L23X600":1,"L23RZ450e":1,"L18LC500H":1,"S10tC":"2010_Scion_tC_WMG_lr.pdf","S11tC":"2011_Scion_tC_WMG.pdf","S12tC":"2012_Scion_tC_WMG.pdf","S16tC":1,"S10xB":"2010_Scion_xB_WMG_lr.pdf","S11xB":"2011_Scion_xB_WMG_lr.pdf","S12xB":"2012_Scion_%20xB_WMG.pdf","S13xB":1,"S14xB":"2014_Scion_xB_WMG_lr.pdf","S15XB":"2015_Scion_xB_WMG_lr.pdf","S10xD":"2010_Scion_xD_WMG_0W20_lr.pdf","S11xD":"2011_Scion_xD_WMG.pdf","S14xD":"2014_Scion_xD_WMG_lr.pdf","S12iQ":"2012_Scion_iQ_WMG.pdf","S14iQ":"2014_Scion_iQ_WMG_lr.pdf","S15IQ":"2015_Scion_iQ_WMG.pdf","S16iM":1,"S07tC":"T-MMS-07SCIONtC/tc_maintenanceguide_07.pdf","S08tC":"T-MMS-08SCIONtC/T-MMS-08SCIONtC_0001.pdf","S08xD":"T-MMS-08SCIONxD/T-MMS-08SCIONxD_0001.pdf","S09tC":"T-MMS-09SCIONtC/09%20Scion%20tC%20SMG%20143460%202ndPrint%20Eng.pdf","S09xB":"T-MMS-09SCIONxB/09%20Scion%20xB%20SMG%20125249%20EN%201st%20Print.pdf","T05All":"05ToyAllMS_MS0018/51n1smt.pdf","T05Prius":"05ToyAllMS_MS0012/51w1smt.pdf","S05All":"05ToyAllMS_MS0015/5142smt.pdf","T06RAV4":"06ToyALLMS_MS0005/61v1smt.pdf","T06Corolla":"06ToyALLMS_MS0008/61e1smt.pdf","T06Camry":"06ToyALLMS_MS0007/61k1smt.pdf","T06Highlander":"06ToyALLMS_MS0009/61u2smt.pdf","T06HighlanderHV":"06ToyALLMS_MS0018/61u3smt.pdf","T06Tundra":"06ToyALLMS_MS0017/6111smt.pdf","T07Tacoma":"07ToyMS_MS0004/07ToyMS_MS0004.pdf","T07Prius":"07ToyMS_MS0003/07ToyMS_MS0003.pdf","T07Matrix":"07ToyMS_MS0020/07ToyMS_MS0020.pdf","T07RAV4":"07ToyMS_MS0014/07ToyMS_MS0014.pdf","T07Corolla":"07ToyMS_MS0019f/07ToyMS_MS0019f.pdf","T07Camry":"07ToyMS_MS0005f/07ToyMS_MS0005f.pdf","T074Runner":"07ToyMS_MS0016/07ToyMS_MS0016.pdf","T07Highlander":"07ToyMS_MS0012/07ToyMS_MS0012.pdf","T07Sienna":"07ToyMS_MS0017/07ToyMS_MS0017.pdf"};
+   const sourced=(k,q,emissions=false)=>{
+    const file=editions[k],alt=file!==1&&file.split("/"),dir=alt&&alt.length===2?alt[0]:k[0]+"-MMS-"+k.slice(1);
+    if(emissions)delete q.plug;
+    return found(q,"https://assets.sia.toyota.com/publications/en/omms-s/"+dir+"/pdf/"+(alt?alt.at(-1):dir+".pdf"),"specific",
+     "Use the US guide for your engine and equipment. Check its special driving conditions for extra work or shorter intervals. Only rotate tires if the wheels and tires can swap positions.|請按引擎和配備查閱美國版手冊，核對特殊行車情況所需的額外保養或較短週期。輪圈及輪胎規格容許才可換位。|请按发动机和配置查阅美国版手册，核对特殊行驶条件下的额外保养或较短周期。轮毂和轮胎规格允许时才可换位。",{emissions});
+   };
+   const standard=(short=false)=>({
+    oil:short?[5000,6]:[10000,12],...(short?{}:{oilSevere:[5000,6]}),
+    rotate:[5000,6],air:[30000,36],cabin:[30000,36],plug:[120000,144],cool:[100000,120,50000,60]
+   });
+   if(b==="Lexus"){
+    const part=s.match(/^([A-Z]{2})\s*(\d{3})([HTE]?)(\+?)(L?)(?:\s|$)/);
+    if(part){
+     const m=part[1]+part[2]+part[3],plus=!!part[4]||ph;
+     const suffix=({
+      RX350:"RX350",RX450H:(y===2024)===plus?"RX450h":"",RX350H:"RX350H",RX500H:"RX500H",CT200H:"CT200H",RC350:"RC350",
+      IS300:six&&r.drive==="AWD"?"IS300350":four&&r.drive!=="AWD"?"IS300":"",IS350:"IS300350",
+      NX200T:"NX200T",NX300:"NX300",NX350H:y===2022?"NX350h":"NX350H",NX450H:plus?"NX450h":"",NX250:"NX250NX350",NX350:"NX250NX350",
+      UX250H:"UX250h",UX200:"UX200",ES350:y===2024?"ES250ES350":"ES350",ES250:y===2024?"ES250ES350":y===2023?"ES350":"",
+      ES300H:y===2021?"ES300h":"ES300H",GX460:"GX460",LX600:y===2023?"X600":"LX600",RZ450E:"RZ450e",LC500H:"LC500H"
+     })[m];
+     const k="L"+yy+suffix;
+     if(editions[k]){
+      const q=standard();
+      q.brakeFluid=[30000,36];
+      if(m==="RZ450E")return sourced(k,{visit:[5000,6],brakeFluid:q.brakeFluid,cabin:[30000,36]});
+      if(!/^(GX|LX|CT)/.test(m)&&k!=="L14RX350")q.cabin=[10000,12];
+      if(/^(IS|RC|LC)/.test(m))delete q.rotate;
+      if(m.endsWith("H"))q.inverter=[150000,180,50000,60];
+      if(/^(NX200T|NX300|RX500H|LX600)$/.test(m)||m==="RX350"&&y>=2023||suffix==="IS300")q.plug=[40000,48];
+      else if(/^(IS|RC|LC)/.test(m)||m==="RX350"&&y>=2016||m==="RX350H"||m==="RX450H"&&!plus||m==="ES350"&&y>=2020)q.plug=[60000,72];
+      if(m==="ES250"||k==="L19ES350"||m==="NX350")delete q.plug;
+      return sourced(k,q);
+     }
+    }
+   }else if(!ev&&!ph&&!hv&&(b==="Scion"||/^SCION\b/.test(s))&&y<=2016){
+    const m=v.replace(/^SCION/,"").match(/^(XA|XB|XD|TC|IQ|IM)$/)?.[1];
+    const suffix=({XB:y===2015?"XB":"xB",XD:"xD",TC:"tC",IQ:y===2015?"IQ":"iQ",IM:"iM"})[m];
+    const k=y<=2006&&["XA","XB","TC"].includes(m)?"S05All":"S"+yy+suffix;
+    if(editions[k]){
+     const q=standard(y<2010||m==="XB"||m==="TC"&&y===2010);
+     if(y<=2006&&m!=="TC")q.plug=[30000,36];
+     if(!(m==="XB"&&y>=2009||m==="TC"&&[2009,2010,2016].includes(y)||m==="IM"))delete q.cabin;
+     return sourced(k,q);
+    }
+   }else if(b==="Toyota"){
+    const hy=ph||hv||/^(PRIUS|CROWN)/.test(v)||y>=2021&&/^(SIENNA|VENZA)/.test(v)||y>=2023&&/^(SEQUOIA|LANDCRUISER)/.test(v);
+    const m=/^(?:COROLLA)?MATRIX/.test(v)?"Matrix":/^COROLLA/.test(v)?/GR|IM\b/.test(s)?"":v.includes("CROSS")?"CorollaCross":v.includes("HATCH")?[2019,2021].includes(y)?"CorollaHatchback":"CorollaHB":"Corolla":
+     /^CAMRY/.test(v)&&!v.includes("SOLARA")?"Camry":/^RAV4/.test(v)?"RAV4":/^PRIUS/.test(v)?ph?([2012,2022,2025].includes(y)?"PriusPHV":"PriusPrime"):/^PRIUS C\b/.test(s)?(y<2016?"PriusC":"Priusc"):/^PRIUS V\b/.test(s)?"PriusV":"Prius":
+     /^YARIS/.test(v)?(/IA\b|SEDAN/.test(s)||y===2019&&!/HATCH|LIFTBACK/.test(s)?"":"Yaris"):
+     /^BZ4X/.test(v)?(y===2023?"_bZ4X":"bZ4X"):
+     ["4Runner","Highlander","GrandHighlander","Crown","Avalon","Sienna","Venza","Tacoma","Tundra","LandCruiser","Sequoia","CHR","Mirai","Echo","MR2","Solara"].find(n=>v.startsWith(n.toUpperCase()))||(/^CAMRYSOLARA/.test(v)?"Solara":"");
+    const dual=["Corolla","CorollaCross","Camry","RAV4","Highlander","GrandHighlander","Avalon","Sienna","Tacoma","Tundra","Sequoia"].includes(m)||m==="Venza"&&y!==2024;
+    const k=y===2005&&!hy&&["Camry","Corolla","RAV4","4Runner","Highlander","Matrix","MR2","Sienna","Solara","Echo","Tacoma","Tundra","Sequoia","LandCruiser"].includes(m)?"T05All":"T"+yy+m+(m==="RAV4"&&ph?"Prime":hy&&dual?"HV":"");
+    if(editions[k]&&/^(?:_?bZ4X|Mirai)$/.test(m))return sourced(k,{visit:[5000,6],rotate:[5000,6],cabin:m==="Mirai"?[10000,12]:[30000,36]});
+    if(editions[k]&&!ev&&!(m==="4Runner"&&hy)&&(!ph||m==="RAV4"||m.startsWith("Prius"))){
+     const legacy=y<=2009||m==="Yaris"||m==="RAV4"&&y<=2011||m==="Tacoma"&&y<=2015||m==="Avalon"&&y===2011||m==="Highlander"&&(y===2010||[2012,2013].includes(y)&&!hy&&four)||m==="Venza"&&(y<=2011||y===2012&&four)||m==="Sienna"&&y===2010||m==="4Runner"&&y===2010&&four||m==="Camry"&&y<=2011&&(six||hy)||["Corolla","Matrix"].includes(m)&&(y===2010||y===2011&&/2\.4 L/.test(engine));
+     const q=standard(legacy);
+     if(hy&&y>=2011)q.inverter=[150000,180,50000,60];
+     if(m==="MR2")delete q.rotate;
+     if(m==="Tacoma"&&y<=2023||["Corolla","Matrix"].includes(m)&&y<=2008)q.cabin=[20000,24];
+     if(m==="Prius"&&y>=2011&&y<=2015)q.cabin=[15000,18];
+     if(["Camry","Avalon"].includes(m)&&y>=2017||m==="Highlander"&&[2018,2019].includes(y)||m==="Crown")q.cabin=[10000,12];
+     if(m==="Yaris"&&y<2013||["Echo","MR2"].includes(m)||m==="Camry"&&[2006,2007].includes(y)||m==="Prius"&&y===2007||y===2005&&!["Camry","Solara","Corolla","Matrix","Prius"].includes(m))delete q.cabin;
+     if(m==="Echo"||six&&(m==="Tacoma"&&y<=2015||m==="Tundra"&&y<=2008||m==="4Runner"&&y<=2009))q.plug=[30000,36];
+     if(m==="Tacoma"&&y>=2016&&six||m==="Camry"&&y===2020&&six||m==="Highlander"&&y>=2017&&six||m==="Sienna"&&y>=2017&&!hy||m==="Avalon"&&y>=2019&&!hy)q.plug=[60000,72];
+     if(m==="Tacoma"&&y>=2024||m==="Tundra"&&y>=2022||m==="Sequoia"&&hy||m==="LandCruiser"&&y>=2024||m==="4Runner"&&y===2025||m==="Highlander"&&y===2025&&!hy||["Crown","GrandHighlander"].includes(m)&&/2\.4 L/.test(engine))q.plug=[40000,48];
+     if(y===2005&&(m==="Sienna"||["Camry","Solara","Highlander"].includes(m)&&six||["Tundra","4Runner","Sequoia","LandCruiser"].includes(m)&&eight))q.timingBelt=[90000,108];
+     if(["T10RAV4","T23Highlander","T22SiennaHV","T23SiennaHV","T06Camry","T07Camry"].includes(k))delete q.plug;
+     if(["T17RAV4","T13Venza"].includes(k))delete q.cool;
+     if(k==="T22SiennaHV"){delete q.air;delete q.cabin;delete q.inverter}
+     if(k==="T20Camry"||m==="Tacoma"&&y>=2018&&y<=2021)delete q.air;
+     if(/^(?:Crown|GrandHighlander)$/.test(m)&&!/2\.[45] L/.test(engine))delete q.plug;
+     if(y>=2025)for(const id of ["air","cabin","plug"])if(q[id])q[id][1]=0;
+     const emissions=m==="Camry"&&(hy&&y<=2015||four&&[2005,2010,2011].includes(y))||["Prius","PriusPrime","PriusPHV"].includes(m)&&y<=2022;
+     return sourced(k,q,emissions);
+    }
+   }
+  }
+  // Each key links to the US schedule in that model year's owner manual.
+  if(us&&b==="Mazda"&&kind!=="Diesel"&&!/DIESEL|HYDROGEN/.test(s)){
+   const v=s.replace(/^MAZDA\s*(?=\d|CX|MX|RX)/,"").replace(/^(MAZDA)?SPEED\s*-?\s*/,"MAZDASPEED");
+   let m=v.match(/^(CX-?(?:3|5|7|9|30|50|70|90)|[2356]|RX-?8|MX-?5|MX-?30|MPV|TRIBUTE|MAZDASPEED[36]|B[234]\d00)\b/)?.[0];
+   if(m){
+    m=m.replace(/^([CMR]X)-?/,"$1-").replace(/^B\d+$/,"B-SERIES");
+    const mx30=m==="MX-30",large=m==="CX-70"||m==="CX-90",hyb=kind==="HEV"||s.includes("HYBRID");
+    const spec=large?/3\.3 L/.test(engine)?"-M":/2\.5 L/.test(engine)?"-P":"?":m==="CX-50"&&hyb?"-H":"";
+    const base=["https://www.mazda.ca/en/digital-owners-manual/","https://www.mazdausa.com/static/manuals/","https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/"];
+    const books={
+   "CX-9-2021":[36,"https://www.mazdausa.com/static/manuals/2021/cx-9/contents/07020301.html"],
+   "CX-5-2018":[35,"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2018/cx-5/2018-cx-5-scheduled-maintenance.pdf#page=2"],
+   "CX-3-2017":[11,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2017/cx3/2017-cx-3-scheduled-maintenance.pdf#page=2"],
+   "CX-9-2017":[36,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2017/cx9/2017-cx-9-scheduled-maintenance.pdf#page=2"],
+   "3-2017":[35,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2017/mazda3-5door/2017-mazda3-scheduled-maintenance.pdf#page=4"],
+   "CX-5-2016":[11,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2016/cx5/2016-cx-5-owners-manual.pdf#page=437"],
+   "6-2016":[11,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2016/mzd6/2016-mazda6-maintenance-schedule.pdf#page=4"],
+   "6-2014":[11,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2014/mzd6/2014-mazda6-owners-manual.pdf#page=397"],
+   "6-2013":[11,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2013/mzd6/2013-mazda6-owners-manual.pdf#page=402"],
+   "CX-9-2012":[34,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2012/cx9/2012-cx-9-owners-manual.pdf#page=486"],
+   "CX-9-2011":[34,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2011/cx9/2011-cx-9-owners-manual.pdf#page=484"],
+   "CX-5-2027":[0,base[1]+"2027/cx-5/contents/8452589067.html"],
+   "3-2027":[1,base[1]+"2027/mazda3/contents/8092941835.html"],
+   "CX-30-2026":[1,base[0]+"2026/cx-30/contents/4802679435.html"],
+   "CX-5-2026":[0,base[0]+"2026/cx-5/contents/3815020043.html"],
+   "CX-70-2026-M":[2,base[0]+"2026/cx-70-mhev/contents/1654955531.html"],
+   "CX-70-2026-P":[3,base[0]+"2026/cx-70-phev/contents/2574186123.html"],
+   "CX-90-2026-M":[2,base[0]+"2026/cx-90-mhev/contents/69031000.html"],
+   "CX-90-2026-P":[3,base[0]+"2026/cx-90-phev/contents/2219037707.html"],
+   "3-2026":[1,base[1]+"2026/mazda3/contents/69031000.html"],
+   "MX-5-2026":[4,base[1]+"2026/mx-5/contents/4367349643.html"],
+   "CX-30-2025":[1,base[0]+"2025/cx-30/contents/69031000.html"],
+   "CX-5-2025":[5,base[1]+"2025/cx-5/contents/07020202.html"],
+   "CX-50-2025":[1,base[1]+"2025/cx-50/contents/69031000.html"],
+   "CX-50-2025-H":[6,base[0]+"2025/cx-50/contents/69031000.html"],
+   "CX-70-2025-M":[2,"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2025/cx-70/2025-cx-70-schedule-maintenance.pdf"],
+   "CX-70-2025-P":[3,base[0]+"2025/cx-70-phev/contents/69031000.html"],
+   "CX-90-2025-M":[2,base[0]+"2025/cx-90-inline6/contents/69031000.html"],
+   "CX-90-2025-P":[3,base[1]+"2025/cx-90-phev/contents/69031000.html"],
+   "3-2025":[1,base[0]+"2025/mazda3/contents/69031000.html"],
+   "3 SPORT-2025":[1,base[0]+"2025/mazda3-sport/contents/69031000.html"],
+   "MX-5-2025":[7,base[1]+"2025/mx-5/contents/69031000.html"],
+   "CX-30-2024":[1,base[0]+"2024/cx-30/contents/69031000.html"],
+   "CX-5-2024":[8,base[0]+"2024/cx-5/contents/07020202.html"],
+   "CX-50-2024":[1,base[0]+"2024/cx-50/contents/07020601.html"],
+   "CX-90-2024-M":[2,base[0]+"2024/cx-90-inline6/contents/69031000.html"],
+   "CX-90-2024-P":[3,base[0]+"2024/cx-90-phev/contents/69031000.html"],
+   "3-2024":[1,base[0]+"2024/mazda3/contents/69031000.html"],
+   "3 SPORT-2024":[1,base[0]+"2024/mazda3-sport/contents/69031000.html"],
+   "MX-30-2024":[9,base[0]+"2024/mx-30/contents/07020601.html"],
+   "MX-5-2024":[7,base[0]+"2024/mx-5/contents/69031000.html"],
+   "CX-30-2023":[1,base[0]+"2023/cx-30/contents/07020601.html"],
+   "CX-5-2023":[7,base[0]+"2023/cx-5/contents/07020201.html"],
+   "CX-50-2023":[1,base[0]+"2023/cx-50/contents/07020601.html"],
+   "CX-9-2023":[10,base[0]+"2023/cx-9/contents/07020202.html"],
+   "3-2023":[1,base[0]+"2023/mazda3/contents/07020601.html"],
+   "MX-30-2023":[9,base[0]+"2023/mx-30/contents/07020601.html"],
+   "MX-5-2023":[7,base[2]+"mx-5/mx-5_2023my_8le7ea22k_edition1_web.pdf#page=302"],
+   "CX-3-2022":[11,base[0]+"2022/cx-3/contents/07020202.html"],
+   "CX-30-2022":[1,base[0]+"2022/cx-30/contents/07020601.html"],
+   "CX-5-2022":[7,base[0]+"2022/cx-5/contents/07020201.html"],
+   "CX-9-2022":[12,base[0]+"2022/cx-9/contents/07020201.html"],
+   "3-2022":[1,base[0]+"2022/mazda3/contents/07020601.html"],
+   "MX-30-2022":[9,base[0]+"2022/mx-30/contents/07020601.html"],
+   "MX-5-2022":[13,base[0]+"2022/mx-5/contents/07020202.html"],
+   "CX-3-2021":[11,base[2]+"cx-3/2021_cx-3_manual_en_optimized.pdf#page=379"],
+   "CX-30-2021":[1,base[0]+"2021/cx-30/contents/07020601.html"],
+   "CX-5-2021":[7,base[0]+"2021/cx-5/contents/07020201.html"],
+   "3-2021":[1,base[0]+"2021/mazda3/contents/07020601.html"],
+   "6-2021":[7,base[2]+"mazda6/2021_mazda6_manual_en_optimized.pdf#page=443"],
+   "MX-5-2021":[7,base[2]+"mx-5/2021_mx-5_manual_en_optimized.pdf#page=302"],
+   "CX-3-2020":[7,base[2]+"cx-3/2020_cx-3_manual_en_optimized.pdf#page=432"],
+   "CX-30-2020":[1,base[0]+"2020/cx-30/contents/07020601.html"],
+   "CX-5-2020":[8,base[0]+"2020/cx-5/contents/07020202.html"],
+   "CX-9-2020":[12,"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2020/cx-9/2020-cx9-scheduled-maintenance.pdf#page=5"],
+   "3-2020":[1,base[0]+"2020/mazda3/contents/07020601.html"],
+   "6-2020":[13,base[0]+"2020/mazda6/contents/07020202.html"],
+   "MX-5-2020":[7,base[1]+"2020/mx5/contents/07020202.html"],
+   "CX-3-2019":[7,base[2]+"cx-3/2019_cx-3_manual_en_optimized.pdf#page=426"],
+   "CX-5-2019":[7,base[0]+"2019/cx-5/contents/07020201.html"],
+   "CX-9-2019":[12,base[0]+"2019/cx-9/contents/07020201.html"],
+   "3-2019":[1,base[0]+"2019/mazda3/contents/07020601.html"],
+   "6-2019":[7,base[0]+"2019/mazda6/contents/07020201.html"],
+   "MX-5-2019":[13,base[0]+"2019/mx-5/contents/07020202.html"],
+   "CX-3-2018":[14,base[0]+"2018/cx-3/contents/07020201.html"],
+   "CX-9-2018":[15,base[0]+"2018/cx-9/contents/07020201.html"],
+   "3-2018":[14,base[0]+"2018/mazda3/contents/07020201.html"],
+   "6-2018":[7,base[2]+"mazda6/2018_mazda6_manual_en_optimized.pdf#page=470"],
+   "MX-5-2018":[4,base[1]+"2018/mx5/contents/07020202.html"],
+   "CX-5-2017":[16,base[0]+"2017/cx-5/contents/07020202.html"],
+   "5-2017":[11,base[2]+"mazda5/2017_mazda5_manual_en_optimized.pdf#page=339"],
+   "6-2017":[14,base[2]+"mazda6/2017_mazda6_manual_en_optimized.pdf#page=390"],
+   "MX-5-2017":[17,base[2]+"mx-5/2017_mx-5_manual_en_optimized.pdf#page=364"],
+   "CX-3-2016":[17,base[2]+"cx-3/2016_cx-3_manual_en_optimized.pdf#page=403"],
+   "CX-9-2016":[18,base[2]+"cx-9/2016_cx-9_manual_en_optimized.pdf#page=422"],
+   "3-2016":[17,base[2]+"mazda3/2016_mazda3_manual_en_optimized.pdf#page=415"],
+   "5-2016":[11,base[2]+"mazda5/2016_mazda5_manual_en_optimized.pdf#page=337"],
+   "MX-5-2016":[17,base[2]+"mx-5/2016_mx-5_manual_en_optimized.pdf#page=349"],
+   "CX-5-2015":[19,base[2]+"cx-5/2015_cx-5_manual_en_optimized.pdf#page=368"],
+   "CX-9-2015":[20,base[2]+"cx-9/2015_cx-9_manual_en_optimized.pdf#page=483"],
+   "3-2015":[21,base[2]+"mazda3/2015_mazda3_manual_en_optimized.pdf#page=411"],
+   "5-2015":[19,base[2]+"mazda5/2015_mazda5_manual_en_optimized.pdf#page=339"],
+   "6-2015":[19,base[2]+"mazda6/2015_mazda6_manual_en_optimized.pdf#page=401"],
+   "MX-5-2015":[22,base[2]+"mx-5/2015_mx-5_manual_en_optimized.pdf#page=333"],
+   "CX-5-2014":[19,base[2]+"cx-5/2014_cx-5_manual_en_optimized.pdf#page=368"],
+   "CX-9-2014":[20,base[2]+"cx-9/2014_cx-9_manual_en_optimized.pdf#page=482"],
+   "2-2014":[19,base[2]+"mazda2/2014_mazda2_manual_en_optimized.pdf#page=252"],
+   "3-2014":[21,base[2]+"mazda3/2014_mazda3_manual_en_optimized.pdf#page=408"],
+   "5-2014":[19,base[2]+"mazda5/2014_mazda5_manual_en_optimized.pdf#page=338"],
+   "MX-5-2014":[22,base[2]+"mx-5/2014_mx-5_manual_en_optimized.pdf#page=338"],
+   "CX-5-2013":[19,base[2]+"cx-5/2013_cx-5_manual_en_optimized.pdf#page=322"],
+   "CX-9-2013":[20,base[2]+"cx-9/2013_cx-9_manual_en_optimized.pdf#page=474"],
+   "2-2013":[19,base[2]+"mazda2/2013_mazda2_manual_en_optimized.pdf#page=253"],
+   "3-2013":[19,base[2]+"mazda3/2013_mazda3_manual_en_optimized.pdf#page=472"],
+   "5-2013":[19,base[2]+"mazda5/2013_mazda5_manual_en_optimized.pdf#page=337"],
+   "MAZDASPEED3-2013":[19,base[2]+"mazdaspeed3/2013_mazdaspeed3_manual_en_optimized.pdf#page=472"],
+   "MX-5-2013":[22,base[2]+"mx-5/2013_mx-5_manual_en_optimized.pdf#page=335"],
+   "CX-7-2012":[19,base[2]+"cx-7/2012_cx-7_manual_en_optimized.pdf#page=399"],
+   "2-2012":[19,base[2]+"mazda2/2012_mazda2_manual_en_optimized.pdf#page=241"],
+   "3-2012":[19,base[2]+"mazda3/2012_mazda3_manual_en_optimized.pdf#page=389"],
+   "5-2012":[19,base[2]+"mazda5/2012_mazda5_manual_en_optimized.pdf#page=325"],
+   "6-2012":[19,base[2]+"mazda6/2012_mazda6_manual_en_optimized.pdf#page=405"],
+   "MX-5-2012":[22,base[2]+"mx-5/2012_mx-5_manual_en_optimized.pdf#page=343"],
+   "CX-7-2011":[19,base[2]+"cx-7/2011_cx-7_manual_en_optimized.pdf#page=399"],
+   "2-2011":[19,base[2]+"mazda2/2011_mazda2_manual_en_optimized.pdf#page=239"],
+   "3-2011":[19,base[2]+"mazda3/2011_mazda3_manual_en_optimized.pdf#page=379"],
+   "6-2011":[19,base[2]+"mazda6/2011_mazda6_manual_en_optimized.pdf#page=406"],
+   "MAZDASPEED3-2011":[19,base[2]+"mazdaspeed3/2011_mazdaspeed3_manual_en_optimized.pdf#page=379"],
+   "MX-5-2011":[22,base[2]+"mx-5/2011_mx-5_manual_en_optimized.pdf#page=339"],
+   "RX-8-2011":[23,base[2]+"rx-8/2011_rx-8_manual_en_optimized.pdf#page=339"],
+   "TRIBUTE-2011":[24,base[2]+"tribute/2011_tribute_manual_en_optimized.pdf#page=267"],
+   "B-SERIES-2010":[25,base[2]+"b-series/2010_b-series_manual_en_optimized.pdf#page=239"],
+   "CX-7-2010":[19,base[2]+"cx-7/2010_cx-7_manual_en_optimized.pdf#page=388"],
+   "CX-9-2010":[20,base[2]+"cx-9/2010_cx-9_manual_en_optimized.pdf#page=466"],
+   "3-2010":[19,base[2]+"mazda3/2010_mazda3_manual_en_optimized.pdf#page=368"],
+   "5-2010":[19,base[2]+"mazda5/2010_mazda5_manual_en_optimized.pdf#page=274"],
+   "6-2010":[19,base[2]+"mazda6/2010_mazda6_manual_en_optimized.pdf#page=402"],
+   "MAZDASPEED3-2010":[19,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2010/mazdaspeed3/2010-mazdaspeed3-maintenance-schedule.pdf#page=4"],
+   "MX-5-2010":[22,base[2]+"mx-5/2010_mx-5_manual_en_optimized.pdf#page=334"],
+   "RX-8-2010":[23,base[2]+"rx-8/2010_rx-8_manual_en_optimized.pdf#page=333"],
+   "TRIBUTE-2010":[24,base[2]+"tribute/2010_tribute_manual_en_optimized.pdf#page=271"],
+   "B-SERIES-2009":[25,base[2]+"b-series/2009_b-series_manual_en_optimized.pdf#page=228"],
+   "CX-7-2009":[19,base[2]+"cx-7/2009_cx-7_manual_en_optimized.pdf#page=342"],
+   "CX-9-2009":[20,base[2]+"cx-9/2009_cx-9_manual_en_optimized.pdf#page=420"],
+   "3-2009":[19,base[2]+"mazda3/2009_mazda3_manual_en_optimized.pdf#page=292"],
+   "5-2009":[19,base[2]+"mazda5/2009_mazda5_manual_en_optimized.pdf#page=268"],
+   "6-2009":[19,base[2]+"mazda6/2009_mazda6_manual_en_optimized.pdf#page=348"],
+   "MAZDASPEED3-2009":[19,base[2]+"mazdaspeed3/2009_mazdaspeed3_manual_en_optimized.pdf#page=292"],
+   "MX-5-2009":[22,base[2]+"mx-5/2009_mx-5_manual_en_optimized.pdf#page=332"],
+   "RX-8-2009":[23,base[2]+"rx-8/2009_rx-8_manual_en_optimized.pdf#page=328"],
+   "TRIBUTE-2009":[24,base[2]+"tribute/2009_tribute_manual_en_optimized.pdf#page=256"],
+   "B-SERIES-2008":[25,base[2]+"b-series/2008_b-series_manual_en_optimized.pdf#page=213"],
+   "CX-7-2008":[19,base[2]+"cx-7/2008_cx-7_manual_en_optimized.pdf#page=298"],
+   "CX-9-2008":[20,"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2008/cx-9/2008-cx-9-schedule-maintenance.pdf#page=4"],
+   "3-2008":[19,base[2]+"mazda3-sport/2008_mazda3_manual_en_optimized.pdf#page=274"],
+   "5-2008":[19,base[2]+"mazda5/2008_mazda5_manual_en_optimized.pdf#page=268"],
+   "6-2008":[26,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2008/mzd6/2008-mazda6-maintenance-schedule.pdf#page=4"],
+   "MX-5-2008":[22,base[2]+"mx-5/2008_mx-5_manual_en_optimized.pdf#page=288"],
+   "RX-8-2008":[23,base[2]+"rx-8/2008_rx-8_manual_en_optimized.pdf#page=276"],
+   "TRIBUTE-2008":[27,base[2]+"tribute/2008_tribute_manual_en_optimized.pdf#page=235"],
+   "B-SERIES-2007":[25,base[2]+"b-series/2007_b-series_manual_en_optimized.pdf#page=208"],
+   "CX-7-2007":[19,base[2]+"cx-7/2007_cx-7_manual_en_optimized.pdf#page=302"],
+   "CX-9-2007":[20,base[2]+"cx-9/2007_cx-9_manual_en_optimized.pdf#page=378"],
+   "3-2007":[19,base[2]+"mazda3/2007_mazda3_manual_en_optimized.pdf#page=280"],
+   "5-2007":[19,base[2]+"mazda5/2007_mazda5_manual_en_optimized.pdf#page=254"],
+   "6-2007":[26,base[2]+"mazda6/2007_mazda6_manual_en_optimized.pdf#page=270"],
+   "MAZDASPEED3-2007":[19,base[2]+"mazdaspeed3/2007_mazdaspeed3_manual_en_optimized.pdf#page=280"],
+   "MAZDASPEED6-2007":[19,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2007/mzdspeed6/2007-mazdaspeed6-owners-manual.pdf#page=260"],
+   "MX-5-2007":[22,base[2]+"mx-5/2007_mx-5_manual_en_optimized.pdf#page=294"],
+   "RX-8-2007":[23,base[2]+"rx-8/2007_rx-8_manual_en_optimized.pdf#page=288"],
+   "B-SERIES-2006":[28,base[2]+"b-series/2006_b-series_manual_en_optimized.pdf#page=204"],
+   "3-2006":[19,base[2]+"mazda3/2006_mazda3_manual_en_optimized.pdf#page=254"],
+   "5-2006":[19,base[2]+"mazda5/2006_mazda5_manual_en_optimized.pdf#page=252"],
+   "6-2006":[26,base[2]+"mazda6/2006_mazda6_manual_en_optimized.pdf#page=272"],
+   "MAZDASPEED6-2006":[19,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2006/mazdaspeed6/2006-mazdaspeed6-owners-manual.pdf#page=258"],
+   "MPV-2006":[20,base[2]+"mpv/2006_mpv_manual_en_optimized.pdf#page=266"],
+   "MX-5-2006":[22,base[2]+"mx-5/2006_mx-5_manual_en_optimized.pdf#page=274"],
+   "RX-8-2006":[23,base[2]+"rx-8/2006_rx-8_manual_en_optimized.pdf#page=280"],
+   "TRIBUTE-2006":[27,base[2]+"tribute/2006_tribute_manual_en_optimized.pdf#page=220"],
+   "B-SERIES-2005":[29,base[2]+"b-series/2005_b-series_manual_en_optimized.pdf#page=194"],
+   "3-2005":[30,base[2]+"mazda3/2005_mazda3_manual_en_optimized.pdf#page=235"],
+   "6-2005":[31,base[2]+"mazda6/2005_mazda6_manual_en_optimized.pdf#page=255"],
+   "MPV-2005":[20,base[2]+"mpv/2005_mpv_manual_en_optimized.pdf#page=262"],
+   "MX-5-2005":[32,base[2]+"mx-5/2005_mx-5_manual_en_optimized.pdf#page=222"],
+   "RX-8-2005":[33,base[2]+"rx-8/2005_rx-8_manual_en_optimized.pdf#page=240"],
+   "TRIBUTE-2005":[27,base[2]+"tribute/2005_tribute_manual_en_optimized.pdf#page=217"]
+    };
+    const table=[
+    {"oil":[10000,12],"oilSevere":[5000,6],"plug":[70000,0],"cool":[120000,120,60000,60],"cabin":[30000,24],"rotate":[10000,0]},
+    {"oil":[10000,12],"oilSevere":[5000,6],"plug":[75000,0],"cool":[120000,120,60000,60],"cabin":[30000,24],"rotate":[10000,0]},
+    {"oil":[10000,12],"oilSevere":[5000,6],"plug":[40000,0],"cool":[120000,120,60000,60],"cabin":[30000,24],"rotate":[7500,0],"coolEV":[120000,180,60000,60]},
+    {"oil":[10000,12],"oilSevere":[5000,6],"plug":[75000,0],"cool":[120000,120,60000,60],"cabin":[30000,24],"rotate":[7500,0],"coolEV":[120000,180,60000,60]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[7500,0],"air":[37500,36]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[7500,0],"cabin":[30000,24]},
+    {"oil":[10000,12],"oilSevere":[5000,6],"plug":[120000,0],"cool":[100000,0,50000,0],"cabin":[30000,24],"rotate":[10000,0],"inverter":[150000,0,50000,0]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[7500,0]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"cabin":[30000,24]},
+    {"visit":[10000,12],"rotate":[10000,0],"coolEV":[120000,180,60000,60],"cabin":[30000,24]},
+    {"oil":[7500,12],"plug":[40000,0],"cool":[120000,120,60000,60]},
+    {"plug":[75000,0]},
+    {"oil":[7500,12],"plug":[40000,0],"cool":[120000,120,60000,60],"rotate":[7500,0]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[7500,0],"air":[37500,36],"cabin":[30000,24]},
+    {"oil":[7500,12],"plug":[40000,0],"cool":[120000,120,60000,60],"rotate":[7500,0],"air":[37500,36],"cabin":[30000,24]},
+    {"oil":[7500,12],"plug":[75000,0],"cool":[120000,120,60000,60],"air":[37500,36],"cabin":[30000,24]},
+    {"oil":[10000,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[5000,0],"air":[37500,36]},
+    {"oil":[7500,12],"plug":[40000,0],"cool":[120000,120,60000,60],"rotate":[7500,0],"air":[37500,36]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[75000,0],"cool":[120000,120,60000,60],"coolOther":[60000,48,0,24],"cabin":[25000,24]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[100000,0],"cool":[120000,120,60000,60],"coolOther":[60000,48,0,24],"cabin":[25000,24]},
+    {"oil":[10000,12],"plug":[75000,0],"cool":[120000,120,60000,60],"rotate":[5000,0],"coolOther":[60000,48,0,24],"air":[37500,36]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[75000,0],"cool":[120000,120,60000,60],"coolOther":[60000,48,0,24]},
+    {"oil":[7500,6],"rotate":[7500,0],"cool":[120000,120,60000,60],"coolOther":[60000,48,0,24],"cabin":[25000,24]},
+    {"oil":[7500,6],"plug":[75000,0],"cool":[100000,72,50000,36]},
+    {"oil":[5000,4],"cool":[100000,72,50000,36]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[75000,0],"cool":[120000,120,60000,60],"coolOther":[105000,60,30000,24],"cabin":[25000,24]},
+    {"oil":[7500,6],"plug":[75000,0]},
+    {"oil":[5000,4],"cool":[100000,60,50000,36]},
+    {"visit":[5000,4]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[75000,0],"cool":[60000,48,0,24],"cabin":[25000,24]},
+    {"oil":[7500,6],"rotate":[7500,0],"plug":[75000,0],"cool":[105000,60,30000,24],"cabin":[25000,24]},
+    {"oil":[7500,6],"rotate":[7500,0],"timingBelt":[60000,0],"cool":[60000,48,0,24]},
+    {"oil":[7500,6],"rotate":[7500,0],"cool":[60000,48,0,24],"cabin":[25000,24]},
+    {plug:[100000,0]},{oil:[7500,12],plug:[75000,0],cool:[120000,120,60000,60]},{oil:[7500,12],plug:[40000,0],cool:[120000,120,60000,60]}
+   ];
+    const ref=books[(m==="3"&&/5-?D|HATCH/.test(v)&&books["3 SPORT-"+y]?"3 SPORT":m)+"-"+y+spec];
+    if(ref&&ev===mx30&&(large||m==="CX-50"||!hyb&&kind!=="PHEV")){
+     const q={...table[ref[0]]},manualGear=/^(Manual|M\d)/i.test(r.gear);
+     if(y>=2018&&/2\.5 L/.test(engine)&&/TURBO|2\.5T/.test((engine+" "+s).toUpperCase())&&q.plug?.[0]===75000)q.plug=[40000,0];
+     if(m==="6"&&y>=2009&&y<=2013&&/3\.7 L/.test(engine))q.plug=[100000,0];
+     if(m==="TRIBUTE"&&y>=2009){
+      if(/3\.0 L/.test(engine))q.plug=[90000,0];
+      if(manualGear)q.mt=[100000,0];
+     }
+     if(m==="MX-5"&&manualGear&&[2016,2017,2018,2020,2021,2023,2024,2025,2026].includes(y))q.mt=[60000,48];
+     if(m==="MX-5"&&y===2005&&/SPEED|TURBO/i.test(s+" "+engine)){q.oil=[5000,5];q.plug=[100000,0]}
+     const notes="Use the U.S. normal driving table. Follow earlier maintenance reminders and check the severe-use table for short trips, cold weather or heavy loads. Confirm coolant type before using its interval.|請參閱美國一般行車保養表。如儀錶提早提示，請按提示保養。經常短途、寒冷或重負荷行車請核對嚴苛條件保養表。先確認冷卻液種類。|请参照美国正常行驶保养表。仪表提前提示时请按提示保养。经常短途、寒冷或重负荷行驶请核对严苛条件保养表。先确认冷却液类型。";
+     return found(q,ref[1],"specific",notes,q.oilSevere&&spec!=="-H"?{visits:{air:3}}:{});
+    }
+   }
+  }
+});

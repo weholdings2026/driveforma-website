@@ -391,7 +391,7 @@ window.LanePlanner=(()=>{
 };
  Object.assign(terms,{
   visit:["Scheduled visit","定期保養","定期保养"],
-  oilLimit:["Engine oil change","更換機油","更换机油"],
+  oilLimit:["Engine oil change","更換機油","更换机油","oc"],
   oilFilter:["Replace oil filter","更換機油濾芯","更换机油滤芯"],
   testBrake:["Test brake fluid condition","測試煞車油狀況","检测制动液状况","bf"],
   wipers:["Replace wiper blades","更換雨刷","更换雨刷","wi"],
@@ -469,6 +469,14 @@ window.LanePlanner=(()=>{
   return key==="of"&&(!row||row.market)?sources.slice(0,1):sources;
  }
  const serviceSources={
+  at:[["SAE · Shift clutch friction","https://saemobilus.sae.org/papers/fluid-effects-shifting-clutch-friction-2016-01-2206"],["FTC · Transmission diagnosis","https://consumer.ftc.gov/sites/default/files/articles/pdf/pdf-0078-auto-repair.pdf#page=14"]],
+  mt:[["SAE · Manual transmission synchronizers","https://saemobilus.sae.org/papers/evaluating-tribology-synchronizers-todays-manual-transmissions-2004-01-2022"]],
+  st:[["FTC · Starting and charging checks","https://consumer.ftc.gov/articles/0211-auto-repair-basics"]],
+  kf:[["CPSC · Coin cell safety","https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center"]],
+  bc:[["Canadian Centre for Occupational Health and Safety · Lead-acid batteries","https://www.ccohs.ca/oshanswers/safety_haz/garages/batteries.pdf#page=3"]],
+  oc:[["SAE · Short trips and engine oil","https://saemobilus.sae.org/papers/observations-a-transparent-oil-pan-cold-start-short-trip-service-912387"]],
+  wb:[["NHTSA · Tire care","https://www.nhtsa.gov/vehicle-safety/tires"]],
+  wi:[["NHTSA · Wiper blades","https://www.nhtsa.gov/summer-driving-tips"]],
   cf:[["Journal of Aerosol Science · Cabin filter loading","https://doi.org/10.1016/j.jaerosci.2022.105972"],["Cabin filters and mould · PubMed Central","https://pmc.ncbi.nlm.nih.gov/articles/PMC10611836/"]],
   ef:[["Oak Ridge National Laboratory · Engine airflow","https://tedb.ornl.gov/fotw/568/"],["Engine filters and abrasive wear · PubMed Central","https://pmc.ncbi.nlm.nih.gov/articles/PMC11242612/"]],
   fd:[["Materials · Gear oil contamination and wear","https://www.mdpi.com/1996-1944/14/22/7086"],["SAE · Water in automotive lubricants","https://saemobilus.sae.org/papers/monitoring-water-automotive-lubricants-fourier-transform-infrared-spectroscopy-2004-01-3050"]],
@@ -481,6 +489,8 @@ window.LanePlanner=(()=>{
   bs:[["B.C. Vehicle Inspection Manual · Disc brakes","https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94"]],
   fm:[["B.C. Vehicle Inspection Manual · Disc brakes","https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94"],["Vermont DMV · Surface rust and pitting","https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Department%20of%20Motor%20Vehicles/W~Nick%20Hendry~Vermont%20Periodic%20Inspection%20Manual%20%28VPIM%29%202025%20Inspection%20Station%20Rusted%20Rotor%20Amendment~4-10-2025.pdf#page=1"],["Automotive Brake Systems · Rotor thickness","https://jameshalderman.com/wp-content/uploads/2020/09/brakes7_short_answer_ch_15.pdf#page=2"]]
  };
+ serviceSources.al=serviceSources.st;
+ serviceSources.ro=serviceSources.wa=serviceSources.wb;
  serviceSources.rd=serviceSources.fd;
  serviceSources.fb=serviceSources.rb=serviceSources.bs;
  serviceSources.fr=serviceSources.rm=serviceSources.rr=serviceSources.fm;
@@ -612,7 +622,7 @@ window.LanePlanner=(()=>{
   return t("Short trips can leave fuel and moisture in engine oil. Even if you rarely drive, the calendar can reach a service limit before the odometer does.|經常短途行車，燃油和水分容易留在機油中。即使很少開車，也可能先到保養期限。|经常短途行驶，燃油和水分容易留在机油中。即使很少开车，也可能先到保养期限。");
  }
  function sourceInfo(wrap){
-  const labels={manual:"Intervals from your manual|手冊週期|手册周期",brand:"General guidance from the manufacturer|車廠一般指引|厂家一般指引",specific:"Selected items from the manufacturer’s schedule|原廠保養表部分項目|原厂保养表部分项目",monitor:"Maintenance Minder · time limits|保養提示系統 · 時間上限|保养提示系统 · 时间上限"};
+  const labels={manual:"Intervals from your manual|手冊週期|手册周期",brand:"General guidance from the manufacturer|車廠一般指引|厂家一般指引",specific:"Selected items from the manufacturer’s schedule|原廠保養表部分項目|原厂保养表部分项目",monitor:!["Honda","Acura"].includes(row.make)?"Dashboard service reminders|儀錶保養提示|仪表保养提示":"Maintenance Minder · time limits|保養提示系統 · 時間上限|保养提示系统 · 时间上限"};
   wrap.append(el("strong",t(labels[row.scope])));
   if(row.scope==="manual")wrap.append(note(t("Lane hasn’t verified factory intervals for this vehicle. Add a repeating interval from your manual below.|Lane 尚未核實此車的原廠週期，請在下方加入手冊列明的定期保養項目。|Lane 尚未核实此车的原厂周期，请在下方添加手册列明的定期保养项目。")));
   else if(row.advice)wrap.append(note(t(row.advice)));
@@ -748,10 +758,10 @@ window.LanePlanner=(()=>{
    lab.append(c,el("span",t(label)));side.append(lab);
   }
   if(row.tesla==="cybertruck")check("hepaSevere","Driving off-road or on dirt roads|越野或泥路行駛|越野或土路行驶");
-  if(profile.oilSevere)check("oilSevere",row.visits?
+  if(profile.oilSevere)check("oilSevere",!row.market&&row.visits?
    ("Long idling, low speeds, mostly unpaved "+(profile.brakeFluidSevere?"or dusty ":"")+"roads, or mountain / uphill driving|長時間怠速、低速、主要行駛未鋪裝路面"+(profile.brakeFluidSevere?"或多塵路段":"")+"、山路或上坡|长时间怠速、低速、主要行驶未铺装路面"+(profile.brakeFluidSevere?"或多尘路段":"")+"、山路或上坡") : row.model==="B-Series"?
    "Special use such as frequent cold trips under 16 km below freezing, towing, off-road, heavy dust, hot stop-and-go traffic or long idling. Check Schedule 2 for other items.|特殊用途，例如冰點下經常行駛不足 16 公里、拖車、越野、多塵、炎熱塞車或長時間怠速。其他項目請參閱表二。|特殊用途，例如冰点下经常行驶不足 16 公里、拖车、越野、多尘、炎热拥堵或长时间怠速。其他项目请查表二。":
-   "Severe oil service applies, for example frequent short trips or extended idling. Check your manual’s exact conditions.|符合機油嚴苛使用條件，例如經常短途行駛或長時間怠速。以手冊為準。|符合机油严苛使用条件，例如经常短途行驶或长时间怠速。以手册为准。");
+   "My driving meets the severe oil service conditions in the linked manual.|我的用車情況符合手冊所列的嚴苛換油條件。|我的用车情况符合手册所列的严苛换油条件。");
   if(profile.brakeFluidSevere){
    check("brakeFluidSevere","Heavy brake use or extremely humid climate|頻繁重煞或氣候極潮濕|频繁重刹或气候极潮湿");
    check("beltSevere","Belt inspection under severe driving, including short trips, extreme heat, prolonged cold or heavy rain|嚴苛行車皮帶檢查，包括短途、酷熱、長期寒冷或大雨|严苛驾驶皮带检查，包括短途、酷热、长期寒冷或大雨");
@@ -939,7 +949,7 @@ window.LanePlanner=(()=>{
     if(x.review)right.append(el("div",t("Check history|核對紀錄|核对记录"),"mx-flag"));
     if(!next&&!x.due)right.append(note(t("Check visit count or enter service dates.|請核對保養次數或填寫日期。|请核对保养次数或填写日期。")));
     if(x.rule[0]||x.rule[1])left.append(history(x,host));
-    const code=x===core?null:label[3]?.split(",")[0];
+    const code=label[3]?.split(",")[0];
     if(code)right.append(link(t("How it works|服務解說|服务说明"),"#services-"+code+suffix(lang)));
     c.append(left,right);
     if(x===core&&(checks.length||!row.market))c.append(included(checks,host,p.rotate));

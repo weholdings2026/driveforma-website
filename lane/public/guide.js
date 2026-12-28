@@ -145,17 +145,19 @@
   const root=get("planner"),l=language;
   mast(l);document.title=get("plan-link").textContent+" · lane. by DriveForma";
   window.history?.replaceState?.(null,"","#maintenance"+(l?"-"+labels.langs[l]:""));
-  if(window.LaneMazda&&window.LaneVehicles){window.LanePlanner.open(root,l,window.LaneMazda);return}
+  if(window.LaneMazda&&window.LaneSchedules?.length===4&&window.LaneVehicles){window.LanePlanner.open(root,l,window.LaneMazda);return}
   root.textContent=["Loading vehicles and schedules…","正在載入車型和保養表…","正在加载车型和保养表…"][l];
   if(plannerLoading)return;
   plannerLoading=true;
-  const script=make("script"),fleet=!!window.LaneMazda;script.src=fleet?"/lane/vehicles.js":"/lane/mazda.js";
+  const script=make("script"),fleet=!!window.LaneMazda,books=fleet&&window.LaneSchedules?.length!==4;
+  if(books)window.LaneSchedules=[];
+  script.src=books?"/lane/schedules.js":fleet?"/lane/vehicles.js":"/lane/mazda.js";
   script.onerror=()=>{
    plannerLoading=false;
-   if(fleet){window.LaneVehicles={};if(planning)plan();return}
+   if(fleet&&!books){window.LaneVehicles={};if(planning)plan();return}
    root.textContent=["Schedules unavailable. Refresh to retry.","未能載入，請重新整理。","无法加载，请刷新重试。"][language];
   };
-  script.onload=()=>{plannerLoading=false;if(!window.LaneMazda||fleet&&!window.LaneVehicles)script.onerror();else if(planning)plan()};
+  script.onload=()=>{plannerLoading=false;if(!window.LaneMazda||(books?window.LaneSchedules?.length!==4:fleet&&!window.LaneVehicles))script.onerror();else if(planning)plan()};
   document.head.append(script);
  }
  function lights(reset=true){
@@ -212,7 +214,7 @@
  ro:["Tire rotation","輪胎換位","轮胎换位","tyre tire swap rotate 換位 换位"],
  wi:["Wiper blades","更換雨刷膠條","更换雨刮片","windshield windscreen streaks 雨刷 水撥"],
  at:["Transmission fluid (automatic)","更換自動波箱油","更换自动变速箱油","at atf a/t automatic transmission fluid oil gearbox 自動波 波箱油 自動變速箱 自动挡 变速箱油"],
- mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手动挡 变速箱油"],
+ mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手動變速箱 手动挡 变速箱油"],
  "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
  "of":["Engine oil flush","機油系統清洗","机油系统清洗","hot oil flush hof sludge lubrication 油泥 潤滑 润滑"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
@@ -239,17 +241,19 @@
  "tr": ["Tire repair","輪胎修補","轮胎修补","tires tyre tyres puncture flat patch fix 補胎 补胎"],
  "ti": ["Tire replacement","輪胎更換","轮胎更换","tires tyre tyres replace new tread 換胎 换胎"]
 };
- const sortedKeys=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"));
+ const sections=serviceSections.map(({labels,keys})=>({
+  labels,keys:[...keys,...(keys.includes("bs")?["fb","rb"]:[])].sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"))
+ }));
+ const sortedKeys=sections.flatMap(s=>s.keys);
  const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb");
  const topicRoute=new RegExp("^#services(?:-("+sortedKeys.join("|")+"))?(?:-(tc|sc))?$");
  const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff]+/g)||[];
  const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names].join(" "))]));
  const input=get("search"),list=get("list"),sidebar=get("directory");
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
- let matching=[],expanded=false;
+ let matching=[],buttons=[],expanded=false;
  function idsForGuide(){
-  const ids=[...selected.items.keys()];
-  return library?alphabetical:ids;
+  return library?alphabetical:sortedKeys.filter(k=>selected.items.has(k));
  }
  function showList(open){
   expanded=open;
@@ -267,15 +271,20 @@
  function search(){
   if(!selected||sidebar.hidden)return;
   const l=language,terms=wordsOf(input.value);
-  const items=sortedKeys.filter(k=>selected.items.has(k));
-  matching=items.filter(k=>terms.every(t=>index.get(k).some(w=>/[\u3400-\u9fff]/.test(t)?w.includes(t):w.startsWith(t))));
+  const items=idsForGuide();
+  const matches=(t,w)=>/[\u3400-\u9fff]/.test(t)?w.includes(t):w.startsWith(t);
+  matching=items.filter(k=>{
+   const category=sections.find(s=>s.keys.includes(k));
+   const groupTerms=wordsOf(category.labels.join(" "));
+   return terms.every(t=>index.get(k).some(w=>matches(t,w))||groupTerms.some(w=>matches(t,w)));
+  });
   const total=matching.length;
   get("clear").hidden=!input.value;
   set("total",terms.length?total+" / "+items.length:String(items.length));
   set("result-summary",[total+(total===1?" service":" services"),total+" 項服務",total+" 项服务"][l]);
   get("empty").hidden=total>0;
   set("empty",["No matches. Try a different service name.","找不到相符項目，請試試其他名稱。","找不到匹配项目，请试试其他名称。"][l]);
-  list.replaceChildren(...matching.map((k,i)=>{
+  buttons=matching.map((k,i)=>{
    const button=make("button");button.type="button";button.value=k;button.textContent=directory[k][l];
    if(active===k)button.setAttribute("aria-current","true");
    button.onclick=()=>choose(k);
@@ -284,10 +293,22 @@
     if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
     e.preventDefault();
     const next=e.key==="Home"?0:e.key==="End"?total-1:i+(e.key==="ArrowDown"?1:-1);
-    if(next<0)input.focus();else list.children[Math.min(next,total-1)].focus();
+    if(next<0)input.focus();else buttons[Math.min(next,total-1)].focus();
    };
    return button;
-  }));
+  });
+  const blocks=[];
+  for(const [idx,section] of sections.entries()){
+   const visible=buttons.filter(b=>section.keys.includes(b.value));
+   if(!visible.length)continue;
+   const block=make("section","ln-directory-group"),title=make("h3");
+   title.id="ln-category-"+idx;
+   title.textContent=section.labels[l];
+   block.setAttribute("aria-labelledby",title.id);
+   block.append(title,...visible);
+   blocks.push(block);
+  }
+  list.replaceChildren(...blocks);
  }
  function clearSearch(){input.value="";input.focus();showList(true);search()}
  function directoryView(l){
@@ -299,10 +320,10 @@
   get("clear").setAttribute("aria-label",["Clear search","清除搜尋","清除搜索"][l]);
   showList(expanded);search();
   if(!compact()){
-   const row=list.children[matching.indexOf(active)],panel=get("results");
+   const row=buttons[matching.indexOf(active)],panel=get("results");
    if(row&&panel.clientHeight){
     const y=row.getBoundingClientRect().top-panel.getBoundingClientRect().top;
-    if(y<0||y+row.offsetHeight>panel.clientHeight)panel.scrollTop+=y-(panel.clientHeight-row.offsetHeight)/2;
+    if(y<34||y+row.offsetHeight>panel.clientHeight)panel.scrollTop+=y-(panel.clientHeight-row.offsetHeight)/2;
    }
   }
  }
@@ -317,7 +338,7 @@
   }else if(matching.length&&e.key==="Enter"){e.preventDefault();choose(matching[0])}
   else if(matching.length&&["ArrowDown","ArrowUp"].includes(e.key)){
    e.preventDefault();showList(true);
-   list.children[e.key==="ArrowDown"?0:matching.length-1].focus();
+   buttons[e.key==="ArrowDown"?0:matching.length-1].focus();
   }
  };
  get("show-list").onclick=()=>showList(!expanded);
@@ -387,8 +408,15 @@
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   set("caption",active==="bs"?["All four wheels","四輪","四轮"][l]:labels[axle][l]);
   set("what",item.what[l]);showBattery(l);
-  set("symptoms-title",["What you might notice","你可能察覺的徵兆","你可能注意到的症状"][l]);
+  const signs=get("signs");
+  if(signs.datasetKey!==active)signs.open=false;
+  signs.datasetKey=active;
+  set("symptoms-title",["Signs to watch for","值得留意的徵兆","值得留意的迹象"][l]);
   set("symptoms",serviceSymptoms[active][l]);
+  const shifting=shiftAdvice[active];
+  get("shift").hidden=!shifting;
+  set("shift-title",shifting?["Will this fix a shifting problem?","換油能解決換檔問題嗎？","换油能解决换挡问题吗？"][l]:"");
+  set("shift-text",shifting?.[l]||"");
   get("damper").hidden=active!=="bt";
   set("damper-title",active==="bt"?damperTitle[l]:"");
   set("damper-text",active==="bt"?damperText[l]:"");
@@ -433,7 +461,7 @@
   if(home)landing();
   else if(planning){language=labels.langs.indexOf(planMatch[1]||"en");plan()}
   else if(lightMode){language=Math.max(0,localeIndex);lights()}
-  else if(selected){language=selected.lang;active=selected.items.keys().next().value;render()}
+  else if(selected){language=selected.lang;active=library?selected.items.keys().next().value:idsForGuide()[0];render()}
   else{document.documentElement.lang="en-CA";document.title="Incomplete service link · lane. by DriveForma"}
   window.scrollTo(0,0);
  }

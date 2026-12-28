@@ -1,12 +1,5 @@
 "use strict";
-const groups=[
- ["Brakes",["bs","fm","rm","fr","rr","bf"]],
- ["Driveline",["fd","rd","at","mt"]],
- ["Electrical & visibility",["kf","lb","wi"]],
- ["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],
- ["Filters & climate",["cf","ac","ef"]],
- ["Tires & wheels",["ti","tr","ro","wb","wa"]]
-];
+const groups=serviceSections.map(({labels,keys})=>[labels[0],[...keys]]);
 const display={
  al:"Alternator replacement",
  st:"Starter motor replacement",
@@ -18,7 +11,7 @@ const display={
  ro:"Tire rotation",
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
- mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt only","bt":"Drive belt + tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
+ mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Engine oil flush"};
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 

@@ -4,6 +4,190 @@ const files = Object.fromEntries(fs.readdirSync('public').map(name=>[name,fs.rea
 async function tests(files,origin="https://preview.example"){
  const guideURL="https://driveforma.ai/lane";
  let checks=0;const ok=(v,msg)=>{if(!v)throw Error(msg);checks++};
+ const regions=["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"];
+ // Registry fixtures, including variant-specific intervals and exclusions.
+ const probe={};
+ for(const name of [...regions,"market.js"])new Function("window",files[name])(probe);
+ for(const {row,rules} of [
+ {"row":{"market":"CA","make":"Lexus","year":2025,"model":"UX 300h AWD","engine":"2.0 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,0],"brakeFluid":[48000,0]}},
+ {"row":{"market":"CA","make":"Toyota","year":2026,"model":"Sienna Limited AWD 7-Pass","engine":"2.5 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[0,12],"rotate":[0,6]}},
+ {"row":{"market":"US","make":"Lexus","year":2006,"model":"ES 330","engine":"3.3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"timingBelt":[90000,108]}},
+ {"row":{"market":"US","make":"Lexus","year":2007,"model":"GS 430","engine":"4.3 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[120000,144],"cabin":[30000,36]}},
+ {"row":{"market":"US","make":"Lexus","year":2008,"model":"LS 460 L","engine":"4.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[60000,72],"cabin":[10000,12]}},
+ {"row":{"market":"US","make":"Lexus","year":2010,"model":"IS F","engine":"5.0 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"rearDiff":[60000,72]}},
+ {"row":{"market":"US","make":"Lexus","year":2011,"model":"GS 350 AWD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[5000,6],"plug":[60000,72]}},
+ {"row":{"market":"US","make":"Lexus","year":2011,"model":"RX 450h AWD","engine":"3.5 L · 6 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"inverter":[150000,180,50000,60]}},
+ {"row":{"market":"US","make":"Lexus","year":2020,"model":"LC 500","engine":"5.0 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"plug":[60000,72]}},
+ {"row":{"market":"US","make":"Lexus","year":2020,"model":"LX 570 4WD","engine":"5.7 L · 8 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[10000,12],"cabin":[30000,36]}},
+ {"row":{"market":"US","make":"Lexus","year":2022,"model":"ES 300h","engine":"2.5 L · 4 cyl","kind":"HEV","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12],"plug":[120000,144]}},
+ {"row":{"market":"US","make":"Honda","model":"Civic 4Dr","year":2018,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"US","make":"Honda","model":"Civic Hatchback Hybrid","year":2026,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"US","make":"Honda","model":"Odyssey","year":2005,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"CA","make":"Honda","model":"Ridgeline AWD","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"AWD","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"CA","make":"Acura","model":"TL","year":2012,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"US","make":"Acura","model":"RDX AWD","year":2023,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"AWD","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"MX","make":"Honda","model":"CR-V Hybrid","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oil":[10000,12],"brakeService":[10000,12],"rotate":[10000,12]}},
+ {"row":{"market":"US","make":"Subaru","model":"Forester AWD","year":2010,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"AWD","kind":""},"rules":{"air":[30000,30],"brakeFluid":[30000,30],"cool":[137500,132,75000,72],"fuelFilter":[60000,60]}},
+ {"row":{"market":"US","make":"Subaru","model":"Outback AWD","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"AWD","kind":""},"rules":{"air":[30000,30],"brakeFluid":[30000,30],"cool":[137500,132,75000,72],"plug":[60000,60],"oil":[6000,6],"rotate":[6000,6],"brakes":[12000,12],"cabin":[12000,12],"beltCheck":[30000,30],"fuelFilter":[72000,72],"oilSevere":[3000,3]}},
+ {"row":{"market":"US","make":"Subaru","model":"BRZ","year":2018,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"air":[30000,30],"brakeFluid":[30000,30],"cool":[137500,132,75000,72],"plug":[60000,60],"oil":[6000,6],"rotate":[6000,6],"brakes":[12000,12],"cabin":[12000,12],"beltCheck":[30000,30],"fuelFilter":[72000,72],"oilSevere":[3000,3],"rearDiff":[60000,48],"at":[60000,60]}},
+ {"row":{"market":"US","make":"Subaru","model":"Forester Hybrid AWD","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"AWD","kind":"HEV"},"rules":{"air":[30000,30],"brakeFluid":[30000,30],"cool":[137500,132,75000,72],"plug":[60000,60],"oil":[6000,6],"rotate":[6000,6],"brakes":[12000,12],"cabin":[12000,12],"beltCheck":[30000,30],"fuelFilter":[72000,72],"oilSevere":[3000,3]}},
+ {"row":{"market":"CA","make":"Subaru","model":"Outback AWD","year":2008,"engine":"2.5 L · 4 cyl","gear":"A4","drive":"AWD","kind":""},"rules":{"oil":[6000,6],"air":[24000,24],"rotate":[24000,24],"brakeService":[24000,24],"brakeFluid":[48000,48],"rearDiff":[72000,72],"frontDiff":[72000,72],"at":[72000,72]}},
+ {"row":{"market":"MX","make":"Subaru","model":"Crosstrek","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"visit":[12000,12]}},
+ {"row":{"market":"US","make":"Infiniti","model":"QX60 AWD","year":2016,"engine":"3.5 L · 6 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[5000,6],"cool":[105000,84,75000,60]}},
+ {"row":{"market":"US","make":"Nissan","model":"Sentra","year":2012,"engine":"2.0 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[7500,6],"oilSevere":[3750,3],"brakeFluid":[30000,24]}},
+ {"row":{"market":"US","make":"Nissan","model":"Altima","year":2020,"engine":"2.0 L · 4 cyl · Turbo","gear":"","drive":"","kind":""},"rules":{"oil":[7500,12]}},
+ {"row":{"market":"CA","make":"Nissan","model":"Rogue AWD","year":2023,"engine":"2.5 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[16000,12]}},
+ {"row":{"market":"CA","make":"Nissan","model":"Rogue AWD","year":2023,"engine":"1.5 L · 3 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[12000,12]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander Sport 4WD","year":2022,"engine":"2 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[7500,6],"oilSevere":[3750,3]}},
+ {"row":{"market":"US","make":"Mitsubishi","model":"Outlander 4WD","year":2022,"engine":"2.5 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[10000,12],"cool":[105000,84,75000,60]}},
+ {"row":{"market":"CA","make":"Mitsubishi","model":"Outlander AWD","year":2025,"engine":"2.5 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"oil":[16000,10],"brakeFluid":[48000,30]}},
+ {"row":{"market":"CA","make":"Suzuki","model":"SX4 AWD","year":2013,"engine":"2 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"plug":[100000,60]}},
+ {"row":{"market":"MX","make":"Nissan","model":"Versa","year":2025,"engine":"1.6 L · 4 cyl","gear":"","drive":"","kind":""},"rules":{"visit":[10000,6]}},
+ {"row":{"market":"US","make":"Lexus","year":2023,"model":"RX 350 AWD","engine":"2.4 L · 4 cyl · Turbo","kind":"","gear":"A6","drive":"AWD"},"rules":{"plug":[40000,48],"brakeFluid":[30000,36]}},
+ {"row":{"market":"US","make":"Lexus","year":2018,"model":"IS 300 AWD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"plug":[60000,72]}},
+ {"row":{"market":"US","make":"Lexus","year":2018,"model":"IS 300","engine":"2.0 L · 4 cyl · Turbo","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[40000,48]}},
+ {"row":{"market":"US","make":"Toyota","year":2024,"model":"RAV4 Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"inverter":[150000,180,50000,60]}},
+ {"row":{"market":"US","make":"Toyota","year":2024,"model":"Grand Highlander Hybrid MAX AWD","engine":"2.4 L · 4 cyl · HEV","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"plug":[40000,48]}},
+ {"row":{"market":"US","make":"Toyota","year":2024,"model":"Grand Highlander Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"plug":[120000,144]}},
+ {"row":{"market":"US","make":"Toyota","year":2023,"model":"Tacoma 4WD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"plug":[60000,72],"cabin":[20000,24]}},
+ {"row":{"market":"US","make":"Toyota","year":2025,"model":"Highlander AWD","engine":"2.4 L · 4 cyl · Turbo","kind":"","gear":"A6","drive":"AWD"},"rules":{"plug":[40000,0],"air":[30000,0]}},
+ {"row":{"market":"US","make":"Toyota","year":2005,"model":"Camry","engine":"3.0 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"timingBelt":[90000,108]}},
+ {"row":{"market":"US","make":"Toyota","year":2023,"model":"bZ4X AWD","engine":"BEV","kind":"BEV","gear":"A6","drive":"AWD"},"rules":{"cabin":[30000,36]}},
+ {"row":{"market":"US","make":"Scion","year":2015,"model":"xB","engine":"2.4 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6]}},
+ {"row":{"market":"US","make":"Toyota","year":2016,"model":"Scion tC","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12]}},
+ {"row":{"market":"CA","make":"Toyota","year":2008,"model":"4Runner 4WD","engine":"4.0 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"plug":[48000,36],"air":[48000,0]}},
+ {"row":{"market":"CA","make":"Toyota","year":2015,"model":"Tacoma 4WD","engine":"4.0 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"plug":[48000,36],"brakeFluid":[48000,36]}},
+ {"row":{"market":"CA","make":"Lexus","year":2022,"model":"RX 450h AWD","engine":"3.5 L · 6 cyl · HEV","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,0],"brakeFluid":[48000,0]}},
+ {"row":{"year":2025,"model":"CX-5 4WD","engine":"2.5 L · 4 cyl · Turbo","kind":"","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"plug":[40000,0]}},
+ {"row":{"year":2026,"model":"CX-5 AWD","engine":"2.5 L · 4 cyl","kind":"","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"plug":[70000,0]}},
+ {"row":{"year":2025,"model":"CX-50 Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","kind":"HEV","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"plug":[120000,0]}},
+ {"row":{"year":2023,"model":"MX-30","engine":"BEV","kind":"BEV","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"coolEV":[120000,180,60000,60]}},
+ {"row":{"year":2024,"model":"CX-90 4WD","engine":"3.3 L · 6 cyl · Turbo","kind":"HEV","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"plug":[40000,0]}},
+ {"row":{"year":2011,"model":"6","engine":"3.7 L · 6 cyl","kind":"","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"plug":[100000,0]}},
+ {"row":{"year":2017,"model":"MX-5 Miata","engine":"2.0 L · 4 cyl","kind":"","market":"US","make":"Mazda","gear":"Manual 6-spd","drive":""},"rules":{"mt":[60000,48]}},
+ {"row":{"year":2013,"model":"3 5-Door","engine":"2.0 L · 4 cyl","kind":"","market":"US","make":"Mazda","gear":"Automatic","drive":""},"rules":{"oil":[7500,6]}},
+ {"row":{"market":"US","make":"Volkswagen","model":"Jetta","year":2023,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"brakeFluid":[0,36,0,24],"cabin":[40000,24],"air":[60000,72],"plug":[80000,72]}},
+ {"row":{"market":"CA","make":"Volkswagen","model":"Golf R","year":2026,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[15000,12],"brakeFluid":[0,24],"cabin":[60000,24],"air":[90000,72],"plug":[60000,72]}},
+ {"row":{"market":"US","make":"Volkswagen","model":"ID.4","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[10000,12],"brakeFluid":[0,36,0,24],"cabin":[0,24]}},
+ {"row":{"market":"CA","make":"Volkswagen","model":"e-Golf","year":2019,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[15000,12],"brakeFluid":[0,24],"cabin":[60000,24]}},
+ {"row":{"market":"US","make":"Volkswagen","model":"Passat","year":2012,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"Diesel"},"rules":{"oil":[10000,12],"brakeFluid":[0,36,0,24],"cabin":[40000,24],"air":[60000,72],"fuelFilter":[40000,0]}},
+ {"row":{"market":"US","make":"Volkswagen","model":"Jetta","year":2016,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"brakeFluid":[0,36,0,24],"cabin":[40000,24],"air":[60000,72]}},
+ {"row":{"market":"MX","make":"Audi","model":"Q5","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"visit":[15000,12]}},
+ {"row":{"market":"US","make":"Audi","model":"S5 quattro","year":2014,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[5000,12,10000,12],"brakeFluid":[0,24],"cabin":[15000,24,20000,24]}},
+ {"row":{"market":"CA","make":"Audi","model":"Q5 quattro","year":2014,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[8000,12,15000,12],"brakeFluid":[0,24],"cabin":[25000,24,30000,24]}},
+ {"row":{"market":"US","make":"Audi","model":"A4 quattro","year":2023,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"brakeFluid":[0,24],"cabin":[20000,24],"air":[60000,0],"plug":[40000,72]}},
+ {"row":{"market":"US","make":"Audi","model":"e-tron","year":2022,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[10000,12],"brakeFluid":[0,24],"cabin":[20000,24]}},
+ {"row":{"market":"CA","make":"Audi","model":"RS 3","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[15000,12],"brakeFluid":[0,24],"cabin":[30000,24],"air":[90000,0],"plug":[45000,36]}},
+ {"row":{"market":"CA","make":"Audi","model":"Q5","year":2020,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"visit":[15000,12]}},
+ {"row":{"market":"US","make":"Audi","model":"TTS","year":2009,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[5000,0,10000,0],"plug":[35000,36,40000,36]}},
+ {"row":{"market":"US","make":"MINI","model":"Cooper S","year":2010,"engine":"","gear":"","drive":"","kind":""},"rules":{"oil":[0,12],"brakeFluid":[0,24],"cabin":[0,24],"plug":[60000,0]}},
+ {"row":{"market":"US","make":"MINI","model":"John Cooper Works","year":2012,"engine":"","gear":"","drive":"","kind":""},"rules":{"plug":[30000,0]}},
+ {"row":{"market":"US","make":"BMW","model":"X5 xDrive35i","year":2012,"engine":"","gear":"","drive":"","kind":""},"rules":{"brakeFluid":[0,24],"plug":[60000,0]}},
+ {"row":{"market":"US","make":"BMW","model":"335d","year":2010,"engine":"","gear":"","drive":"","kind":"Diesel"},"rules":{"oil":[0,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"BMW","model":"335i","year":2010,"engine":"","gear":"","drive":"","kind":""},"rules":{"plug":[45000,0]}},
+ {"row":{"market":"US","make":"BMW","model":"i5 eDrive40","year":2026,"engine":"","gear":"","drive":"","kind":"BEV"},"rules":{"visit":[0,24],"steering":[0,48]}},
+ {"row":{"market":"US","make":"BMW","model":"iX xDrive50","year":2025,"engine":"","gear":"","drive":"","kind":"BEV"},"rules":{"visit":[0,24],"steering":[0,24]}},
+ {"row":{"market":"US","make":"Volvo","year":2024,"model":"XC60","engine":"2.0 L · 4 cyl","kind":"HEV","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12],"brakeFluid":[0,36],"timingBelt":[150000,120]}},
+ {"row":{"market":"CA","make":"Volvo","year":2024,"model":"XC90 T8 AWD","engine":"2.0 L · 4 cyl","kind":"PHEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,12],"air":[64000,0],"plug":[96000,0]}},
+ {"row":{"market":"US","make":"Volvo","year":2027,"model":"EX60 AWD","engine":"BEV","kind":"BEV","gear":"A6","drive":"AWD"},"rules":{"visit":[25000,24],"cabin":[25000,24]}},
+ {"row":{"market":"CA","make":"Volvo","year":2024,"model":"XC40 Recharge","engine":"BEV","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"visit":[32000,24],"brakeFluid":[0,24]}},
+ {"row":{"market":"CA","make":"Polestar","year":2024,"model":"2 Long Range","engine":"BEV","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"visit":[30000,24]}},
+ {"row":{"market":"US","make":"Polestar","year":2025,"model":"Polestar 3","engine":"BEV","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"visit":[20000,24]}},
+ {"row":{"market":"US","make":"Porsche","year":2017,"model":"Macan S","engine":"3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[30000,48],"air":[80000,48],"at":[40000,48]}},
+ {"row":{"market":"CA","make":"Porsche","year":2018,"model":"Cayenne S E-Hybrid","engine":"3 L · 6 cyl","kind":"PHEV","gear":"A6","drive":"RWD"},"rules":{"oil":[15000,12],"plug":[60000,48]}},
+ {"row":{"market":"US","make":"Jaguar","year":2019,"model":"I-PACE","engine":"BEV","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"visit":[21000,24]}},
+ {"row":{"market":"US","make":"Jaguar","year":2015,"model":"XF","engine":"2 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12],"plug":[90000,108]}},
+ {"row":{"market":"CA","make":"Jaguar","year":2019,"model":"XE AWD","engine":"2.0 L · 4 cyl · Diesel","kind":"Diesel","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,12],"oilSevere":[16000,6]}},
+ {"row":{"market":"US","make":"Land Rover","year":2016,"model":"Range Rover Evoque","engine":"2 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12],"cool":[0,120]}},
+ {"row":{"market":"CA","make":"Land Rover","year":2016,"model":"LR4","engine":"3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[26000,12],"brakeFluid":[0,36]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"C 300 4MATIC","year":2024,"engine":"","gear":"","drive":"","kind":""},"rules":{"oil":[20000,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","model":"GLC300 4matic","year":2023,"engine":"","gear":"","drive":"","kind":""},"rules":{"oil":[10000,12],"brakeFluid":[20000,24]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"GLK 250 BlueTEC 4MATIC","year":2014,"engine":"","gear":"","drive":"","kind":"Diesel"},"rules":{"oil":[15000,12],"air":[60000,48],"fuelFilter":[45000,36]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"C350","year":2012,"engine":"","gear":"","drive":"","kind":""},"rules":{"oil":[20000,12],"plug":[100000,48]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"EQB 350 4MATIC","year":2023,"engine":"Electric","gear":"","drive":"","kind":"BEV"},"rules":{"visit":[20000,12]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"EQS 580 4MATIC SUV","year":2024,"engine":"Electric","gear":"","drive":"","kind":"BEV"},"rules":{"visit":[30000,24]}},
+ {"row":{"market":"CA","make":"Mercedes-Benz","model":"GLC 300 4MATIC","year":2016,"engine":"","gear":"","drive":"","kind":""},"rules":{"air":[80000,48],"plug":[100000,60],"cool":[200000,120]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","model":"SL500","year":2005,"engine":"","gear":"","drive":"","kind":""},"rules":{"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"Mercedes-Benz","model":"ML 350 4matic","year":2013,"engine":"","gear":"","drive":"","kind":""},"rules":{"oil":[10000,12],"air":[40000,48]}},
+ {"row":{"market":"US","make":"Rolls-Royce","year":2024,"engine":"6.7 L","kind":"","model":"Ghost"},"rules":{"plug":[60000,0],"oil":[10000,12]}},
+ {"row":{"market":"CA","make":"Ferrari","year":2025,"model":"Roma","engine":"3.9 L","kind":""},"rules":{"visit":[20000,12]}},
+ {"row":{"market":"US","make":"Ford","model":"Fusion","year":2009,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[7500,6],"oilSevere":[5000,6],"rotate":[7500,0],"plug":[90000,0],"cabin":[15000,0],"air":[30000,0]}},
+ {"row":{"market":"US","make":"Mercury","model":"Grand Marquis","year":2006,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[5000,6],"oilSevere":[3000,3],"rotate":[5000,0],"plug":[100000,0],"cabin":[15000,0],"air":[30000,0]}},
+ {"row":{"market":"US","make":"Lincoln","model":"Town Car","year":2007,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[5000,6],"oilSevere":[3000,3],"rotate":[5000,0],"plug":[100000,0],"cabin":[15000,0],"air":[30000,0]}},
+ {"row":{"market":"US","make":"Ford","model":"F150 Pickup 4WD","year":2013,"engine":"6.2 L · 8 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[7500,6],"air":[30000,0],"plug":[97500,0],"cool":[105000,72,45000,36]}},
+ {"row":{"market":"CA","make":"Ford","model":"F-150 4WD","year":2021,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[16000,12],"air":[48000,0],"cabin":[32000,0],"brakeFluid":[0,36],"cool":[322000,120,160000,60],"at":[240000,0]}},
+ {"row":{"market":"US","make":"Ford","model":"Escape Hybrid","year":2008,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oil":[10000,12],"cool":[100000,72,50000,36],"plug":[100000,0]}},
+ {"row":{"market":"CA","make":"Ford","model":"Mustang Mach-E AWD","year":2022,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[16000,12],"rotate":[16000,12],"cabin":[32000,0],"brakeFluid":[0,36]}},
+ {"row":{"market":"US","make":"Lincoln","model":"Navigator","year":2017,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"plug":[100000,0],"air":[30000,0],"cabin":[20000,0],"at":[150000,0]}},
+ {"row":{"market":"US","make":"Lincoln","model":"MKX","year":2018,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"plug":[100000,0],"air":[30000,0],"cabin":[20000,0],"cool":[100000,72,50000,36],"at":[150000,0]}},
+ {"row":{"market":"CA","make":"Lincoln","model":"Nautilus AWD","year":2023,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[16000,12],"plug":[160000,0],"air":[48000,0],"cabin":[32000,0],"brakeFluid":[0,36],"cool":[320000,120,160000,60],"at":[240000,0]}},
+ {"row":{"market":"CA","make":"Ford","model":"Edge AWD","year":2021,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[16000,12],"plug":[160000,0],"air":[48000,0],"cabin":[32000,0],"brakeFluid":[0,36],"cool":[320000,120,160000,60],"at":[240000,0]}},
+ {"row":{"market":"US","make":"Mercury","model":"Milan","year":2011,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[10000,12],"plug":[100000,0],"air":[30000,0],"cabin":[20000,0],"cool":[100000,72,50000,36],"at":[150000,0]}},
+ {"row":{"market":"US","make":"Ford","model":"C-MAX Energi","year":2013,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"PHEV"},"rules":{"oil":[20000,24],"plug":[100000,0],"air":[30000,0],"cabin":[20000,0],"cool":[100000,72,50000,36],"at":[150000,0]}},
+ {"row":{"market":"CA","make":"Ford","model":"Maverick Hybrid","year":2025,"engine":"2.0 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oil":[0,12],"plug":[160000,0],"air":[48000,0],"cabin":[32000,0],"brakeFluid":[0,36],"cool":[320000,120,160000,60],"at":[240000,0]}},
+ {"row":{"market":"CA","make":"Cadillac","model":"CT5 AWD","year":2023,"engine":"3.0 L · 6 cyl · Turbo","drive":"AWD","gear":"AS10","kind":""},"rules":{"oil":[0,12],"plug":[96000,0],"transfer":[156000,0],"frontDiff":[240000,0],"brakeFluid":[0,60],"cool":[240000,72]}},
+ {"row":{"market":"US","make":"Cadillac","model":"CT5","year":2024,"engine":"2.0 L · 4 cyl · Turbo","drive":"AWD","gear":"AS10","kind":""},"rules":{"plug":[60000,0],"cool":[150000,72],"cabin":[22500,24]}},
+ {"row":{"market":"CA","make":"Chevrolet","model":"Bolt EV","year":2023,"engine":"Electric","drive":"AWD","gear":"AS10","kind":"BEV"},"rules":{"coolEV":[240000,60],"rotate":[12000,0]}},
+ {"row":{"market":"US","make":"GMC","model":"Terrain AWD","year":2023,"engine":"1.5 L","drive":"AWD","gear":"AS10","kind":""},"rules":{"plug":[60000,0]}},
+ {"row":{"market":"CA","make":"Buick","model":"Envision","year":2024,"engine":"2.0 L","drive":"AWD","gear":"AS10","kind":""},"rules":{"oil":[0,12]}},
+ {"row":{"market":"US","make":"Jeep","year":2023,"model":"Wrangler 4WD","engine":"3.6 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[10000,12],"cabin":[12000,0]}},
+ {"row":{"market":"CA","make":"Jeep","year":2025,"model":"Compass 4WD","engine":"2 L · 4 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[16000,12],"cabin":[19000,0],"plug":[96000,0],"air":[48000,0],"cool":[240000,120]}},
+ {"row":{"market":"CA","make":"Jeep","year":2023,"model":"Grand Cherokee 4WD","engine":"3.6 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[16000,12],"cabin":[19000,0]}},
+ {"row":{"market":"US","make":"Jeep","year":2025,"model":"Wrangler 4xe","engine":"2 L · 4 cyl","kind":"PHEV","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12]}},
+ {"row":{"market":"US","make":"Dodge","year":2019,"model":"Charger","engine":"6.4 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[6000,6]}},
+ {"row":{"market":"US","make":"Dodge","year":2019,"model":"Charger","engine":"3.6 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[10000,12]}},
+ {"row":{"market":"US","make":"Chrysler","year":2011,"model":"Town and Country","engine":"3.6 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,6]}},
+ {"row":{"market":"CA","make":"Dodge","year":2025,"model":"Hornet AWD","engine":"1.3 L · 4 cyl","kind":"PHEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"US","make":"FIAT","year":2023,"model":"500X AWD","engine":"1.3 L · 4 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"brakeFluid":[0,24]}},
+ {"row":{"market":"CA","make":"Alfa Romeo","year":2026,"model":"Giulia AWD","engine":"2 L · 4 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,12],"brakeFluid":[0,24],"plug":[96000,0]}},
+ {"row":{"market":"CA","make":"Ram","year":2026,"model":"2500 4WD","engine":"6.4 L · 8 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[13000,12],"plug":[160000,0],"air":[48000,0]}},
+ {"row":{"market":"CA","make":"Ram","year":2025,"model":"1500 4WD","engine":"3.6 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[16000,12]}},
+ {"row":{"market":"CA","make":"Ram","year":2024,"model":"1500 Classic 4WD","engine":"5.7 L · 8 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[16000,12]}},
+ {"row":{"market":"US","make":"Jeep","year":2008,"model":"Wrangler 4WD","engine":"3.8 L · 6 cyl","kind":"","gear":"A6","drive":"4WD"},"rules":{"oil":[6000,6]}},
+ {"row":{"market":"US","make":"Kia","model":"Sorento AWD","year":2025,"engine":"2.5 L · 4 cyl · Turbo","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[8000,12],"rotate":[8000,12],"air":[24000,36],"cabin":[16000,24],"brakeFluid":[48000,48],"plug":[48000,0],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Sorento AWD","year":2023,"engine":"2.5 L · 4 cyl","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[13000,12],"rotate":[13000,0],"air":[39000,36],"cabin":[26000,24],"brakeFluid":[48000,48],"cool":[195000,120,39000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Sorento Hybrid","year":2023,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oil":[13000,12],"rotate":[13000,0],"air":[39000,36],"cabin":[26000,24],"brakeFluid":[78000,48],"plug":[78000,0],"cool":[195000,120,39000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"Sportage Plug-in Hybrid","year":2025,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":"PHEV"},"rules":{"oil":[8000,12],"rotate":[8000,12],"air":[24000,36],"cabin":[16000,24],"brakeFluid":[48000,48],"plug":[48000,0],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"Telluride","year":2024,"engine":"3.8 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"rotate":[8000,0],"air":[24000,36],"cabin":[16000,24],"brakeFluid":[48000,48],"plug":[96000,0],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Telluride","year":2024,"engine":"3.8 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,0],"air":[48000,48],"cabin":[24000,24],"plug":[156000,0],"cool":[192000,120,36000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"Forte","year":2022,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[6000,12],"oilSevere":[3000,6],"rotate":[6000,0],"air":[24000,48],"cabin":[12000,24],"brakeFluid":[48000,48],"plug":[42000,0],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Forte","year":2017,"engine":"2.0 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[12000,12],"rotate":[12000,12]}},
+ {"row":{"market":"CA","make":"Kia","model":"Seltos","year":2024,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[13000,12],"rotate":[13000,0],"air":[39000,36],"cabin":[26000,24],"brakeFluid":[48000,48],"plug":[78000,0],"cool":[195000,120,39000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Seltos","year":2024,"engine":"2.0 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[12000,12],"rotate":[12000,0],"air":[48000,48],"cabin":[24000,24],"brakeFluid":[48000,48],"plug":[156000,0],"cool":[192000,120,36000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"EV6 AWD","year":2024,"engine":"BEV","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[8000,12],"rotate":[8000,0],"cabin":[16000,24],"brakeFluid":[48000,48],"coolEV":[120000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"EV9 AWD","year":2024,"engine":"BEV","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[13000,12],"rotate":[13000,12],"cabin":[26000,24],"brakeFluid":[78000,48],"coolEV":[195000,120,39000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Niro EV","year":2024,"engine":"BEV","gear":"Automatic 6-spd","drive":"","kind":"BEV"},"rules":{"visit":[13000,12],"rotate":[13000,0],"cabin":[26000,24],"brakeFluid":[78000,48],"coolEV":[195000,120,39000,24]}},
+ {"row":{"market":"CA","make":"Kia","model":"Niro","year":2025,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":"HEV"},"rules":{"oil":[13000,12],"rotate":[13000,12],"air":[39000,36],"cabin":[26000,24],"brakeFluid":[78000,48],"plug":[156000,0],"cool":[195000,120,39000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"K4","year":2025,"engine":"1.6 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[8000,12],"rotate":[8000,12],"air":[24000,36],"cabin":[16000,24],"brakeFluid":[48000,48],"plug":[48000,0],"cool":[120000,120,24000,24]}},
+ {"row":{"market":"US","make":"Kia","model":"Stinger","year":2022,"engine":"3.3 L","gear":"Automatic 6-spd","drive":"","kind":""},"rules":{"oil":[6000,12],"oilSevere":[3000,6],"rotate":[6000,0],"cabin":[12000,24],"brakeFluid":[48000,48],"plug":[42000,0],"cool":[120000,120,30000,24]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Tucson AWD","year":2024,"engine":"2.5 L","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[8000,6],"plug":[160000,0],"brakeService":[32000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Sonata","year":2025,"engine":"2.5 L · 4 cyl · Turbo","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[8000,12],"plug":[48000,0]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Hybrid","year":2023,"engine":"1.6 L","kind":"HEV","gear":"AS6","drive":"AWD"},"rules":{"oil":[8000,12],"cool":[80000,120,24000,24]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Elantra GT","year":2018,"engine":"1.6 L · 4 cyl · Turbo","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[6000,12],"plug":[42000,0]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"IONIQ 5 AWD","year":2022,"engine":"Electric","kind":"BEV","gear":"AS6","drive":"AWD"},"rules":{"visit":[12000,12],"coolEV":[200000,120,40000,24]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Elantra","year":2018,"engine":"2.0 L","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[6000,6]}},
+ {"row":{"market":"US","make":"Hyundai","model":"Accent","year":2005,"engine":"1.6 L","kind":"","gear":"AS6","drive":"AWD"},"rules":{"plug":[30000,0]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Palisade","year":2026,"engine":"3.5 L","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[8000,6],"plug":[160000,0]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Kona","year":2024,"engine":"1.6 L","kind":"","gear":"AS6","drive":"AWD"},"rules":{"oil":[8000,6],"plug":[72000,0]}},
+ {"row":{"market":"US","make":"Genesis","year":2017,"model":"G80 AWD","engine":"3.8 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[7500,12],"plug":[97500,156]}},
+ {"row":{"market":"US","make":"Genesis","year":2023,"model":"G70 AWD","engine":"3.3 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[6000,12],"plug":[42000,0]}},
+ {"row":{"market":"US","make":"Genesis","year":2026,"model":"G70","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"plug":[48000,72]}},
+ {"row":{"market":"US","make":"Genesis","year":2026,"model":"G70","engine":"3.3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[6000,12],"oilSevere":[3000,6],"plug":[42000,0]}},
+ {"row":{"market":"US","make":"Genesis","year":2025,"model":"GV80 Coupe AWD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[8000,12],"air":[24000,36]}},
+ {"row":{"market":"US","make":"Genesis","year":2026,"model":"Electrified GV70 AWD","engine":"BEV","kind":"BEV","gear":"A6","drive":"AWD"},"rules":{"visit":[8000,12],"coolEV":[120000,120,24000,24]}},
+ {"row":{"market":"US","make":"Genesis","year":2024,"model":"Electrified G80","engine":"BEV","kind":"BEV","gear":"A6","drive":"RWD"},"rules":{"cabin":[15000,12],"coolEV":[120000,120,25000,24]}},
+ {"row":{"market":"US","make":"Genesis","year":2021,"model":"G80","engine":"2.5 L · 4 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[8000,12],"cool":[80000,120,24000,24]}},
+ {"row":{"market":"CA","make":"Genesis","year":2023,"model":"GV80 AWD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"air":[40000,48],"plug":[70000,84]}},
+ {"row":{"market":"CA","make":"Genesis","year":2024,"model":"G90 AWD","engine":"3.5 L · 6 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"brakeFluid":[40000,48],"plug":[70000,0]}},
+ {"row":{"market":"CA","make":"Genesis","year":2025,"model":"GV60 AWD","engine":"BEV","kind":"BEV","gear":"A6","drive":"AWD"},"rules":{"visit":[12000,12],"brakeFluid":[48000,48],"coolEV":[200000,120,40000,24]}},
+ {"row":{"market":"CA","make":"Genesis","year":2022,"model":"G70 AWD","engine":"2.0 L · 4 cyl","kind":"","gear":"A6","drive":"AWD"},"rules":{"oil":[10000,12],"plug":[70000,84]}}
+ ]){
+   const result=probe.LaneMarket.match(row);
+   for(const [key,pair] of Object.entries(rules)){
+     ok(JSON.stringify(result.rules[key]??null)===JSON.stringify(pair),"schedule "+JSON.stringify(row)+" "+key+" "+JSON.stringify(result.rules[key]));
+   }
+   ok(result.sources.every(u=>u.startsWith("https://")),"source "+row.make);
+ }
  class El{
   constructor(n){this.name=n;this.children=[];this.attrs={};this.textContent="";this.value="";this.hidden=false;this.disabled=false}
   append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n}
@@ -18,7 +202,8 @@ async function tests(files,origin="https://preview.example"){
   const nav={clipboard:{writeText:async t=>{nav.text=t}}};
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]]}}};script.onload();return}
+   if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -27,12 +212,17 @@ async function tests(files,origin="https://preview.example"){
   return {get,window,nav,click:id=>{ok(!get(id).disabled,id+" disabled");return get(id).onclick()},sel:(id,v)=>{get(id).value=v;get(id).onchange()}};
  }
  ok(files["index.html"].includes('href="/lane/footer.css"')&&files["footer.css"].includes(".ln-fgrid"),"shared product footer");
+ const layout=files["index.html"];
+ const readingOrder=["ln-what","ln-why","ln-benefit","ln-wait","ln-signs","ln-symptoms"].map(i=>layout.indexOf('id="'+i+'"'));
+ ok(readingOrder.every((ix,n)=>ix>0&&(!n||ix>readingOrder[n-1]))&&layout.includes('<details class="ln-signs" id="ln-signs">'),"reason, value and risk before optional symptoms");
  const footer=files["index.html"].split('<footer class="ln-footer" id="site-footer">')[1].split("</footer>")[0];
  const slots=["ln-fbrand","ln-sibling","ln-explore","ln-bottom"].map(n=>footer.indexOf('class="'+n+'"'));
  ok(slots.every((idx,i)=>idx>=0&&(!i||idx>slots[i-1])),"brand, companion in same column, navigation, legal");
  const home=run("index.html"),h=id=>home.get("ln-"+id);
- const active=()=>h("list").children.find(b=>b.attrs["aria-current"]==="true")?.value;
- const filter=q=>{h("search").value=q;h("search").oninput();return h("list").children.map(b=>b.value).join(",")};
+ const serviceButtons=(list=h("list"))=>list.children.flatMap(group=>group.children.slice(1));
+ const sectionTitles=()=>h("list").children.map(group=>group.children[0].textContent).join("|");
+ const active=()=>serviceButtons().find(b=>b.attrs["aria-current"]==="true")?.value;
+ const filter=q=>{h("search").value=q;h("search").oninput();return serviceButtons().map(b=>b.value).join(",")};
  const apiNames=new Function(files["catalogue.js"]+";return new Map(catalog.map(s=>[s.key,s.names]))")();
  ok(!files["index.html"].includes("<select"),"readers use search instead of a dropdown");
  ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
@@ -75,7 +265,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===h("list").children[0].value&&h("count").textContent==="1 / 34"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 34"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -145,9 +335,9 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&h("list").children.length===34,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===34,"compatible "+hash);
   const names=new Set();
-  for(const option of h("list").children){
+  for(const option of serviceButtons()){
    option.onclick();
    ok(active()===option.value&&apiNames.get(option.value).some(n=>h("art").innerHTML.includes(n)),"selected library entry");
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
@@ -156,25 +346,34 @@ async function tests(files,origin="https://preview.example"){
   ok(names.size===34,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
- ok(active()===h("list").children[0].value,"plain service URL starts at first menu item");
+ ok(active()===serviceButtons()[0].value,"plain service URL starts at first menu item");
  home.window.history={replaceState:(state,title,hash)=>{home.window.location.hash=hash}};
- h("list").children.find(b=>b.value==="fd").onclick();
+ serviceButtons().find(b=>b.value==="fd").onclick();
  ok(home.window.location.hash==="#services-fd","front differential has an explicit URL");
  home.window.hashchange();ok(active()==="fd","front differential survives reload");
  go("#services");
- ok(filter("")==="al,ba,bc,bf,fm,rm,fr,rr,bs,cf,ac,co,fd,rd,db,bt,ef,oc,of,kf,lb,me,ma,sp,st,tb,tr,ti,ro,at,mt,wa,wb,wi","component order");
+ ok(sectionTitles()==="Brakes|Driveline|Electrical & visibility|Engine|Filters & climate|Tires & wheels","six service sections");
+ h("signs").open=true;
+ serviceButtons().find(x=>x.value==="at").onclick();
+ ok(active()==="at"&&!h("signs").open&&!h("shift").hidden&&h("shift-text").textContent.includes("filter"),"AT explanation and signs reset");
+ home.click("ln-next");ok(active()==="mt"&&h("shift-text").textContent.includes("synchronizer"),"next follows grouped order");
+ home.click("ln-next");ok(active()==="kf"&&h("shift").hidden&&!h("shift-text").textContent,"no transmission carryover");
+ go("#services");
+ ok(filter("driveline")==="fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
+ ok(filter("變速箱")==="at,mt","transmission search");
+ ok(filter("")==="bf,fm,rm,fr,rr,bs,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,tr,ti,ro,wa,wb","component order");
  for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(h("list").children.length===34&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(serviceButtons().length===34&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
- ok(h("art").innerHTML.includes("Alternator replacement"),"ignore IME composition");
+ ok(h("art").innerHTML.includes(apiNames.get("bf")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
- h("langs").children[1].onclick();ok(active()==="sp"&&h("list").children[0].textContent==="火花塞","language keeps search and choice");
+ h("langs").children[1].onclick();ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(h("list").children.length===34,"escape clears search");
+ ok(serviceButtons().length===34,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
@@ -183,11 +382,12 @@ async function tests(files,origin="https://preview.example"){
  home.window.location.hash="#services-zz";home.window.hashchange();ok(h("shell").hidden,"invalid library code");
  home.window.location.hash="#sample-alan";home.window.hashchange();ok(h("shell").hidden&&!h("incomplete").hidden,"invalid sample");
  home.window.location.hash="#2E25M9FRK3";home.window.hashchange();ok(!h("client").hidden&&!h("foot").hidden&&h("home").hidden&&h("person").textContent==="Your 2025 CX-90","customer link takes priority");
- ok(h("shell").className==="client"&&h("list").children.length===3&&h("browse").hidden&&h("note").hidden,"only selected services");
+ ok(h("shell").className==="client"&&serviceButtons().length===3&&h("browse").hidden&&h("note").hidden,"only selected services");
+ ok(sectionTitles()==="Driveline|Filters & climate","selected headings only");
  ok(filter("br")===""&&filter("rear")==="rd"&&filter("英雄")==="","search stays within customer selection");
  home.window.matchMedia=()=>({matches:true});
- filter("cab");h("list").children[0].onclick();
- ok(active()==="cf"&&h("directory").attrs["data-open"]==="false"&&h("list").children.length===3&&!h("search").value,"compact reader closes after selection");
+ filter("cab");serviceButtons()[0].onclick();
+ ok(active()==="cf"&&h("directory").attrs["data-open"]==="false"&&serviceButtons().length===3&&!h("search").value,"compact reader closes after selection");
  ok(!/explore a sample|ask your advisor|先問服務顧問|先问服务顾问/i.test(files["index.html"]+files["guide.js"]+files["catalogue.js"]),"no sample CTA or advisor checklist");
  ok(files["index.html"].includes('href="https://driveforma.ai/"')&&files["index.html"].includes('class="ln-product"')&&files["index.html"].includes('href="/terms.html"'),"Drive and legal links");
  const {get:g,nav,click,sel,window:win}=run("advisor.html");
@@ -322,7 +522,7 @@ async function tests(files,origin="https://preview.example"){
  const both=run("index.html","#2EXXXXU1");
  ok(both.get("ln-what").textContent.includes("all four")&&both.get("ln-caption").textContent==="All four wheels","four wheel service content");
  const oldGuide=run("index.html","#2EXXXXAZ2");
- ok(api.decodeGuide("#2EXXXXAZ2").items.size===2&&oldGuide.get("ln-list").children.map(c=>c.value).join()==="fb,rb","legacy axle codes");
+ ok(api.decodeGuide("#2EXXXXAZ2").items.size===2&&serviceButtons(oldGuide.get("ln-list")).map(c=>c.value).join()==="fb,rb","legacy axle codes");
  for(const [key,side] of [["A","Front"],["Z","Rear"]])ok(run("index.html","#2EXXXX"+key+"1").get("ln-art").innerHTML.includes(side+" brake service"),"legacy scope "+side);
  click("new");
  check("fr");check("rm");
@@ -354,7 +554,11 @@ async function tests(files,origin="https://preview.example"){
    if(!model&&!reason){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
      const text=id=>test.get("ln-"+id).textContent;
+     ok(!test.get("ln-signs").open&&!text("symptoms-title").includes("What you might notice"),"symptoms are secondary "+c.key);
+     if(["al","bf","oc","of","co","ti","wb"].includes(c.key))ok(/stop safely|pull over|停車|停车/i.test(text("wait")),"visible safety "+c.key+" "+lang);
      ok(text("symptoms").length>=(lang?20:60)&&!text("symptoms").includes("undefined"),"symptoms "+c.key+" "+lang);
+     ok(test.get("ln-shift").hidden===!["at","mt"].includes(c.key),"shift advice only on transmissions");
+     if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯"][lang]:["synchronizer","同步環","同步环"][lang]),"what a fluid service can fix");
      ok(test.get("ln-damper").hidden===(c.key!=="bt"),"hydraulic damper only for tensioner");
      if(c.key==="bt")ok(text("damper-text").includes(["seal","油封","油封"][lang]),"explain tensioner oil seal");
      if(["fm","fr","rm","rr","bs"].includes(c.key))ok(/vibrat|震動|振动/.test(text("symptoms")),"brake vibration "+c.key);
@@ -524,6 +728,8 @@ async function tests(files,origin="https://preview.example"){
  ok(hasText("Entered by you")&&hasText("48,000 km")&&hasText("56,000 km"),"manual recurring rule");
  query(n=>n.textContent==="Remove interval").onclick();
  ok(!hasText("56,000 km")&&!hasText("Entered by you"),"manual recurring rule removed");
+ startPlan("CA","2023","Cadillac","CT5");setOdo("98778");schedule();
+ ok(hasText("96,000 km")&&hasText("16500419")&&!!query(n=>n.id==="mx-plug")&&!hasText("Intervals from your manual"),"Canadian CT5 automatic");
  startPlan("CA","2025","Volkswagen","Golf GTI");setOdo("18000");schedule();
  ok(query(n=>String(n.href).startsWith("https://maintenance.vw.ca/"))&&!hasText("Mazda"),"brand owner portal");
  choose("market","US");ok(!control("year").value&&!control("make").value&&!control("model").value,"market resets dependent fields");
