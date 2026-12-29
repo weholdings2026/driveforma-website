@@ -72,7 +72,7 @@ async function test(browserType){
   stage=name+" Automatic gearbox detail";
   await page.goto("about:blank");await page.goto(base+"#maintenance");
   await select("year","2011");await select("make","Mitsubishi");await select("model","Lancer");
-  await select("engine","2.0 L · 4 cyl");await select("gear","auto");
+  assert.equal(await page.locator('select[name=engine]').inputValue(),"2.0 L · 4 cyl");await select("gear","auto");
   await select("gearbox","AV");
   assert((await panel.locator(".mx-intervals").innerText()).includes("8,000 km"));
   await select("gearbox","AS6");
