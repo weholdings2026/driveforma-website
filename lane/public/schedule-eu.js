@@ -696,6 +696,27 @@
       const book=ca&&y>=2014?"https://mini.ca/Public/pdf/2014_MINI_SIEW_Brochure_EN_Low.pdf":y===2007?"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2007_Owners_Manual_Hardtop.pdf":y===2008?"https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY08/01410014701_basis_r5556_1207_ue_1107__2008.pdf":y===2009?(/CLUBMAN/.test(s)?"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY09/01412602066_navi_r55_0309_ue_0209__2009.pdf":"https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/MY09/01412602030_basis_r5657_0309_ue_0209__2009.pdf"):tech;
       return found({},book,"monitor","Open the service requirements display in your MINI. Condition Based Service shows the date or distance for each item. Check the brake fluid and vehicle inspection entries separately, even if you drive very little.|請打開 MINI 的保養需求畫面。車況保養系統會按項目列出日期或剩餘里數。即使平時少開車，也要分別查看煞車油及車輛檢查的到期日。|请打开 MINI 的保养需求界面。车况保养系统会分别列出各个项目的日期或剩余里程。即使平时很少开车，也要分别查看制动液和车辆检查的到期日。|MINI의 정비 필요 항목 화면을 여세요. 상태 기반 정비(CBS)에서 항목별 날짜나 거리를 볼 수 있습니다. 주행거리가 짧아도 브레이크액과 차량 점검은 각각 확인하세요.");
     }
+    if(ca&&!mini&&y===2011&&!ev){
+      const bulletin="https://f30.bimmerpost.com/forums/attachment.php?attachmentid=616382#page=15";
+      const smallM=/^1 SERIES M(?: COUP[EÉ])?$/.test(s);
+      const m3=/^M3\b/.test(s);
+      const short=/^(335IS|Z4 SDRIVE35IS?)\b/.test(s);
+      const regular=/^(128I|328I|135I|335I|535I|550I|750I|760LI|ACTIVEHYBRID 7|Z4 SDRIVE30I)\b/.test(s);
+      if(smallM||m3||short||regular){
+        const km=smallM?50000:m3?60000:short?75000:100000;
+        const q={plug:[km,0]};
+        if(m3||smallM)q.oil=[2000,0,0,0];
+        if(smallM){
+          // The service counter is authoritative. Do not repeat break-in work every 2,000 km.
+          Object.assign(q,{brakeFluid:[0,24],cabin:[0,24],rearDiff:[2000,0,0,0],plug:[50000,0,72000,0]});
+          if(/^M6$/.test(r.gear))q.mt=[2000,0,0,0];
+        }
+        const note=regular?
+         "Use the CBS display. BMW Canada pairs spark plugs with every fourth scheduled oil service. The distance is a guide.|請依 CBS 顯示。BMW 加拿大把火花塞更換安排於每第四次定期換油，里數僅供參考。|请依照 CBS 显示。BMW 加拿大将火花塞更换安排在每第四次定期换油，里程仅供参考。|CBS 표시를 따르세요. BMW 캐나다는 정기 오일 교환 네 번마다 점화 플러그를 교환하도록 안내합니다. 거리는 참고용입니다.":
+         "Use the CBS display. Spark plugs follow every third scheduled oil service. Where shown, 2,000 km is the running-in service. Later oil and driveline work follows the service counter.|請依 CBS 顯示。每第三次定期換油需更換火花塞。如列有 2,000 公里，這是磨合期保養，往後換油及傳動系統保養請按保養次數。|请依照 CBS 显示。每第三次定期换油需更换火花塞。如列有 2,000 公里，这是磨合期保养，后续换油及传动系统保养请按保养次数。|CBS 표시를 따르세요. 정기 오일 교환 세 번마다 점화 플러그를 교환하세요. 2,000 km가 표시된 경우 길들이기 정비입니다. 이후 오일과 구동계 정비는 점검 횟수에 따르세요.";
+        return found(q,bulletin,"monitor",note,{visits:{plug:regular?4:3}});
+      }
+    }
     if(!mini&&!ev){
       return found({},tech,"monitor","Check the service display at startup. Older BMW indicators use fuel consumption to estimate the next oil service. With Condition Based Service, open the service requirements list and check oil, brake fluid and vehicle checks separately.|啟動車輛時請查看保養提示。較早期的 BMW 會按耗油量估算換機油時間。配備車況保養系統的車款可打開保養需求清單，分別查看機油、煞車油及車輛檢查的剩餘里數和日期。|启动车辆时请查看保养提示。较早期的宝马会按耗油量估算换机油时间。配备车况保养系统的车型可打开保养需求清单，分别查看机油、制动液和车辆检查的剩余里程及日期。|시동 시 정비 화면을 확인하세요. 구형 BMW는 연료 소비량으로 다음 오일 교환 시기를 추정합니다. 상태 기반 정비(CBS)는 정비 목록에서 오일, 브레이크액, 차량 점검을 따로 확인하세요.");
     }

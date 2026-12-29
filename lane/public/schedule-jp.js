@@ -1700,6 +1700,14 @@
   if((ca||us)&&b==="Mazda"&&y===2026&&/^CX-50 4WD$|^CX-50 (?:TURBO|HYBRID) 4WD$/.test(s)&&/^2\.5 L · 4 cyl/.test(engine)){
    const k=ca?16000:10000;
    const note="Follow the wrench if it comes on sooner. The shorter oil interval applies to extended idling or low speeds, driving mainly on unpaved roads or frequent mountain driving.|扳手提示較早出現時，請提前保養。經常長時間怠速、低速行駛，或主要行駛於未鋪裝道路或山路，應採用較短的換油週期。|扳手提示较早出现时，请提前保养。经常长时间怠速、低速行驶，或主要行驶于未铺装道路或山路，应采用较短的换油周期。|렌치 모양의 정비 표시등이 먼저 켜지면 그에 따르세요. 장시간 공회전이나 저속 주행, 주로 비포장도로를 달리거나 산길 운행이 잦은 경우에는 더 짧은 오일 교환 주기를 적용하세요.";
+   if(kind==="HEV"&&s==="CX-50 HYBRID 4WD"){
+    const m=(km,mi)=>ca?km:mi;
+    const q={oil:[k,12],oilSevere:[k/2,6],rotate:[k,0],cabin:[3*k,24],plug:[m(192000,120000),0],
+     cool:[m(160000,100000),0,m(80000,50000),0],coolEV:[m(240000,150000),0,m(80000,50000),0]};
+    const visits={brakes:1,coolantCheck:1,brakeLines:2,brakeFluid:2,steering:2,suspension:2,boots:2,bolts:2,fuelLines:2,air:4,exhaust:4,emissions:4};
+    if(ca)visits.body=1;
+    return found(q,"https://manualzz.com/doc/87599854/mazda-cx-50-hybrid-2026-owner-s-manual","specific",note,{flexible:true,visits});
+   }
    if(!kind&&/^(?:AS6|Automatic \(S6\))$/.test(r.gear)){
     const turbo=/TURBO/i.test(s+" "+engine);
     return found({oil:[k,12],oilSevere:[k/2,6],plug:turbo?[4*k,0]:[ca?120000:75000,0],cool:[12*k,120,6*k,60],cabin:[3*k,24],rotate:[k,0]},

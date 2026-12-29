@@ -1002,10 +1002,9 @@ window.LanePlanner=(()=>{
   }
   row=pool.length===1?pool[0]:sharedTransmission(pool);
   if(row&&!row.market&&!row.verified){
-   // Keep the manual calculator available for announced Canadian Mazdas.
-   // Never borrow a previous model year's intervals.
-   row={...row,market:"CA",make:"Mazda",scope:"manual",rules:{},note:"",
-    sources:[window.LaneMarket.manual("CA","Mazda")]};
+   // The Canadian release table may predate a newer verified manual.
+   row={...row,market:"CA",make:"Mazda",note:"",kind:row.engine.includes("PHEV")?"PHEV":row.engine.includes("MHEV")?"HEV":""};
+   Object.assign(row,window.LaneMarket.match(row));
   }
   if(row?.market&&!row.grouped&&row.scope!=="manual"){
    const options=window.LaneToyotaCA?.grades(row)||[];

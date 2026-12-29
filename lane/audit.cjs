@@ -29,6 +29,7 @@ function add(map,key,bucket) {
 }
 function record(r, match) {
   const {scope,sources,rules={},visits,marks} = match;
+  if(r.market==="CA"&&r.make==="Mazda"&&scope==="manual")console.log("Canadian Mazda pending",r.year,r.model,r.engine,r.gear,r.drive,r.kind);
   const ids = new Set([...Object.keys(rules),...Object.keys(visits||{})]
     .filter(k=>k!=="visit" && !/(Other|Green|Electric|E85|Load|Severe)$/.test(k)));
   const bucket = scope==="manual"?"manual":scope==="brand"?"general":scope==="monitor"?
@@ -40,9 +41,10 @@ function record(r, match) {
   csv.push([r.market,r.year,r.make,r.model,r.engine,r.gear,r.drive,r.kind,bucket,ids.size,options.join(" / "),sources[0],
     JSON.stringify(rules),JSON.stringify(marks||{}),JSON.stringify(visits||{}),sources.slice(1).join(" ")].map(quote).join(","));
 }
-for(const r of LaneMazda.rows)record({...r,market:"CA",make:"Mazda"},{
-  rules:LaneMazda.profiles[r.profile]||{},scope:r.verified?"specific":"manual",sources:r.sources,visits:r.visits
-});
+for(const r of LaneMazda.rows){
+  const car={...r,market:"CA",make:"Mazda",kind:r.engine.includes("PHEV")?"PHEV":r.engine.includes("MHEV")?"HEV":""};
+  record(car,r.verified?{rules:LaneMazda.profiles[r.profile],scope:"specific",sources:r.sources,visits:r.visits}:LaneMarket.match(car));
+}
 for (const [market, years] of Object.entries(fleet)) {
   for (const [y, makes] of Object.entries(years)) for (const [make, rows] of Object.entries(makes)){
     for(const [model,engine,gear,drive,kind] of rows) {

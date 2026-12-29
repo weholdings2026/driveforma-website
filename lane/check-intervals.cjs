@@ -42,6 +42,25 @@ module.exports=({LaneMarket})=>{
  assert.deepEqual(ev.rules.brakeFluid,[48000,48]);
  assert.deepEqual(ev.rules.coolEV,[120000,120,24000,24]);
  assert(!ev.rules.oil&&!ev.rules.plug);
+ for(const row of window.LaneMazda.rows.filter(r=>!r.verified&&r.year===2027)){
+  const r=LaneMarket.match({...row,market:"CA",make:"Mazda",kind:row.engine.includes("PHEV")?"PHEV":row.engine.includes("MHEV")?"HEV":""});
+  if(["CX-70","CX-90"].includes(row.model)){
+   assert.equal(r.scope,"specific");
+   assert.deepEqual(r.rules.plug,[row.engine.includes("PHEV")?120000:64000,0]);
+   assert.deepEqual(r.rules.coolEV,[192000,180,96000,60]);
+   assert.deepEqual(r.rules.cool,[192000,120,96000,60]);
+   assert.equal(r.visits.brakeFluid,2);
+  }else if(["MX-5","MX-5 RF","CX-30"].includes(row.model)){
+   assert.equal(r.scope,"brand");assert(!r.rules.oil);
+  }
+ }
+ const cx=get("CA",2026,"Mazda","CX-50 Hybrid 4WD","2.5 L · 4 cyl · HEV","AV","HEV","4WD");
+ assert.deepEqual(cx.rules.plug,[192000,0]);
+ assert.deepEqual(cx.rules.coolEV,[240000,0,80000,0]);
+ assert.deepEqual(cx.rules.cool,[160000,0,80000,0]);
+ assert.deepEqual(get("CA",2011,"BMW","335is","3.0 L · 6 cyl","M6").rules.plug,[75000,0]);
+ assert.deepEqual(get("CA",2011,"BMW","328i","3.0 L · 6 cyl","M6").rules.plug,[100000,0]);
+ assert(!get("CA",2011,"BMW","528i","3.0 L · 6 cyl","M6").rules.plug);
  for(const market of ["CA","US"]){
   const ram=(engine,drive)=>get(market,2027,"Ram","1500 "+(drive==="RWD"?"2WD":"4WD"),engine,"A8",drive==="RWD"?"HEV":"",drive);
   const turbo=ram("3.0 L · 6 cyl · Turbo","4WD"),six=ram("3.6 L · 6 cyl · HEV","RWD");

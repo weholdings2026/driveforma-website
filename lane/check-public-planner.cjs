@@ -56,6 +56,15 @@ async function test(browserType){
   assert((await panel.locator("#mx-brakeFluid").innerText()).includes("60,000 km"));
   assert((await panel.locator("#mx-rotate").innerText()).includes("20,000 km"));
   assert(await panel.getByRole("link").evaluateAll(nodes=>nodes.some(x=>x.href.includes("2025-subaru-warranty"))));
+  stage=name+" 2027 Mazda CX-70 plug-in";
+  await page.goto("about:blank");await page.goto(base+"#maintenance");
+  await select("year","2027");await select("make","Mazda");await select("model","CX-70");await select("trim","GS SC");
+  await page.getByPlaceholder("Enter km").fill("47000");
+  await page.locator("button.mx-run").click();
+  await page.locator("#mx-service-milestones").waitFor();
+  assert((await panel.locator("#mx-plug").innerText()).includes("120,000 km"));
+  assert((await panel.locator("#mx-cabin").innerText()).includes("48,000 km"));
+  assert(await panel.getByRole("link").evaluateAll(nodes=>nodes.some(x=>x.href.includes("91521756"))));
   stage=name+" navigation";
   await page.goto("about:blank");
   await page.goto(base+"#maintenance");

@@ -209,6 +209,20 @@ window.LaneMarket=(()=>{
   const guide=manual(c,b);
   const found=(rules,link,scope="specific",note="",more={})=>({rules,sources:[...new Set([link,guide].filter(Boolean))],scope,advice:note,...more});
   const general=(rules,link,note=basic)=>found(rules,link,"brand",note);
+  if(ca&&b==="Mazda"&&y===2027&&(r.verified===false||s==="MX-5 (SIL)")){
+   const turbo=engine.startsWith("3.3L I6 Turbo MHEV"),phev=engine==="2.5L I4 PHEV";
+   if((s==="CX-70"||s==="CX-90")&&(turbo||phev)&&r.gear==="8AT"&&r.drive==="AWD"){
+    const manual="https://www.manualzz.com/doc/"+(s==="CX-70"?"91521756":"91521757")+"/mazda-cx-90-2027-owner-s-manual";
+    const rules={oil:[16000,12],oilSevere:[8000,6],plug:[turbo?64000:120000,0],cool:[192000,120,96000,60],
+     coolEV:[192000,180,96000,60],cabin:[48000,24],rotate:[12000,0],tires:[12000,12]};
+    return found(rules,manual,"specific",
+     "Follow an earlier wrench light. Use the shorter oil interval for prolonged idling or low speeds, or driving mainly on unpaved or mountain roads. Count full maintenance visits for the other items.|如扳手燈提早亮起，請依提示。長時間怠速或低速行駛、主要行駛於未鋪裝道路或山路，請用較短換油週期。其他項目按完整保養次數計算。|如扳手灯提前亮起，请遵照提示。长时间怠速或低速行驶、主要行驶于未铺装道路或山路，请用较短换油周期。其他项目按完整保养次数计算。|렌치 표시등이 먼저 나오면 안내를 따르세요. 장시간 공회전이나 저속 주행, 주로 비포장도로나 산길을 달릴 때는 더 짧은 교환 주기를 적용하세요. 나머지 항목은 정기 점검 횟수로 계산합니다.",
+     {flexible:true,visits:{air:4,brakeFluid:2,brakes:1,coolantCheck:1,brakeLines:2,steering:2,suspension:2,boots:2,bolts:2,body:1}});
+   }
+   if(["CX-30","MX-5","MX-5 RF","MX-5 (SIL)"].includes(s))return general({visit:[8000,6],tires:[8000,6],compatibleRotation:[8000,6]},
+    "https://www.mazda.ca/en/mazda-owners/parts-service/service/",
+    "Mazda Canada’s general service reminder. This model’s schedule is unverified. If equipped with condition-based maintenance, follow the wrench light and check the manual for the applicable oil limit.|這是 Mazda 加拿大的一般保養提示，此車型週期尚未核實。如配備車況保養監測，請依扳手燈提示並查閱手冊的換油上限。|这是 Mazda 加拿大的一般保养提示，此车型周期尚未核实。如配备车况保养监测，请按扳手灯提示并查阅手册的换油上限。|마쓰다 캐나다의 일반 정비 안내입니다. 해당 모델의 주기는 아직 확인되지 않았습니다. 상태 기반 정비 시스템이 있으면 렌치 표시를 따르고 설명서의 오일 교환 한도를 확인하세요.");
+  }
   if(c==="MX"&&b==="Mazda"&&!ev&&[2025,2026].includes(y)){
    const result=mazdaMexico(r,found);
    if(result)return result;
@@ -320,10 +334,10 @@ window.LaneMarket=(()=>{
    // The check-in list applies to the first visit only. Lexus does not
    // promise identical checks at every subsequent visit or a universal oil mileage.
    const initial=[8000,6,0,0];
-   return found({visit:[8000,6],airCheck:[8000,6],oilLimit:[0,12],brakes:initial,
+   return found({visit:[8000,6],tires:[8000,0],airCheck:[8000,6],brakes:initial,
     brakeLines:initial,cabinCheck:initial,compatibleRotation:initial,wiperCheck:initial},guide,"brand",
-    "Lexus Canada’s first 8,000 km check includes brake, wiper and filter inspections. Rotate only compatible wheels. Check your model’s oil interval, which can be shorter than a year. Replace the engine air filter as needed.|加拿大 Lexus 首次 8,000 公里保養包括檢查煞車、雨刷及濾芯。只為相容輪胎換位。請核對車型的換油週期，可能少於一年。引擎空氣濾芯按需要更換。|加拿大 Lexus 首次 8,000 公里保养包括检查制动系统、雨刷和滤芯。只为兼容轮胎换位。请核对车型的换油周期，可能短于一年。发动机空气滤芯按需更换。|캐나다 렉서스의 첫 8,000 km 점검에는 브레이크, 와이퍼 및 필터 점검이 포함됩니다. 호환되는 타이어만 위치를 바꾸세요. 차종별 오일 교환 주기는 1년보다 짧을 수 있습니다. 엔진 에어 필터는 필요시 교환하세요.",
-    {sources:[guide,"https://www.lexus.ca/en/maintain-your-lexus/genuine-parts/air-filters/"]});
+    "Check cold tire pressure monthly. At the first 8,000 km check, inspect brakes, wipers and filters. Rotate compatible wheels only. Confirm which oil interval applies, 8,000 km or 6 months, or 16,000 km or 12 months.|每月檢查冷胎胎壓。首次 8,000 公里保養包括檢查煞車、雨刷和濾芯。僅為相容輪胎換位。請確認換油週期為 8,000 公里或 6 個月，還是 16,000 公里或 12 個月。|每月检查冷胎胎压。首次 8,000 公里保养包括检查制动系统、雨刷和滤芯。仅为兼容轮胎换位。请确认换油周期为 8,000 公里或 6 个月，还是 16,000 公里或 12 个月。|매월 냉간 타이어 공기압을 확인하세요. 첫 8,000 km 점검에는 브레이크, 와이퍼, 필터 점검이 포함됩니다. 호환되는 타이어만 위치를 바꾸세요. 오일 교환 주기가 8,000 km 또는 6개월인지, 16,000 km 또는 12개월인지 확인하세요.",
+    {sources:[guide,"https://www.lexus.ca/en/maintain-your-lexus/genuine-parts/air-filters/","https://www.lexus.ca/content/dam/lexus/documents/manuals/en/OM33333U/OM33333U.pdf#page=34","https://www.lexus.ca/en/know-your-lexus/coverage/extra-care-protection/"]});
   }
   if(["Toyota","Lexus"].includes(b)&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA/.test(s)){
    const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2026/simple-ways-to-keep-your-car-feeling-new/":"https://www.toyota.com/owners/maintenance-schedule"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/maintenance");

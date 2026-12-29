@@ -102,10 +102,16 @@ for(const [market,years] of Object.entries(directory)){
  }
  const curated=market==="CA"?window.LaneMazda.rows:[];
  for(const r of curated){
-  report("Mazda",r.model,r.engine,r.gear,r.drive,"",r.year,r.verified?"specific":"manual",window.LaneMazda.profiles[r.profile]);
-  if(r.verified){checkComparisons(r);recordIntervals("specific",window.LaneMazda.profiles[r.profile])}
-  count[r.verified?"specific":"manual"]++;
-  if(!r.verified)missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
+  const car={...r,market:"CA",make:"Mazda",kind:r.engine.includes("PHEV")?"PHEV":r.engine.includes("MHEV")?"HEV":""};
+  const result=r.verified?{rules:window.LaneMazda.profiles[r.profile],scope:"specific",sources:r.sources}:match(car);
+  const {rules,scope,sources}=result;
+  report("Mazda",r.model,r.engine,r.gear,r.drive,"",r.year,scope,rules);
+  if(scope!=="manual"){
+   assert(sources[0].startsWith("https://")&&Object.keys(rules).length);
+   checkComparisons(r.verified?r:{...car,...result});
+   recordIntervals(scope,rules);
+  }else missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
+  count[scope]++;
  }
  for(const [year,brands] of Object.entries(years))for(const [make,rows] of Object.entries(brands)){
   for(const [model,engine,gear,drive,kind] of rows){

@@ -2155,16 +2155,20 @@ const laneMoparChecks={
     if(!kind&&!/CORVETTE|2500|3500|HD\b|VOLT|\bEV\b|BLACKWING|HYBRID|DIESEL/.test(s)){
       const oil=us?host+"under-the-hood/engine-oil":{"Buick":"https://www.buick.ca/en/support/vehicle/engines-power/engine-oil","GMC":"https://www.gmccanada.ca/en/support/vehicle/engines-power/engine-oil","Cadillac":"https://www.cadillaccanada.ca/en/support/vehicle/engines-power/engine-transmission/engine-oil","Chevrolet":"https://www.chevrolet.ca/en/support/vehicle/engines-power/engine-transmission/How-to-maintain-your-vehicle-engine-Oil"}[b];
       const schedule=us?host+"maintenance/schedule/about-ice":service+"vehicle-inspection";
-      const rules={visit,oil:[0,12]};
+      const rules={visit,oil:[us?7500:0,12]};
       if(!/CAMARO|ATS[- ]V|CTS[- ]V|CT[45][- ]V|XLR|ZL1/.test(s))rules.rotate=visit;
-      if(ca)Object.assign(rules,{brakes:visit,brakeLines:visit,batteryCheck:visit,fluidCheck:visit,washer:visit});
+      if(ca)Object.assign(rules,{brakes:visit,brakeLines:visit,batteryCheck:visit,fluidCheck:visit,washer:visit,cabinCheck:[36000,0]});
       const note=withWheel([
         "With an oil life monitor, change the oil and filter when prompted or at least yearly. Service visits include an inspection. Check your manual for earlier limits, filters and fluids.",
         "如有機油壽命監測，請按提示更換機油及濾芯，最少每年一次。保養時亦需檢查車輛。請查閱手冊所列較短週期及濾芯和油液要求。",
         "如有机油寿命监测，请按提示更换机油和机滤，至少每年一次。保养时也要检查车辆。请查阅手册所列较短周期及滤芯和油液要求。",
         "오일 수명 모니터가 있다면 알림이 뜨거나 늦어도 1년이 되면 오일과 필터를 교환하세요. 정비 시 차량도 점검하세요. 더 짧은 주기와 필터 및 오일 교환 기준은 설명서를 확인하세요."
       ]);
-      return found(rules,schedule,"brand",note,{sources:[schedule,oil,guide].filter(Boolean)});
+      const more=ca?
+       "GM Canada suggests a cabin filter change at 36,000 km if fitted. Some manuals call for inspection and replacement only if needed.|GM 加拿大建議配有車廂濾芯的車輛在 36,000 公里更換，部分手冊只要求檢查並按需更換。|GM 加拿大建议配有空调滤芯的车辆在 36,000 公里更换，部分手册仅要求检查并按需更换。|GM 캐나다는 실내 필터가 있으면 36,000 km에 교환하도록 권장합니다. 일부 설명서는 점검 후 필요한 경우에만 교환하도록 안내합니다.":
+       "The oil life display takes priority over the mileage estimate. Inspect wipers each season and replace if worn.|機油壽命提示優先於預估里數。每季檢查雨刷，磨損時更換。|机油寿命提示优先于预计里程。每季检查雨刷，磨损时更换。|예상 거리보다 오일 수명 표시를 우선하세요. 계절마다 와이퍼를 확인하고 마모 시 교환하세요.";
+      return found(rules,schedule,"brand",note.split("|").map((n,i)=>n+" "+more.split("|")[i]).join("|"),
+       {sources:[schedule,oil,ca&&service+"filters",guide].filter(Boolean)});
     }
     if(ca&&kind==="Diesel"&&!/2500|3500|HD\b/.test(s)){
       return general({visit,rotate:visit,brakes:visit,brakeLines:visit,batteryCheck:visit,fluidCheck:visit,washer:visit},service+"vehicle-inspection",withWheel([
