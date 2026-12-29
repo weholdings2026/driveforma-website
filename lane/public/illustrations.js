@@ -123,7 +123,7 @@ function draw(item,lang,oilMode="flush"){
     (active?motion(glint("M118 3L264 1M171 -25L266 -3",white,3),"light"):""),
     "translate(0 "+(high?72:193)+")");
   };
-  art=box(318,23,72,210,30,rub,ink,4)+rep(10,i=>glint("M362 "+(37+19*i)+"l10 6 9 -6","#677a94",3))+
+  const corner=box(318,23,72,210,30,rub,ink,4)+rep(10,i=>glint("M362 "+(37+19*i)+"l10 6 9 -6","#677a94",3))+
    e(325,128,34,104,rub,ink,4)+e(325,128,27,79,rim)+e(325,128,19,66,ink)+
    box(283,106,47,44,9,metal)+path("M275 90H299L315 126L299 174H275L289 129Z",rim,ink,4)+
    dot(299,129,17,metal)+hex(299,129,10)+
@@ -131,8 +131,19 @@ function draw(item,lang,oilMode="flush"){
     box(-29,131,58,8,4,metal)+
     rep(5,i=>pipe("M-21 "+(49+18*i)+"q45 -2 42 7l-42 9",6)),
     "translate(159 0) rotate(-16)")+
-   wishbone(true)+wishbone(false)+pal(44,45,.72)+
-   (upper?tags([219,24,234,73],[361,34,289,74]):tags([190,232,199,198],[53,135,90,193]));
+   wishbone(true)+wishbone(false)+dot(100,upper?77:198,25,none,gold,3);
+  // Enlarge the selected inner pivot. The tear crosses the rubber between
+  // the two metal sleeves. Its outline stays visible with motion paused.
+  const tear="M-41 5L-31 -6L-34 -14L-20 -16L-21 -26L-10 -30L-5 -39L-3 -30L8 -31L13 -25L26 -26L17 -20L7 -23L4 -17Q-13 -21 -18 -5L-25 -8L-25 -3Z";
+  const bushing=dot(0,0,59,dark,gold,2.5)+dot(0,0,53,metal,ink,3)+dot(0,0,45,rub,ink,3)+
+   glint("M-36 17A40 40 0 0 0 33 23","#526580",3)+
+   glint("M-30 10A31 31 0 0 0 28 15",ink,2.5)+
+   path(tear,"#080d1c",red,2.6)+motion(glint("M-34 -14L-20 -16L-21 -26L-10 -30L-5 -39",gold,2.5),"light")+
+   dot(0,0,18,metal,ink,3)+dot(0,0,10,ink,"#62769d",2)+glint("M-12 -7Q-9 -13 -2 -14",white,2);
+  art=group(corner,"translate(82 16) scale(.87)")+
+   path(upper?"M83 75L165 61M137 162L187 95":"M139 102L188 178M78 184L163 210",none,gold,2,'stroke-dasharray="5 6"')+
+   group(bushing,"translate(91 130) scale(.94)")+pal(39,218,.74)+
+   tags(upper?[263,28,281,80]:[263,232,281,188],[43,34,80,107]);
  }else if(k==='bu'){
   // A bushing pressed into the eye of a suspension arm, enlarged on the right.
   const ring=(x,y)=>dot(x,y,17,rim)+dot(x,y,12,rub,ink,2)+dot(x,y,5,metal,ink,2);

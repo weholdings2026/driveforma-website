@@ -1546,7 +1546,7 @@ window.LanePlanner=(()=>{
   }
   // Keep inspection-only guides compact and outside all recurring service rules.
   for(const [heading,ids] of [
-   ["Control arms, steering & suspension|控制臂、轉向與懸掛|控制臂、转向与悬架|컨트롤 암, 조향 및 서스펜션",["lc","uc","bu","bj","sl","te"]],
+   ["Control arms, steering & suspension|控制臂、轉向與懸掛|控制臂、转向与悬架|컨트롤 암, 조향 및 서스펜션",["lc","uc","bj","sl","te"]],
    ["CV axles, boots & wheel bearings|半軸、防塵套與車輪軸承|半轴、防尘套与轮毂轴承|드라이브 샤프트, 부트 및 휠 베어링",["ax","bo","cj","wh"]]
   ]){
    const group=el("details");

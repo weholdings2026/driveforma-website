@@ -2266,7 +2266,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 47"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 46"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -2348,7 +2348,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===47,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===46,"compatible "+hash);
   const names=new Set();
   for(const option of serviceButtons()){
    option.onclick();
@@ -2356,7 +2356,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===47,"unique library items");
+  ok(names.size===46,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===serviceButtons()[0].value,"plain service URL starts at first menu item");
@@ -2378,23 +2378,23 @@ async function tests(files,origin="https://preview.example"){
   ok(filter(q)==="of","find the oil flush guide by "+q);
   ok(serviceButtons()[0].textContent==="Engine Oil Flush","consistent result for "+q);
  }
- ok(filter("")==="bf,fm,rm,fr,rr,bs,bo,ax,cj,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,bj,lc,sh,sl,bu,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
- for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","bu"],["suspension bushings","bu"],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["unlikely",""]]){
+ ok(filter("")==="bf,fm,rm,fr,rr,bs,bo,ax,cj,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
+ for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","lc,uc"],["suspension bushings","lc,uc"],["bushing","lc,uc"],["torn bushing","lc,uc"],["lower control arm bushings","lc"],["upper arm bushing","uc"],["LCA bushing","lc"],["UCA bushing","uc"],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"],["sway bar bushing",""],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(serviceButtons().length===47&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(serviceButtons().length===46&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
  ok(h("art").innerHTML.includes(apiNames.get("bf")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(serviceButtons().length===47,"escape clears search");
+ ok(serviceButtons().length===46,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
-  ok(active()===target&&h("art").innerHTML.includes(apiNames.get(target)[2]),"public service deep link "+code);
+  ok((code==="bu"?h("directory").hidden&&serviceButtons().length===0:active()===target)&&h("art").innerHTML.includes(apiNames.get(target)[2]),"public service deep link "+code);
  }
  home.window.location.hash="#services-zz";home.window.hashchange();ok(h("shell").hidden,"invalid library code");
  home.window.location.hash="#sample-alan";home.window.hashchange();ok(h("shell").hidden&&!h("incomplete").hidden,"invalid sample");
@@ -2542,7 +2542,7 @@ async function tests(files,origin="https://preview.example"){
  const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
  ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
  const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
- for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Suspension & steering",["sh","lc","uc","bu","bj","sl","te"]],["Tires & wheels",["ti","tr","ro","wb","wa","be","vs","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
+ for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Suspension & steering",["sh","lc","uc","bj","sl","te"]],["Tires & wheels",["ti","tr","ro","wb","wa","be","vs","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
  click("new");check("at");check("mt");ok(g("preview").href.endsWith("#2EXXXXzM1"),"one transmission type per guide");
  g("paste").value="ATF, MTF, cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"conflicting transmissions require review");
@@ -2635,9 +2635,8 @@ async function tests(files,origin="https://preview.example"){
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"do not infer an ambiguous or declined repair");
  // One explanation per repair. Different parts on different corners can coexist.
  const chassisCases=[
-  ["lc","zL","Replace left rear lower control arm assembly","Replace both front lower control arms","R&R RR LCA","Rear lower control arm","LF and RF LCAs","lower wishbone"],
-  ["uc","zU","Front upper control arms","UCA","LR upper arm replacement","R&R right rear upper control arm"],
-  ["bu","zD","Lower control arm rear bushings","suspension bushings","sway bar bushings","Replace LF LCA bushing","upper control arm bushing"],
+  ["lc","zL","Replace left rear lower control arm assembly","Replace both front lower control arms","R&R RR LCA","Replace LF lower control arm due to a torn bushing","Rear lower control arm","LF and RF LCAs","lower wishbone"],
+  ["uc","zU","Front upper control arms","UCA","LR upper arm replacement","R&R right rear upper control arm","Replace both upper arms for torn bushings"],
   ["bj","zJ","Replace RF lower ball joint","upper ball joints","LBJ","balljoint"],
   ["sl","zN","sway bar end links","rear stabilizer links","front swaybar links","end links"],
   ["te","zY","outer tie rod ends","Replace left inner tie rod","RH outer tie rod end"],
@@ -2663,9 +2662,21 @@ async function tests(files,origin="https://preview.example"){
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2E22M5zLzF2"),"combine positions and exclude declined parts");
  g("paste").value="Control arms, axle seal, rear axle assembly, boot, bushings, inspect ball joints, tie rod boot, torn CV boot, CV axle or boot, wheel bearing noise, oil change";click("import");
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXzO1"),"ambiguous parts and findings require review");
- g("paste").value="LF LCA, RR UCA, suspension bushings, CV axle, axle boot, CV joint, HOF, front shocks";click("import");
- ok(g("matching").hidden&&g("preview").href.endsWith("#2EXXXXOzHzLzUzDzXzFzQ8"),"distinct repairs coexist with older codes");
+ // A bushing can guide a search without authorizing a larger repair on import.
+ for(const [q,ids] of [["bushing","lc,uc"],["suspension bushings","lc,uc"],["torn LCA bushing","lc"],["front lower control arm rear bushing","lc"],["upper control arm bushings","uc"],["sway bar bushings",""],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"]]){
+  ok(findService(q).map(l=>l.children[0].value).join()===ids,"search bushing in arm guides "+q);
+  g("paste").value=q;click("import");
+  ok(g("total").textContent==="0"&&!g("matching").hidden&&g("copy").disabled,"bushing note alone needs review "+q);
+ }
+ for(const note of ["Replace LF LCA bushing","Replace upper control arm bushing","Torn bushing","Suspension bushing replacement","Replace sway bar bushings","Replace lower control arm bushing due to a torn bushing","更換懸掛襯套","更换悬架衬套","서스펜션 부싱 교환"]){
+  g("paste").value=note+", HOF";click("import");
+  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXO1"),"do not infer an arm "+note);
+ }
+ g("paste").value="LF LCA, RR UCA, CV axle, axle boot, CV joint, HOF, front shocks";click("import");
+ ok(g("matching").hidden&&g("preview").href.endsWith("#2EXXXXOzHzLzUzXzFzQ7"),"distinct repairs coexist with older codes");
  for(const lang of "ETSK"){
+  const legacy=run("index.html","#services-bu"+["","-tc","-sc","-ko"]["ETSK".indexOf(lang)]);
+  ok(legacy.get("ln-directory").hidden&&legacy.get("ln-pager").hidden&&legacy.get("ln-count").textContent==="1 / 1","retired page is informational "+lang);
   const selectedRepairs=run("index.html","#2"+lang+"XXXXzLzUzDzXzFzQ6");
   ok(serviceButtons(selectedRepairs.get("ln-list")).map(b=>b.value).join()==="bo,ax,cj,lc,bu,uc","shared repair guides "+lang);
  }
@@ -2689,6 +2700,10 @@ async function tests(files,origin="https://preview.example"){
      if(c.brief){
       ok(c.names[lang].includes(c.cut[lang])&&c.tags.every(tag=>art.includes(tag[lang]))&&!/NaN|undefined/.test(art),"localized schematic "+c.key+" "+lang);
       ok(test.get("ln-timing").children.some(box=>box.children.some(el=>el.name==="summary")),"source list "+c.key);
+     }
+     if(["lc","uc"].includes(c.key)){
+      ok(c.tags[1][lang]===["Torn bushing","撕裂的襯套","撕裂的衬套","찢어진 부싱"][lang]&&art.includes(c.tags[1][lang]),"torn bushing callout "+c.key);
+      ok(text("why").includes(["surface crack","表面","表面","잔금"][lang])&&text("benefit").includes(["pressing","壓","压","압입"][lang]),"bushing condition and assembly labour "+c.key+" "+lang);
      }
      if(c.key==="sh"){
       ok(c.names[lang]===["Shock absorber replacement","更換避震器","更换减振器","쇼크 업소버 교환"][lang],"general shock title "+lang);
@@ -2797,7 +2812,8 @@ async function tests(files,origin="https://preview.example"){
  const walk=n=>n&&typeof n==="object"?[n,...n.children.flatMap(walk)]:[];
  const tree=()=>walk(planner.get("ln-planner")),query=f=>tree().find(f);
  ok(!files["planner.js"].includes("116,000")&&query(n=>n.placeholder==="Enter km"),"neutral odometer hint");
- for(const id of ["sh","vs","be","wa","lc","uc","bu","bj","te","sl","ax","bo","cj","wh"])ok(query(n=>n.href==="#services-"+id),"condition-based item "+id);
+ ok(!query(n=>n.href==="#services-bu"),"no standalone bushing job in planner");
+ for(const id of ["sh","vs","be","wa","lc","uc","bj","te","sl","ax","bo","cj","wh"])ok(query(n=>n.href==="#services-"+id),"condition-based item "+id);
  const control=name=>query(n=>n.name===name);
  const choose=(key,val)=>{const n=control(key);ok(n&&!n.disabled&&n.children.some(o=>o.value===val),"select "+key+" "+val);n.value=val;n.onchange()};
  const roadOptions=()=>control("roadYear").children.slice(1).map(x=>x.value);
