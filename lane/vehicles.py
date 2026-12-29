@@ -211,6 +211,89 @@ def collect_with_retry(task):
             if batch:break
     return batch
 
+def add_ferrari(fleet):
+    """Fill documented listing gaps without changing saved vehicle identities."""
+    # These are vehicle specifications, never maintenance or recall advice.
+    # Leave absent years absent if the main build lost an entire source year.
+    def add(market, first, last, model, spec, gear, driven="RWD", kind=""):
+        for year in range(first, last+1):
+            makes = fleet.get(market, {}).get(str(year))
+            if makes is None:
+                continue
+            rows = makes.setdefault("Ferrari", [])
+            # Prefer the feed if it starts including this model. Some variants
+            # have both a gated manual and an automated six-speed transmission.
+            if any(norm(name) == norm(model) and (box == "M6") == (gear == "M6")
+                   for name, _, box, _, _ in rows):
+                continue
+            rows.append([model, spec, gear, driven, kind])
+
+    v8_turbo = engine("3.9", 8, "", "Turbo")
+    v12 = engine("6.3", 12, "")
+    v12_65 = engine("6.5", 12, "")
+    hybrid = engine("6.3", 12, "HEV")
+    plug6 = engine("2.9", 6, "PHEV", "Turbo")
+    plug8 = engine("3.9", 8, "PHEV", "Turbo")
+
+    # Canadian model years from the affected-products tables at
+    # https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2022534-ferrari
+    # Other record suffixes at the same URL: 2021667 (458 & 488), 2019289
+    # (tdf & California T), 2020471 (812), 2023178-ferrari (SF90),
+    # 2023287-ferrari (296) and 2024661-ferrari (F8 Spider & Roma).
+    # Canadian trims and specifications by model/year, including 599, F8,
+    # Portofino M and Purosangue: https://www.guideautoweb.com/en/makes/ferrari/
+    # e.g. /599/2011/, /488/2020/specifications/pista-spider/, /812/2023/.
+    add("CA", 2010, 2015, "458 Italia", engine("4.5", 8, ""), "AM7")
+    add("CA", 2014, 2015, "458 Speciale", engine("4.5", 8, ""), "AM7")
+    add("CA", 2012, 2015, "458 Spider", engine("4.5", 8, ""), "AM7")
+    add("CA", 2016, 2019, "488 GTB", v8_turbo, "AM7")
+    add("CA", 2019, 2020, "488 Pista", v8_turbo, "AM7")
+    add("CA", 2020, 2020, "488 Pista Spider", v8_turbo, "AM7")
+    add("CA", 2016, 2019, "488 Spider", v8_turbo, "AM7")
+    for gear in ("AS6", "M6"):
+        add("CA", 2011, 2011, "599 GTB Fiorano", engine("6.0", 12, ""), gear)
+        add("CA", 2011, 2011, "612 Scaglietti", engine("5.7", 12, ""), gear)
+    add("CA", 2011, 2011, "599 GTO", engine("6.0", 12, ""), "AS6")
+    add("CA", 2018, 2021, "812 Superfast", v12_65, "AM7")
+    add("CA", 2021, 2023, "812 GTS", v12_65, "AM7")
+    add("CA", 2022, 2023, "812 Competizione", v12_65, "AM7")
+    add("CA", 2023, 2023, "812 Competizione A", v12_65, "AM7")
+    add("CA", 2009, 2014, "California", engine("4.3", 8, ""), "AS7")
+    add("CA", 2015, 2018, "California T", v8_turbo, "AM7")
+    add("CA", 2013, 2017, "F12 Berlinetta", v12, "AM7")
+    add("CA", 2016, 2017, "F12 tdf", v12, "AM7")
+    add("CA", 2021, 2023, "F8 Spider", v8_turbo, "AM7")
+    add("CA", 2020, 2022, "F8 Tributo", v8_turbo, "AM7")
+    add("CA", 2012, 2016, "FF", v12, "AM7", "AWD")
+    add("CA", 2017, 2020, "GTC4Lusso", v12, "AM7", "AWD")
+    add("CA", 2018, 2020, "GTC4Lusso T", v8_turbo, "AM7")
+    add("CA", 2013, 2015, "LaFerrari", hybrid, "AM7", "RWD", "HEV")
+    add("CA", 2017, 2017, "LaFerrari Aperta", hybrid, "AM7", "RWD", "HEV")
+    add("CA", 2019, 2021, "Portofino", v8_turbo, "AM7")
+    add("CA", 2021, 2023, "Portofino M", v8_turbo, "AM8")
+    add("CA", 2023, 2023, "Purosangue", v12_65, "AM8", "AWD")
+    add("CA", 2021, 2023, "Roma", v8_turbo, "AM8")
+    add("CA", 2021, 2023, "SF90 Spider", plug8, "AM8", "AWD", "PHEV")
+    add("CA", 2021, 2023, "SF90 Stradale", plug8, "AM8", "AWD", "PHEV")
+    add("CA", 2022, 2023, "296 GTB", plug6, "AM8", "RWD", "PHEV")
+    add("CA", 2023, 2023, "296 GTS", plug6, "AM8", "RWD", "PHEV")
+
+    # https://verificacionvehicular.sedema.cdmx.gob.mx/Listado/ lists the
+    # first and last model year, cylinders and displacement for these five.
+    # The separate Mexican hybrid exemption list does not specify model years.
+    add("MX", 2025, 2026, "12Cilindri", v12_65, "DCT8")
+    add("MX", 2025, 2026, "12Cilindri Spider", v12_65, "DCT8")
+    add("MX", 2026, 2026, "Amalfi", v8_turbo, "DCT8")
+    add("MX", 2025, 2026, "Purosangue", v12_65, "DCT8", "AWD")
+    add("MX", 2025, 2026, "Roma Spider", v8_turbo, "DCT8")
+
+    # US nomenclature and model years, preserving the original EPA rows.
+    # https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V329-3277.pdf#page=3
+    # https://www.carfax.com/Research/Ferrari/296-GTB/2024
+    # https://www.carfax.com/Research/Ferrari/296-GTS/2024
+    add("US", 2023, 2024, "296 GTB", plug6, "Automatic (AM-S8)", "RWD", "PHEV")
+    add("US", 2023, 2024, "296 GTS", plug6, "Automatic (AM-S8)", "RWD", "PHEV")
+
 def build(directory):
     tasks=[("US",US)]+[("CA",url) for url in CA]+[("MX",year) for year in MX]
     records=set()
@@ -256,6 +339,7 @@ def build(directory):
         if not restored:
             raise RuntimeError("Missing Canadian vehicle data: "+src.split("/")[-1])
         print("Lane catalogue retained Canadian rows", src.split("/")[-1], restored)
+    add_ferrari(fleet)
     for region,years in fleet.items():
         brands={make for makes in years.values() for make in makes}
         count=sum(len(models) for makes in years.values() for models in makes.values())

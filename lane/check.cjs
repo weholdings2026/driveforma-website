@@ -167,7 +167,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"US","make":"Mitsubishi","model":"Outlander 2WD","engine":"2.5 L · 4 cyl","gear":"Automatic (AV-S8)","drive":"FWD","kind":"","year":2024},"rules":{"oilLimit":[10000,12],"rotate":[7500,0]},"scope":"specific"},
  {"row":{"market":"US","make":"Mitsubishi","model":"Eclipse Sportback","engine":"BEV · 160 kW AC 3-phase","gear":"Automatic (A1)","drive":"FWD","kind":"BEV","year":2027},"rules":{"brakeFluidSevere":[15000,12],"coolEV":[125000,180,75000,60]}},
  {"row":{"market":"CA","make":"Toyota","model":"GR Supra 3.0","engine":"3.0 L · 6 cyl","gear":"M6","drive":"","kind":"","year":2026},"rules":{}},
- {"row":{"market":"US","make":"Toyota","model":"GR Supra","engine":"3.0 L · 6 cyl · Turbo","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2025},"rules":{}},
+ {"row":{"market":"US","make":"Toyota","model":"GR Supra","engine":"3.0 L · 6 cyl · Turbo","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2025},"scope":"monitor","scope":"monitor","rules":{"oil":[10000,12],"oilSevere":[5000,6],"brakeFluid":[30000,36,20000,24],"air":[40000,0],"plug":[40000,0]}},
 
  {"row":{"market":"CA","make":"Subaru","model":"Forester Hybrid AWD","engine":"2.5 L · 4 cyl · HEV","gear":"AV6","drive":"AWD","kind":"HEV","year":2026},"rules":{"visit":[10000,6],"oil":[10000,6],"oilSevere":[5000,3],"rotate":[10000,6]}},
 
@@ -391,7 +391,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"US","make":"Hyundai","model":"Sonata","engine":"2.5 L · 4 cyl · Turbo","gear":"Automatic (AM-S8)","drive":"FWD","kind":"","year":2022},"rules":{"oil":[8000,12],"air":[24000,36],"rotate":[8000,0],"plug":[96000,0],"cool":[120000,120,30000,24],"beltCheck":[48000,72,8000,12]}},
  {"row":{"market":"US","make":"Hyundai","model":"Tucson Plug-in Hybrid","engine":"1.6 L · 4 cyl · Turbo · PHEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"PHEV","year":2023},"rules":{"oil":[8000,12],"air":[24000,36],"rotate":[8000,12],"plug":[48000,0],"cool":[120000,120,24000,24],"cabin":[16000,24]}},
  {"row":{"market":"CA","make":"Subaru","model":"XV Crosstrek Hybrid AWD","engine":"2.0 L · 4 cyl · HEV","gear":"AV","drive":"AWD","kind":"HEV","year":2014},"rules":{"visit":[10000,6]}},
- {"row":{"market":"US","make":"Toyota","model":"GR Supra","engine":"3.0 L · 6 cyl · Turbo","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2026},"rules":{"oilLimit":[10000,12],"oilSevere":[5000,6],"brakeFluid":[0,36,0,24]}},
+ {"row":{"market":"US","make":"Toyota","model":"GR Supra","engine":"3.0 L · 6 cyl · Turbo","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2026},"scope":"monitor","scope":"monitor","rules":{"oil":[10000,12],"oilSevere":[5000,6],"brakeFluid":[30000,36,20000,24],"air":[40000,0],"plug":[40000,0]}},
  {"row":{"market":"US","make":"Toyota","model":"GR 86","engine":"2.4 L · 4 cyl","gear":"Manual 6-spd","drive":"RWD","kind":"","year":2025},"rules":{"oil":[7500,7.5],"oilSevere":[3750,3],"cabin":[15000,15],"air":[30000,30],"brakeFluid":[30000,30],"plug":[60000,60],"brakes":[15000,15],"cool":[135000,132,75000,72]}},
 
  {"row":{"market":"US","make":"Kia","model":"Optima","engine":"2.4 L · 4 cyl","gear":"Automatic 4-spd","drive":"FWD","kind":"","year":2006},"rules":{"oil":[7500,12]}},
@@ -1788,7 +1788,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Jaguar","year":2013,"model":"XF","engine":"3.0 L · 6 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{}},
  {"row":{"market":"US","make":"Aston Martin","year":2024,"model":"DB12","engine":"4.0 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"oil":[9300,0],"rearDiff":[40000,0]}},
  {"row":{"market":"CA","make":"Aston Martin","year":2019,"model":"DB11","engine":"5.2 L · 12 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[16000,12]}},
- {"row":{"market":"US","make":"Ferrari","year":2017,"model":"488 GTB","engine":"3.9 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[12427,12]}},
+ {"row":{"market":"US","make":"Ferrari","year":2017,"model":"488 GTB","engine":"3.9 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[12500,12]}},
  {"row":{"market":"CA","make":"Lamborghini","year":2025,"model":"Revuelto","engine":"6.5 L · 12 cyl","kind":"PHEV","gear":"AS8","drive":"AWD"},"rules":{"visit":[15000,12]}},
  {"row":{"market":"US","make":"Honda","model":"CIVIC CNG","year":2006,"engine":"2.4 L · 4 cyl","gear":"A5","drive":"FWD","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
  {"row":{"market":"US","make":"Honda","model":"CIVIC Hybrid","year":2009,"engine":"2.4 L · 4 cyl","gear":"A5","drive":"FWD","kind":"HEV"},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},

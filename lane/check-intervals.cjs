@@ -71,4 +71,29 @@ module.exports=({LaneMarket})=>{
   assert.deepEqual(diesel.rules.fuelFilter,[market==="CA"?32000:20000,0]);
   assert(!diesel.rules.plug);
  }
+ // Ferrari. Differentiate confirmed predictive plans, older owner manuals and special editions.
+ const ferrari=(c,y,m)=>get(c,y,"Ferrari",m,"3.9 L · 8 cyl","AM7");
+ for(const [market,d] of [["CA",20000],["US",12500]]){
+  const f8=ferrari(market,2020,"F8 Tributo");
+  assert.deepEqual(f8.rules.visit,[d,12]);
+  assert.deepEqual(f8.rules.oil,[d,24]);
+  assert(!f8.predictive);
+  const gtb=ferrari(market,2017,"488 GTB");
+  assert.deepEqual(gtb.rules.visit,[d,12]);
+  assert.deepEqual(gtb.predictive,[d,24]);
+  assert(!gtb.rules.oil);
+  assert.deepEqual(ferrari(market,2015,"F12 Berlinetta").rules.cabin,[0,12]);
+  assert.deepEqual(ferrari(market,2011,"458 Italia").rules.visit,[0,12]);
+  assert(!ferrari(market,2021,"F8 Spider").rules.oil);
+  assert.deepEqual(ferrari(market,2017,"LaFerrari Aperta").rules.visit,[0,12]);
+  assert(!ferrari(market,2018,"Unknown").rules.visit);
+ }
+ assert.deepEqual(ferrari("US",2023,"Monza SP2").rules,{oil:[12500,24]});
+ assert.deepEqual(ferrari("CA",2008,"F430 Coupe").rules.cabin,[0,12]);
+ assert.deepEqual(ferrari("MX",2026,"Amalfi").rules.visit,[20000,12]);
+ assert.deepEqual(ferrari("US",2023,"F175 AHA").rules.visit,[12500,12]);
+ const elise=get("US",2006,"Lotus","Elise/Exige","1.8 L · 4 cyl","Manual 6-spd");
+ assert.deepEqual(elise.rules.oilSevere,[4000,6]);
+ assert.deepEqual(elise.rules.mt,[45000,72]);
+ assert(!elise.rules.brakeFluid);
 };
