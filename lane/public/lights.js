@@ -3,6 +3,7 @@
 // Each row holds [name, action, explanation] in English, Hant, Hans and Korean.
 // Preserve IDs. Customers may have saved a link to an individual symbol.
 window.LaneLights = (() => {
+ const brakeSupportTerms="Mazda i-ACTIVSENSE SBS SCBS smart city brake support automatic emergency braking AEB forward collision crashing two 2 cars star starburst impact arrow left sensor radar camera 馬自達 马自达 萬事得 智能 智慧 城市 碰撞 防撞 兩架車 两辆车 自動煞車 自动刹车 制動 制动 輔助 辅助 箭頭 箭头 星 마쓰다 마쯔다 스마트 시티 브레이크 지원 서포트 전방충돌 충돌방지 긴급제동 자동제동 추돌 화살표 별";
  const entries = [
   {id:"cel",colors:["amber"],aliases:"check engine light service soon MIL malfunction indicator blinking flashing steady motor emissions misfire yellow solid 引擎燈 故障燈 发动机灯 故障灯 閃爍 闪烁 常亮 emission 체크엔진 엔진체크 엔진경고등 엔진모양 배출가스 배기가스 실화 떨림 깜빡임 점멸 점등 출력저하",copy:[
    ["Check engine (CEL)","Flashing while driving, shaking or losing power? Ease off, pull over safely away from dry grass, switch off and get help. A steady light with normal driving calls for a prompt check.","The car has detected an engine or emissions problem. A flashing light often means a misfire, when a cylinder fails to burn its fuel properly. Unburned fuel can overheat the catalytic converter, the part that cleans up exhaust gases. A technician can read the stored fault codes and test for the cause."],
@@ -94,7 +95,7 @@ window.LaneLights = (() => {
    ["驻车制动（手刹）","红色 P 通常表示已启用驻车制动。若无法松开，或松开后红色制动警告灯仍亮，切勿继续行驶。请安全停车，确保车辆不会溜动并求助。","驻车制动能在停车后保持车辆静止。松开手刹前，P 常亮通常属于正常现象。若 P 闪烁或黄色 EPB 灯亮起，电子手刹可能无法正常拉起或松开。如车辆可能溜动，请持续踩住刹车踏板并求助。"],
    ["주차 브레이크","빨간 P는 보통 주차 브레이크가 걸려 있다는 뜻입니다. 주차 브레이크가 풀리지 않거나 풀어도 빨간 브레이크 경고등이 계속 켜져 있으면 운전하지 마세요. 안전하게 정차하고 차가 움직이지 않도록 한 뒤 도움을 요청하세요.","주차 브레이크는 주차 중 차가 움직이지 않게 합니다. 풀기 전까지 P가 계속 켜져 있는 것은 대개 정상입니다. P가 깜빡이거나 노란 EPB 표시가 켜지면 전자식 주차 브레이크를 걸거나 푸는 데 문제가 있을 수 있습니다. 차가 굴러갈 우려가 있으면 브레이크 페달을 계속 밟고 도움을 요청하세요."]
   ]},
-  {id:"belt",colors:["red"],aliases:"seatbelt seat belt person buckle unbuckled safety 安全帶 安全带 안전띠 안전밸트 시트벨트 벨트 버클 미착용",copy:[
+  {id:"belt",colors:["red"],aliases:"Mazda seatbelt seat belt person buckle unbuckled safety 安全帶 安全带 안전띠 안전밸트 시트벨트 벨트 버클 미착용",copy:[
    ["Seat belt","Someone may be unbuckled. Stop safely and check every occupied seat before moving. If a belt won’t latch, leave that seat empty. Do not drive with a faulty driver’s belt.","A properly worn belt keeps you in place during a sudden stop or crash. The lap strap should sit low across your hips and the shoulder strap should cross the middle of your chest. A heavy bag on a passenger seat can trigger a reminder, so secure it elsewhere. If the alert continues with everyone buckled, have the buckle and seat sensor checked."],
    ["安全帶","可能有人未扣好安全帶。請安全停車，確認每位乘客和司機已扣好才起步。若帶扣無法扣緊，請勿使用該座位。司機的安全帶有故障時切勿駕駛。","正確佩戴安全帶有助在急停或碰撞時固定身體。腰帶應低繞髖部，肩帶應斜跨胸口中央。放在乘客座上的重袋也可能觸發提示，請移到其他位置並固定。若全部人扣好後仍有提示，請安排檢查帶扣和座椅感應器。"],
    ["安全带","可能有人未系好安全带。请安全停车，确认每位乘客和驾驶员已系好才起步。若带扣无法扣紧，请勿使用该座位。驾驶员的安全带有故障时切勿驾驶。","正确佩戴安全带有助于在急停或碰撞时固定身体。腰带应低绕髋部，肩带应斜跨胸部中央。放在乘客座上的重包也可能触发提醒，请移到其他位置并固定。若所有人系好后仍有提醒，请安排检查带扣和座椅传感器。"],
@@ -124,13 +125,19 @@ window.LaneLights = (() => {
    ["燃油不足","油量偏低，请尽快在安全地点加油。若估计无法开到加油站，请安全靠边停车并联系道路救援。","当油量低于车辆设定的水平时，加油机图标就会亮起。仪表显示的剩余续航里程只是估算。例如长时间上坡或堵车，燃油可能比预期更快耗尽。若在车流中耗尽燃油，车辆可能无法驶离车道。"],
    ["연료 부족 경고등","연료가 얼마 남지 않았습니다. 안전하게 주유할 수 있는 곳이 나오면 바로 주유하세요. 주유소까지 가기 어려울 것 같으면 안전하게 정차하고 비상 급유를 요청하세요.","남은 연료가 차종별 기준보다 적어지면 주유기 표시가 켜집니다. 계기판의 주행 가능 거리는 남은 연료로 갈 수 있는 예상 거리입니다. 긴 오르막길이나 교통 정체로 연료가 예상보다 빨리 떨어질 수 있습니다. 주행 중 연료가 바닥나면 차를 안전한 곳으로 옮기기 어려울 수 있습니다."]
   ]},
+  {id:"fuel-door",colors:["white"],aliases:"Mazda gas petrol fuel gauge pump tank arrow triangle left right side cap filler lid flap range 加油 油箱 油槍 油枪 加油機 加油机 三角 左 右 箭頭 箭头 油蓋 油盖 주유기 주유구 주유소 연료계 화살표 삼각형 왼쪽 오른쪽",copy:[
+   ["Fuel door arrow","The little triangle beside the pump points to the side of the car with the fuel door. A left arrow means you fill up on the left.","The arrow can stay visible even with a full tank. The bars between E and F show how much fuel remains. A separate yellow pump light warns you when fuel is low."],
+   ["加油口方向箭頭","油錶上加油機旁的小三角形指向油箱蓋所在的一側。箭頭向左，就在車身左邊加油。","即使油箱已滿，箭頭仍可一直顯示。E 與 F 之間的格數表示剩餘油量。油量偏低時，另一個黃色加油機符號才會亮起。"],
+   ["加油口方向箭头","油表上加油机旁的小三角形指向油箱盖所在的一侧。箭头向左，就在车身左侧加油。","即使油箱已满，箭头仍可一直显示。E 和 F 之间的格数表示剩余油量。油量偏低时，另一个黄色加油机图标会亮起。"],
+   ["주유구 방향 화살표","연료계의 주유기 그림 옆에 있는 작은 삼각형이 주유구 방향을 가리킵니다. 왼쪽을 가리키면 차 왼쪽에 주유구가 있습니다.","연료가 가득 차 있어도 화살표는 계속 보일 수 있습니다. E와 F 사이의 눈금은 남은 연료량을 보여 줍니다. 연료가 부족하면 별도의 노란색 주유기 경고등이 켜집니다."]
+  ]},
   {id:"washer",colors:["amber"],aliases:"washer fluid windscreen windshield spray water low wiper 玻璃水 雨刷 噴水 喷水 水撥 워셔액 워셔액부족 워셔 오셔액 와이퍼 앞유리 분수 물줄기",copy:[
    ["Washer fluid","If you can’t see clearly, pull over safely. Washer fluid is low. Refill the washer reservoir while parked before you need the spray again.","Washer fluid loosens dirt so the wipers can clear the glass. For example, road salt can smear across a dry windshield and make it hard to see in the glare of headlights. Use fluid rated for your coldest driving conditions. If the reservoir is full but nothing sprays, have the system checked."],
    ["玻璃清洗液不足","視線受阻時請先安全靠邊停車。玻璃清洗液不足，請停車後補充，以免需要噴水時用盡。","玻璃清洗液有助鬆開污垢，讓水撥抹淨玻璃。例如擋風玻璃乾燥時，水撥可能把路鹽抹開，遇上迎面車燈更難看清路面。請選用能抵禦當地最低氣溫的清洗液。若加滿後仍無法噴出，請安排檢查。"],
    ["玻璃水不足","视线受阻时请先安全靠边停车。玻璃水不足，请停车后补充，以免需要喷水时用完。","玻璃水有助于软化污垢，让雨刷刮净玻璃。例如挡风玻璃干燥时，雨刷可能把路盐抹开，遇到对向车灯更难看清路面。请选择适合当地最低气温的玻璃水。若加满后仍无法喷出，请安排检查。"],
    ["워셔액 부족 경고등","시야가 흐리면 안전한 곳에 정차하세요. 워셔액이 부족합니다. 다시 분사할 일이 생기기 전에 차를 세운 상태에서 워셔액을 보충하세요.","워셔액은 유리에 붙은 오염물을 불려 와이퍼가 닦아 내도록 돕습니다. 예를 들어 마른 앞유리에 제설제가 번지면 마주 오는 차의 전조등 빛에 눈이 부셔 앞이 잘 안 보일 수 있습니다. 주행 지역의 최저 기온에 맞는 워셔액을 사용하세요. 탱크가 가득 찼는데도 분사되지 않으면 점검받으세요."]
   ]},
-  {id:"service",colors:["amber","white"],aliases:"wrench spanner maintenance oil change service due reminder tool 扳手 士巴拿 保養 保养 換油 换油 렌치 스패너 공구 정기점검 점검시기 서비스 정비시기 오일교환",copy:[
+  {id:"service",colors:["amber","white"],aliases:"Mazda wrench spanner maintenance oil change service due reminder tool 扳手 士巴拿 保養 保养 換油 换油 렌치 스패너 공구 정기점검 점검시기 서비스 정비시기 오일교환",copy:[
    ["Wrench or service due","If you lose power or see a fault message, pull over safely and get help. If the wrench is a maintenance reminder, check which service is due and book it.","A wrench has different meanings across brands. On one car it might mean an oil change is due, while on another it can indicate a fault affecting how power reaches the wheels. Check the accompanying message before resetting anything. A red oil pressure warning calls for an immediate safe stop and engine shutdown, even after a recent oil change."],
    ["扳手或保養提示","若動力突然下降或儀錶顯示故障，請安全靠邊停車求助。若扳手圖示是保養提示，請查看到期項目並預約。","扳手圖示的意思因品牌而異。例如某些車款用來提示更換機油，另一些則表示傳動系統可能有故障，影響動力傳送。重設任何提示前，請先看清相關訊息。即使剛換機油，紅色油壓警示亮起時仍須立即安全停車並熄匙。"],
    ["扳手或保养提醒","若动力突然下降或仪表显示故障，请安全靠边停车并求助。若扳手图标是保养提醒，请查看到期项目并预约。","扳手图标的含义因品牌而异。例如有些车型用它提醒更换机油，另一些则表示动力传动系统可能发生故障，影响动力传递。重置任何提醒前，请先看清相关信息。即使刚换过机油，红色油压警告灯亮起时仍须立即安全停车并熄火。"],
@@ -148,11 +155,23 @@ window.LaneLights = (() => {
    ["车外灯光故障","车外灯光可能失灵。请安全停车，检查前灯、转向灯、刹车灯和尾灯，确保必要灯光正常再行驶。","这个警告可能表示灯泡烧坏或电路故障。例如刹车灯不亮，后车司机可能较晚发现您正在减速。仪表可能会指出需要检查哪盏灯。车辆停稳并启用驻车制动后，可请人帮忙查看您踩下刹车时灯光是否正常。"],
    ["외부 조명 이상","차량 외부의 등이 꺼졌을 수 있습니다. 안전하게 주차한 뒤 전조등, 방향지시등, 브레이크등과 미등을 확인하세요. 주행에 필요한 조명이 정상적으로 작동해야 다시 운전할 수 있습니다.","전구가 나가거나 전기 계통에 이상이 생기면 켜질 수 있습니다. 예를 들어 브레이크등이 꺼지면 뒤차 운전자가 감속을 늦게 알아챌 수 있습니다. 확인할 등이 계기판에 표시되기도 합니다. 차가 움직이지 않도록 안전하게 주차한 뒤 브레이크 페달을 밟을 때 뒤에서 다른 사람이 브레이크등을 확인하도록 하세요."]
   ]},
-  {id:"fcw",colors:["amber","red"],aliases:"forward collision alert crash cars star radar camera braking AEB FCW PCS SBS automatic emergency sensor 碰撞 防撞 自動煞車 自动刹车 雷達 雷达 전방충돌 충돌방지 긴급제동 자동제동 추돌 경고음 자동차",copy:[
+  {id:"fcw",colors:["amber","red"],aliases:"forward collision alert crash cars star radar camera braking AEB FCW PCS automatic emergency sensor 碰撞 防撞 自動煞車 自动刹车 雷達 雷达 전방충돌 충돌방지 긴급제동 자동제동 추돌 경고음 자동차",copy:[
    ["Forward collision alert","Look ahead and brake immediately if needed. A red alert or urgent chime can mean you’re closing in too fast. Never wait for automatic braking.","The system estimates how quickly the gap ahead is shrinking, for example when the car in front brakes hard. A collision warning alone won’t slow your car. A steady amber light can mean the feature is off, blocked or faulty, so leave extra room. Once parked safely, check for snow or dirt near the camera or radar and have persistent faults checked."],
    ["前方碰撞警示","立即留意前方，需要時馬上煞車。紅色警示或急促響聲可能表示與前車的距離正迅速縮短，切勿等待自動煞車。","例如前車急煞時，系統會估算車距縮短的速度。單靠碰撞警示功能無法令車輛減速。黃燈長亮可能表示功能已關閉、感應器受阻或系統故障，請增加車距。安全停車後查看鏡頭或雷達附近有否積雪或污垢，故障持續請檢修。"],
    ["前方碰撞预警","立即观察前方，需要时马上刹车。红色警告或急促提示音可能表示与前车的距离正迅速缩短，切勿等待自动刹车。","例如前车急刹时，系统会估算车距缩短的速度。单靠碰撞预警功能无法让车辆减速。黄灯常亮可能表示功能已关闭、传感器受阻或系统故障，请增大车距。安全停车后查看摄像头或雷达附近是否有积雪或污垢，故障持续请检修。"],
    ["전방 충돌 경고","앞을 보고 필요하면 즉시 브레이크를 밟으세요. 빨간 경고나 다급한 경고음은 앞차와의 거리가 너무 빨리 줄고 있다는 뜻일 수 있습니다. 자동 제동이 작동할 때까지 기다리지 마세요.","앞차가 급제동할 때처럼 전방의 거리가 얼마나 빨리 줄어드는지 계산합니다. 충돌 경고만으로는 차가 감속하지 않습니다. 노란 경고등이 계속 켜지면 기능이 꺼졌거나 센서가 가려졌거나 고장이 났을 수 있으니 차간거리를 더 확보하세요. 안전하게 주차한 뒤 카메라나 레이더 주변에 눈이나 오염물이 있는지 확인하고 이상이 지속되면 점검받으세요."]
+  ]},
+  {id:"sbs",colors:["amber","red"],aliases:brakeSupportTerms+" steady flashing malfunction blocked windshield fault disabled 故障 受阻 閃爍 闪烁 고장 점멸 가림",copy:[
+   ["Smart Brake Support warning","Flashing red? Watch the road and brake immediately if needed. Steady yellow? Automatic braking may be unavailable. Leave extra space and brake yourself.","On some Mazdas, this symbol flashes red when Smart Brake Support (SBS) or Smart City Brake Support (SCBS) intervenes. A steady yellow light can mean a blocked sensor or a fault. Once safely parked, read the message and clear or defog the windshield if needed. Have a persistent warning checked."],
+   ["智能煞車輔助警示","紅燈閃爍時，請留意前方，必要時立即煞車。黃燈長亮時，自動煞車可能暫停，請增加車距並自行煞車。","部分 Mazda 車款的智能煞車輔助（SBS）或智能城市煞車輔助（SCBS）介入時，紅燈會閃爍。黃燈長亮可能表示感應器受阻或系統故障。安全泊車後查看提示，按需要清潔前擋風玻璃或除霧。若警示持續，請安排檢查。"],
+   ["智能制动辅助警告","红灯闪烁时，请注意前方，必要时立即刹车。黄灯常亮时，自动制动可能暂停，请加大车距并自行刹车。","部分马自达车型的智能制动辅助（SBS）或智能城市制动辅助（SCBS）介入时，红灯会闪烁。黄灯常亮可能表示传感器受阻或系统故障。安全停车后查看提示，按需清洁前挡风玻璃或除雾。若警告持续，请安排检查。"],
+   ["스마트 브레이크 지원 경고등","빨간불이 깜빡이면 앞을 주시하고 필요할 때 즉시 브레이크를 밟으세요. 노란불이 계속 켜지면 자동 제동이 안 될 수 있습니다. 차간거리를 넉넉히 두고 직접 제동하세요.","일부 마쓰다 차량에서는 스마트 브레이크 지원(SBS)이나 스마트 시티 브레이크 지원(SCBS)이 개입할 때 빨간불이 깜빡입니다. 노란불이 계속 켜지면 센서가 가려졌거나 고장이 생겼을 수 있습니다. 안전하게 주차한 뒤 안내를 확인하고 필요하면 앞유리의 이물질이나 김을 제거하세요. 경고가 계속되면 점검받으세요."]
+  ]},
+  {id:"sbs-off",colors:["amber"],aliases:brakeSupportTerms+" off disabled deactivated turned 關閉 关闭 停用 解除 꺼짐 해제 비활성",copy:[
+   ["Smart Brake Support OFF","Automatic braking is off. Leave extra space and brake yourself. When safely parked, check the brake support setting and any messages.","OFF under the cars means the braking aid is switched off. Some Mazdas switch off both Smart Brake Support (SBS) and Smart City Brake Support (SCBS) together. If you can’t turn the feature back on or the yellow symbol without OFF stays lit too, have the system checked."],
+   ["智能煞車輔助關閉（OFF）","自動煞車已關閉。請增加車距並自行煞車。安全泊車後查看煞車輔助設定和儀錶提示。","車輛圖案下方的 OFF 表示煞車輔助已關閉。部分 Mazda 車款會同時關閉智能煞車輔助（SBS）及智能城市煞車輔助（SCBS）。若無法重新開啟，或旁邊沒有 OFF 字樣的黃燈也持續亮起，請安排檢查。"],
+   ["智能制动辅助关闭（OFF）","自动制动已关闭。请加大车距并自行刹车。安全停车后查看制动辅助设置和仪表提示。","车辆图标下方的 OFF 表示制动辅助已关闭。部分马自达车型会同时关闭智能制动辅助（SBS）和智能城市制动辅助（SCBS）。若无法重新开启，或旁边没有 OFF 字样的黄灯也持续亮起，请安排检查。"],
+   ["스마트 브레이크 지원 OFF","자동 제동이 꺼져 있습니다. 차간거리를 넉넉히 두고 직접 제동하세요. 안전하게 주차한 뒤 제동 지원 설정과 계기판 안내를 확인하세요.","자동차 그림 아래의 OFF는 제동 지원 기능이 꺼졌다는 뜻입니다. 일부 마쓰다 차량은 스마트 브레이크 지원(SBS)과 스마트 시티 브레이크 지원(SCBS)이 함께 꺼집니다. 다시 켤 수 없거나 OFF가 없는 노란 경고등도 계속 켜져 있으면 점검받으세요."]
   ]},
   {id:"lane",colors:["amber","white","green"],aliases:"lane keep assist departure drifting lines LKA LDW steering camera 車道 車線 车道 偏離 偏离 차선 차선이탈 차로이탈 차선유지 차로유지 주행보조 진동",copy:[
    ["Lane assistance","Keep control of the steering. A highlighted line or vibration may warn that you’re drifting out of your lane. Check the road and steer back smoothly when safe.","A camera follows the lane markings. Faded paint or snow can hide the lines, so you may get no warning as you drift. White or green often indicates standby or active assistance, while amber may mean assistance is unavailable. Check the display when safe and have a persistent fault inspected."],
@@ -165,6 +184,12 @@ window.LaneLights = (() => {
    ["盲點警示","請暫緩轉線。側鏡指示燈亮起可能表示有車在旁或正從後方駛近。請查看倒後鏡並回頭確認盲點。","感應器會監察車身兩側及後方較難從鏡中看見的範圍。例如盲點內有車時，若你打開該側的指揮燈，系統可能會閃燈或發出提示聲。即使燈未亮，也要親自確認鄰線安全。若儀錶顯示 OFF 或故障，請泊車後查看設定，故障持續請檢修。"],
    ["盲区预警","请暂缓变道。外后视镜上的指示灯亮起，可能表示有车在旁边或正从后方驶近。请查看后视镜并转头确认盲区。","传感器会监测车辆两侧及后方在镜中不易看到的区域。例如盲区内有车，您打开该侧转向灯时，系统可能会闪灯或发出提示音。即使灯没亮，也要亲自确认相邻车道安全。若仪表显示 OFF 或故障，请停车后查看设置，故障持续请检修。"],
    ["사각지대 경고","차로 변경을 잠시 미루세요. 사이드미러에 불이 들어오면 옆에 다른 차가 있거나 뒤에서 접근 중일 수 있습니다. 거울을 확인하고 어깨 너머로 직접 살펴보세요.","센서가 거울로 보기 어려운 차량 옆과 뒤를 감시합니다. 그곳에 다른 차가 있을 때 해당 방향으로 방향지시등을 켜면 표시가 깜빡이거나 경고음이 울릴 수 있습니다. 표시가 꺼져 있어도 옆 차로가 비었다고 단정하지 마세요. OFF나 고장 메시지가 뜨면 주차한 뒤 설정을 확인하고 문제가 계속되면 점검받으세요."]
+  ]},
+  {id:"bsm-off",colors:["amber"],aliases:"Mazda i-ACTIVSENSE blindspot blind spot monitoring monitor BSM OFF RCTA rear cross traffic alert two cars side radar mirror lane change disabled deactivated 馬自達 马自达 萬事得 盲點 盲区 盲點監察 盲区监测 關閉 关闭 停用 倒車 倒车 마쓰다 마쯔다 사각지대 후측방 측후방 후방교차 꺼짐 해제",copy:[
+   ["Blind spot monitoring OFF","Check your mirrors and look over your shoulder before changing lanes. Look both ways when backing out. You may get no warning of approaching traffic.","On some Mazdas, switching off blind spot monitoring (BSM) also turns off rear cross traffic alert (RCTA). The system can also pause on its own. When parked, check the settings and messages. If OFF stays on with monitoring enabled, have it checked."],
+   ["盲點監察關閉（OFF）","轉線前請查看倒後鏡和側鏡，再回頭確認盲點。倒車時留意左右兩邊，系統可能不會提示有車駛近。","部分 Mazda 車款關閉盲點監察（BSM）時，也會關閉倒車橫向車流警示（RCTA）。系統亦可能自行暫停。泊車後查看設定和提示。若已開啟盲點監察，但 OFF 仍然長亮，請安排檢查。"],
+   ["盲区监测关闭（OFF）","变道前请查看后视镜并转头确认盲区。倒车时注意左右两侧，系统可能不会提示有车驶近。","部分马自达车型关闭盲区监测（BSM）时，也会关闭倒车横向来车预警（RCTA）。系统也可能自行暂停。停车后查看设置和提示。若已开启盲区监测，但 OFF 仍然常亮，请安排检查。"],
+   ["사각지대 감지 OFF","차로를 바꾸기 전에 거울을 보고 어깨 너머 사각지대를 확인하세요. 후진할 때도 좌우를 살피세요. 차가 다가와도 경고가 없을 수 있습니다.","일부 마쓰다 차량은 사각지대 감지(BSM)를 끄면 후방 교차 차량 경고(RCTA)도 꺼집니다. 시스템이 일시적으로 멈출 때도 있습니다. 주차 후 설정과 안내를 확인하세요. 감지 기능을 켰는데도 OFF가 계속 보이면 점검받으세요."]
   ]},
   {id:"sonar",colors:["amber","green"],aliases:"parking park sensor assist obstacle sonar proximity P waves radar beeping 泊車 停車 停车 倒車 倒车 雷達 雷达 주차센서 후방센서 전방센서 주차보조 장애물 초음파 물결 삐소리",copy:[
    ["Parking sensors","Stop if the beeps become continuous. Something may be very close. Check for people and obstacles all around the car before moving again.","Parking sensors estimate the distance to nearby objects, usually beeping faster as you get closer. They can miss narrow posts or low obstacles. A P with waves can simply mean the system is on, while OFF or a fault message can mean you’ll get no alerts. Once parked, check for dirt or snow on the sensors and arrange an inspection if the fault remains."],
@@ -244,7 +269,7 @@ window.LaneLights = (() => {
    ["转向灯和双闪灯","单侧箭头闪烁表示转向灯已开启，两侧同时闪通常表示双闪已开启。若单侧闪得特别快，请安全停车检查车灯。","箭头显示你选择了哪一侧的转向信号。快速闪烁可能说明前方或后方的转向灯灯泡已损坏。即使车内箭头仍在闪，后车司机也可能看不到你准备转弯的信号。若车灯故障，请尽快维修。"],
    ["방향지시등·비상등","화살표가 하나만 켜지면 방향지시등이, 양쪽이 함께 켜지면 보통 비상등이 작동 중입니다. 한쪽이 유난히 빠르게 깜빡이면 안전하게 주차하고 등을 확인하세요.","화살표는 운전자가 켠 방향지시등의 방향을 나타냅니다. 빠르게 깜빡이면 앞이나 뒤의 방향지시등 전구가 나갔을 수 있습니다. 계기판에 화살표가 보여도 뒤차 운전자는 내가 방향을 바꾸려는 것을 모를 수 있습니다. 이상이 있는 방향지시등은 신속히 수리하세요."]
   ]},
-  {id:"cruise",colors:["green","white"],aliases:"conventional regular standard cruise control set resume cancel speedometer dial speed needle limiter 定速 恆速 恒速 巡航 車速 车速 정속주행 크루즈컨트롤 속도계 정속주행장치",copy:[
+  {id:"cruise",colors:["green","white"],aliases:"Mazda main standby dashes km/h conventional regular standard cruise control set resume cancel speedometer dial speed needle limiter 定速 恆速 恒速 巡航 車速 车速 정속주행 크루즈컨트롤 속도계 정속주행장치",copy:[
    ["Cruise control","A white dial usually means cruise is ready. Green usually means a speed is set. Check the speed shown and stay ready to brake.","Regular cruise holds the speed you choose. If the car ahead slows, you need to slow down yourself. Pressing the brake usually puts cruise on standby. Before using RES, check the saved speed because the car may speed up to reach it."],
    ["定速巡航","白色錶盤通常表示待命，綠色通常表示已設定車速。請留意顯示的車速，隨時準備煞車。","一般定速巡航會維持你設定的車速。前車減速時，你要自行減速。踩煞車通常會令巡航返回待命狀態。按 RES 恢復巡航前，先看清楚之前設定的車速，因為車輛可能會加速至該速度。"],
    ["定速巡航","白色表盘通常表示待命，绿色通常表示已设定车速。请留意显示的车速，随时准备刹车。","普通定速巡航会维持你设定的车速。前车减速时，你要自行减速。踩刹车通常会让巡航回到待命状态。按 RES 恢复巡航前，先看清之前设定的车速，因为车辆可能会加速到那个速度。"],
@@ -369,6 +394,17 @@ window.LaneLights = (() => {
  symbols.distance=leadCar+path("M30 40H50M24 49H56M17 58H63");
  symbols.adaptive='<g transform="translate(19 -2) scale(.52)">'+body+'</g>'+path("M12 56A28 23 0 0 1 68 56M40 33V38M21 40L25 44M59 40L55 44M40 55L50 41")+dot(40,55,4);
  const small=(id,x,y,scale)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+symbols[id]+'</g>';
+ // Mazda's brake support lamps share the same rear-end impact and left arrow.
+ // Keep OFF alongside the arrow so the two lamps can be matched side by side.
+ const impact=path("M4 20H12L20 27L25 29V37H5M36 37V29L45 27L53 19H65L71 27L76 29V37H36","stroke-width='3.6'")+
+   dot(15,37,5)+dot(46,37,5)+dot(67,37,5)+solid("M29 1L33 11L44 7L38 17L46 21L35 22L30 32L26 22L16 18L24 14L20 6L28 11Z");
+ const brakeArrow=solid("M57 44L42 53L57 62V57H75V49H57Z");
+ symbols.sbs=impact+'<g transform="translate(-10 0)">'+brakeArrow+'</g>';
+ symbols["sbs-off"]=impact+label("OFF",21,60,18)+brakeArrow;
+ const overheadCar=path("M3 5Q3 1 8 1H16Q21 1 21 5V29Q21 33 16 33H8Q3 33 3 29ZM4 10H20M4 25H20","stroke-width='3.6'");
+ symbols["bsm-off"]='<g transform="translate(8 4)">'+overheadCar+'</g><g transform="translate(51 24)">'+overheadCar+'</g>'+
+   path("M33 34Q39 30 39 23M39 40Q48 33 48 22","stroke-width='3.8'")+label("OFF",24,58,21);
+ symbols["fuel-door"]=solid("M2 32L19 21V43Z")+small("fuel",17,5,.86);
  symbols.level=small("oil",3,-1,.9)+path('M11 54q7-6 14 0t14 0t14 0t14 0');
  symbols.passenger=small("srs",11,0,.7)+label("OFF",40,59,18);
  symbols["esc-off"]=small("traction",9,-2,.77)+label("OFF",40,59,18);
@@ -410,6 +446,7 @@ window.LaneLights = (() => {
  const expanded=new Set();
  const standby=["Standby","待命","待命","대기 중"],holding=["Speed set","車速已設定","车速已设置","속도 설정됨"];
  const comparisons={
+  sbs:[["Steady · Check message","長亮 · 查看提示","常亮 · 查看提示","계속 켜짐 · 안내 확인"],["Flashing · System active","閃爍 · 系統介入","闪烁 · 系统介入","깜빡임 · 작동 중"]],
   cruise:[standby,holding],adaptive:[standby,holding],
   steering:[["Waiting","等待輔助","等待辅助","대기 중"],["Helping steer","轉向輔助中","转向辅助中","조향 보조 중"]],
   distance:[["Shorter gap","較短車距","较短车距","짧은 간격"],["Longer gap","較長車距","较长车距","긴 간격"]]
@@ -418,7 +455,7 @@ window.LaneLights = (() => {
   const pair=node("div","wl-states"),gap=id==="distance";
   for(const [i,labels] of comparisons[id].entries()){
    const item=node("div","wl-state"),lamp=node("span","wl-illustration");
-   const shade=gap?tone:i?"green":"white";
+   const shade=gap?tone:id==="sbs"?["amber","red"][i]:["white","green"][i];
    lamp.innerHTML=icon(gap&&!i?"shortGap":id,shade);
    item.append(lamp,node("span","wl-state-key",gap?[["1 bar","1 格","1 格","1칸"],["3 bars","3 格","3 格","3칸"]][i][l]:tones[shade][l]),node("strong","",labels[l]));
    pair.append(item);
