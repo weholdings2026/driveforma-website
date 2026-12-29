@@ -1,0 +1,31 @@
+name: Lane public schedule QA
+on:
+  push:
+    branches: ['gpt/lane-maintenance-20261229']
+    paths: ['lane/**', '.github/workflows/lane-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test offline schedules and public vehicle catalogue
+        run: |
+          cd lane
+          node check.cjs
+          mkdir -p output
+          curl --fail --retry 2 --max-time 45 https://driveforma.ai/lane/vehicles.js -o output/vehicles.js
+          node check-vehicles.cjs output/vehicles.js | tee output/report.txt
+          if [ -f audit.cjs ]; then node audit.cjs output/vehicles.js output/coverage.csv; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lane-catalogue-audit
+          path: lane/output/
+          retention-days: 3
