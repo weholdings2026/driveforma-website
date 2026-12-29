@@ -1,6 +1,10 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  if(b==="Hyundai"){
+   const edition=hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide});
+   if(edition)return edition;
+  }
   if((us||ca)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
    // Keys distinguish the market, powertrain and model year. Each path is a Kia table.
    // The second profile index, where present, is the specified alternate engine.
@@ -2363,4 +2367,71 @@
   if(us&&b==="Hyundai"&&s==="GENESIS"&&y===2009&&!kind&&[3.8,4.6].includes(parseFloat(engine)))return found({oil:[7500,12],oilSevere:[3000,3],air:[30000,0],cabin:[10000,12],cool:[60000,60,30000,24],plug:[100000,120],beltCheck:[30000,0]},"https://www.manualslib.com/manual/1035167/Hyundai-Genesis-2009.html","specific",basic);
   if(us&&b==="Genesis"&&s==="ELECTRIFIED GV70"&&y===2024&&kind==="BEV"&&r.drive==="AWD"&&engine==="BEV · 160 kW PMSM")return found({rotate:[8000,12],cabin:[16000,24],coolEV:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manualslib.com/manual/3499187/Genesis-Electrified-Gv70-2024.html?page=40","specific","For the all-wheel-drive electric model with a 160 kW motor at each axle. The severe-use table lists reduction gear fluid at 80,000 miles.|適用於前後軸各配一台 160 kW 馬達的四輪驅動純電車型。嚴苛使用表列明每 80,000 英里更換減速齒輪油。|适用于前后轴各配一台 160 kW 电机的四轮驱动纯电车型。严苛使用表列明每 80,000 英里更换减速齿轮油。");
 
+
+// Resolve these editions before the generic Canadian Service Passport fallback.
+// Do not transfer one market's oil or coolant limits to another market.
+function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
+ if(b!=="Hyundai"||(!ca&&!us))return;
+ const {gear,drive}=r;
+ const canadian="https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/";
+ const archive="https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/";
+ const normal="Check the severe-use chart for short trips, prolonged idling and salted roads. Rotate only compatible tires.|短途、長時間怠速或常走灑鹽道路，請核對嚴苛使用保養表。只為規格相容的輪胎換位。|短途、长时间怠速或常走撒盐道路，请核对严苛使用保养表。只为规格相容的轮胎换位。";
+ const oldHybrid={oil:[12000,12],oilSevere:[6000,6],plug:[168000,84],cool:[192000,120,48000,24],inverter:[192000,120,48000,24]};
+ if(ca){
+  // The Canadian catalogue omits "XL" on the 3.3 L V6, including Ultimate AWD.
+  // https://www.xr793.com/wp-content/uploads/2022/07/2015-Hyundai-Santa-Fe-XL-CN.pdf
+  if(y===2015&&!kind&&engine==="3.3 L · 6 cyl"&&gear==="AS6"&&
+    ((s==="SANTA FE"&&(!drive||drive==="FWD"))||(/^SANTA FE(?: ULTIMATE)? AWD$/.test(s)&&drive==="AWD"))){
+   return found({visit:[12000,6],oil:[12000,12],oilSevere:[6000,6],rotate:[12000,6],batteryCheck:[12000,6],
+    brakes:[24000,12],brakeLines:[24000,12],steering:[24000,12],exhaust:[24000,12],cabin:[24000,12],
+    air:[48000,24],beltCheck:[96000,72,24000,24],plug:[160000,120]},
+    canadian+"2015/santa-fe-xl/nc-can-eng-7.pdf#page=8","specific",
+    "For the Canadian Santa Fe XL V6. The six-month visit includes tire rotation and checks. Severe use shortens the oil interval. Confirm coolant timing in your own booklet.|適用於加拿大 Santa Fe XL V6。每六個月的保養包括輪胎換位及檢查。嚴苛使用須提早換油。冷卻液週期請核對隨車手冊。|适用于加拿大 Santa Fe XL V6。每六个月的保养包括轮胎换位及检查。严苛使用须提早换油。冷却液周期请核对随车手册。");
+  }
+  // Both HEV and plug-in are covered by this Canadian chapter. No transmission rule.
+  if(y===2018&&/^SONATA HYBRID(?: SE)?$/.test(s)&&kind==="HEV"&&engine==="2.0 L · 4 cyl · HEV"&&gear==="AM6"&&!drive)
+   return found({...oldHybrid,cabin:[24000,12],brakes:[24000,12],brakeLines:[24000,12],steering:[24000,12],exhaust:[24000,12]},
+    canadian+"2018/sonata-hev/lf-phev-can-e-7.pdf#page=8","specific",normal);
+  // https://www.hyundaicanada.com/-/media/hyundai/showroom/2020/ioniq-hybrid/brochure/english/2020-hyundai-ioniq-product-card-en.pdf
+  if(y===2020&&s==="IONIQ ELECTRIC PLUS"&&kind==="PHEV"&&engine==="1.6 L · 4 cyl · PHEV · 45 kW"&&gear==="AM6"&&!drive)
+   return found({...oldHybrid,air:[48000,24],rotate:[12000,6],cabin:[24000,12]},canadian+"2020/ioniq-hev-phev/ae-hev-phev-cane-7.pdf#page=9","specific",
+    "For the plug-in hybrid. In normal use, inspect the hybrid starter-generator belt every 12,000 km or 12 months and replace it at 96,000 km or 48 months. Check the severe-use table for earlier limits.|插電混能版一般使用時，每 12,000 公里或 12 個月檢查起動發電機皮帶，每 96,000 公里或 48 個月更換。嚴苛使用請核對較短週期。|插电混动版一般使用时，每 12,000 公里或 12 个月检查起动发电机皮带，每 96,000 公里或 48 个月更换。严苛使用请核对较短周期。");
+  if(y===2024&&s==="ELANTRA HYBRID"&&engine==="1.6 L · 4 cyl · HEV"&&kind==="HEV"&&gear==="AM6"&&!drive)
+   return found({visit:[8000,6],cool:[200000,120,40000,24],inverter:[200000,120,40000,24]},archive+"ca/2024-elantrahybrid.pdf#page=465","specific",
+    "Only the service visits and two coolant circuits are shown. Check the Canadian chart for oil, filters, brakes and the hybrid starter-generator belt.|只列出保養時間和兩個冷卻系統的週期。請在加拿大版手冊核對機油、濾芯、煞車和起動發電機皮帶。|只列出保养时间和两个冷却系统的周期。请在加拿大版手册核对机油、滤芯、刹车和起动发电机皮带。");
+  return;
+ }
+ if(y===2013&&!kind){
+  const accent=s==="ACCENT"&&engine==="1.6 L · 4 cyl"&&drive==="FWD"&&/^(?:Automatic|Manual) 6-spd$/.test(gear);
+  const sport=gear==="Automatic 6-spd"&&((s==="SANTA FE SPORT 2WD"&&drive==="FWD")||(s==="SANTA FE SPORT 4WD"&&drive==="4WD"));
+  const turbo=engine==="2.0 L · 4 cyl · Turbo";
+  if(!accent&&!(sport&&(turbo||engine==="2.4 L · 4 cyl")))return;
+  const name=accent?"Accent L4-1.6L":"Santa Fe "+(drive==="4WD"?"AWD":"FWD")+(turbo?" L4-2.0L Turbo":" L4-2.4L");
+  const base="https://charm.li/Hyundai/2013/"+encodeURIComponent(name)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/";
+  const page=(m,severe=false)=>base+(severe?"Severe":"Normal")+"%20Service/"+m+"%20MI%20or%20"+(m*1.6)+"%20KM/";
+  const plugs=turbo?45000:105000;
+  const rules={visit:[7500,6],rotate:[7500,6],brakes:[15000,12],brakeLines:[15000,12],cabin:[15000,12],air:[30000,24],plug:[plugs,turbo?36:84]};
+  // The Accent summary conflicts with its individual oil rows, and the turbo's
+  // recurring text conflicts with the mileage grid. Keep only unambiguous tasks.
+  const includeOil=sport&&!turbo;
+  if(includeOil)Object.assign(rules,{oil:[7500,12],oilSevere:[3750,6]});
+  const sources=[page(7500),page(15000),page(30000),page(plugs),...(includeOil?[page(3750,true)]:[]),guide];
+  return found(rules,sources[0],"specific",includeOil?normal:
+   "The archived US service manual gives conflicting oil intervals. Check the oil and filter schedule in your own booklet before planning this visit.|美國維修手冊存檔列出的換油週期不一致。安排保養前請核對隨車手冊的機油及濾芯週期。|美国维修手册存档列出的换油周期不一致。安排保养前请核对随车手册的机油及滤芯周期。",{sources});
+ }
+ if(gear!=="Automatic (AM-S6)")return;
+ if(y===2024&&/^ELANTRA HYBRID(?: BLUE)?$/.test(s)&&kind==="HEV"&&drive==="FWD"&&engine==="1.6 L · 4 cyl · HEV")
+  return found({oil:[8000,12],oilSevere:[3750,6],rotate:[8000,12],plug:[96000,0],cool:[120000,120,24000,24],inverter:[120000,120,24000,24]},
+   archive+"2024-elantrahybrid.pdf#page=478","specific",
+   "In normal use, inspect the hybrid starter-generator belt every 8,000 mi or 12 months and replace it every 64,000 mi or 48 months. Check the severe-use table for earlier limits.|一般使用時，每 8,000 英里或 12 個月檢查起動發電機皮帶，每 64,000 英里或 48 個月更換。嚴苛使用請核對較短週期。|一般使用时，每 8,000 英里或 12 个月检查起动发电机皮带，每 64,000 英里或 48 个月更换。严苛使用请核对较短周期。");
+ if(drive!=="AWD")return;
+ if(y===2024&&/^TUCSON HYBRID(?: BLUE)?$/.test(s)&&kind==="HEV"&&engine==="1.6 L · 4 cyl · Turbo · HEV")
+  return found({oil:[8000,12],oilSevere:[5000,6],brakeFluid:[48000,48],inverter:[120000,120,24000,24]},
+   archive+"2024-tucsonpluginhybrid.pdf#page=633","specific",
+   "Use the HEV row of the combined guide for inverter coolant. Follow an earlier oil alert. After 100,000 miles or 10 years, use the severe schedule.|逆變器冷卻液請依合併手冊的 HEV 欄。若提早出現換油提示，請依提示處理。超過 100,000 英里或 10 年後請使用嚴苛保養表。|逆变器冷却液请按合并手册的 HEV 栏。若提前出现换油提示，请按提示处理。超过 100,000 英里或 10 年后请使用严苛保养表。");
+ if(y===2023&&s==="SANTA FE PLUG-IN HYBRID"&&kind==="PHEV"&&engine==="1.6 L · 4 cyl · Turbo · PHEV")
+  return found({visit:[8000,12],rotate:[8000,12],cabin:[16000,12],cool:[120000,120,24000,24],inverter:[32000,36]},
+   archive+"2023-santafepluginhybrid.pdf#page=582","specific",
+   "The oil footnote differs from the mileage grid. Confirm the oil interval separately and follow earlier reminders. Check the severe schedule after 100,000 miles or 10 years.|機油註腳與里數表不符，請另行確認換油週期並依較早的提示保養。超過 100,000 英里或 10 年後請核對嚴苛保養表。|机油脚注与里程表不符，请另行确认换油周期并按较早的提示保养。超过 100,000 英里或 10 年后请核对严苛保养表。");
+}
 });

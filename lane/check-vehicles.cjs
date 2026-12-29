@@ -6,7 +6,7 @@ assert(data.startsWith(prefix));
 const directory=JSON.parse(data.slice(prefix.length).trim().replace(/;$/,""));
 global.window={};
 require("./public/mazda.js");
-for(const name of ["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"])require("./public/"+name);
+for(const name of ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"])require("./public/"+name);
 require("./public/market.js");
 const byModel=q=>q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase();
 const {match}=window.LaneMarket;
@@ -67,7 +67,7 @@ for(const [market,years] of Object.entries(directory)){
  }
  // Track all Toyota configurations, including the brand-only reminders
  // that predate the original manual-only inventory. No user data involved.
- const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0};
+ const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0,checklists:0,trimOptions:0};
  const toyotaModels={};
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
@@ -117,8 +117,18 @@ for(const [market,years] of Object.entries(directory)){
     toyota.total++;toyota[scope]++;
     const ids=Object.keys(rules);
     if(ids.length===1&&ids[0]==="visit")toyota.visitOnly++;
-    if(ids.length===1&&ids[0]==="oil")toyota.oilOnly++;
-    if(market==="CA"&&scope!=="specific"&&scope!=="monitor"){
+    if(rules.oil&&ids.every(k=>["visit","oil","oilSevere"].includes(k)))toyota.oilOnly++;
+    if(result.toyotaCycle)toyota.checklists++;
+    if(market==="CA"){
+     const vehicle={market,year:+year,make,model,engine,gear,drive,kind};
+     for(const grade of window.LaneToyotaCA.grades(vehicle)){
+      const exact=match({...vehicle,grade});
+      assert(exact.toyotaMenu&&exact.scope==="specific"&&exact.sources[0].includes("maintenance-id-"+exact.toyotaMenu+"."),"Trim source "+key);
+      if(kind==="BEV")assert(!exact.rules.oil&&!exact.rules.air&&!exact.rules.plug);
+      toyota.trimOptions++;
+     }
+    }
+    if(market==="CA"&&!result.toyotaCycle&&scope!=="monitor"){
      (toyotaModels[year]||=[]).push([model,engine,gear,drive,kind]);
     }
    }

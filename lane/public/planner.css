@@ -112,3 +112,14 @@
 #lane-example .mx-regional{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;margin:7px 0 6px;padding:5px 0 5px 12px;border-left:2px solid #c9c3f8;color:#475462;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 #lane-example .mx-regional a{font-weight:600;color:#4941b5;text-underline-offset:3px}
 #lane-example .mx-regional small{flex-basis:100%;font-size:13px}
+
+#lane-example .mx-visits{margin:19px 0;padding:19px clamp(14px,2.5vw,24px);border:1px solid #dcd8ed;border-radius:18px;background:#fff}
+#lane-example .mx-visits h2{font-size:21px;letter-spacing:-.025em}
+#lane-example .mx-visits .mx-copy{font-size:14px;margin-top:5px}
+#lane-example .mx-visit{display:grid;grid-template-columns:minmax(105px,28%) minmax(0,1fr);gap:8px 15px;padding:17px 0;border-top:1px solid #e6e4ef;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#lane-example .mx-visits>.mx-visit:first-of-type{margin-top:14px}
+#lane-example .mx-visit-head{display:flex;flex-direction:column;align-items:start;font-size:14px}
+#lane-example .mx-visit-head strong{font-size:17px;font-variant-numeric:tabular-nums}
+#lane-example .mx-visits summary{cursor:pointer;color:var(--violet);font-size:14px;font-weight:650}
+#lane-example .mx-visits details[open] summary{margin-bottom:14px}
+@media(max-width:560px){#lane-example .mx-visit{grid-template-columns:1fr}#lane-example .mx-visit-head{flex-flow:row wrap;gap:1px 10px;align-items:baseline}#lane-example .mx-visit-head .mx-tag{width:100%;margin:0}}

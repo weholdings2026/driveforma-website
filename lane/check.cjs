@@ -4,7 +4,7 @@ const files = Object.fromEntries(fs.readdirSync('public').map(name=>[name,fs.rea
 async function tests(files,origin="https://preview.example"){
  const guideURL="https://driveforma.ai/lane";
  let checks=0;const ok=(v,msg)=>{if(!v)throw Error(msg);checks++};
- const regions=["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"];
+ const regions=["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"];
  // Registry fixtures, including variant-specific intervals and exclusions.
  const probe={};
  for(const name of ["mazda.js",...regions,"market.js"])new Function("window",files[name])(probe);
@@ -20,6 +20,24 @@ async function tests(files,origin="https://preview.example"){
    ok(!other.sources.includes(original.sources[0]),"cross-configuration source "+source.model);
  }
  for(const {row,rules,scope} of [
+ {"row":{"market":"CA","make":"Hyundai","model":"Elantra Hybrid","engine":"1.6 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2024},"rules":{"visit":[8000,6],"cool":[200000,120,40000,24],"inverter":[200000,120,40000,24],"oil":null},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"IONIQ Electric Plus","engine":"1.6 L · 4 cyl · PHEV · 45 kW","gear":"AM6","drive":"","kind":"PHEV","year":2020},"rules":{"oil":[12000,12],"oilSevere":[6000,6],"plug":[168000,84],"cool":[192000,120,48000,24],"inverter":[192000,120,48000,24],"air":[48000,24],"rotate":[12000,6],"cabin":[24000,12]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"Santa Fe AWD","engine":"3.3 L · 6 cyl","gear":"AS6","drive":"AWD","kind":"","year":2015},"rules":{"visit":[12000,6],"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,6],"batteryCheck":[12000,6],"brakes":[24000,12],"brakeLines":[24000,12],"steering":[24000,12],"exhaust":[24000,12],"cabin":[24000,12],"air":[48000,24],"beltCheck":[96000,72,24000,24],"plug":[160000,120]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"Santa Fe Ultimate AWD","engine":"3.3 L · 6 cyl","gear":"AS6","drive":"AWD","kind":"","year":2015},"rules":{"visit":[12000,6],"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,6],"batteryCheck":[12000,6],"brakes":[24000,12],"brakeLines":[24000,12],"steering":[24000,12],"exhaust":[24000,12],"cabin":[24000,12],"air":[48000,24],"beltCheck":[96000,72,24000,24],"plug":[160000,120]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"Santa Fe","engine":"3.3 L · 6 cyl","gear":"AS6","drive":"","kind":"","year":2015},"rules":{"visit":[12000,6],"oil":[12000,12],"oilSevere":[6000,6],"rotate":[12000,6],"batteryCheck":[12000,6],"brakes":[24000,12],"brakeLines":[24000,12],"steering":[24000,12],"exhaust":[24000,12],"cabin":[24000,12],"air":[48000,24],"beltCheck":[96000,72,24000,24],"plug":[160000,120]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid SE","engine":"2.0 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2018},"rules":{"oil":[12000,12],"oilSevere":[6000,6],"plug":[168000,84],"cool":[192000,120,48000,24],"inverter":[192000,120,48000,24],"cabin":[24000,12],"brakes":[24000,12],"brakeLines":[24000,12],"steering":[24000,12],"exhaust":[24000,12]},"scope":"specific"},
+ {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.0 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2018},"rules":{"oil":[12000,12],"oilSevere":[6000,6],"plug":[168000,84],"cool":[192000,120,48000,24],"inverter":[192000,120,48000,24],"cabin":[24000,12],"brakes":[24000,12],"brakeLines":[24000,12],"steering":[24000,12],"exhaust":[24000,12]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Accent","engine":"1.6 L · 4 cyl","gear":"Automatic 6-spd","drive":"FWD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[105000,84],"oil":null},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Accent","engine":"1.6 L · 4 cyl","gear":"Manual 6-spd","drive":"FWD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[105000,84],"oil":null},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Elantra Hybrid Blue","engine":"1.6 L · 4 cyl · HEV","gear":"Automatic (AM-S6)","drive":"FWD","kind":"HEV","year":2024},"rules":{"oil":[8000,12],"oilSevere":[3750,6],"rotate":[8000,12],"plug":[96000,0],"cool":[120000,120,24000,24],"inverter":[120000,120,24000,24]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Elantra Hybrid","engine":"1.6 L · 4 cyl · HEV","gear":"Automatic (AM-S6)","drive":"FWD","kind":"HEV","year":2024},"rules":{"oil":[8000,12],"oilSevere":[3750,6],"rotate":[8000,12],"plug":[96000,0],"cool":[120000,120,24000,24],"inverter":[120000,120,24000,24]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Plug-in Hybrid","engine":"1.6 L · 4 cyl · Turbo · PHEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"PHEV","year":2023},"rules":{"visit":[8000,12],"rotate":[8000,12],"cabin":[16000,12],"cool":[120000,120,24000,24],"inverter":[32000,36],"oil":null},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Sport 2WD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic 6-spd","drive":"FWD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[45000,36],"oil":null},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Sport 2WD","engine":"2.4 L · 4 cyl","gear":"Automatic 6-spd","drive":"FWD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[105000,84],"oil":[7500,12],"oilSevere":[3750,6]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Sport 4WD","engine":"2.0 L · 4 cyl · Turbo","gear":"Automatic 6-spd","drive":"4WD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[45000,36],"oil":null},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Santa Fe Sport 4WD","engine":"2.4 L · 4 cyl","gear":"Automatic 6-spd","drive":"4WD","kind":"","year":2013},"rules":{"visit":[7500,6],"rotate":[7500,6],"brakes":[15000,12],"brakeLines":[15000,12],"cabin":[15000,12],"air":[30000,24],"plug":[105000,84],"oil":[7500,12],"oilSevere":[3750,6]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Tucson Hybrid Blue","engine":"1.6 L · 4 cyl · Turbo · HEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"HEV","year":2024},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"brakeFluid":[48000,48],"inverter":[120000,120,24000,24]},"scope":"specific"},
+ {"row":{"market":"US","make":"Hyundai","model":"Tucson Hybrid","engine":"1.6 L · 4 cyl · Turbo · HEV","gear":"Automatic (AM-S6)","drive":"AWD","kind":"HEV","year":2024},"rules":{"oil":[8000,12],"oilSevere":[5000,6],"brakeFluid":[48000,48],"inverter":[120000,120,24000,24]},"scope":"specific"},
  {"row":{"market":"US","make":"Mclaren Automotive","model":"570S Spider","engine":"3.8 L · 8 cyl · Turbo","gear":"Automatic (AM-S7)","drive":"RWD","kind":"","year":2020},"rules":{}},
 
  {"row":{"market":"CA","make":"Aston Martin","model":"Rapide","engine":"5.9 L · 12 cyl","gear":"AS6","drive":"","kind":"","year":2012},"rules":{"oil":[16000,12],"plug":[112000,0],"brakeFluid":[0,12],"cool":[80000,60],"cabin":[32000,24],"air":[32000,24],"rearDiff":[64000,48]}},
@@ -725,7 +743,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Hyundai","model":"Tucson","engine":"2.4 L · 4 cyl","gear":"AS6","drive":"","kind":"","year":2015},"rules":{"oil":[6000,6]}},
  {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.4 L · 4 cyl · HEV","gear":"AS6","drive":"","kind":"HEV","year":2011},"rules":{"oil":[6000,6]}},
  {"row":{"market":"CA","make":"Hyundai","model":"Elantra GT","engine":"2.0 L · 4 cyl","gear":"M6","drive":"","kind":"","year":2016},"rules":{"oil":[12000,12]}},
- {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.0 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2018},"rules":{"oil":[6000,6]}},
+ {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.0 L · 4 cyl · HEV","gear":"A6","drive":"","kind":"HEV","year":2018},"rules":{"oil":[6000,6]}},
  {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.0 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2019},"rules":{"oil":[6000,6]}},
  {"row":{"market":"CA","make":"Hyundai","model":"Sonata Hybrid","engine":"2.0 L · 4 cyl · HEV","gear":"AM6","drive":"","kind":"HEV","year":2020},"rules":{"oil":[6000,6]}},
  {"row":{"market":"CA","make":"Hyundai","model":"Kona Electric","engine":"BEV · 150 kW","gear":"A1","drive":"","kind":"BEV","year":2022},"rules":{"rotate":[10000,0]}},
@@ -1915,7 +1933,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Nissan","model":"Sentra","year":2016,"engine":"1.8 L · 4 cyl","gear":"AV","drive":"FWD","kind":""},"rules":{"oil":[8000,6],"air":[48000,36],"cabin":[24000,18],"plug":[168000,126]}},
  {"row":{"market":"CA","make":"Porsche","model":"Macan S","year":2026,"engine":"2.9 L · 6 cyl","gear":"AM7","drive":"AWD","kind":""},"rules":{"visit":[15000,12]}},
  {"row":{"market":"CA","make":"Lexus","year":2025,"model":"UX 300h AWD","engine":"2.0 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[16000,0],"brakeFluid":[48000,0]}},
- {"row":{"market":"CA","make":"Toyota","year":2026,"model":"Sienna Limited AWD 7-Pass","engine":"2.5 L · 4 cyl","kind":"HEV","gear":"A6","drive":"AWD"},"rules":{"oil":[0,12],"rotate":[0,6]}},
+ {"row":{"market":"CA","make":"Toyota","year":2026,"model":"Sienna Limited AWD 7-Pass","engine":"2.5 L · 4 cyl","kind":"HEV","gear":"AV","drive":"AWD"},"rules":{"oil":[0,12],"rotate":[0,6]}},
  {"row":{"market":"US","make":"Lexus","year":2006,"model":"ES 330","engine":"3.3 L · 6 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"oil":[5000,6],"timingBelt":[90000,108]}},
  {"row":{"market":"US","make":"Lexus","year":2007,"model":"GS 430","engine":"4.3 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[120000,144],"cabin":[30000,36]}},
  {"row":{"market":"US","make":"Lexus","year":2008,"model":"LS 460 L","engine":"4.6 L · 8 cyl","kind":"","gear":"A6","drive":"RWD"},"rules":{"plug":[60000,72],"cabin":[10000,12]}},
@@ -2110,7 +2128,7 @@ async function tests(files,origin="https://preview.example"){
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -2664,7 +2682,45 @@ async function tests(files,origin="https://preview.example"){
  ok(crossText("oil").includes("7,500 mi")&&!crossText("oil").includes("16,000 km"),"US clock keeps miles");
  ok(crossText("cabin").includes("15,000 mi")&&crossText("cabin").includes("32,000 km"),"correct US normal cabin chart");
  startPlan("CA","2025","Toyota","Corolla");setOdo("7900");schedule();
- ok(hasText("General guidance")&&hasText("8,000 km")&&!query(n=>n.id==="mx-oil"),"Canadian visit is not automatically oil");
+ const milestones=()=>query(n=>n.id==="mx-toyota-visits")?.children.filter(n=>n.className==="mx-visit").map(n=>walk(n).map(el=>el.textContent).join(" "))||[];
+ const at=km=>{setOdo(String(km));schedule();return milestones()};
+ ok(hasText("General guidance")&&crossText("visit").includes("8,000 km")&&crossText("oil").includes("16,000 km or 12 months"),"Visit and oil are different");
+ const [first,second]=milestones();
+ ok(first.includes("8,000 km")&&first.includes("Service #1")&&first.includes("Inspect engine")&&!first.includes("Change engine oil")&&second.includes("Change engine oil"),"First 2 Canadian visits");
+ for(const [reading,km,service,oil,fluid] of [[0,8000,1,false,false],[8000,8000,1,false,false],[16000,16000,2,true,false],[24000,24000,1,false,false],[32000,32000,3,true,false],[48000,48000,2,true,true],[96873,96000,3,true,true],[238421,232000,1,false,false]]){
+  const line=at(reading)[0];
+  ok(line.includes(km.toLocaleString("en-CA")+" km")&&line.includes("Service #"+service)&&line.includes("Change engine oil")===oil&&line.includes("Replace brake fluid")===fluid,"Milestone "+reading);
+ }
+ ok(at(31247)[1].includes("Measure brake wear"),"Next service beyond a random odometer");
+ startPlan("CA","2025","Toyota","RAV4 AWD LE");
+ ok(at(48000)[0].includes("Change transfer case oil")&&hasText("Tighten propeller shaft bolts")&&query(n=>String(n.href).includes("maintenance-id-2707")),"Canadian LE gas AWD jobs");
+ ok(!at(155000).length&&hasText("This menu ends at")&&!crossText("transfer").includes("144,000 km"),"No extrapolated transfer service");
+ startPlan("CA","2024","Toyota","RAV4 Hybrid AWD");
+ ok(at(31888)[1].includes("Service #3")&&hasText("General guidance")&&!query(n=>n.id==="mx-transfer"),"Hybrid general before trim confirmation");
+ choose("grade","XLE");schedule();
+ ok(query(n=>String(n.href).includes("maintenance-id-2577"))&&milestones()[1].includes("Clean battery intake")&&!query(n=>n.id==="mx-transfer"),"Hybrid XLE chart, no gas transfer case");
+ choose("grade","LE");schedule();
+ ok(query(n=>String(n.href).includes("maintenance-id-2579"))&&!query(n=>String(n.href).includes("maintenance-id-2577")),"LE chart instead of XLE");
+ choose("grade","");schedule();ok(hasText("General guidance")&&!query(n=>n.id==="mx-hvFilter"),"clear grade");
+ startPlan("CA","2024","Toyota","RAV4 Plug-in Hybrid (Prime)");choose("grade","XSE AWD");at(96573);
+ ok(query(n=>String(n.href).includes("maintenance-id-2591"))&&!query(n=>n.id==="mx-transfer"),"Prime XSE only");
+ startPlan("CA","2021","Toyota","Tacoma 4WD");choose("grade","Double Cab");
+ ok(at(96000)[0].includes("Replace spark plugs")&&query(n=>n.id==="mx-propService"),"Truck shaft and plug service");
+ startPlan("CA","2025","Toyota","Corolla (1-mode)");choose("grade","LE CVT");at(48010);
+ ok(query(n=>String(n.href).includes("maintenance-id-2663"))&&hasText("Replace brake fluid")&&!query(n=>n.id==="mx-cabin"),"Inspect, do not assume cabin replacement");
+ startPlan("CA","2025","Toyota","GR Corolla");at(20000);
+ ok(!milestones().length&&!query(n=>n.id==="mx-oil"),"No ordinary Corolla oil interval for GR");
+ startPlan("CA","2025","Toyota",'bZ4X AWD (18" Wheels)');choose("grade","XLE");
+ ok(at(47999)[1].includes("Replace cabin air filter")&&hasText("Check electric transaxle")&&!hasText("engine oil")&&!query(n=>n.id==="mx-air"),"EV service");
+ startPlan("CA","2012","Toyota","Corolla");at(64000);
+ ok(crossText("oil").includes("8,000 km or 6 months")&&crossText("brakeFluid").includes("64,000 km")&&query(n=>n.id==="mx-cabin"),"Earlier Canadian schedule");
+ startPlan("CA","2012","Toyota","Highlander Hybrid 4WD");
+ ok(at(160000)[0].includes("Replace inverter coolant")&&query(n=>n.id==="mx-cvNuts"),"Hybrid 160k service");
+ startPlan("CA","2013","Toyota","RAV4");
+ ok(at(48400)[0].includes("Replace brake fluid")&&crossText("air").includes("48,000 km"),"2013 change in brake fluid interval");
+ startPlan("CA","2026","Toyota","Sienna AWD");choose("grade","Limited AWD 7-Pass");at(35100);
+ ok(hasText("Enter the first month")&&crossText("oil").includes("12 months")&&!crossText("oil").includes("16,000 km"),"Age menu does not infer mileage");
+
  startPlan("CA","2025","Honda","Civic");setOdo("24000");choose("roadYear","2025");choose("roadMonth","04");schedule();
  ok(hasText("Maintenance Minder")&&hasText("36 months")&&hasText("12 months")&&hasText("2028-04")&&!hasText("Mazda"),"time limits and no Mazda overlay");
  startPlan("CA","2025","Tesla","Model Y AWD");setOdo("9990");schedule();

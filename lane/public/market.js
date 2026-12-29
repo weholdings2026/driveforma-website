@@ -213,6 +213,39 @@ window.LaneMarket=(()=>{
     return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。",{emissions});
    }
   }
+  // Only after year-specific US maintenance guides. T-TT-0262-13 Rev 3,
+  // pp. 2–3 gives historical normal-use mileage, not calendar limits.
+  if(us&&b==="Toyota"&&!ev&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA|^GR COROLLA/.test(s)){
+   const link="https://www.toyota.com/owners/maintenance-schedule";
+   if(y>=2010&&y<=2015&&!/FLEX|E85|FFV/.test(s)&&["","HEV","PHEV"].includes(kind||"")){
+    const l=Number.parseFloat(engine);
+    const four=engine.includes("4 cyl"),six=engine.includes("6 cyl"),eight=engine.includes("8 cyl");
+    let miles=0;
+    if(/^4RUNNER\b/.test(s)&&six&&l===4||/^FJ CRUISER\b/.test(s)&&six&&l===4)miles=10000;
+    if(/^4RUNNER\b/.test(s)&&four&&l===2.7&&y===2010)miles=5000;
+    if(/^HIGHLANDER\b/.test(s)){
+     if(four&&l===2.7)miles=y<=2013?5000:10000;
+     if(six&&(l===3.5||y===2010&&l===3.3))miles=y===2010?5000:10000;
+    }
+    if(/^LAND CRUISER\b/.test(s)&&eight&&l===5.7&&y!==2012)miles=y<=2011?5000:10000;
+    if(/^RAV4\b/.test(s)&&(l===2.5&&four||y<=2012&&l===3.5&&six))miles=y<=2012?5000:10000;
+    if(/^SIENNA\b/.test(s)&&(four&&l===2.7&&y>=2011&&y<=2013||six&&l===3.5))miles=y===2010?5000:10000;
+    if(/^TACOMA\b/.test(s)&&(six&&l===4||four&&l===2.7))miles=5000;
+    if(/^TUNDRA\b/.test(s)&&six&&l===4)miles=y===2010?5000:10000;
+    if((/^TUNDRA\b/.test(s)||/^SEQUOIA\b/.test(s)&&y<=2013)&&eight&&l===4.6)miles=10000;
+    // The catalogue does not consistently identify 5.7 L flex fuel trucks.
+    if(/^AVALON\b/.test(s)&&(six&&l===3.5||four&&l===2.5&&y>=2013))miles=y>=2013?10000:5000;
+    if(/^CAMRY\b/.test(s)&&(four&&l===2.5||six&&l===3.5||four&&l===2.4&&y<=2011))miles=y<=2011&&l!==2.5?5000:10000;
+    if(/^MATRIX\b/.test(s)&&four&&y<=2013&&[1.8,2.4].includes(l))miles=y===2010||l===2.4?5000:10000;
+    if(/^PRIUS\b/.test(s)&&four&&(l===1.8||l===1.5&&y>=2012))miles=10000;
+    if(/^VENZA\b/.test(s)&&(six&&l===3.5||four&&l===2.7))miles=y<(six?2012:2013)?5000:10000;
+    if(/^YARIS\b/.test(s)&&four&&l===1.5)miles=5000;
+    if(miles)return found({oil:[miles,0]},"https://static.nhtsa.gov/odi/tsbs/2015/MC-10111400-9999.pdf#page=2","specific",
+     "Toyota’s historical U.S. bulletin covers normal-use oil mileage with the specified oil. Verify time limits, severe use and other work in the model-year guide.|此美國 Toyota 舊版通告僅列正常行車使用指定機油的換油里數。請從當年手冊核對時間上限、嚴苛用車和其他項目。|此美国 Toyota 旧版通告仅列正常行驶使用指定机油的换油里程。请在该年款手册中核对时间上限、严苛用车和其他项目。");
+   }
+   return general({visit:[5000,6],rotate:[5000,6]},link,
+    "Many U.S. Toyotas have inspections and tire rotation at these visits. Confirm wheel compatibility and look up the oil interval separately. Lane has not verified your exact model’s schedule.|不少美國 Toyota 會於此週期檢查及輪胎換位。請確認輪胎相容，另查換油週期。尚未核實此型號的完整保養表。|不少美国 Toyota 在该周期检查及轮胎换位。请确认轮胎相容，另查换油周期。尚未核实该车型的完整保养表。");
+  }
   if(["Toyota","Lexus"].includes(b)&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA/.test(s)){
    const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2026/simple-ways-to-keep-your-car-feeling-new/":"https://www.toyota.com/owners/maintenance-schedule"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/maintenance");
    return general({visit:[us?5000:8000,6]},url);

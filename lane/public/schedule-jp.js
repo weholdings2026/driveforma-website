@@ -333,11 +333,15 @@
   }
 
 
-  if(ca&&(b==="Toyota"||b==="Lexus")){
-   const ux=b==="Lexus"&&y===2025&&/^UX\s*300H\b/.test(s),van=b==="Toyota"&&y===2026&&/^SIENNA\b/.test(s)&&/LIMITED/.test(s)&&/AWD/.test(s+" "+r.drive)&&/7[ -]?PASS/.test(s);
-   if(ux||van){
-    const q=ux?{visit:[8000,6],oil:[16000,0],rotate:[8000,0],brakeFluid:[48000,0]}:{visit:[8000,6],oil:[0,12],rotate:[0,6],brakeFluid:[0,36]};
-    return found(q,ux?"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-UXH.year-2025.model-UCJDHC.maintenance-id-2638.type-milage.count-90.average-1000.pdf":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-SIH.year-2026.model-JRKE4C.maintenance-id-2851.type-age.count-35.pdf","specific","This chart shows one limit for individual jobs. Check the other limit in the Canadian service menu. Rotate only matching wheel and tire sizes.|個別項目只列出時間或里程其中一項，請在加拿大原廠保養表核對另一項上限。前後輪胎及輪圈尺寸相同才可換位。|个别项目只列出时间或里程其中一项，请在加拿大原厂保养表核对另一项上限。前后轮胎和轮毂尺寸相同才可换位。");
+  if(ca&&b==="Toyota"){
+   const caMenu=window.LaneToyotaCA.match(r,found,guide);
+   if(caMenu)return caMenu;
+  }
+  if(ca&&b==="Lexus"){
+   const ux=b==="Lexus"&&y===2025&&/^UX\s*300H\b/.test(s);
+   if(ux){
+    const q={visit:[8000,6],oil:[16000,0],rotate:[8000,0],brakeFluid:[48000,0]};
+    return found(q,"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-UXH.year-2025.model-UCJDHC.maintenance-id-2638.type-milage.count-90.average-1000.pdf","specific","This chart shows one limit for individual jobs. Check the other limit in the Canadian service menu. Rotate only matching wheel and tire sizes.|個別項目只列出時間或里程其中一項，請在加拿大原廠保養表核對另一項上限。前後輪胎及輪圈尺寸相同才可換位。|个别项目只列出时间或里程其中一项，请在加拿大原厂保养表核对另一项上限。前后轮胎和轮毂尺寸相同才可换位。");
    }
   }
   if(us&&b==="Lexus"&&!ev&&kind!=="PHEV"){
@@ -583,49 +587,25 @@
    }
   }
 
-  if(ca&&(b==="Toyota"||b==="Lexus")){
-   const lex=b==="Lexus",v=s.replace(/[\s-]/g,""),four=/\b4 cyl/.test(engine),six=/\b6 cyl/.test(engine);
-   if(!lex&&!ev&&[2008,2015].includes(y)&&/^(?:4RUNNER|AVALON|CAMRY|COROLLA|FJCRUISER|HIGHLANDER|MATRIX|PRIUS|RAV4|SEQUOIA|SIENNA|SOLARA|TACOMA|TUNDRA|VENZA|YARIS)/.test(v)){
-    const earlier=y===2008,q={oil:[8000,6],cabin:[16000,12],cool:earlier?[128000,96,64000,48]:[160000,120,80000,60]};
-    if(/HYBRID|PRIUS/.test(v)||kind==="HEV"||kind==="PHEV")q.inverter=q.cool.slice();
-    const truck=/^(TACOMA|4RUNNER)/.test(v);
-    if(!truck||four||six||/8 cyl/.test(engine))q.plug=earlier?(/FJCRUISER/.test(v)||truck&&six?[48000,36]:[192000,0]):(/^TACOMA/.test(v)&&six?[48000,36]:[192000,144]);
-    if(earlier){
-     Object.assign(q,{rotate:[16000,0],air:[48000,0]});
-     if(/^M\d/.test(r.gear))q.mt=[64000,48];
-     else if(/^A/.test(r.gear)||q.inverter)q.at=[96000,72];
-     if(/^(TACOMA|TUNDRA|4RUNNER|FJCRUISER|SEQUOIA)/.test(v)&&/4WD|4X4/.test(v))Object.assign(q,{frontDiff:[64000,48],rearDiff:[64000,48],transfer:[64000,48]});
-     if(/HIGHLANDERHYBRID/.test(v)||/SOLARA/.test(v)&&six||/4RUNNER|TUNDRA/.test(v)&&/4\.7 L/.test(engine))q.timingBelt=[144000,72];
-    }else Object.assign(q,{brakeFluid:[48000,36],brakeService:[32000,24]});
-    const f=earlier?"OMS1008U":"OMS1015U";
-    return found(q,"https://www.toyota.ca/content/dam/toyota/documents/manuals/en/"+f+"/"+f+".pdf#page="+(earlier?25:27),"specific","Both oil visits and full maintenance visits include an oil and filter change. Check the extra requirements for short trips, towing, dust or mountain driving. Apply equipment rules only where fitted.|換油保養及全面保養均包括更換機油和濾芯。短途、拖車、多塵或山路行車另有要求，請按車輛配備查閱手冊。|换油保养和全面保养均包括更换机油和滤芯。短途、拖车、多尘或山路行驶另有要求，请按车辆配置查阅手册。");
-   }
+  if(ca&&b==="Lexus"){
+   const v=s.replace(/[\s-]/g,""),six=/\b6 cyl/.test(engine);
    // Canadian generated schedules show either distance or age. Do not infer the other axis from sample dates.
-   const id=lex?(
+   const id=(
     y===2022&&/^NX350H/.test(v)?2316:
     y===2022&&/^RX450H(?:AWD)?$/.test(v)?2201:
     y===2023&&/^IS300/.test(v)&&r.drive==="AWD"&&six?2381:
     y===2025&&/^RX450H\+/.test(v)?2735:
     y===2015&&/^RX350(?:AWD|4WD|FWD)?$/.test(v)?1320:0
-   ):(
-    y===2024&&/^4RUNNER/.test(v)?2550:
-    y===2021&&/^TACOMA/.test(v)&&/DOUBLECAB/.test(v)&&/4WD|4X4/.test(v)&&/^A\w?6$/.test(r.gear)&&six?2162:
-    y===2024&&/^RAV4HYBRID(?:XLE|LE)AWD$/.test(v)?(v.includes("XLE")?2577:2579):
-    y===2024&&/^RAV4(PRIME|PLUGINHYBRID)XSEAWD$/.test(v)?2591:
-    y===2025&&/^COROLLAHYBRIDLE$/.test(v)?2657:
-    y===2025&&v==="COROLLALE"&&/^AV/.test(r.gear)?2663:
-    y===2025&&v==="BZ4XXLEAWD"?2736:
-    y===2026&&v==="BZXLEFWD"?2800:0
    );
    if(id){
-    const chart={"1320":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RX.year-2015.model-BK1BAT.maintenance-id-1320.type-age.count-120.pdf","2162":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-CP4.year-2021.model-DZ5BNT.maintenance-id-2162.type-milage.count-5000.average-1.pdf","2201":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXH.year-2022.model-BGMCAC.maintenance-id-2201.type-milage.count-560.average-1333.pdf","2316":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-NXH.year-2022.model-BKCEZC.maintenance-id-2316.type-milage.count-0.average-1000.pdf","2381":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-IS.year-2023.model-A81F2T.maintenance-id-2381.type-milage.count-1000.average-1333.pdf","2550":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RNR.year-2024.model-BU5JRA.maintenance-id-2550.type-milage.count-0.average-1600.pdf","2577":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAH.year-2024.model-RWRFVC.maintenance-id-2577.type-milage.count-16.average-1333.pdf","2579":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAH.year-2024.model-BWRFVC.maintenance-id-2579.type-milage.count-39800.average-1333.pdf","2591":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-RAP.year-2024.model-GB4FVT.maintenance-id-2591.type-milage.count-7.average-1333.pdf","2657":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-COH.year-2025.model-BCMFEC.maintenance-id-2657.type-milage.count-24000.average-1333.pdf","2663":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-COR.year-2025.model-BPRBLC.maintenance-id-2663.type-milage.count-8400.average-1333.pdf","2735":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXP.year-2025.model-CJMGAC.maintenance-id-2735.type-milage.count-30.average-1333.pdf","2736":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-BZ4.year-2025.model-BZABAE.maintenance-id-2736.type-milage.count-50.average-1333.pdf","2800":"https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-BZ4.year-2026.model-BZFXLE.maintenance-id-2800.type-milage.count-0.average-1000.pdf"};
+    const chart={"1320":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RX.year-2015.model-BK1BAT.maintenance-id-1320.type-age.count-120.pdf","2201":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXH.year-2022.model-BGMCAC.maintenance-id-2201.type-milage.count-560.average-1333.pdf","2316":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-NXH.year-2022.model-BKCEZC.maintenance-id-2316.type-milage.count-0.average-1000.pdf","2381":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-IS.year-2023.model-A81F2T.maintenance-id-2381.type-milage.count-1000.average-1333.pdf","2735":"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-RXP.year-2025.model-CJMGAC.maintenance-id-2735.type-milage.count-30.average-1333.pdf"};
     const q={visit:[8000,6]};
     if(id===1320)Object.assign(q,{oil:[0,6],cabin:[0,12],air:[0,24],brakeService:[0,24],brakeFluid:[0,24]});
     else{
      q.brakeFluid=[48000,0];
-     if(![2736,2800].includes(id))q.oil=[16000,0];
+     q.oil=[16000,0];
      if(![2381].includes(id))q.rotate=[8000,0];
-     if([2201,2381,2162].includes(id))q.plug=[96000,0];
+     if([2201,2381].includes(id))q.plug=[96000,0];
     }
     return found(q,chart[id],"specific","Use the intervals in the Canadian chart. Its example dates are estimates. Check the other time or distance limit in the manufacturer’s planner. Rotate only compatible wheels and tires.|按加拿大保養表的週期安排，表內日期只屬示例。請在原廠保養計劃核對另一項時間或里數上限。只為規格相容的輪胎及輪圈換位。|按加拿大保养表的周期安排，表内日期仅为示例。请在原厂保养计划中核对另一项时间或里程上限。只对规格相容的轮胎和轮毂进行换位。");
    }
@@ -1588,13 +1568,14 @@
    if(b==="Toyota"&&s==="YARIS IA"&&/^1\.5 L/.test(engine)&&[2017,2018].includes(y))
     return found({oil:[7500,6],rotate:[7500,6],...(y===2018?{oilSevere:[5000,4]}:{})},guideFor("T-MMS-"+(y%100)+"iA"),"specific","The oil and tire intervals follow the maintenance log. Check the special operating conditions in the guide for earlier service.|換油及輪胎換位週期按保養記錄表列出。特殊行車條件下可能要提前保養，請參閱手冊。|换油及轮胎换位周期按保养记录表列出。特殊行车条件下可能要提前保养，请参阅手册。");
    const fr=b==="Scion"&&s==="FR-S"&&/^2\.0 L/.test(engine)&&[2014,2015,2016].includes(y);
-   const gt=b==="Toyota"&&(s==="86"&&/^2\.0 L/.test(engine)&&[2017,2018,2020].includes(y)||s==="GR 86"&&/^2\.4 L/.test(engine)&&[2022,2023,2027].includes(y));
+   const gt=b==="Toyota"&&(s==="86"&&/^2\.0 L/.test(engine)&&[2017,2018,2019,2020].includes(y)||s==="GR 86"&&/^2\.4 L/.test(engine)&&[2022,2023,2027].includes(y));
    if((fr||gt)&&r.drive==="RWD"&&/^(Manual 6|Automatic \(S6\))/.test(r.gear)){
-    const links={2014:"https://www.billswebspace.com/frs%20warranty-maintenance.pdf",2015:"https://assets.sia.toyota.com/publications/en/omms-s/S-MMS-15FR-S/pdf/2015_Scion_FRS_WMG_lr.pdf",2016:guideFor("S-MMS-16FR-S"),2023:"https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/T-MMS-23_86.pdf",2027:"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-2786/pdf/T-MMS-2786.pdf"};
+    const links={2014:"https://www.billswebspace.com/frs%20warranty-maintenance.pdf",2015:"https://assets.sia.toyota.com/publications/en/omms-s/S-MMS-15FR-S/pdf/2015_Scion_FRS_WMG_lr.pdf",2016:guideFor("S-MMS-16FR-S"),2019:"https://di-uploads-pod14.s3.us-east-1.amazonaws.com/maplewoodtoyota/uploads/2018/08/2019-86-Warranty-Maintenance-Guide.pdf#page=38",2023:"https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/T-MMS-23_86.pdf",2027:"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-2786/pdf/T-MMS-2786.pdf"};
     const jobs={oil:[7500,y===2027?6:7.5],cool:[fr?137500:135000,132,75000,72]};
     if(y!==2015)jobs.oilSevere=[3750,y===2022?7.5:y===2027?3:3.75];
     if(y===2027)jobs.plug=[60000,60];
-    if([2014,2015,2016,2017,2018].includes(y))Object.assign(jobs,{brakeFluid:[30000,30],brakeFluidSevere:[15000,15]});
+    if([2014,2015,2016,2017,2018,2019].includes(y))Object.assign(jobs,{brakeFluid:[30000,30],brakeFluidSevere:[15000,15]});
+    if(y===2019)Object.assign(jobs,{cabin:[15000,15],air:[30000,30],fuelFilter:[75000,75],plug:[60000,60],rotate:[7500,7.5],brakes:[15000,15],brakeLines:[15000,15],steering:[15000,15],suspension:[15000,15],rearDiffCheck:[15000,15]});
     const note=["Frequent short trips or extreme cold can shorten the oil interval. Check the guide for the exact conditions and time limit.","經常短途行車或嚴寒天氣可能縮短換油週期。適用條件及期限請查閱手冊。","经常短途行车或严寒天气可能缩短换油周期。适用条件及期限请查阅手册。"];
     if(jobs.brakeFluidSevere){
      note[0]+=" The shorter brake fluid interval applies in high humidity or mountain areas.";

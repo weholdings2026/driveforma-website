@@ -124,7 +124,7 @@ for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wor
 for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "market.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
 # Download the regional rule sets only on the maintenance planner screen.
-schedule_files = ["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"]
+schedule_files = ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"]
 (guide / "schedules.js").write_text("\n".join((src / n).read_text(encoding="utf-8") for n in schedule_files), encoding="utf-8")
 for folder in (guide, legacy):
     (folder / "index.html").write_text(lane_html, encoding="utf-8")

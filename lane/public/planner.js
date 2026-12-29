@@ -390,6 +390,16 @@ window.LanePlanner=(()=>{
  ]
 };
  Object.assign(terms,{
+  mtCheck:["Inspect manual transmission oil","檢查手排變速箱油","检查手动变速箱油","mt"],
+  cvNuts:["Tighten rear inboard CV joint nuts","緊固後傳動軸內側等速接頭螺帽","紧固后传动轴内侧等速万向节螺母"],
+  propService:["Tighten or lubricate the propeller shaft as specified","按規定緊固或潤滑傳動軸","按规定紧固或润滑传动轴"],
+  shaftBolts:["Tighten propeller shaft bolts","緊固傳動軸螺栓","紧固传动轴螺栓"],
+  cabinCheck:["Inspect cabin air filter","檢查冷氣隔塵網","检查空调滤芯","cf"],
+  brakeMeasure:["Measure brakes for wear","量度煞車部件磨損","测量制动部件磨损","bs"],
+  hvCheck:["Inspect hybrid battery intake filter if fitted","檢查混能電池進氣濾網（如有）","检查混动电池进气滤网（如有）"],
+  heaterCheck:["Inspect engine block heater if fitted","檢查引擎預熱器（如有）","检查发动机预热器（如有）"],
+  evCoolCheck:["Check heater and traction battery coolant for leaks","檢查暖氣及動力電池冷卻液有否滲漏","检查暖风及动力电池冷却液有无泄漏"],
+  evGearCheck:["Check electric transaxle for leaks","檢查電動驅動橋有否漏油","检查电驱动桥有无漏油"],
   visit:["Scheduled visit","定期保養","定期保养"],
   oilLimit:["Engine oil change","更換機油","更换机油","oc"],
   oilFilter:["Replace oil filter","更換機油濾芯","更换机油滤芯"],
@@ -556,7 +566,7 @@ window.LanePlanner=(()=>{
  }
  function reset(){
   state.market="CA";
-  for(const k of ["year","make","model","trim","engine","gear","drive","km","start","focus"])state[k]="";
+  for(const k of ["year","make","model","trim","engine","gear","drive","grade","km","start","focus"])state[k]="";
   clearRecords();state.show=false;row=null;
  }
  function clearRecords(){state.manual={};state.records={};state.flags={};ready=false}
@@ -569,7 +579,7 @@ window.LanePlanner=(()=>{
   s.value=state[key];s.disabled=options.length<1||(options.length===1&&!blank);
   s.onchange=()=>{
    const previous=state[key];state[key]=s.value;
-   const keys=["market","year","make","model","trim","engine","gear","drive"];
+   const keys=["market","year","make","model","trim","engine","gear","drive","grade"];
    for(const k of keys.slice(keys.indexOf(key)+1))state[k]="";
    if(key==="market"||key==="year"||(key==="make"||key==="model")&&previous){state.start="";state.km=""}
    clearRecords();state.show=false;
@@ -622,7 +632,7 @@ window.LanePlanner=(()=>{
  function btn(txt,fn,cls=""){const b=el("button",t(txt),cls);b.type="button";b.onclick=fn;return b}
  const subhead=title=>el("h2",t(title));
  function refs(r){
-  if(r.market)return r.sources.map(url=>[r.make+" · "+(url===window.LaneMarket.manual(r.market,r.make)?t("Owner resources|車主資料|车主资料"):r.scope==="brand"?t("Service guidance|保養指引|保养指引"):t("Service schedule|保養表|保养表")),url]);
+  if(r.market)return r.sources.map((url,i)=>[r.make+" · "+(url===window.LaneMarket.manual(r.market,r.make)?t("Owner resources|車主資料|车主资料"):r.dealerGuide?t("Dealer guidance|經銷商指引|经销商指引"):r.toyotaCycle==="general"&&i===1?t("Oil and brake fluid|機油和煞車油|机油和制动液"):r.scope==="brand"?t("Service guidance|保養指引|保养指引"):t("Service schedule|保養表|保养表")),url]);
   return r.sources.map((url,i)=>[i?t("Additional source|補充資料|补充资料")+" "+i+" · "+url.split("/")[2]:(r.verified?t("Mazda schedule|Mazda 保養表|马自达保养表"):t("Mazda announcement|Mazda 公告|马自达公告"))+" · "+r.year+" "+r.model+(/#page=/.test(url)?" · PDF "+url.split("#page=")[1]:""),url])}
  function open(node,l,db){root=node;lang=l;data=db;rows=db.rows;build()}
  function coverageTitle(){
@@ -648,7 +658,8 @@ window.LanePlanner=(()=>{
  }
  function sourceInfo(wrap){
   const labels={manual:"Intervals from your manual|手冊週期|手册周期",brand:"General guidance from the manufacturer|車廠一般指引|厂家一般指引",specific:"Selected items from the manufacturer’s schedule|原廠保養表部分項目|原厂保养表部分项目",monitor:!Object.keys(profile).length||!["Honda","Acura"].includes(row.make)?"Dashboard service reminders|儀錶保養提示|仪表保养提示":"Maintenance Minder · time limits|保養提示系統 · 時間上限|保养提示系统 · 时间上限"};
-  wrap.append(el("strong",t(coverageTitle()||labels[row.scope])));
+  wrap.append(el("strong",t(row.dealerGuide?"General dealer guidance|經銷商一般指引|经销商一般指引":coverageTitle()||labels[row.scope])));
+  if(row.pumpCheck)wrap.append(note(t("Only with the 2ZR-FAE engine, replace the brake booster vacuum pump at 200,000 km or 150 months. Confirm the engine code first.|僅配備 2ZR-FAE 引擎的車輛需在 200,000 公里或 150 個月更換煞車助力真空泵。請先核對引擎編號。|仅配备 2ZR-FAE 发动机的车辆需在 200,000 公里或 150 个月更换制动助力真空泵。请先核对发动机型号。")));
   if(row.scope==="manual")wrap.append(note(t("Lane hasn’t verified factory intervals for this vehicle. Add a repeating interval from your manual below.|Lane 尚未核實此車的原廠週期，請在下方加入手冊列明的定期保養項目。|Lane 尚未核实此车的原厂周期，请在下方添加手册列明的定期保养项目。")));
   else if(row.advice)wrap.append(note(t(row.advice)));
   if(row.emissions)wrap.append(note(t("Spark plugs depend on the emissions label. Check the guide for PZEV eligibility before using 150,000 mi instead of the regular 120,000 mi or 144 months.|火花塞週期視乎排放標籤。一般為 120,000 英里或 144 個月，使用 150,000 英里前請查證手冊的 PZEV 資格。|火花塞周期取决于排放标签。一般为 120,000 英里或 144 个月，使用 150,000 英里前请核对手册的 PZEV 资格。")));
@@ -741,7 +752,15 @@ window.LanePlanner=(()=>{
    if(opts.length||!state.model)fields.append(n);if(opts.length)pool=pool.filter(r=>(r[key]||"—")===state[key]);
   }
   row=pool.length===1?pool[0]:null;
-  if(row?.market)Object.assign(row,window.LaneMarket.match(row));
+  if(row?.market){
+   const options=window.LaneToyotaCA?.grades(row)||[];
+   if(!options.includes(state.grade))state.grade="";
+   if(options.length){
+    const field=pick("Confirm trim (optional)|確認版本（選填）|确认配置（选填）","grade",options,t("Other or unsure|其他或不確定|其他或不确定"));
+    field.className="mx-wide";fields.append(field);row.grade=state.grade;
+   }
+   Object.assign(row,window.LaneMarket.match(row));
+  }
   profile=row?.rules||(row?.verified?data.profiles[row.profile]:null);
   comparisons=profile?window.LaneMarket.comparisons(row):{};
   const [odo,k]=field(unit()==="mi"?"Odometer · mi|里數 · mi|里程 · mi":"Odometer · km|里數 · km|里程 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
@@ -891,7 +910,7 @@ window.LanePlanner=(()=>{
  const inspections=new Set(["brakes","drumCheck","fluidCheck","beltCheck","batteryCheck","steering","suspension",
   "brakeLines","boots","exhaust","emissions","fuelLines","hinges","body","locks","tires","airCheck","coolantCheck",
   "lights","kit","bolts","washer","booster","atCheck","frontDiffCheck","rearDiffCheck","valveCheck","powerLevel",
-  "cooling","parking","lugs","pcvCheck","shield"]);
+  "cabinCheck","hvCheck","heaterCheck","evCoolCheck","evGearCheck","brakeMeasure","mtCheck","cooling","parking","lugs","pcvCheck","shield"]);
  function included(checks,host,rotation){
   const wrap=el("div","","mx-included"),details=el("details");
   const belt=checks.find(x=>x.id==="beltCheck");
@@ -937,6 +956,81 @@ window.LanePlanner=(()=>{
   }
   wrap.append(details);return wrap;
  }
+ // Reference points from new. Do not treat an odometer reading as evidence
+ // that any work was completed. A recorded job uses its own clock below.
+ function toyotaVisits(host,reading,start,now){
+  const mode=row.toyotaCycle;
+  if(!mode)return;
+  const ageOnly=mode==="age",ev=mode==="electric",classic=mode==="classic";
+  const block=el("section","","mx-visits");
+  block.id="mx-toyota-visits";
+  block.append(subhead(mode==="general"?"Typical visits by mileage|一般里數保養項目|一般里程保养项目":ageOnly?"Service by vehicle age|按車齡保養|按车龄保养":"Visits by mileage|按里數保養|按里程保养"));
+  if(ageOnly&&start==null){
+   block.append(note(t("Enter the first month on the road to locate your visit. Toyota lists these jobs by month.|請輸入首次上路年月以查看按月計算的保養項目。|请输入首次上路年月以查看按月计算的保养项目。")));
+   host.append(block);return;
+  }
+  const recorded=Object.keys(state.records).some(k=>profile[k]);
+  block.append(note(t(recorded?
+    "Original schedule for reference. Your recorded work changes the individual dates and distances below.|以下為新車起的參考保養表。你已記錄的項目按下方個別期限計算。|以下是从新车起算的参考保养表。已记录的项目按下方各自的期限计算。":
+    "Compare these milestones from new with your receipts. A service can come earlier by time or distance.|以下由新車起計，請核對單據。時間或里數先到便應保養。|以下从新车起算，请核对单据。时间或里程先到即应保养。")));
+  const axis=ageOnly?1:0,step=ageOnly?6:8000,value=ageOnly?now-start:reading;
+  const before=Math.floor(value/step),first=Math.max(1,before);
+  const rowAt=(n,calendarMode=false)=>{
+   const idx=calendarMode?1:axis,mark=n*(idx?6:8000);
+   const includes=id=>{
+    if(row.marks?.[id])return row.marks[id].some(p=>p[idx]===mark);
+    const rule=profile[id],limit=rule?.[idx],again=rule?.[idx+2]??limit;
+    return !!limit&&(mark===limit||mark>limit&&!!again&&(mark-limit)%again===0);
+   };
+   const wrap=el("div","","mx-visit");
+   const exact=mark===(idx?now-start:reading);
+   const status=exact?t("At this milestone|本次里程碑|当前节点"):calendarMode?t("By age|按車齡|按车龄"):mark<value?t("Check records|核對紀錄|核对记录"):n===before+1?t("Next|下一次|下一次"):t("Later|之後|之后");
+   const heading=el("div","","mx-visit-head");
+   const when=idx?months(mark)+" · "+date(start+mark):fmt(mark);
+   const type=classic?(n>=4&&n%2===0?t("Maintenance service|全面保養|全面保养"):t("Oil service|換油保養|换油保养")):
+    (ev?t("e-Maintenance #|電動車保養 #|电动车保养 #"):t("Service #|保養 #|保养 #"))+(n%2?1:n%4?2:3);
+   heading.append(el("span",status,"mx-tag"),el("strong",when),el("span",type));
+   const body=el("div"),jobs=[];
+   for(const key of ["oil","rotate","cabin","air","brakeService","brakeFluid","propService","shaftBolts","transfer","cvNuts","hvFilter","plug","cool","inverter","at","mt","rearDiff","frontDiff","timingBelt"]){
+    if(!includes(key))continue;
+    jobs.push(key==="rotate"?t("Rotate compatible tires|為相容輪胎換位|为相容轮胎换位"):key==="hvFilter"?t("Clean battery intake filter if fitted|清潔電池進氣濾網（如有）|清洁电池进气滤网（如有）"):terms[key][lang]);
+   }
+   if(jobs.length)body.append(el("strong",jobs.join(" · ")));
+   const tasks=[];
+   if(classic){
+    tasks.push(t("Check fluids, lights, tires and the engine air filter. Rotate tires as needed.|檢查油液、車燈、輪胎及引擎空氣濾芯，按需換位。|检查油液、车灯、轮胎和发动机空气滤芯，按需换位。"));
+    if(includes("brakes"))tasks.push(t("Inspect brakes, steering, suspension, belts and exhaust.|檢查煞車、轉向、懸掛、皮帶和排氣系統。|检查制动、转向、悬架、皮带和排气系统。"));
+   }else{
+    tasks.push(t("Check brakes, tire wear and fluid levels.|檢查煞車、輪胎磨損及油液量。|检查制动、轮胎磨损和油液量。"));
+    if(!ev)tasks.push(t("Inspect engine and cabin air filters.|檢查引擎及冷氣濾芯。|检查发动机和空调滤芯。"));
+    else if(!includes("cabin"))tasks.push(t("Inspect the cabin filter.|檢查冷氣濾芯。|检查空调滤芯。"));
+    if(includes("hvCheck")&&!includes("hvFilter"))tasks.push(t("Check the battery intake filter if fitted. Clean as needed.|如有電池進氣濾網，檢查並按需清潔。|如有电池进气滤网，检查并按需清洁。"));
+    if(includes("steering"))tasks.push(t("Inspect steering and suspension.|檢查轉向及懸掛。|检查转向和悬架。"));
+    if(includes("brakeMeasure"))tasks.push(t("Measure brake wear and test the 12 V battery.|量度煞車部件磨損並測試 12 V 電池。|测量制动部件磨损并测试 12 V 电池。"));
+    if(includes("evCoolCheck"))tasks.push(terms.evCoolCheck[lang]+(lang?"。":"."));
+    if(includes("evGearCheck"))tasks.push(terms.evGearCheck[lang]+(lang?"。":"."));
+   }
+   body.append(note(tasks.join(lang?"":" ")));
+   wrap.append(heading,body);return wrap;
+  };
+  const limit=row.toyotaEnd?Math.floor(row.toyotaEnd/step):Infinity;
+  if(first<=limit)block.append(rowAt(first));
+  if(first+1<=limit)block.append(rowAt(first+1));
+  if(first+3>limit)block.append(note(t("This menu ends at |此保養表截至 |此保养表截至 ")+(ageOnly?months(row.toyotaEnd):fmt(row.toyotaEnd))+t(". Check Toyota’s current menu for later visits.|。後續保養請查閱 Toyota 最新保養表。|。后续保养请查阅 Toyota 最新保养表。")));
+  // Time and distance are independent. Do not pretend that the distance in
+  // a generated PDF implies the same number of months for a low-mileage car.
+  if(!ageOnly&&start!=null&&(classic||mode==="general")){
+   const n=Math.floor((now-start)/6);
+   if(n>0&&n!==first&&n!==first+1)block.append(rowAt(n,true));
+  }
+  const more=el("details");
+  if(first+2<=limit){
+   more.append(el("summary",t("Show the following visits|查看後續保養|查看后续保养")),rowAt(first+2));
+   if(first+3<=limit)more.append(rowAt(first+3));
+   block.append(more);
+  }
+  host.append(block);
+ }
  function paint(host){
   const list=rules(),now=today(),start=month(state.start),km=+state.km;
   const all=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id],x.marks)}));
@@ -948,8 +1042,9 @@ window.LanePlanner=(()=>{
   const checks=all.filter(x=>inspections.has(x.id)&&!(cleanBrakes&&x.id==="brakes"));
   const entries=all.filter(x=>x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
-  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,row.gear,row.drive,state.trim||row.trim].filter(Boolean).join(" · ")));
+  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,row.gear,row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
   if(row.market)sourceInfo(top);
+  toyotaVisits(top,km,start,now);
   cite(top,refs(row));
   if(list.some(x=>x.marks))top.append(note(t("These milestones are measured from new. Check your records at each distance or date, whichever comes first. Follow an earlier service reminder.|以下里程碑從新車起計。里數或日期以先到者為準，請核對紀錄。如車輛提早提示保養，請依提示處理。|以下里程碑从新车起算。里程或日期以先到者为准，请核对记录。如车辆提前提示保养，请按提示处理。")));
   else if(list.length)top.append(note(t("Use the earlier limit and follow an earlier service reminder. Compare past milestones with receipts. Add a completed service below to calculate from that visit.|以先到的期限為準，若車輛提早提示請遵照提示。請用單據核對過往里程碑，填入已完成的保養以重新計算。|以先到的期限为准，若车辆提前提示请遵照提示。请用单据核对以往的保养节点，填入已完成的保养重新计算。")));
