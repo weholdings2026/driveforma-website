@@ -489,6 +489,7 @@
     const book=books[kind==="HEV"?y===2025?2525:2626:y];
     if(book){
      const spec={air:[30000,30],brakeFluid:[30000,30],brakeFluidSevere:[15000,15]};
+     const meta={brakeHumidity:true};
      const six=/\b6 cyl\b/i.test(engine), turbo=/\bTurbo\b/i.test(engine)||/\b(WRX|STI|XT)\b/.test(s);
      const brz=/^BRZ\b/.test(s),manualGear=/^Manual/i.test(r.gear);
      const chassis=y<2015?[15000,15]:[12000,12];
@@ -504,14 +505,25 @@
      else spec.cool=[137500,132,75000,72];
      if(y>=2012||six||turbo||y===2011&&!/^IMPREZA\b/.test(s)||y===2010&&/^(LEGACY|OUTBACK)\b/.test(s))spec.plug=[60000,60];
      if(y>=2010&&y<=2012)spec.fuelFilter=[60000,60];
+     if(y===2013||y===2014){
+      if(/^(LEGACY|OUTBACK|TRIBECA)\b|\b(WRX|STI)\b/.test(s)||y===2013&&/^FORESTER\b/.test(s))spec.fuelFilter=[60000,60];
+      if(y===2014&&/^FORESTER\b/.test(s))spec.fuelFilter=[75000,75,0,0];
+     }
      if(y<=2014){
       // The early 3,000-mile oil service is additional. Do not shift
       // the 7,500-mile grid forward by 3,000 miles.
       const early=six||y===2011&&/^FORESTER\b/.test(s)&&!turbo;
       const turboShort=(y===2008||y===2010)&&turbo;
-      if(!early)spec.oil=turboShort?[3750,3.75]:[7500,7.5];
-      if(!early&&!turboShort)spec.oilSevere=[3750,3.75];
+      if(early){
+       // Common printed sequence through 120,000 miles. Later columns
+       // differ between editions and do not extend the same sequence.
+       const oil=[[3000,3],...Array.from({length:16},(_,i)=>[(i+1)*7500,(i+1)*7.5])];
+       spec.oil=oil[0];
+       meta.marks={oil};
+      }else spec.oil=turboShort?[3750,3.75]:[7500,7.5];
+      if(!turboShort)spec.oilSevere=[3750,3.75];
       spec.rotate=[7500,7.5];
+      if(manualGear)spec.clutchCheck=chassis;
       if(!spec.plug&&/4 cyl/i.test(engine))spec.plug=[30000,30];
       if(y===2007)spec.cabinCheck=[7500,12];
       if(y>=2008&&/^(?:IMPREZA|FORESTER|WRX|XV CROSSTREK)\b/.test(s))spec.cabin=[7500,12];
@@ -519,7 +531,7 @@
       if(y>=2011&&/^(?:LEGACY|OUTBACK)\b/.test(s)||brz)spec.cabin=[15000,15];
       if(y>=2008&&/^TRIBECA\b/.test(s))spec.cabin=[15000,y>=2013?16:15];
       if(brz&&/^Automatic/i.test(r.gear))spec.at=[60000,60];
-      if(!six&&/4 cyl/i.test(engine)&&(y<=2010||y<=2012&&/^(?:LEGACY|OUTBACK)\b/.test(s)||y<=2014&&/\b(?:WRX|STI)\b/.test(s)))spec.timingBelt=[105000,105];
+      if(!six&&/4 cyl/i.test(engine)&&(y<=2010||y<=2012&&/^(?:LEGACY|OUTBACK)\b/.test(s)||y===2011&&/^IMPREZA\b/.test(s)||y<=2013&&turbo&&/^FORESTER\b/.test(s)||y<=2014&&/\b(?:WRX|STI)\b/.test(s)))spec.timingBelt=[105000,105];
      }
      if(y>=2015){
       const limited=y===2019&&/\bS209\b/.test(s);
@@ -530,12 +542,12 @@
        if(y<=2019&&/^Auto/i.test(r.gear))spec.at=[60000,60];
       }
      }
-     const advice=y<2015&&!spec.oil?
+     const advice=meta.marks?
        "The first oil and filter change is at 3,000 miles or 3 months. Then follow the 7,500-mile or 7.5-month marks from new. Severe use calls for oil changes every 3,750 miles or 3.75 months. Check other exceptions in the booklet.|首次於 3,000 英里或 3 個月更換機油及濾芯。其後按新車起每 7,500 英里或 7.5 個月的節點保養。嚴苛用車每 3,750 英里或 3.75 個月換油。其他例外請查閱手冊。|首次于 3,000 英里或 3 个月更换机油及滤芯。其后按新车起每 7,500 英里或 7.5 个月的节点保养。严苛用车每 3,750 英里或 3.75 个月换油。其他例外请查阅手册。|엔진 오일과 필터는 3,000마일 또는 3개월에 처음 교환합니다. 이후 신차 기준으로 7,500마일 또는 7.5개월 단위로 교환하세요. 가혹 조건에서는 3,750마일 또는 3.75개월마다 교환합니다. 다른 예외는 정비 수첩을 확인하세요.":y>=2015?
        "For mountain driving or high humidity, change brake fluid every 15,000 miles or 15 months. Repeated short trips, extreme cold or frequent towing can shorten oil service to 3,000 miles or 3 months. Check the booklet for other severe-use items.|多山或高濕度地區每 15,000 英里或 15 個月換煞車油。經常短途行駛、極寒或經常拖車時，機油保養可縮短至 3,000 英里或 3 個月。其他嚴苛使用項目請參閱手冊。|多山或高湿度地区每 15,000 英里或 15 个月换刹车油。频繁短途行驶、极寒天气或经常拖车时，机油保养可缩短至 3,000 英里或 3 个月。其他严苛工况项目请查手册。|산길을 주행하거나 습도가 높으면 15,000마일 또는 15개월마다 브레이크액을 교환하세요. 잦은 단거리 운행, 혹한 또는 잦은 견인 시 오일 교환 주기가 3,000마일 또는 3개월로 짧아질 수 있습니다. 그 밖의 가혹 조건 항목은 정비 수첩을 확인하세요.":
        "Selected items only. Check the booklet for earlier oil changes, tire rotation and engine-specific work. In mountainous or humid areas, change brake fluid every 15,000 miles or 15 months. Match the coolant type to the booklet.|只列部分項目。請按手冊核對較早到期的機油保養、輪胎換位及個別引擎項目。多山或潮濕地區每 15,000 英里或 15 個月更換煞車油。請按手冊核實冷卻液類型。|仅列部分项目。请按手册核对更早到期的机油保养、轮胎换位及不同发动机的保养项目。多山或潮湿地区每 15,000 英里或 15 个月更换刹车油。请按手册核实冷却液类型。|일부 항목만 표시합니다. 오일 조기 교환, 타이어 위치 교환과 엔진별 정비 항목은 정비 수첩에서 확인하세요. 산악 지역이나 습도가 높은 곳에서는 15,000마일 또는 15개월마다 브레이크액을 교환하세요. 냉각수 종류가 정비 수첩의 규격에 맞는지도 확인하세요.";
      const page=y===2013||y===2014?brz?30:/^FORESTER\b/.test(s)?31:/\b(?:WRX|STI)\b/.test(s)?33:/^IMPREZA\b/.test(s)?32:/^TRIBECA\b/.test(s)?35:/CROSSTREK/.test(s)?36:34:null;
-     return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/"+(page?book.replace(/#page=\d+$/,"#page="+page):book),"specific",advice,{brakeHumidity:true});
+     return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/"+(page?book.replace(/#page=\d+$/,"#page="+page):book),"specific",advice,meta);
     }
    }
    if(ca&&!kind&&y>=2006&&y<=2011&&/^(LEGACY|OUTBACK|IMPREZA|FORESTER|(?:B9 )?TRIBECA|BAJA)\b/.test(s)){
@@ -1839,10 +1851,12 @@
   }
   if(b==="Subaru"){
    if(ca){
-    const ref=y===2026&&!kind&&/^(BRZ|ASCENT|CROSSTREK|FORESTER|IMPREZA|OUTBACK|WRX)\b/.test(s)&&!/HYBRID|E-BOXER|PHEV/.test(s)?"https://viewer.joomag.com/2026-subaru-warranty-maintenance-roadside-assistance/0253326001761239794/p26":y===2024&&s==="SOLTERRA AWD"&&kind==="BEV"?"https://viewer.joomag.com/2024-solterra-warranty-maintenance-warranty-maintenance-roadside-assistance/0613080001712947337/p24":null;
+    const gasBook=(y===2026||y===2027)&&!kind&&/^(BRZ|ASCENT|CROSSTREK|FORESTER|IMPREZA|OUTBACK|WRX)\b/.test(s)&&!/HYBRID|E-BOXER|PHEV/.test(s);
+    const ref=gasBook?(y===2027?"https://viewer.joomag.com/2027-subaru-warranty-maintenance-roadside-assistance/0311301001781032671/p26":
+     "https://viewer.joomag.com/2026-subaru-warranty-maintenance-roadside-assistance/0253326001761239794/p26"):
+     y===2024&&s==="SOLTERRA AWD"&&kind==="BEV"?"https://viewer.joomag.com/2024-solterra-warranty-maintenance-warranty-maintenance-roadside-assistance/0613080001712947337/p24":null;
     if(ref){
-     const note="Subaru Canada’s warranty booklet sets this visit schedule. The work varies by visit. Check the booklet for extra work in severe use.|加拿大 Subaru 保養手冊訂明此週期。每次項目不同，嚴苛使用時請查看額外要求。|加拿大斯巴鲁保养手册规定此周期。每次项目不同，严苛使用时请查看额外要求。|스바루 캐나다 보증 수첩에 따른 방문 일정입니다. 방문 시기마다 작업이 다릅니다. 가혹 운행 시 추가 작업은 수첩을 확인하세요.";
-     if(y===2026){
+     if(gasBook){
       const spec={visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],air:[50000,30],brakeFluid:[50000,30],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72],brakes:[20000,12],rotate:[10000,6]};
       const sources=[ref.replace(/p26$/,"p27"),ref,ref.replace(/p26$/,"p28"),guide];
       Object.assign(spec,{brakeFluidSevere:[20000,15],brakeLines:[20000,12],parking:[20000,12],boots:[20000,12],
@@ -1857,8 +1871,8 @@
       }
       if(s==="BRZ"){
        spec.rearDiff=[96000,48];
-       if(/^M/.test(r.gear))spec.mt=[96000,48];
-       if(/^A/.test(r.gear))spec.at=[110000,66];
+       if(y===2026&&/^M/.test(r.gear))spec.mt=[96000,48];
+       if(y===2026&&/^A/.test(r.gear))spec.at=[110000,66];
        sources.push("https://www.subaru.ca/WebPage.aspx?WebPageID=23036&WebSiteID=282");
       }
       return found(spec,ref,"specific","For mountain driving or high humidity, change brake fluid every 20,000 km or 15 months, whichever comes first. See the booklet for other severe conditions.|在山區或高濕度地區行駛，每 20,000 公里或 15 個月更換煞車油，以先到者為準。其他嚴苛條件請參閱手冊。|在山区或高湿度地区行驶，每 20,000 公里或 15 个月更换制动液，以先到者为准。其他严苛条件请参阅手册。|산악 지역을 주행하거나 습도가 높은 환경에서는 20,000km 또는 15개월 중 먼저 도래하는 시점마다 브레이크액을 교환하세요. 그 밖의 가혹 운행 조건은 정비 수첩을 확인하세요.",{sources,brakeHumidity:true});
@@ -1868,9 +1882,6 @@
       const table=ref.replace(/p24$/,"p25");
       return found({visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0],coolEV:[192000,0,80000,0]},table,"specific","The Solterra EV table calls for tire rotation and a visual brake check at 8,000 km or 6 months, ahead of the general 10,000 km visit. Measure disc thickness and runout every 48,000 km.|Solterra 電動車保養表列明每 8,000 公里或 6 個月輪換輪胎並目視檢查煞車，早於一般的 10,000 公里保養。每 48,000 公里量度煞車碟厚度及偏擺。|Solterra 电动车保养表列明每 8,000 公里或 6 个月轮换轮胎并目视检查制动系统，早于一般的 10,000 公里保养。每 48,000 公里测量制动盘厚度及跳动。|Solterra 전기차 정비표에 따르면 일반 정비 시점인 10,000km보다 이른 8,000km 또는 6개월에 타이어 위치 교환과 브레이크 육안 점검이 필요합니다. 48,000km마다 브레이크 디스크 두께와 흔들림을 측정하세요.",{sources:[table,ref,guide]});
      }
-
-
-       return found({visit:[10000,6]},ref,"specific",note);
     }
    }
    if(us&&/^SOLTERRA\b/.test(s)&&kind==="BEV"&&(y===2023||y===2024)){
@@ -2268,10 +2279,13 @@
   }
 
   if(ca&&b==="Subaru"){
-   if(kind==="BEV"&&r.gear==="A1"&&(y===2023&&s==="SOLTERRA AWD"||y===2026&&/^(SOLTERRA AWD|TRAILSEEKER AWD|UNCHARTED(?: AWD| LONG RANGE)?)$/.test(s))){
-    const ref=y===2023?"https://viewer.joomag.com/livret-garantie-et-entretien-solterra-2023/0551210001668795671/p25":"https://viewer.joomag.com/2026-subaru-ev-warranty-maintenance-warranty-maintenance-roadside-assistance/0221677001765289388/p26";
+   if(kind==="BEV"&&r.gear==="A1"&&(y===2023&&s==="SOLTERRA AWD"||(y===2026||y===2027)&&/^(SOLTERRA AWD|TRAILSEEKER AWD|UNCHARTED(?: AWD| LONG RANGE)?)$/.test(s))){
+    const ref=y===2027?"https://viewer.joomag.com/2027-subaru-ev-warranty-maintenance-warranty-maintenance-roadside-assistance/0221433001782826781/p26":
+     y===2023?"https://viewer.joomag.com/livret-garantie-et-entretien-solterra-2023/0551210001668795671/p25":"https://viewer.joomag.com/2026-subaru-ev-warranty-maintenance-warranty-maintenance-roadside-assistance/0221677001765289388/p26";
     const spec={visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0]};
-    if(y===2026)spec.coolEV=[192000,0,80000,0];
+    if(y>=2026)spec.coolEV=[192000,0,80000,0];
+    if(y===2027)Object.assign(spec,{brakeMeasure:[48000,0],brakeLines:[24000,12],steering:[24000,12],suspension:[24000,12],
+     boots:[24000,12],evCoolCheck:[24000,0],evGearCheck:[48000,24],cabinCheck:[8000,0]});
     return found(spec,ref,"specific","The booklet lists a general visit at 10,000 km or 6 months. Its EV table calls for earlier tire rotation and a visual brake check at 8,000 km or 6 months. Measure disc thickness and runout every 48,000 km.|手冊列出一般保養週期為 10,000 公里或 6 個月。電動車表格要求較早在 8,000 公里或 6 個月輪換輪胎及目視檢查煞車。每 48,000 公里量度煞車碟厚度及偏擺。|手册列出一般保养周期为 10,000 公里或 6 个月。电动车表格要求较早在 8,000 公里或 6 个月轮换轮胎及目视检查制动系统。每 48,000 公里测量制动盘厚度及偏摆。|정비 수첩의 일반 방문 기준은 10,000km 또는 6개월입니다. 전기차 정비표에는 이보다 이른 8,000km 또는 6개월에 타이어 위치 교환과 브레이크 육안 점검을 하도록 나와 있습니다. 48,000km마다 브레이크 디스크 두께와 흔들림을 측정하세요.",{sources:[ref,ref.replace(/\d+$/,y===2023?"24":"25"),guide]});
    }
   }

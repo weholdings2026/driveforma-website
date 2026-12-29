@@ -7,6 +7,18 @@
   }
   if((us||ca)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
    // Archived Kia US manuals. Keep the mileage-only guide separate from the full EV9 schedule.
+   if(us&&!kind&&y===2024&&/^FORTE(?: FE)?$/.test(s)&&r.drive==="FWD"){
+    const turbo=parseFloat(engine)===1.6&&/Turbo/i.test(engine)&&s==="FORTE"&&/^(?:Automatic \(AM-S7\)|Manual 6-spd)$/.test(r.gear);
+    if(turbo||parseFloat(engine)===2&&!/Turbo/i.test(engine)&&r.gear==="Automatic (variable gear ratios)"){
+     const next=[turbo?6000:8000,12];
+     const handbook="https://ownersmanuals2.com/kia/forte-2024-owners-manual-95976";
+     return found({oil:next,oilSevere:[turbo?3000:5000,6],rotate:next,fluidCheck:next,batteryCheck:next,cabin:[turbo?12000:16000,24],
+      air:[24000,turbo?48:36],plug:[turbo?42000:96000,0],brakeFluid:[48000,48],cool:[120000,120,24000,24]},
+      handbook,"specific",
+      "Use the severe-use oil interval only if your driving conditions qualify. Check the transmission fluid table for your gearbox. Short trips or heavy traffic may also change other service intervals.|只有符合嚴苛行駛條件時才採用較短的機油週期。請按變速箱型號核對油液保養表。短程或擁堵行駛也可能影響其他保養週期。|只有符合严苛驾驶条件时才采用较短的机油周期。请按变速箱型号核对油液保养表。短途或拥堵行驶也可能影响其他保养周期。|가혹 조건에 해당할 때만 짧은 엔진 오일 교환 주기를 적용하세요. 해당 변속기의 오일 정비표를 확인하세요. 단거리 운전이나 교통 정체로 다른 정비 주기도 바뀔 수 있습니다.",
+      {sources:[handbook,"https://www.autouserguide.com/kia/2024-kia-forte-schedule-maintenance-guide/",guide].filter(Boolean)});
+    }
+   }
    if(us&&kind==="BEV"&&y===2025&&/^EV9\b/.test(s)){
     const annual=[8000,12];
     return found({rotate:annual,brakes:annual,fluidCheck:annual,batteryCheck:annual,brakeLines:annual,steering:annual,suspension:annual,

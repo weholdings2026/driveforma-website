@@ -26,6 +26,7 @@ jobs:
           node check.cjs
           mkdir -p output
           curl --fail --retry 2 --max-time 45 https://driveforma.ai/lane/vehicles.js -o output/vehicles.js
+          set -o pipefail
           node check-vehicles.cjs output/vehicles.js | tee output/report.txt
           if [ -f audit.cjs ]; then node audit.cjs output/vehicles.js output/coverage.csv; fi
       - name: Assemble a synthetic static preview
@@ -36,19 +37,19 @@ jobs:
           cp public/{index.html,mark.svg,guide.*,market.js,planner.*,care.*,catalogue.js,illustrations.js,lights.js,mazda.js,footer.css} stage/lane/
           cat public/{toyota-ca,schedule-jp,schedule-eu,schedule-us,schedule-kr}.js > stage/lane/schedules.js
           cp output/vehicles.js stage/lane/
-      - name: Public fonts and wordmarks
+      - name: Read public font and logos
         run: |
           cd lane
-          curl --retry 3 -fsSL --max-time 30 https://driveforma.ai/font-assets/Manrope-variable.ttf -o stage/font-assets/Manrope-variable.ttf
-          for f in drive-product-dark.svg driveforma-wordmark-dark.svg; do curl --retry 3 -fsSL --max-time 30 "https://driveforma.ai/brand-assets/$f" -o "stage/brand-assets/$f"; done
-      - name: Prepare browser tests
+          curl -fsSL --retry 2 --max-time 30 https://driveforma.ai/font-assets/Manrope-variable.ttf -o stage/font-assets/Manrope-variable.ttf
+          for f in drive-product-dark.svg driveforma-wordmark-dark.svg; do curl -fsSL --max-time 30 "https://driveforma.ai/brand-assets/$f" -o "stage/brand-assets/$f"; done
+      - name: Install browser test driver
         run: |
           cd lane
           npm install --ignore-scripts --no-save playwright@1.56.1
-      - name: Install browser engines
+      - name: Install browsers
         run: |
           cd lane
-          ./node_modules/.bin/playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium webkit
       - id: ui
         name: Test the service milestones and mobile and desktop layout
         run: |
@@ -62,7 +63,7 @@ jobs:
         with:
           name: lane-catalogue-audit
           path: lane/output/
-          retention-days: 3
+          retention-days: 30
   coverage:
     needs: audit
     if: always()

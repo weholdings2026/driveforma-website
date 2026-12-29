@@ -35,6 +35,13 @@
     return general({visit:[15000,12]},vw?"https://www.vw.com.mx/es/experiencia/tips/mantenimiento-preventivo-autos.html":"https://www.audi.com.mx/es/servicios-al-cliente/Audi_plus/servicios_mantenimiento/");
    }
    if((us||ca)&&vw&&kind!=="FCEV"){
+    if(ca&&y===2016&&!kind&&/^(BEETLE|CC|GOLF|JETTA|PASSAT|TIGUAN|TOUAREG)\b/.test(s)){
+     const step=[15000,12];
+     const plan="https://www.vw.ca/idhub/content/dam/onehub_pkw/importers/ca/2023/en/general/ppm-brochures-may-20223/VWPP-POPPM.pdf#page=2";
+     return found({oil:step,brakes:step,rotate:step},plan,"brand",
+      "VW Canada’s pre-owned plan gives a general minor service interval. Rotate compatible tires only. Use the VIN schedule to confirm the work for your car, including brake fluid, filters and transmission service.|加拿大福士二手車保養計劃列出一般小保養週期。僅可對調相容的輪胎。請按車身號碼核對煞車油、濾芯、變速箱等保養項目。|加拿大大众二手车保养计划列出一般小保养周期。仅可换位使用相容的轮胎。请按车架号核对制动液、滤芯、变速箱等保养项目。|폭스바겐 캐나다 중고차 플랜의 기본 정비 주기입니다. 호환되는 타이어만 위치를 바꾸세요. 차대번호로 브레이크액, 필터 및 변속기 정비 등 차량별 항목을 확인하세요.",
+      {sources:[plan,"https://maintenance.vw.ca/"]});
+    }
     const docs={"2006":"12fc5fd7-9a91-4f05-adaa-bf311ecb9267","2007":"875e5377-46c8-4d46-8f16-0d1365769220","2008":"50a00bd3-879d-46a4-a440-3d66a3906ae7","2009":"ea009979-8dd7-47d4-819d-667563faa101","2010":"de8b259f-8d11-4511-8754-d2a1cda75fc1","2011":"ce283b19-b48b-41b2-baab-a1f04c81af4f","2012":"903e84e8-1ae4-4437-9640-90a1a8a31586","2013":"8db4252c-5991-4f79-a654-5c725d09bdf8","2014":"033ff2d5-58e3-4663-97cf-1bbdb864258d","2015":"e6d745d2-dc65-41eb-89b8-843fdeacb5ab","2016":"5789467f-1689-492a-9c45-152bcb849b79","2017":"79833ead-258d-4acf-ba6a-5be91876f4d2","2018":"ceacbe76-21f0-44a9-977e-74ce3a9ff0b3","2019":"dc4d245a-d485-4782-9408-e67bb42236e2","2020":"3d28a878-048b-4a7c-8afe-faa81cea6919","2021":"b84f4eef-af10-494e-9115-309968da22d7","2022":"7902c126-ce9f-44ea-842e-754effc6d27c","2023":"7f3ce02f-ee20-4e97-8747-fb18f14b9b66","2024":"2721b3eb-0228-4be4-94d6-0b8e24dbf74c","2025":"760f5f9a-0290-4dfe-adf0-30d03981a9ad","2026":"d063309f-f793-4d23-8799-a4ff5ffb3850","2027":"4c46edcd-bc91-4fa5-83e5-0f4775b80a39"};
     const url=publisher+docs[y];
     if(docs[y]&&!/^ROUTAN\b/.test(s)&&!(ca&&(y===2016||y===2027))){
@@ -238,6 +245,12 @@
    if(us&&!mini){
     // BMW NA service bulletins give reference dates for CBS, not unconditional oil mileages.
     const serviceInfo="https://bmwtechinfo.bmwgroup.com/sib_attachments/";
+    if(y===2022&&kind==="BEV"&&/^I(?:4|X)\b/.test(s)){
+     const next=[0,24];
+     return found({visit:next,cabin:next,brakeFluid:next,brakeLines:next,tires:next,steering:next,lights:next},
+      serviceInfo+"B000222%20Attachment%202%20BMW%20i4%2C%20iX%20CBS%20intervals%20and%20maintenance%203_22.pdf","monitor",
+      advice(cbs,"BMW also lists a key battery replacement and checks of the charging cable and port. The cabin filter may have no separate reminder. It follows the production date or brake fluid service.|BMW 亦列出更換車匙電池及檢查充電線和充電口。冷氣濾芯可能不會另行提示，請按出廠日期或更換煞車油的時間安排。|BMW 还列出更换车钥匙电池及检查充电线和充电口。空调滤芯可能没有单独提示，请按出厂日期或更换制动液的时间安排。|BMW는 키 배터리 교환과 충전 케이블 및 충전구 점검도 안내합니다. 실내 공기 필터는 별도 알림이 없을 수 있으며 생산일 또는 브레이크액 교환 시기에 맞춰 교환합니다."));
+    }
     if(y===2018&&/^I3S?\b/.test(s)&&(kind==="BEV"||kind==="PHEV"&&/RANGE EXTENDER/.test(s))){
      const q={visit:[0,ev?24:12],brakeFluid:[0,24],cabin:[0,24]};
      if(!ev)q.oil=[0,12];
@@ -663,6 +676,12 @@
     if(!ev&&!kind&&/GHOST|CULLINAN|PHANTOM/.test(s))return found({oil:[10000,12],air:[50000,0],plug:[60000,0],brakeFluid:[0,36,0,24]},book,"monitor","Use the production month for the start date. These are planning estimates. Follow the car’s Condition Based Service display if it calls for earlier work. Dust can shorten air filter life.|請以生產月份為起點。以上為預估值，若車內保養提示較早出現，請按提示保養。多塵環境可能縮短空氣濾芯壽命。|请以生产月份为起点。以上为估计值，若车内保养提示较早出现，请按提示保养。多尘环境可能缩短空气滤芯寿命。|생산 연월을 시작일로 입력하세요. 일정은 계획용 추정치입니다. 차량의 상태 기반 정비(CBS) 알림이 더 이르면 그에 따르세요. 먼지가 많으면 에어 필터 수명이 짧아질 수 있습니다.");
     if(ev&&y>=2024&&s.includes("SPECTRE")&&(y===2026||!s.includes("BLACK BADGE")))return found({visit:[0,12],cabin:[0,12]},book,"monitor","Use the production month for the start date. The Spectre schedule lists a yearly vehicle check and ventilation filter change. Follow the service display for brake fluid and brake wear.|請以生產月份為起點。Spectre 每年檢查車輛及更換通風濾芯。煞車油及煞車磨損請依照車內提示。|请以生产月份为起点。Spectre 每年检查车辆并更换通风滤芯。制动液及刹车磨损请按照车内提示。|생산 연월을 시작일로 입력하세요. Spectre는 매년 차량 점검과 환기 필터 교환을 지정합니다. 브레이크액과 브레이크 마모는 차량 정비 화면을 따르세요.");
   }
+  if(us&&b==="Ferrari"&&y>=2012&&y<=2014&&!kind&&/^(?:458 ITALIA(?: COUPE| SPIDER)?|458 SPIDER|CALIFORNIA|FF)$/.test(s)){
+   const source="https://www.autoweek.com/news/a1982796/ferrari-debuts-7-year-free-maintenance-plan/";
+   return found({visit:[12500,12]},source,"brand",
+    "Ferrari’s North American seven-year programme listed this visit interval. Confirm the current interval and work in your service book, especially after year seven.|法拉利北美七年保養計劃列出此到店週期。請查閱保養手冊確認現時週期及項目，特別是第七年之後。|法拉利北美七年保养计划列出此到店周期。请查阅保养手册确认当前周期及项目，特别是第七年之后。|페라리 북미 7년 정비 프로그램의 방문 주기입니다. 특히 7년이 지났다면 정비 수첩에서 현재 주기와 작업을 확인하세요.",
+    {sources:[source,"https://cdn.ferrari.com/cms/network/media/pdf/Annual_Report_2021_Ferrari_NV_WEB_12.04.2022.pdf",guide].filter(Boolean)});
+  }
   if((us||ca)&&b==="Ferrari"&&y>=2020&&y<=2026&&/ROMA|F8|296|SF90|12CILINDRI|PUROSANGUE|812|PORTOFINO/.test(s)){
    return general({visit:[us?12427:20000,12]},"https://cdn.ferrari.com/cms/network/media/pdf/CS_Ferrari_12Cilindri_Spider_def_gbr.pdf#page=10","Ferrari’s seven-year maintenance programme describes a visit every year or 20,000 km (about 12,427 mi). Confirm the actual work and coverage for your car in its service booklet.|法拉利七年保養計劃列明每年或每 20,000 公里（約 12,427 英里）保養一次。請核對該車手冊的保養項目及保障範圍。|法拉利七年保养计划列出每年或每 20,000 公里（约 12,427 英里）保养一次。请核对该车手册中的保养项目和保障范围。|Ferrari의 7년 정비 프로그램은 1년 또는 20,000km(약 12,427마일)마다 방문하도록 안내합니다. 실제 작업과 보장 범위는 차량 정비 책자를 확인하세요.");
   }
@@ -821,7 +840,11 @@
       const source=chart+"#page="+(urus?48:49);
       return found(rules,source,"brand",note,{marks,sources:[source,hybrid+"#page=6",guide].filter(Boolean)});
     }
-    if(y>=2024&&y<=2027&&/^(REVUELTO|TEMERARIO|URUS SE)\b/.test(s)){
+    // The detailed replacement chart explicitly stops at MY26.
+    if(y===2027&&/^(REVUELTO|TEMERARIO|URUS SE)\b/.test(s)){
+    return general({visit:[us?9321:15000,12]},"https://www.lamborghini.com/original/DAM/lamborghini/0_facelift_2025/after_sales/defeat_time/brochure/2026/11_04/2026_Brochure_After_Sales_WCAG_ENG.pdf","Lamborghini’s worldwide hybrid service plan shows 15,000 km per year for the first five years. Follow an earlier reminder or booklet limit for your car.|林寶堅尼全球混能車保養計劃首五年列出每年 15,000 公里。如車內提示或手冊列明較早的期限，請提早保養。|兰博基尼全球混动车保养计划前五年列出每年 15,000 公里。如车内提醒或手册列明更早的期限，请提前保养。|Lamborghini의 전 세계 하이브리드 정비 계획은 처음 5년간 연 15,000km입니다. 차량 알림이나 책자의 기준이 더 이르면 그에 따르세요.");
+    }
+    if(y>=2024&&y<=2026&&/^(REVUELTO|TEMERARIO|URUS SE)\b/.test(s)){
       const se=s.startsWith("URUS SE"),tem=s.startsWith("TEMERARIO");
       const d=us?[0,9000,18500,28000,37000]:[0,15000,30000,45000,60000];
       const q={visit:[us?9321:15000,12],oil:[d[1],se?12:24],brakeFluid:[d[tem?1:2],24],air:[d[se?4:tem?3:2],se||tem?48:36,0,0]};
@@ -1556,6 +1579,10 @@
   if((us||ca)&&b==="Bugatti"&&!kind&&parseFloat(engine)===8&&/16 cyl/.test(engine)&&(ca?/^A[SM]7$/.test(r.gear):r.drive==="AWD"&&/^Automatic \((?:AM-)?S7\)$/.test(r.gear))){
     const veyron=s==="VEYRON"&&y>=(us?2006:2010)&&y<=(us?2015:2012);
     const chiron=s==="CHIRON"&&y>=2018&&y<=2023;
+    if(s==="CHIRON PUR SPORT"&&y>=2021&&y<=2023||s==="CHIRON SUPER SPORT"&&y>=2022&&y<=2024){
+      return general({visit:[0,12]},"https://newsroom.bugatti.com/en/press-releases/passeport-tranquillite-for-the-bugatti-ownership-journey-that-offers-total-peace-of-mind",
+       "Bugatti’s Chiron plan lists annual service and a major service every four years. Confirm any earlier work for your specific version with a Bugatti service partner.|布加迪 Chiron 保養計劃列出每年保養及每四年大保養。請向布加迪服務中心確認此版本是否有較早到期的項目。|布加迪 Chiron 保养计划列出每年保养及每四年大保养。请向布加迪服务中心确认此版本是否有较早到期的项目。|부가티 시론 정비 프로그램에는 매년 정기 점검과 4년마다 주요 정비가 있습니다. 해당 모델에 더 이른 작업이 필요한지 부가티 서비스 센터에 확인하세요.");
+    }
     if(veyron||chiron){
       const service="https://newsroom.bugatti.com/press-releases/passeport-tranquillite-for-the-bugatti-ownership-journey-that-offers-total-peace-of-mind";
       const note=veyron?"Bugatti describes an annual visit with alternating service scopes, even for a rarely driven Veyron. The Collector plan covers up to 200 km per year. Check the service record for the next scope and any mileage limits.|Bugatti 說明 Veyron 即使很少行駛也需每年保養，兩種保養內容交替進行。Collector 計劃限每年行駛 200 公里以內。請查閱保養紀錄確認下次項目及里程限制。|Bugatti 说明 Veyron 即使很少行驶也需每年保养，两种保养内容交替进行。Collector 计划限每年行驶 200 公里以内。请查阅保养记录确认下次项目及里程限制。|Bugatti는 거의 운행하지 않는 Veyron도 매년 방문하되 정비 범위를 번갈아 적용하도록 안내합니다. Collector 플랜은 연간 최대 200km를 보장합니다. 다음 정비 범위와 주행거리 한도는 기록을 확인하세요.":"Bugatti specifies annual service with a major service every four years for the Chiron. This is the visit schedule. Check the vehicle’s own records for individual parts and earlier mileage limits.|Bugatti 列明 Chiron 每年保養一次，每四年進行一次大保養。個別零件的週期及提早到期的里程限制請查閱車輛保養紀錄。|Bugatti 列明 Chiron 每年保养一次，每四年进行一次大保养。个别零件的周期及提前到期的里程限制请查阅车辆保养记录。|Bugatti Chiron은 매년 정비하고 4년마다 주요 정비를 받습니다. 방문 일정 기준이며 개별 부품과 더 이른 거리 한도는 차량의 정비 기록을 확인하세요.";
