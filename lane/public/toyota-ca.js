@@ -29,12 +29,93 @@ window.LaneToyotaCA=(()=>{
  const cycle="https://www.toyota.ca/en/connect/2020/schedule-service-appointment/";
  const fluids="https://media.toyota.ca/en/releases/2017/top-10-tips-to-make-your-drive-greener-and-save-on-gas.html";
  const menuBase="https://www.toyota.ca/content/toyota/en/owners/maintenance-schedule.generate.maintenance.series-";
+ // Distinct current charts for the EV powertrains. Unselected grades
+ // show only work shared by every option offered for that configuration.
+ const electricCharts={
+  2321:["BZ4",2023,"ABZEVE"],2322:["BZ4",2023,"ABZEVL"],2323:["BZ4",2023,"ABZEVM"],
+  2630:["BZ4",2024,"BZAAAE"],2631:["BZ4",2024,"BZABAE"],
+  2737:["BZ4",2025,"BZAAAE"],2746:["BZ4",2025,"BZBAAE"],
+  2801:["BZ4",2026,"BZAXLE"],2802:["BZ4",2026,"BZALTD"],
+  2899:["BZ4",2027,"BZFXLE"],2900:["BZ4",2027,"BZAXLE"],2901:["BZ4",2027,"BZALTE"],
+  2883:["BZD",2026,"BZWLCE"],2882:["BZD",2026,"BZWLPE"],
+  2897:["BZD",2027,"BZWLCE"],2896:["BZD",2027,"BZWLPE"],
+  2880:["BZ3",2026,"ABABDE"],2881:["BZ3",2026,"AAAADE"],
+  2889:["BZ3",2027,"ABABDE"],2890:["BZ3",2027,"AAAADE"]
+ };
+ const lookupPath=(series,year,code,id)=>series+".year-"+year+".model-"+code+".maintenance-id-"+id+".type-milage.count-1.average-1333.pdf";
+ for(const [id,data] of Object.entries(electricCharts))menus[id]=lookupPath(...data,id);
+ function electricMenu(r){
+  const {year:y,model:v,engine:e,drive:d,gear:g}=r;
+  if(g!=="A1")return;
+  const awd=d==="AWD",fwd=!d||d==="FWD",motor=kw=>e==="BEV · "+kw+" kW";
+  if(y>=2023&&y<=2025&&v==="bZ4X"&&fwd&&motor(150))return y===2023?{L:2321,LE:2322}:y===2024?2630:2737;
+  if(awd&&motor(160)){
+   if(v==="bZ4X AWD"&&(y===2023||y===2024))return y===2023?2323:2631;
+   if(y===2025){
+    if(v==='bZ4X AWD (18" Wheels)'||v==="bZ4X AWD")return {LE:2746,XLE:2736};
+    if(v==='bZ4X AWD (20" Wheels)'||v==="bZ4X XLE AWD")return 2736;
+   }
+  }
+  if(y!==2026&&y!==2027)return;
+  const newer=y===2027;
+  if(fwd&&motor(125)&&["bZ","bZ FWD","bZ XLE FWD"].includes(v))return newer?2899:2800;
+  if(fwd&&motor(167)&&v==="C-HR")return newer?2889:2880;
+  if(!awd)return;
+  if(motor(255)&&/^C-HR AWD \((18|20)" Wheels\)$/.test(v))return newer?2890:2881;
+  if(motor(250)&&v==="bZ AWD")return newer?2900:2801;
+  if(motor(250)&&v==="bZ Limited AWD")return newer?2901:2802;
+  if(motor(280)){
+   if(v==="bZ Woodland AWD (All-Terrain Tire)")return newer?2896:2882;
+   if(v==="bZ Woodland AWD")return newer?{Woodland:2897,Premium:2896}:{Woodland:2883,Premium:2882};
+  }
+ }
+ // 2016–19 six-speed cars are sedans. The 2020 six-speed was a
+ // hatchback. Earlier hatchback IDs are CE, LE, SE pairs (manual, auto).
+ const yarisSedan={2016:[1467,1468],2017:[1694,1695],2018:[1749,1748],2019:[1860,1859]};
+ const yarisGrades={
+  2016:[1455,1456,1457,1458,1459,1460],2017:[1558,1559,1560,1561,1562,1563],
+  2018:[1712,1714,1713,1715,1716,1717],2019:[1824,1829,1828,1827,1826,1825]
+ };
+ function yarisMenu(r){
+  const {year:y,engine:e,gear:g,drive:d,model:v}=r;
+  if(r.kind||e!=="1.5 L · 4 cyl"||d&&d!=="FWD")return;
+  if(v==="Yaris Hatchback"&&yarisGrades[y]&&["M5","A4"].includes(g)){
+   const ids=yarisGrades[y],j=+(g==="A4");
+   return {"3-door CE":ids[j],"5-door LE":ids[j+2],"5-door SE":ids[j+4]};
+  }
+  if(v==="Yaris"&&g==="AS6"||v==="Yaris (SIL)"&&g==="M6"){
+   return (y===2020?[1971,1972]:yarisSedan[y])?.[+(g==="AS6")];
+  }
+ }
+ function yarisChart(r,id,found){
+  const y=r.year,six=y===2020,manual=r.gear.startsWith("M");
+  const hatchback=r.model==="Yaris Hatchback",sedan=!hatchback&&!six;
+  const grade={"3-door CE":"JTUD3","5-door LE":"KTUD3","5-door SE":"KTUS3"}[r.grade];
+  const code=six?"VLBYV"+(manual?"M":"T"):(hatchback?grade:"BT4K3")+(manual?"M":"P");
+  const url=menuBase+lookupPath(sedan?"YAS":"YAH",y,code,id);
+  const q={visit:[8000,6],oil:[8000,0],heaterCheck:[16000,0]};
+  if(six)Object.assign(q,{rotate:[8000,0],brakes:[8000,0],tires:[8000,0],fluidCheck:[8000,0],
+    cabinCheck:[8000,0],airCheck:[8000,0],brakeMeasure:[32000,0],batteryCheck:[32000,0]});
+  else q.cabin=[hatchback?16000:32000,0];
+  if(hatchback)q.brakeMaintenance=[32000,0];
+  if(!hatchback||[1457,1713,1824,1825,1826,1827,1828].includes(id))q.brakeFluid=[48000,0,0,0];
+  if(sedan&&![1467,1749].includes(id))q.air=[48000,0,0,0];
+  const marks={};
+  if(q.cabin)marks.cabin=Array.from({length:Math.floor(80000/q.cabin[0])},(_,i)=>[(i+1)*q.cabin[0],0]);
+  if(hatchback)marks.brakeMaintenance=[1456,1457,1559,1561,1715,1826,1829].includes(id)?[[32000,0]]:[[32000,0],[64000,0]];
+  const label=sedan?"Yaris Sedan":hatchback?"Yaris Hatchback "+r.grade:"Yaris Hatchback";
+  return found(q,url,"specific",
+   label+" · Toyota Canada lists oil and filter at each visit. Check time limits and any additional work for your trim.|"+label+" · 加拿大 Toyota 每次保養均列出更換機油和濾芯，請另核對時間上限和各版本的額外項目。|"+label+" · 加拿大 Toyota 每次保养均列出更换机油和机滤，请另核对时间上限和各配置的额外项目。",
+   {toyotaCycle:six?"yaris20":"yaris",toyotaMenu:id,toyotaEnd:80000,marks});
+ }
  // NRCan may group trims under a transmission, drive, or drive-mode count.
  // Empty choice retains general guidance. Never select a trim by default.
  function menu(r){
   const {year:y,engine:e,gear:g,kind:k,drive:d}=r;
   const v=r.model.toUpperCase().replace(/[\s-]/g,"");
   const awd=d==="AWD",fwd=!d||d==="FWD";
+  if(k==="BEV")return electricMenu(r);
+  if(y>=2016&&v.startsWith("YARIS"))return yarisMenu(r);
   if((y===2006||y===2007)&&v==="COROLLA"&&!k&&fwd&&e==="1.8 L · 4 cyl"){
    if(g==="A4")return {"CE 4A":y===2006?390:481};
    if(g==="M5")return {"CE 5M":y===2006?389:480};
@@ -73,16 +154,10 @@ window.LaneToyotaCA=(()=>{
     if(v==="COROLLA"||v==="COROLLA(1MODE)")return {"LE CVT":2663};
     if(v==="COROLLALE")return 2663;
    }
-   if(k==="BEV"&&awd&&g==="A1"&&e.includes("160 kW")){
-    if(v==='BZ4XAWD(18"WHEELS)'||v==="BZ4XAWD")return {XLE:2736};
-    if(v==="BZ4XXLEAWD")return 2736;
-   }
+
   }
   if(y===2026){
-   if(k==="BEV"&&fwd&&g==="A1"&&e.includes("125 kW")){
-    if(v==="BZ"||v==="BZFWD")return {"XLE FWD":2800};
-    if(v==="BZXLEFWD")return 2800;
-   }
+
    if(awd&&e.startsWith("2.5 L · 4 cyl")&&g==="AV"&&(!k||k==="HEV")){
     if(v==="SIENNAAWD")return {"Limited AWD 7-Pass":2851};
     if(/^SIENNA.*LIMITED.*7PASS/.test(v))return 2851;
@@ -253,6 +328,20 @@ window.LaneToyotaCA=(()=>{
   if(["86","GR86","GR COROLLA"].includes(name))return sports(r,found,guide);
   const m=menu(r);
   const id=typeof m==="number"?m:m&&Object.hasOwn(m,r.grade)?m[r.grade]:0;
+  const yaris=m&&name.startsWith("YARIS");
+  if(yaris&&id)return yarisChart(r,id,found);
+  if((ev||yaris)&&m&&!id){
+   const charts=Object.keys(m).map(grade=>match({...r,grade},found,guide));
+   const q={},marks={};
+   for(const [key,pair] of Object.entries(charts[0].rules)){
+    if(!charts.every(x=>JSON.stringify(x.rules[key])===JSON.stringify(pair)))continue;
+    q[key]=pair;
+    if(charts[0].marks[key])marks[key]=charts[0].marks[key].filter(([km])=>charts.every(x=>x.marks[key]?.some(mark=>mark[0]===km)));
+   }
+   return found(q,charts[0].sources[0],"specific",
+    "Items shared by the listed trims. Choose your trim for its chart. Check time limits separately.|列出各版本共有的項目。選擇版本可查閱相應保養表，另請核對時間上限。|列出各配置共有的项目。选择配置可查阅相应保养表，另请核对时间上限。",
+    {toyotaCycle:yaris?"yaris":"electric",toyotaEnd:Math.min(...charts.map(x=>x.toyotaEnd)),marks,chartNames:Object.keys(m),sources:[...charts.map(x=>x.sources[0]),guide].filter(Boolean)});
+  }
   if([389,390,480,481].includes(id))return corollaCE(r,id,found,guide);
   if(id){
    // Generated PDFs use a single axis. Ignore example dates calculated from
@@ -261,7 +350,12 @@ window.LaneToyotaCA=(()=>{
    const every=n=>byAge?[0,6*n]:[8000*n,0];
    const q={visit:[8000,6],rotate:every(1),brakes:every(1),tires:every(1),fluidCheck:every(1),
      steering:every(2),suspension:every(2),brakeMeasure:every(4),batteryCheck:every(4),brakeFluid:every(6)};
-   if(ev)Object.assign(q,{cabin:every(2),evCoolCheck:every(4),evGearCheck:every(6)});
+   if(ev){
+    Object.assign(q,{cabin:every(2),evCoolCheck:every(4),evGearCheck:every(6)});
+    // Some 48,000 km cards hid the last item behind a disclosure.
+    // Omit unconfirmed brake fluid work rather than infer it from another grade.
+    if([2321,2323,2630,2746,2801,2897,2896,2881,2889].includes(id))delete q.brakeFluid;
+   }
    else{
     Object.assign(q,{oil:every(2),airCheck:every(1),cabinCheck:every(1),heaterCheck:every(2),
      exhaust:every(2),fuelLines:every(4),valveCheck:every(4)});
@@ -273,7 +367,7 @@ window.LaneToyotaCA=(()=>{
    }
    // The generated menu is a window into a longer schedule. Never project
    // vehicle-specific additions past its final printed visit.
-   const end=({2579:152000,2657:136000,2663:128000,2851:120})[id]||120000;
+   const end=electricCharts[id]?80000:({2579:152000,2657:136000,2663:128000,2851:120})[id]||120000;
    const marks={};
    for(const key of ["brakeFluid","transfer","propService","shaftBolts","hvFilter","cabin","evGearCheck"]){
     if(!q[key])continue;

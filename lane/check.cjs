@@ -2139,6 +2139,20 @@ async function tests(files,origin="https://preview.example"){
    ok(ce.toyotaMenu&&ce.rules.cool[0]===128000&&(gear==="A4"?ce.rules.at[0]===96000&&!ce.rules.mt:ce.rules.mt[0]===64000&&!ce.rules.at),"Corolla CE powertrain "+year+gear);
   }
  }
+ const hatchIDs=new Set();
+ for(const y of [2016,2017,2018,2019]){
+  for(const gear of ["A4","M5"]){
+   const car={year:y,make:"Toyota",market:"CA",model:"Yaris Hatchback",kind:"",engine:"1.5 L · 4 cyl",gear,drive:""};
+   const common=probe.LaneMarket.match(car);
+   ok(common.sources.length===4&&!common.toyotaMenu&&common.rules.cabin[0]===16000&&common.rules.brakeMaintenance[0]===32000,"Yaris common "+y+gear);
+   for(const grade of probe.LaneToyotaCA.grades(car)){
+    const x=probe.LaneMarket.match({...car,grade});hatchIDs.add(x.toyotaMenu);
+    ok(x.sources[0].includes("YAH.year-"+y+".model-"+({"3-door CE":"JTUD3","5-door LE":"KTUD3","5-door SE":"KTUS3"}[grade])+(gear==="M5"?"M":"P")+"."),"Yaris source "+y+grade+gear);
+    ok(Object.keys(common.rules).every(key=>JSON.stringify(common.rules[key])===JSON.stringify(x.rules[key])),"Shared trim items only");
+   }
+  }
+ }
+ ok(hatchIDs.size===24,"Separate CE, LE, SE charts for both gearboxes over four years");
  const six05=canadianToyota(2005,"4Runner 4X4","4.0 L · 6 cyl","A5","4WD");
  const eight05=canadianToyota(2005,"4Runner 4X4","4.7 L · 8 cyl","A5","4WD");
  ok(!six05.rules.timingBelt&&six05.rules.plug[0]===48000&&!six05.rules.cabin&&six05.rules.transfer[0]===64000,"2005 4Runner V6");
@@ -2158,7 +2172,7 @@ async function tests(files,origin="https://preview.example"){
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2019":{"Toyota":[["Yaris Hatchback","1.5 L · 4 cyl","M5","",""],["Yaris","1.5 L · 4 cyl","AS6","",""]]},"2020":{"Toyota":[["Yaris (SIL)","1.5 L · 4 cyl","M6","",""]]},"2027":{"Toyota":[["bZ Woodland AWD (All-Terrain Tire)","BEV · 280 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","M6","",""]]},"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -2738,6 +2752,18 @@ async function tests(files,origin="https://preview.example"){
  ok(at(96000)[0].includes("Replace spark plugs")&&query(n=>n.id==="mx-propService"),"Truck shaft and plug service");
  startPlan("CA","2025","Toyota","Corolla (1-mode)");choose("grade","LE CVT");at(48010);
  ok(query(n=>String(n.href).includes("maintenance-id-2663"))&&hasText("Replace brake fluid")&&!query(n=>n.id==="mx-cabin"),"Inspect, do not assume cabin replacement");
+ startPlan("CA","2019","Toyota","Yaris Hatchback");
+ ok(at(31811)[1].includes("Service brakes")&&milestones()[1].includes("Replace cabin air filter")&&hasText("Items shared"),"Yaris shared jobs before choosing trim");
+ choose("grade","5-door LE");ok(at(63999)[1].includes("Service brakes")&&query(n=>String(n.href).includes("maintenance-id-1828")),"5-door LE menu");
+ choose("grade","5-door SE");ok(!at(63999)[1].includes("Service brakes")&&query(n=>String(n.href).includes("maintenance-id-1826")),"Unconfirmed SE item stays out");
+ startPlan("CA","2019","Toyota","Yaris");
+ ok(!at(15917)[1].includes("Replace cabin air filter")&&at(31811)[1].includes("Replace cabin air filter")&&at(47100)[1].includes("Replace engine air filter"),"Sedan and hatchback differ");
+ startPlan("CA","2020","Toyota","Yaris (SIL)");
+ ok(at(7800)[0].includes("Maintenance #1")&&milestones()[0].includes("Change engine oil"),"Six-speed 2020 Yaris");
+ startPlan("CA","2027","Toyota","bZ Woodland AWD (All-Terrain Tire)");
+ ok(at(31955)[1].includes("e-Maintenance #3")&&hasText("Check heater and traction battery")&&!query(n=>n.id==="mx-oil")&&query(n=>String(n.href).includes("maintenance-id-2896")),"Woodland Premium all-terrain EV");
+ startPlan("CA","2027","Toyota","GR Corolla");at(50000);
+ ok(!milestones().length&&!query(n=>n.id==="mx-oil")&&hasText("Visit timing only"),"No carryover of 2026 chart without evidence");
  startPlan("CA","2025","Toyota","GR Corolla");
  ok(at(7999)[0].includes("Change engine oil")&&crossText("oil").includes("8,000 km"),"GR Corolla oil at the first visit");
  ok(at(31847)[1].includes("Maintenance #2")&&milestones()[1].includes("Change transfer case oil")&&!milestones()[1].includes("Replace brake fluid"),"GR Corolla has no third service");

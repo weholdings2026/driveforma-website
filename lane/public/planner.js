@@ -393,6 +393,7 @@ window.LanePlanner=(()=>{
   mtCheck:["Inspect manual transmission oil","檢查手排變速箱油","检查手动变速箱油","mt"],
   cvNuts:["Tighten rear inboard CV joint nuts","緊固後傳動軸內側等速接頭螺帽","紧固后传动轴内侧等速万向节螺母"],
   propService:["Tighten or lubricate the propeller shaft as specified","按規定緊固或潤滑傳動軸","按规定紧固或润滑传动轴"],
+  brakeMaintenance:["Service brakes","保養煞車系統","保养制动系统","bs"],
   clutchCheck:["Inspect clutch fluid and operation","檢查離合器油液及操作","检查离合器油液和操作"],
   shiftCheck:["Inspect shift lever","檢查排檔桿","检查换挡杆"],
   shaftBolts:["Tighten propeller shaft bolts","緊固傳動軸螺栓","紧固传动轴螺栓"],
@@ -635,7 +636,16 @@ window.LanePlanner=(()=>{
  function btn(txt,fn,cls=""){const b=el("button",t(txt),cls);b.type="button";b.onclick=fn;return b}
  const subhead=title=>el("h2",t(title));
  function refs(r){
-  if(r.market)return r.sources.map((url,i)=>[r.make+" · "+(url===window.LaneMarket.manual(r.market,r.make)?t("Owner resources|車主資料|车主资料"):r.dealerGuide&&i===0?t("Dealer guidance|經銷商指引|经销商指引"):r.toyotaCycle==="general"&&i===1?t("Oil and brake fluid|機油和煞車油|机油和制动液"):r.scope==="brand"?t("Service guidance|保養指引|保养指引"):t("Service schedule|保養表|保养表")),url]);
+  if(r.market)return r.sources.map((url,i)=>{
+   let label=t("Service schedule|保養表|保养表");
+   if(url===window.LaneMarket.manual(r.market,r.make))label=r.make==="Toyota"&&r.market==="CA"?
+    t("Look up your exact schedule|查閱對應車型保養表|查阅对应车型保养表"):t("Owner resources|車主資料|车主资料");
+   else if(r.chartNames?.[i])label=r.chartNames[i];
+   else if(r.dealerGuide&&i===0)label=t("Dealer guidance|經銷商指引|经销商指引");
+   else if(r.toyotaCycle==="general"&&i===1)label=t("Oil and brake fluid|機油和煞車油|机油和制动液");
+   else if(r.scope==="brand")label=t("Service guidance|保養指引|保养指引");
+   return [r.make+" · "+label,url];
+  });
   return r.sources.map((url,i)=>[i?t("Additional source|補充資料|补充资料")+" "+i+" · "+url.split("/")[2]:(r.verified?t("Mazda schedule|Mazda 保養表|马自达保养表"):t("Mazda announcement|Mazda 公告|马自达公告"))+" · "+r.year+" "+r.model+(/#page=/.test(url)?" · PDF "+url.split("#page=")[1]:""),url])}
  function open(node,l,db){root=node;lang=l;data=db;rows=db.rows;build()}
  function coverageTitle(){
@@ -991,17 +1001,17 @@ window.LanePlanner=(()=>{
    const status=exact?t("At this milestone|本次里程碑|当前节点"):calendarMode?t("By age|按車齡|按车龄"):mark<value?t("Check records|核對紀錄|核对记录"):n===before+1?t("Next|下一次|下一次"):t("Later|之後|之后");
    const heading=el("div","","mx-visit-head");
    const when=idx?months(mark)+" · "+date(start+mark):fmt(mark);
-   const type=classic||mode==="ce"?(n>=4&&n%2===0?t("Maintenance service|全面保養|全面保养"):t("Oil service|換油保養|换油保养")):
-    (ev?t("e-Maintenance #|電動車保養 #|电动车保养 #"):mode==="gr86"||mode==="grCorolla"?t("Maintenance #|保養 #|保养 #"):t("Service #|保養 #|保养 #"))+(n%2?1:mode==="grCorolla"||n%4?2:3);
+   const type=classic||mode==="ce"||mode==="yaris"?(n>=4&&n%2===0?t("Maintenance service|全面保養|全面保养"):t("Oil service|換油保養|换油保养")):
+    (ev?t("e-Maintenance #|電動車保養 #|电动车保养 #"):mode==="gr86"||mode==="grCorolla"||mode==="yaris20"?t("Maintenance #|保養 #|保养 #"):t("Service #|保養 #|保养 #"))+(n%2?1:mode==="grCorolla"||n%4?2:3);
    heading.append(el("span",status,"mx-tag"),el("strong",when),el("span",type));
    const body=el("div"),jobs=[];
-   for(const key of ["oil","rotate","cabin","air","brakeService","brakeFluid","propService","shaftBolts","transfer","cvNuts","hvFilter","plug","fuelFilter","cool","inverter","at","mt","rearDiff","frontDiff","timingBelt"]){
+   for(const key of ["oil","rotate","cabin","air","brakeService","brakeMaintenance","brakeFluid","propService","shaftBolts","transfer","cvNuts","hvFilter","plug","fuelFilter","cool","inverter","at","mt","rearDiff","frontDiff","timingBelt"]){
     if(!includes(key))continue;
     jobs.push(key==="rotate"?t("Rotate compatible tires|為相容輪胎換位|为相容轮胎换位"):key==="hvFilter"?t("Clean battery intake filter if fitted|清潔電池進氣濾網（如有）|清洁电池进气滤网（如有）"):terms[key][lang]);
    }
    if(jobs.length)body.append(el("strong",jobs.join(" · ")));
    const tasks=[];
-   if(mode==="ce"){
+   if(mode==="ce"||mode==="yaris"){
     if(includes("heaterCheck"))tasks.push(terms.heaterCheck[lang]+(lang?"。":"."));
     if(n>=4&&n%2===0)tasks.push(t("Check Toyota’s list of inspections for this visit.|請核對 Toyota 本次保養的檢查項目。|请核对 Toyota 本次保养的检查项目。"));
    }else if(classic){
