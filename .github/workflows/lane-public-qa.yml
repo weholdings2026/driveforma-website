@@ -8,7 +8,11 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     outputs:
       stage: ${{ steps.ui.outputs.stage }}
       counts: ${{ steps.inventory.outputs.counts }}
@@ -26,12 +30,11 @@ jobs:
           node check.cjs
           mkdir -p output
           curl --fail --retry 2 --max-time 45 https://driveforma.ai/lane/vehicles.js -o output/vehicles.js
-          set -o pipefail
           node check-vehicles.cjs output/vehicles.js | tee output/report.txt
           if [ -f audit.cjs ]; then node audit.cjs output/vehicles.js output/coverage.csv; fi
       - name: Assemble a synthetic static preview
         run: |
-          set -euo pipefail
+          set -eu
           cd lane
           mkdir -p stage/lane stage/font-assets stage/brand-assets
           cp public/{index.html,mark.svg,guide.*,market.js,planner.*,care.*,catalogue.js,illustrations.js,lights.js,mazda.js,footer.css} stage/lane/
@@ -46,10 +49,6 @@ jobs:
         run: |
           cd lane
           npm install --ignore-scripts --no-save playwright@1.56.1
-      - name: Install browsers
-        run: |
-          cd lane
-          npx playwright install --with-deps chromium webkit
       - id: ui
         name: Test the service milestones and mobile and desktop layout
         run: |
