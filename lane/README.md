@@ -61,6 +61,12 @@ The Canadian Mazda schedule dataset takes priority for matching models. Other ma
 
 Brake service covers all four wheels. Previous axle-specific links retain their original meanings. On each axle the advisor can choose new pads with either rotor machining or rotor replacement. These choices can accompany routine service. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).
 
+## Suspension and tire repairs
+
+Use the inspection findings to select rear shocks as a pair, valve stems, bead resealing and wheel alignment independently. Generic tire repair keeps the original puncture guide. A leak at the rim, a leaking valve and a tread puncture have different repair paths. Wheel alignment includes toe adjustment where measurements justify it. None of these four additions assigns a mileage deadline.
+
+The new service codes are `zH` for rear shocks, `zI` for valve stems and `zE` for bead resealing. Wheel alignment retains `zW`. Existing shared links keep their order and meaning.
+
 ## Reading behind the service guides
 
 The reason and risk sections describe possible findings. Vehicle-specific limits and repair eligibility come from the applicable service procedure and inspection. A selected guide by itself does not establish the condition of the vehicle.
@@ -69,6 +75,12 @@ The reason and risk sections describe possible findings. Vehicle-specific limits
 - [Vermont DMV · Surface rust and pitting](https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Department%20of%20Motor%20Vehicles/W~Nick%20Hendry~Vermont%20Periodic%20Inspection%20Manual%20%28VPIM%29%202025%20Inspection%20Station%20Rusted%20Rotor%20Amendment~4-10-2025.pdf#page=1)
 - [Automotive Brake Systems · Rotor thickness](https://jameshalderman.com/wp-content/uploads/2020/09/brakes7_short_answer_ch_15.pdf#page=2)
 - [Transport Canada · Riding on Air](https://tc.canada.ca/sites/default/files/migrated/tp2823e_2011.pdf#page=6)
+- [Monroe · Distinguishing shock leakage from normal weepage](https://aftermarket.monroe.com/technical-resources/servicegrams/weepage-vs-leakage-shocks-struts.html)
+- [Monroe · Paired shock replacement](https://www.monroe.com/technical-resources/shocks-101/should-shocks-and-struts-be-replaced-in-pairs.html)
+- [KYB · Alignment and suspension design](https://www.kyb.com/resource/faqs/do-i-need-to-align-my-wheels-after-replacing-my-struts/)
+- [Schrader · Pressure sensor and valve hardware](https://www.schradertpms.com/sites/default/files/2017-08/TPMS%20Best%20Practices_CA10004-02.pdf#page=1)
+- [Michelin Canada · Bead, wheel and tire inspection](https://www.michelin.ca/en/auto/learn/tire-maintenance/visual-inspection)
+- [GM · Example of a manufacturer-approved bead reseal on eligible wheels](https://static.nhtsa.gov/odi/tsbs/2025/MC-11017016-0001.pdf#page=2)
 - [USTMA · Tire repair basics](https://www.ustires.org/tire-care-safety/tire-repair-basics)
 - [NHTSA · Belts, batteries and lights](https://www.nhtsa.gov/summer-driving-tips)
 - [Federal Trade Commission · Auto repair basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics)
