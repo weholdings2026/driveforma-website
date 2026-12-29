@@ -10,6 +10,7 @@ for(const name of ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us
 require("./public/market.js");
 const byModel=q=>q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase();
 const {match}=window.LaneMarket;
+require("./check-intervals.cjs")(window);
 // Independent, immutable inventory of the 14,496 manual-only entries at 99f266f.
 // Missing listings and generic brand links both count against that original total.
 const inventory=fs.readFileSync(require("node:path").join(__dirname,"unverified-v17.psv"),"utf8").trimEnd().split("\n").map(l=>l.split("|"));
@@ -101,10 +102,16 @@ for(const [market,years] of Object.entries(directory)){
  }
  const curated=market==="CA"?window.LaneMazda.rows:[];
  for(const r of curated){
-  report("Mazda",r.model,r.engine,r.gear,r.drive,"",r.year,r.verified?"specific":"manual",window.LaneMazda.profiles[r.profile]);
-  if(r.verified){checkComparisons(r);recordIntervals("specific",window.LaneMazda.profiles[r.profile])}
-  count[r.verified?"specific":"manual"]++;
-  if(!r.verified)missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
+  const car={...r,market:"CA",make:"Mazda",kind:r.engine.includes("PHEV")?"PHEV":r.engine.includes("MHEV")?"HEV":""};
+  const result=r.verified?{rules:window.LaneMazda.profiles[r.profile],scope:"specific",sources:r.sources}:match(car);
+  const {rules,scope,sources}=result;
+  report("Mazda",r.model,r.engine,r.gear,r.drive,"",r.year,scope,rules);
+  if(scope!=="manual"){
+   assert(sources[0].startsWith("https://")&&Object.keys(rules).length);
+   checkComparisons(r.verified?r:{...car,...result});
+   recordIntervals(scope,rules);
+  }else missing("Mazda",r.model,r.year,"",r.engine,r.gear,r.drive);
+  count[scope]++;
  }
  for(const [year,brands] of Object.entries(years))for(const [make,rows] of Object.entries(brands)){
   for(const [model,engine,gear,drive,kind] of rows){
@@ -142,7 +149,7 @@ for(const [market,years] of Object.entries(directory)){
    }
    for(const [id,marks] of Object.entries(result.marks||{})){
     assert(marks.length&&rules[id]&&marks[0].every((v,i)=>v===rules[id][i]),"First mark "+key+" "+id);
-    assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
+    assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(j?v*4:v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
    }
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));

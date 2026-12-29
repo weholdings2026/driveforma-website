@@ -1,6 +1,192 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
-(window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+// The same model name can use different maintenance plans in one year.
+// Match the exact manual edition. Columns are checklist, PDF page, power steering fluid check.
+const laneMoparChecks={
+     "en-us/Dodge/2007/Dakota/827.pdf":["legacy",352],
+     "en-us/Dodge/2006/Magnum/856.pdf":["legacy",338],
+     "en-us/Dodge/2007/Nitro/823.pdf":["legacy",388],
+     "en-us/Chrysler/2006/300/848.pdf":["legacy",352],
+     "en-us/Dodge/2007/Caliber/1575.pdf":["legacy",321],
+     "en-us/Dodge/2007/Charger/824.pdf":["legacy",344],
+     "en-us/Jeep/2007/Patriot/836.pdf":["legacy",395],
+     "en-us/Chrysler/2005/300/1753.pdf":["legacy",337],
+     "en-us/Chrysler/2007/300/817.pdf":["legacy",388],
+     "en-us/Jeep/2007/Compass/832.pdf":["legacy",368],
+     "en-us/Chrysler/2007/Sebring_Sedan/816.pdf":["legacy",333],
+     "en-us/Jeep/2007/Wrangler/837.pdf":["legacy",418],
+     "en-us/Dodge/2007/Durango/822.pdf":["legacy",424],
+     "en-us/Chrysler/2005/Pacifica/1606.pdf":["legacy",374],
+     "en-us/Chrysler/2005/Sebring_Sedan/1601.pdf":["legacy",248],
+     "en-us/Chrysler/2006/Sebring_Sedan/847.pdf":["legacy",262],
+     "en-us/Chrysler/2007/Pacifica/1577.pdf":["legacy",418],
+     "en-us/Chrysler/2007/Aspen/815.pdf":["legacy",420],
+     "en-us/Dodge/2005/Neon/1596.pdf":["legacy",207,true],
+     "en-us/Chrysler/2007/Town_Country/1751.pdf":["legacy",462,true],
+     "en-us/Chrysler/2008/PT_Cruiser/781.pdf":["legacy",438],
+     "en-us/Dodge/2007/Magnum_SRT/829.pdf":["legacy",339],
+     "en-us/Chrysler/2009/PT_Cruiser/750.pdf":["legacy",358],
+     "en-us/Dodge/2006/Stratus_Sedan/1578.pdf":["legacy",252],
+     "en-us/Chrysler/2010/PT_Cruiser/720.pdf":["legacy",323],
+     "en-us/Jeep/2007/Grand_Cherokee/1018.pdf":["legacySUV",414],
+     "en-us/Jeep/2006/Commander/865.pdf":["legacySUV",394],
+     "en-us/Jeep/2007/Commander/835.pdf":["legacySUV",408],
+     "en-us/Jeep/2007/Liberty/1019.pdf":["legacySUV",372],
+     "en-us/Jeep/2008/Grand_Cherokee/800.pdf":["legacyHoses",445,true],
+     "en-us/Jeep/2008/Commander/798.pdf":["legacyHoses",441,true],
+     "en-us/Chrysler/2008/300/776.pdf":["legacyHoses",479,true],
+     "en-us/Dodge/2008/Durango/792.pdf":["legacyHoses",446,true],
+     "en-us/Dodge/2008/Charger/789.pdf":["legacyHoses",427,true],
+     "en-us/Dodge/2008/Nitro/796.pdf":["legacyHoses",400,true],
+     "en-us/Jeep/2010/Compass/736.pdf":["legacyHoses",429,true],
+     "en-us/Dodge/2008/Avenger/785.pdf":["legacyHoses",429,true],
+     "en-us/Dodge/2012/Challenger_SRT/324.pdf":["legacyHoses",422,true],
+     "en-us/Chrysler/2008/Sebring_Convertible/782.pdf":["legacyHoses",416,true],
+     "en-us/Dodge/2008/Grand_Caravan/1743.pdf":["legacyHoses",493,true],
+     "en-us/Chrysler/2009/300/747.pdf":["legacyHoses",477,true],
+     "en-us/Dodge/2010/Avenger/724.pdf":["legacyHoses",403,true],
+     "en-us/Jeep/2010/Commander/735.pdf":["legacyHoses",413,true],
+     "en-us/Jeep/2010/Grand_Cherokee/738.pdf":["legacyHoses",420,true],
+     "en-us/Jeep/2010/Grand_Cherokee_SRT/737.pdf":["legacyHoses",362,true],
+     "en-us/Jeep/2010/Liberty/739.pdf":["legacyHoses",473,true],
+     "en-us/Dodge/2011/Journey/707.pdf":["legacyHoses",512],
+     "en-us/Dodge/2021/Durango/P111948_21_WD_S_SU_EN_USC_t_DIGITAL.pdf":["legacyHoses",48],
+     "en-us/Jeep/2022/Wrangler/P121624_22_JL_RUB_SU_EN_USC_DIGITAL.pdf":["legacyHoses",20],
+     "en-us/Ram/2022/1500_DT/P131284_22_DT_TRX_SU_EN_USC_Digital.pdf":["legacyHoses",76],
+     "en-us/Jeep/2023/Wrangler/P132100_23_JL_RUB_SU_EN_USC_DIGITAL.pdf":["legacyHoses",21],
+     "en-us/Dodge/2010/Viper/734.pdf":["viper",270,true],
+     "en-us/Dodge/2006/Viper/860.pdf":["viper",228,true],
+     "en-us/Dodge/2005/Viper/1592.pdf":["viper",220,true],
+     "en-us/Dodge/2015/Viper/507.pdf":["viper",362,true],
+     "en-us/Dodge/2016/Viper/72.pdf":["viper",392,true],
+     "en-us/Dodge/2017/Viper/1954.pdf":["viper",318,true],
+     "en-us/Dodge/2016/Dart/50.pdf":["service",649],
+     "en-us/Ram/2014/1500/100285_14_DSDJD2_UG_EN_USC_E8_V3_DIGITAL.pdf":["service",234],
+     "en-us/Jeep/2018/Wrangler_JL/9510.pdf":["service",432,true],
+     "en-us/Ram/2018/1500/P127381_18_DSDJD2_OM_EN_USC_DIGITAL.pdf":["service",531],
+     "en-us/Jeep/2016/Cherokee/48.pdf":["service",749],
+     "en-us/Ram/2019/1500/9854.pdf":["service",427],
+     "en-us/Dodge/2015/Dart/233.pdf":["service",629],
+     "en-us/Ram/2013/Cargo_Van/367.pdf":["service",121,true],
+     "en-us/Chrysler/2014/Town_Country/220.pdf":["service",133,true],
+     "en-us/Ram/2014/Cargo_Van/283.pdf":["service",628,true],
+     "en-us/Ram/2015/Cargo_Van/182.pdf":["service",106,true],
+     "en-us/Dodge/2018/Durango/8598.pdf":["service",411],
+     "en-us/Jeep/2024/Wrangler/5538906_24_JL_OM_EN_USC_DIGITAL_E2.pdf":["service",284,true],
+     "en-us/Dodge/2018/Grand_Caravan/9600.pdf":["service",154,true],
+     "en-us/Jeep/2018/Wrangler_JK/9517.pdf":["service",366,true],
+     "en-us/Dodge/2016/Charger_SRT/1040.pdf":["serviceNoExhaust",206],
+     "en-us/Wagoneer/2022/Wagoneer/5633299-22_WS_OM_EN_USC_DIGITAL_E6.pdf":["serviceChecks",280],
+     "en-us/Jeep/2022/Grand_Cherokee_L/5617643_22_WL_OM_EN_USC_DIGITAL_E5.pdf":["serviceChecks",268],
+     "en-us/Jeep/2022/Gladiator/5690666_22_JT_OM_EN_USC_DIGITAL_E4.pdf":["serviceChecks",302],
+     "en-us/Chrysler/2017/Pacifica_Hybrid/4275.pdf":["serviceChecks",443],
+     "en-us/Chrysler/2018/Pacifica/9213.pdf":["serviceChecks",216],
+     "en-us/Chrysler/2019/Pacifica_Hybrid/10465.pdf":["serviceChecks",193],
+     "en-us/Chrysler/2020/Pacifica_Hybrid/P101188_20_RU_H_SU_EN_USC_DIGITAL.pdf":["serviceChecks",87],
+     "en-us/Ram/2020/ProMaster_City/P100891_20_VM_UG_EN_USC_DIGITAL.pdf":["serviceChecks",111],
+     "en-us/Chrysler/2021/Pacifica_Hybrid/P112730_21_RU2_H_SU_EN_USC_DIGITAL.pdf":["serviceChecks",74],
+     "en-us/Chrysler/2023/300/P5580851_23_LXLXC_OM_EN_USC_DIGITAL_V2.pdf":["serviceChecks",196],
+     "en-us/Chrysler/2024/Pacifica/5538911_24_RUP_OM_EN_USC_DIGITAL_E1.pdf":["serviceChecks",266],
+     "en-us/Ram/2018/ProMaster_City/9161.pdf":["serviceChecks",237],
+     "en-us/Jeep/2018/Renegade/9638.pdf":["serviceNoPark",355],
+     "en-us/Jeep/2016/Renegade/70.pdf":["serviceNoPark",516],
+     "en-us/Jeep/2017/Renegade/4261.pdf":["serviceNoPark",381],
+     "en-us/Dodge/2024/Hornet/5766307_24_GG_GH_OM_EN_USC_DIGITAL_E3.pdf":["serviceNoPark",233],
+     "en-ca/Jeep/2024/Compass/5654629_24_MP_OM_EN_USC_DIGITAL_E1.pdf":["serviceNoPark",212],
+     "en-us/Jeep/2017/Compass/2017-Compass_Next_Gen-OM-2nd_R1.pdf":["compass",235],
+     "en-us/Ram/2017/1500/100330_17_DS_D_SU_EN_USA_E6_V1.pdf":["diesel",84,true],
+     "en-us/Ram/2018/1500/100333_18_DS_D_SU_EN_USA_E5_V1.pdf":["diesel",56,true],
+     "en-us/Ram/2019/1500/100336_19_DS_D_SU_EN_USA_E2_V1.pdf":["diesel",50,true],
+     "en-us/Ram/2015/1500/100324_15_DS_D_SU_EN_USA_E6_V1.pdf":["diesel",134,true],
+     "en-us/Ram/2016/1500/100327_16_DS_D_SU_EN_USA_E6_V1.pdf":["diesel",124,true],
+     "en-us/Jeep/2019/Grand_Cherokee/100354_19_WK_D_SU_EN_USA_E1_V1_DIGITAL.pdf":["diesel",50,true],
+     "en-us/Ram/2021/1500_DT/5633293_21_DT_OM_EN_USC_DIGITAL_E4.pdf":["diesel21",303,true],
+     "en-us-ca/2027/Jeep/Grand_Cherokee/105700_27_WL_OH_EN_USC_DIGITAL_E2.pdf":["newChecks",65],
+     "en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf":["newChecks",58],
+     "en-us-ca/2027/Jeep/Grand_Wagoneer/106615_27_WS_OH_EN_USC_DIGITAL_E3.pdf":["newChecks",57],
+     "en-us/Chrysler/2025/Pacifica_Hybrid/101095_25_RUP_OH_EN_USC_DIGITAL_E1.pdf":["newChecks",72],
+     "en-us-ca/2026/Chrysler/Pacifica/103744_26_RUP_OH_EN_USC_DIGITAL_E2.pdf":["newChecks",76],
+     "en-us/Jeep/2025/Wrangler/102946_25_JL_OH_EN_USC_DIGITAL_E3.pdf":["newChecks",76],
+     "en-us-ca/2027/Jeep/KM74/106381_27_KM74_OH_EN_USC_DIGITAL_E2V1.pdf":["newChecks",59],
+     "en-us/Jeep/2024/Wagoneer_S/103378_24_KM49_B_OH_EN_USC_DIGITAL_E2_V3.pdf":["evService",61],
+     "en-us/Jeep/2025/Wagoneer_S/103384_25_KM49_OH_EN_USC_DIGITAL_E1_V2.pdf":["evService",60],
+     "en-us-ca/2026/Dodge/Charger_2D4D/104023_26_LB_OH_EN_USC_DIGITAL_E2_V2.pdf":["evService",77],
+     "en-us/Dodge/2024/Charger/101191_24_LB_B_OH_EN_USC_DIGITAL_E2.pdf":["evService",60],
+     "en-us/Jeep/2017/Wrangler/2049.pdf":["wrangler",368,true],
+};
+(window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found:resolve,general,minder,basic,manual,hondas}){
+  function found(...args){
+    const result=resolve(...args);
+    const url=args[1]?.split("#")[0],path=url?.split("vehicleinfo.mopar.com/assets/publications/")[1];
+    const plan=laneMoparChecks[path];
+    if(!plan)return result;
+    const [type,page,power]=plan;
+    const diesel=type.startsWith("diesel"),electric=type==="evService",latest=type==="newChecks";
+    if(ev!==electric||diesel!==(kind==="Diesel")||kind==="FCEV")return result;
+    const cc=parseFloat(engine);
+    if(latest&&b==="Jeep"&&/^WRANGLER/.test(s)&&cc!==2&&cc!==3.6)return result;
+    const ref=url+"#page="+page;
+    if(!result.sources.includes(ref))result.sources.splice(1,0,ref);
+    const q=result.rules,limit=(m,k,t=0)=>[us?m:k,t];
+    const monthly=(...ids)=>{for(const id of ids)q[id]??=[0,1]};
+    const old=type.startsWith("legacy")||type==="viper";
+    monthly("coolantCheck","fluidCheck","lights");
+    if(power)monthly("powerLevel");
+    if(!latest&&!electric)monthly("tires");
+    if(old)monthly("batteryCheck");
+    else monthly("washer");
+    if(latest||electric)monthly("batteryCheck","brakes","steering","suspension","boots","wiperCheck");
+    function append(note){
+     const extra=note.split("|");
+     result.advice=extra.map((text,i)=>[result.advice?.split("|")[i],text].filter(Boolean).join(" ")).join("|");
+    }
+    if(electric){
+     q.cabin=limit(12000,19000);
+     q.coolEV=limit(150000,240000,120);
+     append("Repeat monthly checks before long trips. Check tire pressure too. See the manual for electric drive module fluid service at 10 years or 150,000 mi (240,000 km).|長途駕駛前也要做每月檢查並檢查胎壓。電力驅動模組油液保養請參閱手冊，週期為 10 年或 240,000 公里（150,000 英里）。|长途驾驶前也要做每月检查并检查胎压。电驱动模块油液保养请参阅手册，周期为 10 年或 240,000 公里（150,000 英里）。|장거리 운전 전에도 월간 점검을 하고 타이어 공기압을 확인하세요. 전기 구동 모듈 오일 정비는 10년 또는 150,000마일(240,000 km) 기준으로 설명서를 확인하세요.");
+     return result;
+    }
+    const visits=result.visits={...result.visits,brakeLines:1};
+    if(old){
+     if(type!=="legacyHoses")Object.assign(visits,{exhaust:1,cooling:1});
+     if(type==="legacy"||type==="viper")visits.suspension=1;
+     if(type==="viper")visits.hinges=1;
+     append("Count each oil change as a visit. Check the manual for transmission inspections specific to your gearbox.|每次換油算作一次保養。請查閱手冊中適用於該變速箱的檢查要求。|每次换油算作一次保养。请查阅手册中适用于该变速箱的检查要求。|오일 교환 시점을 정기 점검으로 계산하세요. 사용 설명서에서 해당 변속기의 점검 항목을 확인하세요.");
+     return result;
+    }
+    append("Count each oil change as a visit. Repeat monthly checks before long trips and check the oil level.|每次換油算作一次保養。長途駕駛前也要做每月檢查並檢查機油量。|每次换油算作一次保养。长途驾驶前也要做每月检查并检查机油量。|오일 교환 시점을 정기 점검으로 계산하세요. 장거리 운전 전에도 월간 점검을 하고 엔진 오일량을 확인하세요.");
+    visits.drumCheck=1;
+    if(!latest)Object.assign(visits,{brakes:1,batteryCheck:1});
+    if(type!=="wrangler")visits.cooling=1;
+    if(!["serviceNoExhaust","compass","wrangler"].includes(type))visits.exhaust=1;
+    if(!["serviceNoPark","wrangler"].includes(type)&&!latest)visits.parking=1;
+    if(["service","serviceNoExhaust","compass","diesel","wrangler"].includes(type)&&!q.rotate)visits.rotate=1;
+    if(diesel){
+     visits.fuelFilter=1;
+     append("At each oil change, refill DEF and drain water from the fuel filter. Check biodiesel limits separately.|每次換油時請加滿尿素液並排出燃油濾芯積水。生質柴油的保養上限請另行查閱。|每次换油时请加满尿素液并排出燃油滤芯积水。生物柴油的保养上限请另行查阅。|오일 교환 시 요소수를 채우고 연료 필터의 물을 빼세요. 바이오디젤 사용 시 별도 주기 기준을 확인하세요.");
+    }
+    if(latest){
+     const wrangler=/^WRANGLER/.test(s),grand=/^GRAND CHEROKEE/.test(s),cherokee=/^CHEROKEE/.test(s);
+     q.cabin=limit(12000,wrangler?20000:19000);
+     q.cool=limit(150000,240000,120);
+     if(wrangler||grand||cherokee||b==="Chrysler")q.air=limit(30000,48000);
+     if(wrangler||cherokee)q.rotate=limit(10000,16000);
+     if(grand||cherokee){
+      q.brakeFluid=[0,24];q.belt=limit(150000,240000,120);
+      if(r.drive==="4WD"||r.drive==="AWD")q.frontDiffCheck=limit(30000,48000);
+      if(r.drive==="4WD"||r.drive==="AWD"||r.drive==="RWD")q.rearDiffCheck=limit(30000,48000);
+      if(grand&&r.drive==="4WD")q.transfer=limit(120000,192000);
+     }
+     if(cherokee||b==="Chrysler")q.pcv=limit(100000,160000);
+     if(wrangler&&cc===2||cherokee&&cc===1.6)q.plug=limit(60000,96000);
+     if(grand&&cc===2)q.plug=limit(50000,80000);
+     if((grand||wrangler||b==="Chrysler")&&cc===3.6)q.plug=limit(100000,160000);
+     if(wrangler&&y===2027&&r.drive==="4WD"){
+      q.frontDiffCheck=[us?20000:32000,0,us?40000:64000,0];q.rearDiffCheck=q.frontDiffCheck;
+     }
+    }
+    return result;
+  }
   if((us||ca)&&["Ford","Lincoln","Mercury"].includes(b)&&!/(?:SHELBY|GT350|GT500|DARK HORSE|MACH 1|FOCUS (?:RS|ST)|FIESTA ST|RAPTOR|F-?150 (?:LIGHTNING|POLICE)|POLICE|SPECIAL SERVICE|SUPER DUTY|CNG)/.test(s)&&kind!=="FCEV"){
    const pdf="https://www.fordservicecontent.com/",classic=pdf+"Ford_Content/catalog/owner_guides/";
    const mi=(a,z,m=0)=>[us?a:z,m];
@@ -216,6 +402,71 @@
   }
   if((us||ca)&&["Buick","Cadillac","Chevrolet","GMC"].includes(b)){
     const fuel=!ev&&!kind, mi=(m,k)=>us?m:k;
+    if(b==="Chevrolet"&&y===2027&&/^CORVETTE\b/.test(s)&&(!kind||kind==="HEV")){
+      const book="https://device.report/m/214af9e52024013f7fde20d1e19bfe531f851ecd4dd64e1cd8079ab3d34762c0";
+      const visit=[mi(7500,12000),0],long=mi(150000,240000);
+      const rules={visit,oil:[0,12],rotate:visit,brakes:visit,coolantCheck:visit,cabin:[mi(22500,36000),24],
+        atCheck:[mi(22500,36000),0],at:[mi(45000,72000),36],plug:[mi(97500,156000),0],cool:[long,72],brakeFluid:[0,60]};
+      if(/GRAND SPORT X|ZR1X/.test(s))rules.coolEV=[long,60];
+      return found(rules,book,"specific",
+       "Change the dual-clutch external filter at the 7,500 mi (12,000 km) break-in service, then at each 22,500 mi (36,000 km) milestone and with fluid changes. Follow earlier oil and transmission alerts. Keep different tire sizes on their own axles. See the archived manual for track use.|雙離合器變速箱外置濾芯須在磨合期 12,000 公里（7,500 英里）保養時更換，之後在每個 36,000 公里（22,500 英里）里程點以及換液時更換。機油及變速箱如提早提示，請依提示保養。不同尺寸輪胎不可前後換位。賽道使用請查看手冊存檔。|双离合变速箱外置滤芯须在磨合期 12,000 公里（7,500 英里）保养时更换，之后在每个 36,000 公里（22,500 英里）里程点以及换液时更换。机油及变速箱如提前提示，请按提示保养。不同尺寸轮胎不可前后换位。赛道使用请查看手册存档。|듀얼 클러치 변속기 외부 필터는 길들이기 정비 시 7,500마일(12,000 km)에 교환하고 이후 22,500마일(36,000 km)의 배수마다, 변속기 오일 교환 때마다 교환하세요. 엔진 및 변속기 오일 알림이 먼저 뜨면 따르세요. 크기가 다른 타이어는 앞뒤를 바꾸지 마세요. 트랙 주행 시 보관된 설명서를 확인하세요.");
+    }
+    if(us&&y===2005&&b==="GMC"&&/^SIERRA 2500 HD\b/.test(s)&&!s.includes("CNG")&&fuel){
+      return found({oil:[0,12],cool:[150000,60],beltCheck:[150000,0]},
+       "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/gmc/sierra_2500HD/2005_gmc_sierra_owners.pdf#page=532","monitor",
+       "Follow the oil life reminder earlier. Use the Maintenance I and II checks in the gasoline manual, including brake and steering inspections.|如機油壽命提示提早出現，請提早換油。請按汽油版手冊保養 I 和 II 的要求檢查煞車及轉向系統等項目。|如机油寿命提示提前出现，请提前换油。请按汽油版手册保养 I 和 II 的要求检查制动及转向系统等项目。|오일 수명 알림이 먼저 뜨면 일찍 교환하세요. 가솔린용 설명서의 정비 I 및 II에 따라 브레이크와 조향 장치 등을 점검하세요.");
+    }
+    // Gasoline 1500 trucks. The EPA names can omit the series or start with C/K.
+    // Avoid applying the light-duty book to diesel, electrified, HD or fleet variants.
+    const truck=(b==="Chevrolet"&&/^(?:[CK]1500 )?SILVERADO\b/.test(s))||(b==="GMC"&&/^(?:[CK]1500 )?SIERRA\b/.test(s));
+    if(truck&&fuel&&!/2500|3500|HEAVY DUTY|\bHD\b|HYBRID|DIESEL|POLICE|SPECIAL SERVICE|CNG|\bEV\b/.test(s)){
+      const books={
+        Chevrolet:{
+          2014:"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2014/chevrolet/silverado/en/2014_Chevrolet_Silverado_2nd_Print_Manual_en_CA.pdf#page=485",
+          2017:"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/chevrolet/Silverado/en/2017_chevrolet_silverado_manual_en_ca.pdf#page=454",
+          2020:"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2020/chevrolet/Silverado-1500/en/2020-chevrolet-silverado-1500-2500hd-3500hd-owners-manual-english.pdf#page=441"
+        },
+        GMC:{
+          2018:"https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/gmc/Sierra/en/18_GMC_Sierra_OM_U_en_US_84016542A_2017MAY11.pdf#page=433",
+          2020:"https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2020/gmc/Sierra-1500/en/2020-gmc-sierra-denali-owners-manual-english.pdf#page=443",
+          2021:"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2021/gmc/sierra-1500/2021-gmc-sierra-1500-owners-manual.pdf#page=411"
+        }
+      };
+      const chart=books[b]?.[y],litres=parseFloat(engine);
+      if(chart&&[4.3,5.3,6.2,...(y>=2020?[2.7]:[])].includes(litres)){
+        const visit=[mi(7500,12000),0],long=mi(150000,240000);
+        const rules={visit,oil:[0,12],rotate:visit,brakes:visit,coolantCheck:visit,
+          cabin:[mi(22500,36000),24],cool:[long,60],beltCheck:[long,120],
+          brakeFluid:y===2014?[long,120]:[0,60]};
+        if(y!==2021){
+          rules.plug=[litres===2.7?mi(60000,96000):mi(97500,156000),0];
+          rules.emissions=[mi(45000,72000),0];
+        }
+        if(y<=2018)Object.assign(rules,{air:[mi(45000,72000),48],airCheck:visit});
+        if(y===2014){
+          if(/^A/i.test(r.gear))rules.at=[mi(97500,156000),0];
+          if(r.drive==="4WD")rules.transfer=[mi(97500,156000),0];
+        }
+        if(y>=2020)Object.assign(rules,{wipers:[mi(15000,24000),12]});
+        if(y!==2017){
+          const steering=[visit[0],y===2014?0:12];
+          Object.assign(rules,{steering,suspension:steering,exhaust:visit});
+        }
+        const note=["Normal use. Follow the oil life display sooner. Rotate tires only where permitted. Towing or off-road use may require earlier service.",
+          "適用於一般行駛。請遵從較早出現的機油壽命提示。輪胎配置允許時才對調。拖車或越野可能需提早保養。",
+          "适用于常规驾驶。请遵从较早出现的机油寿命提示。轮胎配置允许时才换位。拖车或越野可能需提早保养。",
+          "일반 주행 기준입니다. 오일 수명 알림이 먼저 뜨면 그에 따르세요. 허용되는 경우에만 타이어 위치를 교환하세요. 견인이나 험로 주행 시 정비 시기가 앞당겨질 수 있습니다."];
+        if(y>=2020){
+          Object.assign(rules,{boots:visit,parking:visit});
+          const air=["Check the engine air filter life display or inspect the filter at each visit. Replace the A/C desiccant every seven years.",
+            "每次保養時查看引擎空氣濾芯壽命提示或檢查濾芯。每七年更換冷氣乾燥劑。",
+            "每次保养时查看发动机空气滤芯寿命提示或检查滤芯。每七年更换空调干燥剂。",
+            "매번 엔진 에어 필터 잔여 수명을 확인하거나 필터를 점검하세요. 에어컨 건조제는 7년마다 교환하세요."];
+          note.forEach((v,i)=>note[i]=v+" "+air[i]);
+        }
+        return found(rules,chart,"specific",note.join("|"));
+      }
+    }
     const models={ "CHEVROLET 2021 COLORADO": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/chevrolet/colorado/en/2021-chevrolet-colorado-owners-manual-english.pdf", 1 ], "CHEVROLET 2023 EQUINOX": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/equinox/en/2023-chevrolet-equinox-owners-manual-english.pdf", 1 ], "CHEVROLET 2023 TRAVERSE": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/traverse/en/2023-chevrolet-traverse-owners-manual-2-english.pdf", 1 ], "CHEVROLET 2018 EQUINOX": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/chevrolet/Equinox/en/18_CHEV_Equinox_OM_U_en_US_23143657D_2017AUG18_4P.pdf", 1 ], "CHEVROLET 2021 EQUINOX": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/chevrolet/equinox/en/2021-chevrolet-equinox-owners-manual-english.pdf", 1 ], "CADILLAC 2023 ESCALADE": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/cadillac/escalade/en/2023-cadillac-escalade-owners-manual-english.pdf", 1 ], "CADILLAC 2018 XTS": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/cadillac/XTS/en/18_CAD_XTS_OM_U_en_US_23395456A_2017JUNE30.pdf", 1 ], "CADILLAC 2018 ESCALADE": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/cadillac/Escalade/en/18_CAD_Escalade_OM_U_en_US_84016525A_2017JUN23.pdf", 1 ], "CADILLAC 2018 XT5": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/cadillac/XT5/en/18_CAD_XT5_OM_U_en_US_23275408B_2017OCT03_2P.pdf", 1 ], "BUICK 2019 ENCORE": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/buick/Encore/en/19_BUI_Encore_OM_en_US_U_84180408B_2018SEP24_2P.pdf", 0 ], "BUICK 2019 REGAL": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/buick/Regal/en/2019-buick-regal-owners-manual-english.pdf", 0 ], "BUICK 2014 ENCLAVE": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2014/buick/enclave/en/2014_Buick_Enclave_en_CA.pdf", 0 ], "BUICK 2017 ENCLAVE": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/buick/enclave/en/2017_buick_enclave_manual_en_ca.pdf", 1 ], "BUICK 2019 ENCLAVE": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/buick/Enclave/en/19_BUI_Enclave_OM_en_US_U_84149412B_2018SEP12_2P.pdf", 1 ], "CADILLAC 2018 ATS": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/cadillac/ATS/en/18_CAD_ATS_OM_U_en_US_23396040A_2017MAY11.pdf", 1 ], "CADILLAC 2016 ATS": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2016/cadillac/ats/en/2016_Cadillac_ATS_2nd_Print_Manual_en_CA.pdf", 1 ], "CADILLAC 2023 XT6": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/cadillac/xt6/en/2023-cadillac-xt6-owners-manual-english.pdf", 1 ], "CADILLAC 2015 SRX": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2015/cadillac/srx/en/2015_Cadillac_SRX_2nd_Print_Manual_en_CA.pdf", 0 ], "CHEVROLET 2020 BOLT EV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2020/chevrolet/bolt-ev/en/2020-chevrolet-bolt-ev-owners-manual-english.pdf", 1 ], "CHEVROLET 2019 BOLT EV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/chevrolet/Bolt/en/2019-chevrolet-bolt-ev-owners-manual-english.pdf", 1 ], "CHEVROLET 2023 BOLT EV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/bolt-ev/en/2023-chevrolet-bolt-ev-owners-manual-english.pdf", 1 ], "CHEVROLET 2022 BOLT EV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2022/chevrolet/bolt-ev/en/2022-chevrolet-bolt-ev-owners-manual-english.pdf", 1 ], "CHEVROLET 2018 BOLT EV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/chevrolet/Bolt/en/18i_CHEV_BoltEV_OM_en_US_U_84486646B_2018FEB19_2P.pdf", 1 ], "CHEVROLET 2023 CAMARO": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/camaro/en/2023-chevrolet-camaro-owners-manual-english.pdf", 1 ], "CHEVROLET 2019 IMPALA": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/chevrolet/Impala/en/19_CHEV_Impala_OM_en_US_U_84136724B_2018SEP05_2P.pdf", 1 ], "CHEVROLET 2023 BOLT EUV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/bolt-euv/en/2023-chevrolet-bolt-euv-owners-manual-english.pdf", 1 ], "CHEVROLET 2023 SILVERADO 2500": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/chevrolet/silverado-2500/en/2023-chevrolet-silverado-2500-hd-3500-hd-owners-manual-english.pdf", 1 ], "BUICK 2017 ENVISION": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/buick/envision/en/2017_buick_envision_manual_en_ca.pdf", 0 ], "GMC 2021 ACADIA": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/gmc/acadia/en/2021-gmc-acadia-denali-owners-manual-english.pdf", 1 ], "GMC 2020 SIERRA 1500": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2020/gmc/Sierra-1500/en/2020-gmc-sierra-denali-owners-manual-english.pdf", 1 ], "GMC 2019 CANYON": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/gmc/Canyon/en/2019-gmc-canyon-denali-owners-manual-english.pdf", 1 ], "GMC 2019 SIERRA": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/gmc/Sierra/en/19_GMC_Sierra_Lim_1500_Sierra_Sierra_Denali_2500_3500_OM_en_US_U_84161701A_2018APR13.pdf", 1 ], "GMC 2023 TERRAIN": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2023/gmc/terrain/en/2023-gmc-terrain-terrain-denali-owners-manual-english.pdf", 1 ], "GMC 2021 SIERRA 3500": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/gmc/sierra-3500/en/2021-gmc-sierra-sierra-denali-2500hd3500hd-owners-manual-english.pdf", 1 ], "CADILLAC 2017 CT6": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/cadillac/ct6/en/2017_cadillac_ct6_manual_en_ca.pdf", 1 ], "CADILLAC 2017 ESCALADE": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/cadillac/Escalade/en/17_CAD_Escalade_Manual_en.pdf", 1 ], "CADILLAC 2017 ATS": [ "https://www.cadillaccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/cadillac/ats/en/2017_Cadillac_ats_manual_en_ca.pdf", 1 ], "CHEVROLET 2021 TRAILBLAZER": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/chevrolet/trailblazer/en/2021-chevrolet-trailblazer-owners-manual-english.pdf", 1 ], "CHEVROLET 2017 TRAVERSE": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2017/chevrolet/traverse/en/2017_Chevrolet_traverse_V2_manual_en_ca.pdf", 1 ], "CHEVROLET 2014 EXPRESS": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2014/chevrolet/express/en/2014_Chevrolet_Express_Manual_en_CA.pdf", 0 ], "GMC 2018 SIERRA": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/gmc/Sierra/en/18_GMC_Sierra_OM_U_en_US_84016542A_2017MAY11.pdf", 1 ], "GMC 2021 TERRAIN": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2021/gmc/terrain/en/2021-gmc-terrain-denali-owners-manual-english.pdf", 1 ], "GMC 2022 TERRAIN": [ "https://www.gmccanada.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2022/gmc/terrain/en/2022-gmc-terrain-terrain-denali-owners-manual-english.pdf", 1 ], "CHEVROLET 2022 BOLT EUV": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2022/chevrolet/bolt-euv/en/2022-chevrolet-bolt-euv-owners-manual-english.pdf", 1 ], "CHEVROLET 2016 SONIC": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2016/chevrolet/sonic/en/2016_Chevrolet_Sonic_Manual_en_CA.pdf", 0 ], "CHEVROLET 2018 CRUZE": [ "https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/chevrolet/Cruze/en/18_CHEV_Cruze_OM_U_en_US_84042073A_2017MAY19.pdf", 1 ], "BUICK 2019 ENVISION": [ "https://www.buick.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2019/buick/Envision/en/2019-buick-envision-owners-manual-english.pdf", 0 ], "CADILLAC 2023 CT5": [ "", 1 ], "CADILLAC 2024 CT5": [ "https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8840/en_US/2.0/24_CAD_CT5_OM_en_US_U_85525237B_2023SEP25_2P.pdf", 1 ], "CADILLAC 2025 CT5": [ "https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9182/en_US/2.0/25_CAD_CT5_OM_en_US_U_17986895B_2024OCT28_2P.pdf", 1 ]
 };
     const name=s.replace(/\b(?:AWD|FWD|RWD|4WD|2WD|4X4|4X2|ESV|DENALI|SEDAN|COUPE|WAGON|HATCHBACK)\b/g,"").replace(/-/g," ").replace(/\s+/g," ").trim().replace(/^BOLT$/,"BOLT EV").replace(/^CT5 V$/,"CT5");
@@ -245,14 +496,21 @@
       const add=ct5&&y===2023?"2023 CT5 · GMNA 16500419, pp. 471–474. ":"";
       return found(rules,entry[0]||guide,"specific",bolt?eNote:note.split("|").map(t=>add+t).join("|"));
     }
-    if(fuel&&!/CORVETTE|2500|3500|HD\b|VOLT|EV\b|BLACKWING/.test(s)){
-      const host="https://www."+b.toLowerCase()+".com/support/vehicle/";
-      const oil=us?host+"under-the-hood/engine-oil":{"Buick":"https://www.buick.ca/en/support/vehicle/engines-power/engine-oil","GMC":"https://www.gmccanada.ca/en/support/vehicle/engines-power/engine-oil","Cadillac":"https://www.cadillaccanada.ca/en/support/vehicle/engines-power/engine-transmission/engine-oil","Chevrolet":"https://www.chevrolet.ca/en/support/vehicle/engines-power/engine-transmission/How-to-maintain-your-vehicle-engine-Oil"}[b];
-      return found(us?{oil:[0,12],visit:[7500,0]}:{oil:[0,12]},oil,"brand",note,{sources:[oil,us&&host+"maintenance/schedule/about-ice",guide].filter(Boolean)});
-    }
-    if(us&&kind==="BEV"&&["GMC","Cadillac","Chevrolet"].includes(b))return found({rotate:[7500,0]},{"GMC":"https://www.gmc.com/support/vehicle/maintenance/schedule/about-ev","Cadillac":"https://www.cadillac.com/support/vehicle/maintenance/schedule/about-ev","Chevrolet":"https://www.chevrolet.com/certified-service/ev-maintenance"}[b],"brand",eNote);
   }
 
+  if((us||ca)&&b==="Chrysler"&&y===2005&&/^CROSSFIRE\b/.test(s)&&/SRT|SUPERCHARG/i.test(s+" "+engine)){
+   return found({oil:[0,12],cool:[us?100000:161000,60],cabin:[us?18500:30000,0]},
+    "https://www.manualshelf.com/manual/chrysler/2005-chrysler-crossfire-srt/owner-s-manual-english/page-248.html","monitor",
+    "Change oil sooner if the Flexible Service System calls for it. Replace the cabin filter at Schedule B service if earlier. See the archived SRT manual.|如彈性保養系統提早提示，請提早換油。若保養 B 較早到期，請同時更換冷氣濾芯。詳見 SRT 手冊存檔。|如灵活保养系统提前提示，请提前换油。若保养 B 较早到期，请同时更换空调滤芯。详见 SRT 手册存档。|가변 정비 시스템 알림이 먼저 뜨면 오일을 일찍 교환하세요. 정비 B 시점이 더 이르면 실내 필터도 그때 교환하세요. 보관된 SRT 설명서를 확인하세요.");
+  }
+  if((us||ca)&&b==="Dodge"&&y===2007&&/^(?:GRAND )?CARAVAN\b/.test(s)&&!ev&&!/diesel/i.test(engine)){
+   const archive="https://www.manualowl.com/am/Dodge/2007-Caravan/Manual/556?page=";
+   const rules={oil:[us?6000:10000,6],oilSevere:[us?3000:5000,6],tires:[0,1],batteryCheck:[0,1],coolantCheck:[0,1],fluidCheck:[0,1],powerLevel:[0,1],atCheck:[0,1],lights:[0,1]};
+   if(/\bFFV\b/.test(s))rules.oilE85=rules.oilSevere;
+   return found(rules,archive+421,"specific",
+    "Use Schedule B for cold weather, short trips, frequent stops, towing or E85. Each visit here means an oil change. See the archived manual for all conditions.|寒冷天氣、短途、頻繁停車、拖車或使用 E85 時請按保養表 B。此處的每次保養指每次換油。所有適用條件請查閱手冊存檔。|寒冷天气、短途、频繁停车、拖车或使用 E85 时请按保养表 B。此处的每次保养指每次换油。所有适用条件请查阅手册存档。|추운 날씨, 단거리 주행, 잦은 정차, 견인 또는 E85 사용 시 정비표 B를 따르세요. 여기서 정기 점검은 오일 교환 시점을 뜻합니다. 전체 조건은 보관된 설명서를 확인하세요.",
+    {visits:{exhaust:1,brakeLines:1,suspension:1,cooling:1},sources:[archive+421,archive+468,archive+470,guide].filter(Boolean)});
+  }
   if((us||ca)&&!ev&&["Jeep","Wagoneer","Ram","Chrysler","Dodge","Alfa Romeo","FIAT"].includes(b)&&!/(?:DIESEL|ECODIESEL|CNG|POLICE|PURSUIT|CHASSIS CAB)/i.test([s,engine,kind].join(" "))){
    // Mopar North America. Keys identify an individual publication, variant and model year.
    // Flags C Canada, H engine hours, F cabin, L coolant, B brake fluid, A air, P/T plugs 60k/100k mi.
@@ -611,7 +869,12 @@
      "2022":"https://manuals.plus/m/b58eb93b34e089ccbbaecc3834fb30a805fab7f3f088ab79dd1cfd98af024394.pdf#page=45",
      "2023":"https://manuals.plus/m/4f92a7c0c573c7921f2d180854cb9c9bac34badf8fb44e173aec7965c8d5cbdb_optim.pdf#page=38",
      "2024":"https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9127/en_US/2.0/24_CAD_Duramax_Diesel_3.0L_SUP_en_US_U_85137421B_2024FEB16_2P.pdf#page=39"},
-    "mid":{"2020":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2020/chevrolet/colorado/2020-2.8l-duramax-diesel-supplement.pdf#page=92",
+    "mid":{
+     "2016":"https://www.carmanual.org/OwnersManual/chevrolet/2016-gmc-duramax-diesel-manual.pdf#page=118",
+     "2017":"https://www.gmc.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2017/2017-duramax-diesel-owners-manual-supplement.pdf#page=126",
+     "2018":"https://www.chevrolet.ca/en/ownercenter/content/dam/gmownercenter/gmna/GMCC/dynamic/2018/chevrolet/multi-model/en/18_MUL_Duramax_Diesel_SUP_U_en_US_23380346C_2018MAR29_3P.pdf#page=123",
+     "2019":"https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/4000/MA4307/en_US/4.0/19_MUL_Duramax_Diesel_SUP_en_US_U_23400312C_2019JAN31_3P.pdf#page=120",
+     "2020":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2020/chevrolet/colorado/2020-2.8l-duramax-diesel-supplement.pdf#page=92",
      "2021":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2021/chevrolet/multimodel/2021-2.8l-duramax-diesel-supplement.pdf#page=76"},
     "cruze":{"2014":"https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2014/chevrolet/cruze/2014_chevrolet_cruze_owners.pdf#page=365",
      "2015":"https://cdn.dealereprocess.org/cdn/servicemanuals/chevrolet/2015-cruze.pdf#page=362",
@@ -640,6 +903,12 @@
       rules.timingBelt=distance(97500,156000,120);
       rules.brakeFluid=distance(150000,240000,120);
      }
+    }
+    if(family==="mid"&&y<=2019){
+     const visit=distance(7500,12000);
+     Object.assign(rules,{visit,coolantCheck:visit,airCheck:visit,fuelLines:visit,exhaust:visit});
+     // The archived 2019 text loses column alignment for both filter rows.
+     if(y===2019){delete rules.air;delete rules.fuelFilter}
     }
     if(family==="terrain"&&y===2018)rules.brakeFluid=[0,60];
     return found(rules,book,"specific","Selected diesel services for normal use. Change oil and filter when prompted or at least annually. Follow earlier fuel filter warnings. Dust, towing and long idling can shorten intervals. Rotate only if the tire layout allows it. Check the manual and any diesel supplement for the full schedule.|以下是柴油車一般行駛的部分保養項目。機油及濾芯按提示更換，最少每年一次。燃油濾芯提示若提早出現，請按提示處理。多塵、拖車及長時間怠速可縮短週期。輪胎配置許可才可對調。完整內容請查閱手冊及適用的柴油引擎補充說明。|以下是柴油车常规驾驶的部分保养项目。按提示更换机油和滤芯，至少每年一次。燃油滤芯提示若提前出现，请按提示处理。多尘、拖车和长时间怠速可缩短周期。轮胎配置允许时才可换位。完整内容请查阅手册及适用的柴油发动机补充说明。|일반 주행 기준의 디젤 차량 정비 항목 일부입니다. 알림이 뜨면 오일과 필터를 교환하고, 알림이 없어도 늦어도 1년에 한 번은 교환하세요. 연료 필터 경고가 먼저 뜨면 그에 따르세요. 먼지, 견인, 장시간 공회전으로 주기가 짧아질 수 있습니다. 타이어 배치상 허용되는 경우에만 위치를 바꾸세요. 전체 정비표는 사용 설명서와 디젤 보충 안내서를 확인하세요.");
@@ -1144,7 +1413,7 @@
     "ChargerS":{"2012":["S","https://manuals.plus/m/11b7b7d39586b5dec8de3d2c7c0922be5f4541f69f7e5c2dcab73e11e27acfdd"],"2015":["S","en-us/Dodge/2015/Charger_SRT/165.pdf#page=209"],"2023":["S","en-us/Dodge/2023/Charger/P136580_23_LALD_S_SU_EN_USC_DIGITAL.pdf#page=55"]},
     "DodgeGC":{"2012":["E","en-us/Dodge/2012/Grand_Caravan/328.pdf#page=554"],"2018":["H","en-us/Dodge/2018/Grand_Caravan/9600.pdf#page=154"]},
     "GrandCherokeeS":{"2012":["S","en-us/Jeep/2012/Grand_Cherokee_SRT/336.pdf#page=523"]},
-    "Wrangler":{"2012":["E","en-us/Jeep/2012/Wrangler/339.pdf#page=567"],"2017":["H","en-us/Jeep/2017/Wrangler/2049.pdf#page=375"],"2018":["H","en-us/Jeep/2018/Wrangler_JK/9517.pdf#page=374"],"2019":["H","en-us/Jeep/2019/Wrangler/10386.pdf#page=196"],"2020":["H","en-us/Jeep/2020/Wrangler/P111328_20_JL_D_SU_EN_USC_DIGITAL.pdf#page=35"],"2027":["H","en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf#page=57"]},
+    "Wrangler":{"2012":["E","en-us/Jeep/2012/Wrangler/339.pdf#page=567"],"2017":["H","en-us/Jeep/2017/Wrangler/2049.pdf#page=375"],"2018":["H","en-us/Jeep/2018/Wrangler_JK/9517.pdf#page=374"],"2019":["H","en-us/Jeep/2019/Wrangler/10386.pdf#page=196"],"2020":["H","https://www.manualzz.com/doc/o/1xe1an/jeep-wrangler-2020-owner-s-manual-servicing-and-maintenance"],"2027":["H","en-us-ca/2027/Jeep/Wrangler/106444_27_JL_OH_EN_USC_DIGITAL_E2.pdf#page=57"]},
     "Ram1500":{"2012":["E","en-us/Ram/2012/1500/P130054_12_DSDJD2_UG_EN_USC_E5_V2.pdf#page=131"],"2014":["N","en-us/Ram/2014/1500/100285_14_DSDJD2_UG_EN_USC_E8_V3_DIGITAL.pdf#page=233"],"2016":["H","en-us/Ram/2016/1500/100291_16_DSDJD2_UG_EN_USC_E9_V3_DIGITAL.pdf#page=284"],"2018":["H","en-us/Ram/2018/1500/P127381_18_DSDJD2_OM_EN_USC_DIGITAL.pdf#page=541"],"2019":["H","en-us/Ram/2019/1500/9854.pdf#page=427"],"2025":["H","en-us/Ram/2025/1500_DT/101293_25_DT_OM_EN_USC_DIGITAL_E3.pdf#page=349"],"2026":["H","en-us-ca/2026/Ram/1500/103960_26_DT_OM_EN_USC_DIGITAL_E1_V1.pdf#page=307"],"2027":["H","en-us-ca/2027/Ram/1500/106021_27_DT_OH_EN_USC_DIGITAL_E3.pdf#page=71"]},
     "RamCV":{"2012":["E","https://www.carmanualsonline.info/ram-cargo-van-2012-owner-s-manual/2/?srch=maintenance+schedule"],"2013":["N","en-us/Ram/2013/Cargo_Van/367.pdf#page=121"],"2014":["N","en-us/Ram/2014/Cargo_Van/283.pdf#page=583"],"2015":["H","en-us/Ram/2015/Cargo_Van/182.pdf#page=106"]},
     "C300S":{"2013":["S","https://manuals.plus/m/49ac8d0f5f9f0c028b2968f7b100fb8d2ce9744ef7f2a0699e167574714700bb"],"2014":["S","en-us/Chrysler/2014/300/191.pdf#page=120"],"2023":["H","en-us/Chrysler/2023/300/P5580851_23_LXLXC_OM_EN_USC_DIGITAL_V2.pdf#page=196"]},
@@ -1199,7 +1468,29 @@
     if("HLP".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。","엔진 가동 시간 상한인 350시간에는 공회전 시간도 포함됩니다."]);
     if(family==="Ram1500"&&(y===2025||y===2026)&&/\bHO\b/.test(s))append(["This is the standard 1500 schedule. For an RHO, use the separate 6,000 mi (10,000 km) or six-month limit.","此為一般 1500 的週期。RHO 另有 10,000 公里（6,000 英里）或 6 個月的上限。","此为普通 1500 的周期。RHO 另有 10,000 公里（6,000 英里）或 6 个月的上限。","일반 1500 모델의 정비 기준입니다. RHO 모델은 별도의 6,000마일(10,000 km) 또는 6개월 기준을 따르세요."]);
     if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。","제조사 사용 설명서의 보관본도 참고했습니다."]);
-    return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))]});
+    let visits;
+    if(y===2020&&(family==="Wrangler"||family==="WranglerD")){
+     Object.assign(q,{washer:[0,1],tires:[0,1],lights:[0,1],coolantCheck:[0,1],fluidCheck:[0,1]});
+     visits={rotate:1,batteryCheck:1,brakes:1,drumCheck:1,brakeLines:1,parking:1,cooling:1,exhaust:1};
+     append(["Count oil changes as visits. Repeat monthly checks before long trips and check the oil level.","以換油次數計算保養次數。長途駕駛前也要做每月檢查並檢查機油量。","以换油次数计算保养次数。长途驾驶前也要做每月检查并检查机油量。","오일 교환 횟수를 정기 점검 횟수로 계산하세요. 장거리 운전 전에도 월간 점검을 하고 엔진 오일량을 확인하세요."]);
+     if(family==="Wrangler"){
+      Object.assign(q,{oilSevere:limit(4000,6500,12),powerLevel:[0,1],cool:limit(150000,240000,120)});
+      append(["Use severe duty for dusty off-road use or mainly idle or very low engine speeds.","在多塵環境越野或以怠速或極低轉速運行為主時，請採用嚴苛條件週期。","在多尘环境越野或以怠速或极低转速运行为主时，请采用严苛工况周期。","먼지 많은 곳에서 오프로드 주행을 하거나 주로 공회전 또는 아주 낮은 회전수로 운행하면 가혹 조건을 선택하세요."]);
+     }else{
+      q.fuelFilter=limit(20000,32000,0);
+      visits.fuelFilter=2;
+      append(["Limits shown are for diesel up to B5. Refill DEF and drain water from the fuel filter at each oil change. For B6 to B20, track oil separately and change it by 8,000 mi (12,875 km) or 6 months. The dashboard cannot detect the blend.","此處上限適用於 B5 或以下柴油。每次換油時請加滿尿素液並排出燃油濾芯積水。使用 B6 至 B20 時請自行記錄，最遲每 12,875 公里（8,000 英里）或 6 個月換油，儀錶無法辨識混合比例。","此处上限适用于 B5 或以下柴油。每次换油时请加满尿素液并排出燃油滤芯积水。使用 B6 至 B20 时请自行记录，最迟每 12,875 公里（8,000 英里）或 6 个月换油，仪表无法识别混合比例。","표시된 기준은 B5 이하 경유용입니다. 오일 교환 시 요소수를 채우고 연료 필터의 물을 빼세요. B6에서 B20까지는 직접 기록하고 늦어도 8,000마일(12,875 km) 또는 6개월마다 오일을 교환하세요. 계기판은 혼합 비율을 감지하지 못합니다."]);
+     }
+    }
+    if(y===2027&&(family==="Ram1500"||family==="RamV")&&[3,3.6,5.7].includes(parseFloat(engine))&&!/\bCLASSIC\b/.test(s)){
+     Object.assign(q,{rotate:limit(10000,16000,0),cabin:limit(12000,19000,0),brakeFluid:[0,24],air:limit(30000,48000,0),
+      plug:family==="Ram1500"?limit(60000,96000,0):limit(100000,160000,0),cool:limit(150000,240000,120),belt:limit(150000,240000,0),
+      lights:[0,1],batteryCheck:[0,1],brakes:[0,1],fluidCheck:[0,1],steering:[0,1],suspension:[0,1],boots:[0,1],wiperCheck:[0,1],washer:[0,1],coolantCheck:[0,1]});
+     if(r.drive==="4WD")q.transfer=limit(120000,192000,0);
+     visits={drumCheck:1,brakeLines:1,cooling:1,exhaust:1};
+     append(["Count oil changes as visits. Check oil level and tire pressure monthly and repeat all monthly checks before long trips. Rotate tires sooner if wear is uneven. See axle service for frequent towing or off-road use.","以換油次數計算保養次數。每月檢查機油量及胎壓，長途駕駛前重做每月檢查。輪胎磨損不均時應提早換位。經常拖車或越野時請查閱車軸保養要求。","以换油次数计算保养次数。每月检查机油量和胎压，长途驾驶前重做每月检查。轮胎磨损不均时应提前换位。经常拖车或越野时请查阅车轴保养要求。","오일 교환 횟수를 정기 점검 횟수로 계산하세요. 매달 오일량과 타이어 공기압을 확인하고 장거리 운전 전에도 월간 점검을 하세요. 편마모 시 타이어 위치를 일찍 바꾸세요. 견인이나 오프로드 주행이 잦으면 차축 정비 지침을 확인하세요."]);
+    }
+    return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))],visits});
    }
   }
 
@@ -1666,6 +1957,31 @@
   // Mexico site are for other countries or engines, e.g. the Panama diesel Colorado.
   if(c==="MX"&&[2025,2026].includes(y)&&["Buick","Cadillac","Chevrolet","GMC"].includes(b)){
     const name=s.replace(/ [A-Z]$/,"").replace(/^ESCALADE ESV$/,"ESCALADE").replace(/^YUKON XL$/,"YUKON").replace(/^HUMMER EV PICKUP$/,"HUMMER EV");
+    if(b==="Chevrolet"&&kind==="BEV"&&/^BRIGHTDROP (400|600)$/.test(name)&&y===2026){
+      const visit=[12000,0];
+      return found({visit,rotate:visit,cabin:[36000,24],coolEV:[240000,60],brakeFluid:[0,60]},
+       "https://manuals.plus/m/b32f63aad55f2f2229f843bcd038495ec2bc74652da7c2bfe12e6f617fc9ae7e","specific",
+       "Check rear door latch plates at each charge. Replace rear cargo door counterbalance springs at 72,000 km or three years. Severe use shortens this to 48,000 km or two years and adds electric drive fluid at 72,000 km. See the archived manual.|每次充電時檢查後門鎖扣板。後貨門平衡彈簧每 72,000 公里或 3 年更換。嚴苛使用時縮短為 48,000 公里或 2 年，並在 72,000 公里更換電驅動單元油液。請參閱手冊存檔。|每次充电时检查后门锁扣板。后货门平衡弹簧每 72,000 公里或 3 年更换。严苛使用时缩短至 48,000 公里或 2 年，并在 72,000 公里更换电驱动单元油液。请参阅手册存档。|충전할 때마다 뒷문 잠금판을 확인하세요. 화물칸 뒷문 균형 스프링은 72,000 km 또는 3년마다 교환하세요. 가혹 조건에서는 48,000 km 또는 2년마다 교환하고 72,000 km마다 전기 구동 장치 오일도 교환하세요. 보관된 설명서를 확인하세요.");
+    }
+    if(b==="Cadillac"&&kind==="BEV"&&name==="LYRIQ"&&y===2026){
+      const visit=[12000,0];
+      return found({visit,rotate:visit,cabin:[36000,24],coolEV:[240000,60],brakeFluid:[0,60]},
+       "https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2025-lyriq/mov/02-pdf/2026-lyriq-manual-de-propietario.pdf#page=350","specific",
+       "Rotate tires only as permitted. For severe use, including frequent towing, change electric drive fluid at 72,000 km. Replace the A/C desiccant every seven years.|輪胎只可按手冊指示換位。經常拖車等嚴苛使用時，請每 72,000 公里更換電驅動單元油液。冷氣乾燥劑每 7 年更換。|轮胎只可按手册指示换位。经常拖车等严苛使用时，请每 72,000 公里更换电驱动单元油液。空调干燥剂每 7 年更换。|설명서에 따라 타이어 위치를 교환하세요. 잦은 견인 등 가혹 조건에서는 72,000 km마다 전기 구동 장치 오일을 교환하세요. 에어컨 건조제는 7년마다 교환하세요.");
+    }
+    if(b==="GMC"&&name==="CANYON"&&y===2025&&!kind&&r.gear==="Automática"){
+      const q={visit:[12000,12],rotate:[12000,12],oil:[12000,12],cabin:[36000,24],at:[72000,0],plug:[96000,0],cool:[240000,72],brakeFluid:[0,60]};
+      if(r.drive==="4WD")q.transfer=[161000,0];
+      return found(q,"https://device.report/m/3c48a3e968830ee3c3b29a70b522da6ee3489cfab493df67e26bfd3a07154098","specific",
+       "Follow earlier oil and air filter alerts. Change the automatic transmission filter with the fluid. See the archived Mexican manual for extra work under severe conditions.|機油及空氣濾芯如提早提示，請依提示保養。更換自動變速箱油時一併更換濾芯。嚴苛條件下的額外保養請參閱墨西哥手冊存檔。|机油及空气滤芯如提前提示，请按提示保养。更换自动变速箱油时一并更换滤芯。严苛工况下的额外保养请参阅墨西哥手册存档。|오일과 에어 필터 알림이 먼저 뜨면 따르세요. 자동변속기 오일과 필터를 함께 교환하세요. 가혹 조건 추가 정비는 보관된 멕시코용 설명서를 확인하세요.");
+    }
+    // The Colorado tables are labelled Panama and Paraguay. Only use the oil-life instructions.
+    if(b==="Chevrolet"&&!kind&&name==="COLORADO"){
+      return found({oil:[0,12]},y===2025?
+       "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-colorado/mov/02-pdf/2025-colorado-manual-propietario.pdf#page=223":
+       "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2026-colorado/mov/02-pdf/manual-de-propietario.pdf#page=223","monitor",
+       "Follow the earlier oil reminder or local service schedule. Change oil and filter within 1,000 km of the alert. The distance tables in this manual are for Panama and Paraguay.|請依較早的換油提示或當地保養表，在提示後 1,000 公里內更換機油及濾芯。此手冊的里數表適用於巴拿馬及巴拉圭。|请按较早的换油提示或当地保养表，在提示后 1,000 公里内更换机油及滤芯。此手册的里程表适用于巴拿马和巴拉圭。|오일 알림과 현지 정비 일정 중 빠른 시점을 따르세요. 알림 후 1,000 km 이내에 오일과 필터를 교환하세요. 이 설명서의 주행거리 표는 파나마와 파라과이용입니다.");
+    }
     const books={"ENCLAVE25":"https://www.buick.com.mx/content/dam/buick/na/mx/es/index/vehicles/2025-enclave/mov/02-pdf/2025-Enclave-Manual-de-Propietario.pdf#page=362",
      "OPTIQ25":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2025-optiq/mov/02-pdf/2025-optiq-manual-de-propietarios.pdf#page=354",
      "ESCALADE25":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2025-escalade/mov/02-pdf/manual-de-propietario.pdf#page=457",
@@ -1719,28 +2035,46 @@
       if(kind==="PHEV"&&name==="CAPTIVA PHEV"&&L===1.5)return plan({oil:[6000,0,12000,0],air:annual,cabin:[36000,36],at:[48000,48],plug:[64000,0],brakeFluid:[24000,24,60000,0]});
       if(kind==="Diesel"&&name==="EXPRESS MAX"&&mt&&L===2)return plan({oil:[5000,0,20000,0],rotate:[5000,0,20000,0],mt:[5000,0,80000,0],air:[20000,0],fuelFilter:[40000,0]});
       if(kind)return;
-      if(["AVEO","GROOVE","CAPTIVA"].includes(name)&&L===1.5&&(mt||cvt)){
+      // Mexico encodes trim letters without the body style. The hatchback
+      // offer confirms only the first oil service in common with the sedan.
+      if(name==="AVEO"&&y===2026&&(!engine||L===1.5)){
+        sources.push("https://www.chevrolet.com.mx/autos/2026-aveo-hb/maintenance");
+        return plan({oil:[6000,6,0,0]},"First oil and filter change only. Check the manual for your body style before scheduling later visits.|只列首次更換機油及濾芯，往後保養請查閱對應車身款式的手冊。|只列首次更换机油及滤芯，后续保养请查阅对应车身款式的手册。|첫 엔진 오일과 필터 교환만 표시합니다. 이후 주기는 차체 형식에 맞는 설명서에서 확인하세요.");
+      }
+      if(["AVEO","GROOVE","CAPTIVA"].includes(name)&&(L===1.5||name==="AVEO"&&!engine)&&(mt||cvt)){
         const q={oil:[6000,6,12000,12],oilSevere:[6000,6],rotate:annual,air:[12000,0],plug:[12000,0,24000,0]};
         if(y===2025)q.cool=long;
+        if(name==="AVEO")q.brakeFluid=[0,36];
         if(name==="CAPTIVA"){q.air=[24000,0];q.plug=[24000,0];q.fuelFilter=[24000,0]}
         if(cvt)q.at=[60000,0];
         else if(name!=="CAPTIVA")q.mt=[6000,0,24000,0];
         return plan(q);
       }
-      if(name==="ONIX"&&[1,1.3].includes(L))return plan({oil:[6000,6],rotate:annual,air:[24000,12],plug:[36000,0],brakeFluid:[36000,24],cool:long,...(auto?{at:[72000,0]}:{})});
+      // The tire chapter gives a stricter distance limit than the 12,000 km maintenance table.
+      if(name==="ONIX"&&(!engine||[1,1.3].includes(L)))return plan({visit:[6000,6],oil:[6000,6],rotate:[10000,12],air:[24000,12],plug:[36000,0],brakeFluid:[36000,24],cool:long,...(auto?{at:[72000,0]}:{})},
+        "Use the earlier oil message. The service includes a multi-point inspection and body lubrication. The tire chapter caps rotation at 10,000 km, earlier than the 12,000 km service table.|如機油提示提早出現，請依提示保養。保養包括多項檢查及車身部件潤滑。輪胎章節規定最遲每 10,000 公里換位，早於保養表的 12,000 公里。|如机油提示提前出现，请按提示保养。保养包括多项检查及车身部件润滑。轮胎章节规定最迟每 10,000 公里换位，早于保养表的 12,000 公里。|엔진 오일 알림이 먼저 나오면 그에 따르세요. 정비에는 종합 검사와 차체 부품 윤활이 포함됩니다. 타이어 항목의 위치 교환 한도는 10,000 km로 정비표의 12,000 km보다 이릅니다.");
       if((name==="TRACKER"||name==="MONTANA")&&L===1.2)
         return plan({...(name==="TRACKER"?{oil:annual,oilSevere:[6000,6]}:{oilLimit:[0,12]}),rotate:annual,air:[48000,0],plug:[96000,0],brakeFluid:[36000,24],cool:[120000,60],...(auto?{at:[72000,0]}:{})});
       if(name==="S10 MAX"&&[2,2.4].includes(L))return plan({oil:[6000,6],rotate:annual,air:[24000,0],plug:[24000,0],fuelFilter:[36000,0],cool:long,rearDiff:[6000,6,72000,36],...(mt?{mt:[6000,6,72000,0]}:{})});
       if(name==="TORNADO VAN"&&L===1.5&&mt)return plan({visit:[6000,6],rotate:annual,air:[12000,0],fuelFilter:[12000,0],plug:[42000,0],mt:[6000,6,42000,0],...(y===2026?{oil:[6000,6,12000,12]}:{})});
-      if(name==="CORVETTE"&&L===5.5)return plan({oilLimit:[0,12],visit:annual},"Follow the oil life monitor and change oil and filter at least yearly. The dual-clutch transmission needs an initial external filter change around 12,000 km. See the manual for the exact break-in window and track use.|請遵循機油壽命提示，至少每年更換機油及濾芯。雙離合變速箱約 12,000 公里須首次更換外置濾芯，請查閱手冊的磨合期限與賽道使用規定。|请遵循机油寿命提示，至少每年更换机油及滤芯。双离合变速箱约 12,000 公里需首次更换外置滤芯，请查阅手册的磨合期限与赛道使用规定。|오일 수명 알림을 따르고, 늦어도 1년에 한 번은 오일과 필터를 교환하세요. 듀얼 클러치 변속기는 약 12,000 km에 외부 필터를 처음 교환해야 합니다. 정확한 길들이기 기간과 서킷 주행 기준은 사용 설명서를 확인하세요.");
+      if(name==="CORVETTE"&&(!engine||[5.5,6.2].includes(L)))return plan({
+        oil:[0,12],visit:annual,rotate:annual,air:[24000,0],cabin,atCheck:[36000,0],at:[72000,36],plug:[156000,0],brakeFluid:brake,cool:long},
+        "Follow earlier oil and transmission alerts. Change the external transmission filter at the 12,000 km break-in service, at each 36,000 km milestone and with fluid changes. See the manual for tire positions and track use.|機油及變速箱如提早提示，請依提示保養。變速箱外置濾芯須在 12,000 公里磨合保養、每個 36,000 公里里程點及更換變速箱油時更換。輪胎換位及賽道使用請參閱手冊。|机油及变速箱如提前提示，请按提示保养。变速箱外置滤芯须在 12,000 公里磨合保养、每个 36,000 公里里程点及更换变速箱油时更换。轮胎换位及赛道使用请参阅手册。|엔진 및 변속기 오일 알림이 먼저 뜨면 따르세요. 변속기 외부 필터는 12,000 km 길들이기 정비 시, 36,000 km의 배수마다, 변속기 오일 교환 때마다 교환하세요. 타이어 위치 교환과 트랙 주행은 설명서를 확인하세요.");
       const size={ENCLAVE:2.5,ACADIA:2.5,TERRAIN:1.5,TRAVERSE:2.5,BLAZER:3.6,TRAX:1.2,ESCALADE:6.2};
-      const v8=["CHEYENNE","TAHOE","SUBURBAN","SIERRA"].includes(name)&&[5.3,6.2].includes(L);
-      if((size[name]===L||v8)&&(auto||cvt)){
-        const q={air:[24000,0],cabin,at:[72000,0],brakeFluid:brake,cool:long};
+      const truck=["CHEYENNE","SIERRA"].includes(name),suv=["TAHOE","SUBURBAN"].includes(name);
+      const supported=truck?[2.7,5.3,6.2]:suv?[5.3,6.2]:name==="BLAZER"?[2,3.6]:size[name]?[size[name]]:null;
+      if(supported&&(!engine||supported.includes(L))&&(auto||cvt)){
+        const q={visit:annual,rotate:annual,air:[24000,0],cabin,at:[72000,0],brakeFluid:brake,cool:long};
         if(name==="TERRAIN"){delete q.air;q.airCheck=[24000,0]}
         q.oil=annual;
-        if(v8||["ENCLAVE","ACADIA","TERRAIN","TRAVERSE"].includes(name))q.rotate=annual;
-        if(name!=="ESCALADE")q.plug=[v8||name==="BLAZER"?156000:96000,0];
+        if(suv)q.plug=[156000,0];
+        else if(truck||name==="BLAZER"){
+          if(L)q.plug=[[2,2.7].includes(L)?96000:156000,0];
+        }else if(name!=="ESCALADE")q.plug=[96000,0];
+        if(truck||suv){
+          if(r.drive==="4WD")q.transfer=[truck?161000:156000,0];
+          return plan(q,"Follow earlier oil and filter alerts. For prolonged idling, count each hour as 53 km. Change the automatic transmission filter with the fluid. Check 4WD and severe-use requirements in the manual.|機油及濾芯如提早提示，請依提示保養。長時間怠速時，每小時按 53 公里計。更換自動變速箱油時一併更換濾芯。四輪驅動及嚴苛使用的要求請參閱手冊。|机油及滤芯如提前提示，请按提示保养。长时间怠速时，每小时按 53 公里计算。更换自动变速箱油时一并更换滤芯。四轮驱动及严苛工况的要求请参阅手册。|오일 및 필터 알림이 먼저 뜨면 따르세요. 장시간 공회전 시 한 시간을 53 km로 계산하세요. 자동변속기 오일과 필터를 함께 교환하세요. 4륜구동 및 가혹 조건 정비는 설명서를 확인하세요.");
+        }
         return plan(q);
       }
     }
@@ -1770,13 +2104,13 @@
   // Matching GM México editions: 87855333 A and 85811635 A.
   if(c==="MX"&&!kind&&r.gear==="Automática"){
     const L=parseFloat(engine);
-    const pickup=y===2025&&b==="Chevrolet"&&/^SILVERADO\b/.test(s)&&[2.7,5.3].includes(L);
-    const suv=y===2026&&b==="Cadillac"&&/^ESCALADE\b/.test(s)&&L===6.2;
+    const pickup=y===2025&&b==="Chevrolet"&&/^SILVERADO\b/.test(s)&&!/\b(?:HD|2500|3500|EV)\b/.test(s)&&(!engine||[2.7,5.3].includes(L));
+    const suv=y===2026&&b==="Cadillac"&&/^ESCALADE\b/.test(s)&&!/\bIQ[L]?\b/.test(s)&&(!engine||L===6.2);
     if(pickup||suv){
       const book=pickup?"https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/pickups-and-trucks/2025-silverado/mov/02-pdf/2025-Silverado-Manual-de-Propietario.pdf#page=483":"https://www.cadillac.com.mx/content/dam/cadillac/na/mx/es/index/crossover-suvs/2026-escalade-ice/mov/02-pdf/2026-escalade-manual-de-propietario.pdf#page=420";
       const archive=pickup?"https://manuals.plus/m/baa476334e6f0fea2897d7a1a69a8a52ee59b8daa7ded02c47c0676e35d839f2":"https://manuals.plus/m/f4dac790501f3539a9371fbbadc33350aff58543c98d6145518a8972bafc6925";
       const rules={oil:[12000,12],rotate:[12000,12],air:[24000,0],cabin:[36000,24],at:[72000,0],brakeFluid:[0,60],cool:[240000,72]};
-      if(pickup)rules.plug=[L===2.7?96000:156000,0];
+      if(pickup&&L)rules.plug=[L===2.7?96000:156000,0];
       return found(rules,book,"specific","Selected normal-use services from the GM México owner’s manual, verified against an archived copy. Follow earlier oil and air filter messages. The transmission service includes the filter. Use the manual for engine-hour limits and severe use.|依墨西哥 GM 車主手冊及其存檔副本核對的一般保養項目。較早出現的機油及空氣濾芯提示優先。變速箱保養包括更換濾芯。引擎時數上限及嚴苛使用要求請查閱手冊。|依墨西哥 GM 车主手册及其存档副本核对的一般保养项目。较早出现的机油及空气滤芯提示优先。变速箱保养包括更换滤芯。发动机时数上限及严苛使用要求请查阅手册。|GM 멕시코 사용 설명서에서 일반 주행 정비 항목 일부를 발췌해 보관본과 대조했습니다. 오일이나 에어 필터 알림이 먼저 뜨면 그에 따르세요. 변속기 정비에는 필터도 포함됩니다. 엔진 가동 시간 기준과 가혹 조건은 사용 설명서를 확인하세요.",{sources:[book,archive]});
     }
   }
@@ -1797,4 +2131,57 @@
     if(book)return found({oil:[3000,6]},book,"specific",
       "The ROUSH supplement sets the oil and filter interval for this supercharged V8. Sustained hard driving or high operating temperatures call for earlier changes. See the Ford manual for work that the supplement does not change.|此機械增壓 V8 引擎的機油及濾芯週期依據 ROUSH 補充手冊。持續高負荷駕駛或引擎工作溫度高時須提早更換。其他未變更的保養項目請查閱 Ford 手冊。|此机械增压 V8 发动机的机油及滤芯周期依据 ROUSH 补充手册。持续高负荷驾驶或发动机工作温度高时须提早更换。其他未变更的保养项目请查阅 Ford 手册。|이 슈퍼차저 장착 V8 엔진의 오일과 필터 교환 주기는 ROUSH 보충 안내서에 나와 있습니다. 고부하 주행이 계속되거나 작동 온도가 높으면 더 일찍 교환하세요. 보충 안내서에서 변경하지 않은 항목은 포드 사용 설명서를 따르세요.");
   }
+  // Keep general GM guidance behind the owner books and diesel supplements.
+  // It is useful for inspections, but it does not establish a model's fluid-change table.
+  if((ca||us)&&["Buick","Cadillac","Chevrolet","GMC"].includes(b)){
+    const host="https://www."+b.toLowerCase()+".com/support/vehicle/";
+    const service="https://www.mycertifiedservice.ca/en/",visit=[us?7500:12000,0];
+    const wheel="Rotate only if your manual permits it for the wheel sizes fitted. Follow your vehicle’s schedule if it differs.|輪胎尺寸配置符合手冊規定才可對調。若週期不同，請依照本車保養表。|轮胎尺寸配置符合手册规定才可换位。若周期不同，请按照本车保养表。|장착된 휠 규격에 대해 설명서가 허용하는 경우에만 타이어 위치를 교환하세요. 주기가 다를 경우 차량별 정비표를 따르세요.";
+    const withWheel=note=>note.map((n,i)=>n+" "+wheel.split("|")[i]).join("|");
+    if(kind==="BEV"&&b!=="Buick"){
+      if(ca)return general({visit,rotate:visit,brakes:visit,batteryCheck:visit,coolEV:[240000,60]},service+"electric-vehicle-maintenance",withWheel([
+        "GM Canada also lists A/C desiccant at seven years and hood or liftgate support struts at 120,000 km or ten years, where fitted. Check the manual for drive unit fluid.",
+        "加拿大 GM 另列出冷氣乾燥劑每七年更換，引擎蓋或尾門支撐桿如有配備則每 120,000 公里或十年更換。電驅動單元油液請參閱手冊。",
+        "加拿大 GM 还列出空调干燥剂每七年更换，前舱盖或尾门支撑杆如有配备则每 120,000 公里或十年更换。电驱动单元油液请查阅手册。",
+        "GM 캐나다는 에어컨 건조제를 7년마다, 장착된 후드 또는 테일게이트 지지대를 120,000km 또는 10년마다 교환하도록 안내합니다. 구동 장치 오일은 설명서를 확인하세요."
+      ]));
+      return general({rotate:visit,brakeService:[0,12]},host+"maintenance/schedule/about-ev",withWheel([
+        "GM suggests an annual caliper and rotor check and cleaning to reduce corrosion. Check service intervals for coolant, brake fluid and the cabin filter in your manual.",
+        "GM 建議每年檢查並清潔煞車卡鉗和碟盤，以減少鏽蝕。冷卻液、煞車油及冷氣濾芯週期請查閱手冊。",
+        "GM 建议每年检查和清洁制动卡钳及制动盘，减少锈蚀。冷却液、制动液和空调滤芯周期请查阅手册。",
+        "GM은 부식 예방을 위해 매년 캘리퍼와 디스크를 점검하고 청소하도록 권장합니다. 냉각수, 브레이크액, 실내 필터 교환 주기는 설명서를 확인하세요."
+      ]));
+    }
+    if(!kind&&!/CORVETTE|2500|3500|HD\b|VOLT|\bEV\b|BLACKWING|HYBRID|DIESEL/.test(s)){
+      const oil=us?host+"under-the-hood/engine-oil":{"Buick":"https://www.buick.ca/en/support/vehicle/engines-power/engine-oil","GMC":"https://www.gmccanada.ca/en/support/vehicle/engines-power/engine-oil","Cadillac":"https://www.cadillaccanada.ca/en/support/vehicle/engines-power/engine-transmission/engine-oil","Chevrolet":"https://www.chevrolet.ca/en/support/vehicle/engines-power/engine-transmission/How-to-maintain-your-vehicle-engine-Oil"}[b];
+      const schedule=us?host+"maintenance/schedule/about-ice":service+"vehicle-inspection";
+      const rules={visit,oil:[us?7500:0,12]};
+      if(!/CAMARO|ATS[- ]V|CTS[- ]V|CT[45][- ]V|XLR|ZL1/.test(s))rules.rotate=visit;
+      if(ca)Object.assign(rules,{brakes:visit,brakeLines:visit,batteryCheck:visit,fluidCheck:visit,washer:visit,cabinCheck:[36000,0]});
+      const note=withWheel([
+        "With an oil life monitor, change the oil and filter when prompted or at least yearly. Service visits include an inspection. Check your manual for earlier limits, filters and fluids.",
+        "如有機油壽命監測，請按提示更換機油及濾芯，最少每年一次。保養時亦需檢查車輛。請查閱手冊所列較短週期及濾芯和油液要求。",
+        "如有机油寿命监测，请按提示更换机油和机滤，至少每年一次。保养时也要检查车辆。请查阅手册所列较短周期及滤芯和油液要求。",
+        "오일 수명 모니터가 있다면 알림이 뜨거나 늦어도 1년이 되면 오일과 필터를 교환하세요. 정비 시 차량도 점검하세요. 더 짧은 주기와 필터 및 오일 교환 기준은 설명서를 확인하세요."
+      ]);
+      const more=ca?
+       "GM Canada suggests a cabin filter change at 36,000 km if fitted. Some manuals call for inspection and replacement only if needed.|GM 加拿大建議配有車廂濾芯的車輛在 36,000 公里更換，部分手冊只要求檢查並按需更換。|GM 加拿大建议配有空调滤芯的车辆在 36,000 公里更换，部分手册仅要求检查并按需更换。|GM 캐나다는 실내 필터가 있으면 36,000 km에 교환하도록 권장합니다. 일부 설명서는 점검 후 필요한 경우에만 교환하도록 안내합니다.":
+       "The oil life display takes priority over the mileage estimate. Inspect wipers each season and replace if worn.|機油壽命提示優先於預估里數。每季檢查雨刷，磨損時更換。|机油寿命提示优先于预计里程。每季检查雨刷，磨损时更换。|예상 거리보다 오일 수명 표시를 우선하세요. 계절마다 와이퍼를 확인하고 마모 시 교환하세요.";
+      return found(rules,schedule,"brand",note.split("|").map((n,i)=>n+" "+more.split("|")[i]).join("|"),
+       {sources:[schedule,oil,ca&&service+"filters",guide].filter(Boolean)});
+    }
+    if(ca&&kind==="Diesel"&&!/2500|3500|HD\b/.test(s)){
+      return general({visit,rotate:visit,brakes:visit,brakeLines:visit,batteryCheck:visit,fluidCheck:visit,washer:visit},service+"vehicle-inspection",withWheel([
+        "These are vehicle checks only. Use the diesel supplement and dashboard reminders for oil, fuel filters, belts and coolant.",
+        "以下僅為車輛檢查。請按柴油引擎補充手冊及儀錶提示處理機油、燃油濾芯、皮帶和冷卻液。",
+        "以下仅为车辆检查。请按柴油发动机补充手册和仪表提示处理机油、燃油滤芯、皮带和冷却液。",
+        "차량 점검 항목만 표시됩니다. 엔진 오일, 연료 필터, 벨트 및 냉각수는 디젤 보충 설명서와 계기판 알림을 따르세요."
+      ]));
+    }
+  }
+  if(ca&&b==="Ford"&&!ev&&!/SUPER DUTY|POLICE|SPECIAL SERVICE/.test(s))return general(
+    {tires:[0,1],washer:[0,1],lights:[0,1],coolantCheck:[0,6]},
+    "https://www.ford.ca/cmslibs/content/dam/brand_ford/en_ca/brand/owners/brochures/ServiceBrochure_8.5x11_EN.pdf#page=4",
+    "Ford Canada’s owner checks only. Check oil level monthly, battery connections and door drains twice a year. Look up your service schedule in the model manual and follow dashboard reminders.|僅列出加拿大 Ford 的車主自檢項目。每月檢查機油油位，每半年檢查電池接頭和車門排水孔。定期保養請依車型手冊及儀錶提示。|仅列出加拿大 Ford 的车主自检项目。每月检查机油油位，每半年检查电池接头和车门排水孔。定期保养请按车型手册和仪表提示。|포드 캐나다의 자가 점검 항목입니다. 엔진 오일량은 매월, 배터리 단자와 도어 배수구는 6개월마다 점검하세요. 정기 정비는 모델별 설명서와 계기판 알림을 따르세요."
+  );
 });
