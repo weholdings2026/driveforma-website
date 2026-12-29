@@ -254,6 +254,10 @@
  "tr": ["Tire repair","輪胎修補","轮胎修补","타이어 수리","tires tyre tyres puncture flat patch fix 補胎 补胎"],
  "ti": ["Tire replacement","輪胎更換","轮胎更换","타이어 교체","tires tyre tyres replace new tread 換胎 换胎"]
 };
+ for(const item of chassisRepairs){
+  directory[item.key]=[...item.names,item.keywords,...item.brief];
+  short[item.key]=item.brief;
+ }
  const sections=serviceSections.map(({labels,keys})=>({
   labels,keys:[...keys,...(keys.includes("bs")?["fb","rb"]:[])].sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"))
  }));
@@ -286,7 +290,9 @@
   const l=language,terms=wordsOf(input.value);
   const items=idsForGuide();
   const matches=(t,w)=>/[\u3400-\u9fff\uac00-\ud7a3]/.test(t)?w.includes(t):w.startsWith(t);
+  const exact=chassisRepair(terms.join(" "));
   matching=items.filter(k=>{
+   if(exact)return k===exact;
    const category=sections.find(s=>s.keys.includes(k));
    const groupTerms=wordsOf(category.labels.join(" "));
    return terms.every(t=>index.get(k).some(w=>matches(t,w))||groupTerms.some(w=>matches(t,w)));

@@ -15,6 +15,7 @@ const display={
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
  mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":catalog.find(item=>item.key==="of").names[0]};
+for(const item of chassisRepairs)display[item.key]=item.names[0];
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 
@@ -78,7 +79,7 @@ function parseExcerpt(input,catalog){
  return [{name,year,model,items,missed,share:false,lang:0,state:"check",origin:"Pasted"}];
 }
 function normalizeItem(value){
- return clean(value).toLowerCase().replace(/^[-•*]\s*/,"").replace(/^(?:memo|recommended)\s*:\s*/,"").replace(/[,.:()·\-/]/g," ").replace(/\s+/g," ").trim();
+ return clean(value).toLowerCase().replace(/^[-•*]\s*/,"").replace(/^(?:memo|recommended)\s*:\s*/,"").replace(/[,.:()（）·\-/]/g," ").replace(/\s+/g," ").trim();
 }
 // A repair order may include a heading and a finding in the same cell.
 // Require an explicit repair and match the entire cell. A generic tire repair
@@ -117,9 +118,9 @@ function matchItem(line,catalog){
  const q=normalizeItem(line);
  if(!q)return "";
  const normalized=q.replace(/^(?:replace|change|renew|perform|service|r&r) /,"");
- const exact=catalog.find(s=>serviceNames(s).some(n=>normalizeItem(n)===(s.aliases?normalized:q)));
+ const exact=catalog.find(s=>!chassisKeys.has(s.key)&&serviceNames(s).some(n=>normalizeItem(n)===(s.aliases?normalized:q)));
  if(exact)return exact.key;
- const repair=brakeRepair(q)||suspensionOrWheel(q);
+ const repair=chassisRepair(q)||brakeRepair(q)||suspensionOrWheel(q);
  if(repair)return repair;
  const aliases=[
  ["al",/^(?:replace )?alternator(?: assembly)?(?: replacement)?$/],
@@ -363,12 +364,12 @@ function sms(d,href){
  const search=$("service-search"),sections=[];
  function filterChoices(){
    const q=normalizeItem(search.value),terms=q.split(" ");
-   const exact=q&&matchItem(q,catalog);
+   const exact=q&&matchItem(q,catalog),specific=chassisKeys.has(exact);
    let found=0;
    for(const {group,entries} of sections){
      let visible=0;
      for(const {key,label,words} of entries){
-       label.hidden=key!==exact&&!terms.every(term=>words.includes(term));
+       label.hidden=key!==exact&&(specific||!terms.every(term=>words.includes(term)));
        if(!label.hidden)visible++;
      }
      group.hidden=!visible;
@@ -397,7 +398,7 @@ function sms(d,href){
     };
     label.append(input,display[key]);boxes.set(key,input);grid.append(label);
     const item=catalog.find(s=>s.key===key);
-    entries.push({key,label,words:normalizeItem([title,...serviceNames(item)].join(" "))});
+    entries.push({key,label,words:normalizeItem([title,...serviceNames(item),...(item.brief||[]),item.keywords||""].join(" "))});
    }
    $("choices").append(group);
  }
