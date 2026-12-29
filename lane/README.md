@@ -67,7 +67,11 @@ Give customers a separate guide when the part, repair, safety advice or decision
 
 The advisor checklist, pasted recommendations and public directory share the repair names in `chassisRepairs`. Only complete repair names and explicit aliases select a repair on import. Use keywords to help customers search broader terms. Leave an unspecified control arm, axle or boot for review. Inspection findings determine these repairs. The planner links them under Beyond the calendar.
 
-Preserve the order and code of each existing entry when adding repairs. Upper and lower arms use `zU` and `zL`. Bushings, ball joints, stabilizer links and tie rods use `zD`, `zJ`, `zN` and `zY`. CV axles, boots, joints and wheel bearings use `zX`, `zF`, `zQ` and `zG`.
+Preserve the order and code of each existing entry when adding repairs. Upper and lower arms use `zU` and `zL`. Ball joints, stabilizer links and tie rods use `zJ`, `zN` and `zY`. CV axles, boots, joints and wheel bearings use `zX`, `zF`, `zQ` and `zG`.
+
+## Control arm bushings
+
+The upper and lower control arm guides show where the rubber can tear and why the estimate may include the whole arm. A bushing search can help the advisor find either guide. Only select the matching arm when the estimate specifies that repair. A bushing finding alone stays unmatched on import. The previous `zD` code and `#services-bu` links remain available as an explanation of bushings for existing recipients. Keep them out of new recommendations and the planner.
 
 ## Suspension and tire repairs
 

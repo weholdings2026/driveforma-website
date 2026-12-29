@@ -15,7 +15,7 @@ const display={
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
  mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":catalog.find(item=>item.key==="of").names[0]};
-for(const item of chassisRepairs)display[item.key]=item.names[0];
+for(const item of chassisRepairs)if(!item.legacyOnly)display[item.key]=item.names[0];
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 

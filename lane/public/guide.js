@@ -259,10 +259,10 @@
   short[item.key]=item.brief;
  }
  const sections=serviceSections.map(({labels,keys})=>({
-  labels,keys:[...keys,...(keys.includes("bs")?["fb","rb"]:[])].sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"))
+  labels,keys:[...keys,...(keys.includes("bs")?["fb","rb"]:[]),...(keys.includes("lc")?["bu"]:[])].sort((a,b)=>directory[a][0].localeCompare(directory[b][0],"en"))
  }));
  const sortedKeys=sections.flatMap(s=>s.keys);
- const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb");
+ const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb"&&!source.get(k).legacyOnly);
  const topicRoute=new RegExp("^#services(?:-("+sortedKeys.join("|")+"))?(?:-(tc|sc|ko))?$");
  const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff\uac00-\ud7a3]+/g)||[];
  const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names,...(source.get(k).aliases||[])].join(" "))]));
@@ -270,7 +270,7 @@
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
  let matching=[],buttons=[],expanded=false;
  function idsForGuide(){
-  return library?alphabetical:sortedKeys.filter(k=>selected.items.has(k));
+  return sortedKeys.filter(k=>selected.items.has(k));
  }
  function showList(open){
   expanded=open;
@@ -494,7 +494,8 @@
   if(demo){
    const lang=labels.langs.indexOf(demo[2]||"en");
    const initial=["fb","rb"].includes(demo[1])?"bs":demo[1]||(hash.startsWith("#sample")?"fd":alphabetical[0]);
-   const ordered=[initial,...alphabetical.filter(k=>k!==initial)];
+   // A previous bushing link stays informational. Never guess which arm it concerns.
+   const ordered=source.get(initial).legacyOnly?[initial]:[initial,...alphabetical.filter(k=>k!==initial)];
    selected={lang,year:"",model:"",items:new Map(ordered.map(k=>[k,""]))};
   }else selected=lightMode||planning?null:decodeGuide(hash);
   get("robots").content=home?"index,follow":"noindex,nofollow,noarchive";

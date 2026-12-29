@@ -36,7 +36,7 @@ const serviceSections=[
  {"labels":["Electrical & visibility","電器與行車視野","电气与行车视野"],"keys":["kf","lb","wi"]},
  {"labels":["Engine","引擎","发动机"],"keys":["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]},
  {"labels":["Filters & climate","濾芯與冷氣","滤芯与空调"],"keys":["cf","ac","ef"]},
- {"labels":["Suspension & steering","懸掛與轉向","悬架与转向"],"keys":["sh","lc","uc","bu","bj","sl","te"]},
+ {"labels":["Suspension & steering","懸掛與轉向","悬架与转向"],"keys":["sh","lc","uc","bj","sl","te"]},
  {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
 ];
 const codes = {
@@ -1935,47 +1935,48 @@ const chassisRepairs=[
   key:"lc",
   code:"zL",
   aliases:["lower arm","lower control arm","lower control arms","lower control arm assembly","lower control arm assemblies","lower arms","LCA","LCAs","lower wishbone","lower wishbones","lower A arm","lower A arms","下擺臂","下摆臂","로어암","로워암"],
-  keywords:"lower suspension arm 下摇臂 下搖臂 하부암",
+  keywords:"lower suspension arm 下摇臂 下搖臂 下控制臂襯套 下控制臂衬套 로어암부싱 bushing bushings bush bushes rubber torn tear tears ripped cracked separated worn 襯套 膠套 啤把膠 撕裂 衬套 胶套 开裂 부싱 찢어짐",
   names:["Lower control arm replacement","更換下控制臂","更换下控制臂","로어 암 교환"],
   cut:["replacement","下控制臂","下控制臂","로어 암"],
-  tags:[["Lower arm","下控制臂","下控制臂","로어 암"],["Bushing","襯套","衬套","부싱"]],
-  what:["The lower arm connects the bottom of the wheel carrier to the car. Its bushings flex as the wheel rises over a bump.","下控制臂連接車輪支架下方與車身。車輪越過凸起路面時，襯套會隨着控制臂的擺動而稍微變形。","下控制臂连接车轮支架下方与车身。车轮经过颠簸路面时，衬套会随着控制臂的摆动而轻微变形。","로어 암은 바퀴 지지대 아래쪽과 차체를 연결합니다. 바퀴가 턱을 넘을 때 부싱이 유연하게 움직여 암이 오르내릴 수 있습니다."],
-  why:["An impact can bend the arm. A torn bushing can also let it shift when you brake. Ask the technician to show you which part moved or bent.","撞擊可以令下控制臂彎曲。襯套撕裂也可能令控制臂在煞車時移位。可請技師指出哪個部位鬆動或變形。","撞击可能使下控制臂弯曲。衬套撕裂也可能导致控制臂在制动时移位。可以请技师指出哪个部位松动或变形。","충격으로 암이 휘거나 부싱이 찢어져 제동할 때 암이 밀릴 수 있습니다. 어느 부분이 휘었거나 흔들리는지 정비사에게 보여 달라고 하세요."],
-  benefit:["A new arm helps hold the wheel in position. If only the bushing has failed, ask whether it can be replaced separately and compare the installed prices.","新控制臂有助維持車輪位置。若只有襯套損壞，可查詢能否單獨更換，並比較兩種維修連工包料的費用。","新控制臂有助于保持车轮的位置。如果只有衬套损坏，可以询问能否单独更换，并比较两种方案的工时费和材料费总额。","암을 교환하면 바퀴가 제 위치를 유지하는 데 도움이 됩니다. 부싱만 손상됐다면 따로 교환할 수 있는지 확인하고 공임을 포함한 비용을 비교하세요."],
+  tags:[["Lower arm","下控制臂","下控制臂","로어 암"],["Torn bushing","撕裂的襯套","撕裂的衬套","찢어진 부싱"]],
+  what:["The lower control arm holds the bottom of the wheel assembly in position. A rubber cushion called a bushing connects the arm to the car and flexes as the wheel goes over bumps.","下控制臂固定車輪組件的下端。另一端的橡膠襯套連接車身，每次車輪駛過凹凸路面，襯套都會隨着控制臂輕微屈曲。","下控制臂固定车轮总成的下端。另一端的橡胶衬套连接车身，每次车轮经过颠簸路面，衬套都会随控制臂轻微变形。","로어 암은 바퀴 아래쪽을 제자리에 잡아 줍니다. 반대쪽에서 암과 차체를 연결하는 고무 부싱은 바퀴가 요철을 지날 때마다 조금씩 휘어집니다."],
+  why:["Over time, repeated flexing can tear the rubber or pull it away from its metal sleeve. Small surface cracks alone may be harmless. The technician checks whether the tear lets the arm shift too far when you brake.","襯套長期反覆屈曲，橡膠可能撕裂，或與金屬套管分離。表面有幼細裂紋未必影響功能。技師會檢查襯套受損後，下控制臂在煞車時會否過度移位。","衬套长期反复受力，橡胶可能撕裂，或与金属套管分离。表面的细小裂纹未必影响功能。技师会检查衬套受损后，下控制臂在制动时是否会过度移位。","반복해서 휘어지는 고무는 시간이 지나면 찢어지거나 금속 슬리브에서 떨어질 수 있습니다. 표면의 잔금만으로는 문제가 없을 수도 있습니다. 정비사는 제동할 때 로어 암이 과도하게 밀리는지 확인합니다."],
+  benefit:["Fitting a complete lower arm with new bushings helps steady the wheel under braking. It also saves the labour of pressing the old bushings out and new ones in. Some designs require the whole assembly.","下控制臂總成已裝好新襯套，可省去壓出舊襯套和壓入新襯套的工序，亦有助車輪在煞車時保持穩定。部分車款按設計需更換整支控制臂。","下控制臂总成已装好新衬套，可以省去压出旧衬套、压入新衬套的工序，也有助于车轮在制动时保持稳定。部分车型按设计需要更换整个总成。","로어 암 어셈블리에는 새 부싱이 장착돼 있어 기존 부싱을 빼고 새 부싱을 압입하는 작업을 줄일 수 있습니다. 교환 후에는 제동할 때 바퀴가 제자리를 유지하는 데 도움이 됩니다. 일부 차종은 구조상 암 전체를 교환해야 합니다."],
   wait:["A shifting wheel can wear a tire unevenly and make the car pull. If the wheel has shifted visibly or the car is hard to steer, stop safely and arrange a tow.","車輪移位可令輪胎偏磨及車輛跑偏。若車輪明顯移位或難以控制方向，請在安全處停車並安排拖車。","车轮移位可能导致轮胎偏磨、车辆跑偏。如果车轮明显移位或难以控制方向，请在安全处停车并安排拖车。","바퀴 위치가 달라지면 타이어가 한쪽만 닳거나 차가 쏠릴 수 있습니다. 바퀴가 눈에 띄게 밀렸거나 조향이 어렵다면 안전한 곳에 정차하고 견인을 요청하세요."],
-  symptoms:["You might hear a thud when braking or feel the car pull after hitting a pothole. Several parts can cause these symptoms.","煞車時可能聽到一聲悶響，或駛過坑洞後車輛開始跑偏。其他部件損壞也會有類似徵兆。","制动时可能听到一声闷响，或驶过坑洞后车辆开始跑偏。其他部件损坏也会出现类似症状。","제동할 때 둔탁한 소리가 나거나 도로의 구덩이를 지난 뒤 차가 쏠릴 수 있습니다. 다른 부품도 같은 증상을 일으킬 수 있습니다."],
-  question:["Is the arm bent or is the bushing loose?","是控制臂變形，還是襯套鬆動？","是控制臂变形，还是衬套松动？","암이 휜 건가요, 부싱이 헐거워진 건가요?"],
-  sources:[["MOOG · Control arm designs","https://www.moogparts.com/en-ca/parts-matter/guide-to-control-arms.html"],["MOOG · Control arm damage","https://www.moogparts.com/parts-matter/Signs-of-a-Failing-Control-Arm.html"],["Delphi · Suspension bushings","https://www.delphiautoparts.com/resource-center/article/understanding-suspension-bushes"]],
+  symptoms:["A dull knock when you brake or a pull to one side can point to a loose bushing. Ask the technician to show you where the arm moves. An impact can also bend the arm itself.","煞車時有悶響或車輛跑偏，可能與襯套鬆動有關。可請技師示範控制臂在哪裏移位。撞擊也可能令控制臂本身彎曲。","制动时有闷响或车辆跑偏，可能与衬套松动有关。可以请技师展示控制臂在哪里移位。撞击也可能使控制臂本身弯曲。","제동할 때 둔탁한 소리가 나거나 차가 한쪽으로 쏠리면 부싱이 헐거워졌을 수 있습니다. 정비사에게 암이 어디서 움직이는지 보여 달라고 하세요. 충격으로 암 자체가 휠 수도 있습니다."],
+  question:["Why replace the whole lower arm if the rubber tears?","襯套撕裂，為甚麼要更換整支下控制臂？","衬套撕裂，为什么要更换整根下控制臂？","고무 부싱이 찢어졌는데 왜 로어 암 전체를 교환하나요?"],
+  sources:[["Delphi · Suspension bushing wear and replacement","https://www.delphiautoparts.com/resource-center/article/understanding-suspension-bushes"],["Mevotech · Control arm assemblies","https://www.mevotech.com/article/unitized-aluminum-control-arms/"],["MOOG · Control arm damage","https://www.moogparts.com/parts-matter/Signs-of-a-Failing-Control-Arm.html"]],
   brief:["Lower arm","下控制臂","下控制臂","로어 암"]
  },
  {
   key:"uc",
   code:"zU",
   aliases:["upper arm","upper control arm","upper control arms","upper control arm assembly","upper control arm assemblies","upper arms","UCA","UCAs","upper wishbone","upper wishbones","upper A arm","upper A arms","上擺臂","上摆臂","어퍼암"],
-  keywords:"upper suspension arm 上摇臂 上搖臂 상부암",
+  keywords:"upper suspension arm 上摇臂 上搖臂 上控制臂襯套 上控制臂衬套 어퍼암부싱 bushing bushings bush bushes rubber torn tear tears ripped cracked separated worn 襯套 膠套 啤把膠 撕裂 衬套 胶套 开裂 부싱 찢어짐",
   names:["Upper control arm replacement","更換上控制臂","更换上控制臂","어퍼 암 교환"],
   cut:["replacement","上控制臂","上控制臂","어퍼 암"],
-  tags:[["Upper arm","上控制臂","上控制臂","어퍼 암"],["Ball joint","球頭","球头","볼 조인트"]],
-  what:["On suspensions with two arms, the upper arm guides the top of the wheel carrier. Together the arms control how much the wheel tilts as it rises and falls.","採用上下控制臂的懸掛系統，由上控制臂引導車輪支架的上端。車輪上下移動時，兩支控制臂一起控制車輪的傾斜角度。","采用上下控制臂的悬架由上控制臂引导车轮支架的上端。车轮上下移动时，两根控制臂共同控制车轮的倾斜角度。","위아래에 암이 있는 서스펜션에서는 어퍼 암이 바퀴 지지대 위쪽을 잡아 줍니다. 바퀴가 오르내릴 때 두 암이 함께 바퀴의 기울기를 조절합니다."],
-  why:["Some upper arms have a ball joint built into the outer end. If the joint has too much play and cannot be serviced separately, the estimate may list the whole arm.","部分上控制臂的外端與球頭製成一體。若球頭間隙過大而又不能獨立更換，報價單便可能列出更換整支上控制臂。","有些上控制臂的外端和球头是一体的。如果球头间隙过大且无法单独更换，报价单上可能会列出更换整个上控制臂。","일부 어퍼 암은 바깥쪽 볼 조인트와 일체형입니다. 조인트의 유격이 너무 크고 따로 교환할 수 없다면 견적서에 어퍼 암 전체가 표시될 수 있습니다."],
-  benefit:["Replacing the damaged assembly steadies the top of the wheel. The shop can then check the wheel angles against the vehicle’s specifications.","換上新組件有助穩定車輪上端。技師可再量度車輪定位角度，核對是否符合原廠規格。","更换损坏的总成有助于稳定车轮上端。技师可以再测量车轮定位角度，核对是否符合厂家规格。","손상된 어퍼 암을 교환하면 바퀴 위쪽이 안정됩니다. 그다음 정비사가 휠 정렬 각도를 측정해 제조사 기준에 맞는지 확인할 수 있습니다."],
-  wait:["Extra movement can wear one edge of a tire. If a joint separates, you could lose control. If a wheel leans suddenly, stop safely and arrange a tow.","過大的間隙可能令輪胎單邊磨損。球頭一旦脫開，車輛可能失控。如車輪突然傾斜，請在安全處停車並安排拖車。","间隙过大可能使轮胎单侧磨损。球头一旦脱开，车辆可能失控。如果车轮突然倾斜，请在安全处停车并安排拖车。","유격이 커지면 타이어 한쪽이 닳을 수 있고 조인트가 빠지면 차량을 제어하기 어렵습니다. 바퀴가 갑자기 기울면 안전한 곳에 정차하고 견인을 요청하세요."],
-  symptoms:["A knock over bumps or wear along one tire edge can be a clue. The technician checks the upper and lower joints separately.","駛過顛簸路面時有敲擊聲，或輪胎單邊磨損，都是檢查線索。技師會分別檢查上下接頭。","驶过颠簸路面时有敲击声，或轮胎单侧磨损，都是检查线索。技师会分别检查上下接头。","요철에서 덜컹거리거나 타이어 한쪽 가장자리만 닳을 수 있습니다. 정비사가 위아래 조인트를 각각 확인합니다."],
-  question:["Why is the whole upper arm on the estimate?","球頭磨損，為甚麼要換整支上控制臂？","球头磨损，为什么要换整个上控制臂？","볼 조인트가 닳았는데 왜 어퍼 암 전체를 바꾸나요?"],
-  sources:[["MOOG · Control arm designs","https://www.moogparts.com/en-ca/parts-matter/guide-to-control-arms.html"],["Mevotech · Integrated and separate joints","https://www.mevotech.com/article/unitized-aluminum-control-arms/"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  tags:[["Upper arm","上控制臂","上控制臂","어퍼 암"],["Torn bushing","撕裂的襯套","撕裂的衬套","찢어진 부싱"]],
+  what:["The upper control arm guides the top of the wheel assembly. Its rubber bushings flex so the arm can pivot as the wheel rises and falls, keeping the wheel at the intended angle.","上控制臂引導車輪組件上端的位置。車輪上下移動時，橡膠襯套會屈曲，讓控制臂擺動，保持車輪應有的角度。","上控制臂引导车轮总成上端的位置。车轮上下移动时，橡胶衬套会变形，让控制臂摆动，保持车轮应有的角度。","어퍼 암은 바퀴 위쪽을 잡아 줍니다. 바퀴가 오르내릴 때 고무 부싱이 유연하게 휘어져 암이 움직이면서 바퀴의 기울기를 알맞게 유지합니다."],
+  why:["As the rubber ages and flexes, it can tear away from the metal sleeve. A fine surface crack alone may be harmless. The technician checks for separation or excess movement that lets the top of the wheel tilt too far.","橡膠老化又反覆屈曲，可能撕裂並與金屬套管分離。單是表面幼紋未必影響功能。技師會檢查橡膠有否分離，或控制臂是否鬆動，令車輪上端過度傾斜。","橡胶老化又反复受力，可能撕裂并与金属套管分离。单是表面细纹未必影响功能。技师会检查橡胶是否分离，或控制臂是否松动，导致车轮上端过度倾斜。","고무가 오래되고 반복해서 휘어지면 찢어져 금속 슬리브에서 떨어질 수 있습니다. 표면의 잔금만으로는 문제가 없을 수도 있습니다. 정비사는 고무가 분리됐거나 유격이 커져 바퀴 위쪽이 과도하게 기울어지는지 확인합니다."],
+  benefit:["An upper arm with new bushings already fitted helps restore the wheel angle and saves the labour of pressing in separate bushings. On some designs, the new arm also includes the ball joint at the wheel end.","上控制臂總成已裝好新襯套，有助恢復車輪應有的角度，亦可省去逐個壓裝襯套的工序。部分設計的總成還包括車輪一端的球頭。","上控制臂总成已装好新衬套，有助于恢复车轮应有的角度，也能省去逐个压装衬套的工序。部分设计的总成还包括车轮一端的球头。","새 부싱이 장착된 어퍼 암으로 교환하면 바퀴 각도를 바로잡는 데 도움이 되고 부싱을 따로 압입하는 작업을 줄일 수 있습니다. 구조에 따라 바퀴 쪽 볼 조인트도 새 암에 포함됩니다."],
+  wait:["If the wheel keeps tilting out of position, one edge of the tire can wear faster. If the wheel suddenly leans or the car becomes hard to steer, stop safely and arrange a tow.","車輪經常偏離正常角度，可能令輪胎單邊加快磨損。若車輪突然傾斜或方向難以控制，請在安全處停車並安排拖車。","车轮经常偏离正常角度，可能使轮胎单侧加快磨损。如果车轮突然倾斜或方向难以控制，请在安全处停车并安排拖车。","바퀴가 계속 기울어지면 타이어 한쪽 가장자리가 더 빨리 닳을 수 있습니다. 바퀴가 갑자기 기울거나 조향이 어렵다면 안전한 곳에 정차하고 견인을 요청하세요."],
+  symptoms:["You may hear a knock over bumps or see wear on one tire edge. The technician checks the bushings and ball joint to find where the movement starts.","駛過凹凸路面時可能聽到敲擊聲，或發現輪胎單邊磨損。技師會檢查襯套和球頭，找出鬆動的位置。","经过颠簸路面时可能听到敲击声，或发现轮胎单侧磨损。技师会检查衬套和球头，找出松动的位置。","요철에서 덜컹 소리가 나거나 타이어 한쪽이 닳을 수 있습니다. 정비사는 부싱과 볼 조인트를 점검해 어느 부위에 유격이 있는지 확인합니다."],
+  question:["Why replace the whole upper arm for a torn bushing?","襯套撕裂，為甚麼要更換整支上控制臂？","衬套撕裂，为什么要更换整根上控制臂？","부싱이 찢어졌는데 왜 어퍼 암 전체를 교환하나요?"],
+  sources:[["Delphi · Suspension bushing wear and replacement","https://www.delphiautoparts.com/resource-center/article/understanding-suspension-bushes"],["Mevotech · Control arm assemblies","https://www.mevotech.com/article/unitized-aluminum-control-arms/"],["MOOG · Control arm designs","https://www.moogparts.com/en-ca/parts-matter/guide-to-control-arms.html"]],
   brief:["Upper arm","上控制臂","上控制臂","어퍼 암"]
  },
  {
   key:"bu",
+  legacyOnly:true,
   code:"zD",
-  aliases:["suspension bushing","suspension bushings","suspension bush","suspension bushes","control arm bushing","control arm bushings","control arm bush","control arm bushes","sway bar bushings","sway bar bushing","stabilizer bar bushings","stabilizer bar bushing","trailing arm bushings","trailing arm bushing","懸掛膠套","摆臂胶套","컨트롤암 부싱"],
-  keywords:"bush bushes silent block 膠套 胶套 啤把膠 衬套 로어암부싱",
-  names:["Suspension bushing replacement","更換懸掛襯套","更换悬架衬套","서스펜션 부싱 교환"],
-  cut:["replacement","懸掛襯套","悬架衬套","부싱"],
+  aliases:[],
+  keywords:"bushing bushes 膠套 胶套",
+  names:["Suspension bushings","懸掛襯套","悬架衬套","서스펜션 부싱"],
+  cut:["bushings","襯套","衬套","부싱"],
   tags:[["Rubber insert","橡膠層","橡胶层","고무층"],["Inner sleeve","內套管","内套管","내부 슬리브"]],
   what:["A bushing cushions the connection between suspension parts. In this example, rubber around a metal sleeve flexes to absorb vibration as the arm pivots.","襯套在懸掛部件之間起緩衝作用。圖中的金屬套管外包着橡膠，控制臂擺動時，橡膠會稍微變形以吸收震動。","衬套在悬架部件之间起缓冲作用。图中的金属套管外包着橡胶，控制臂摆动时，橡胶会轻微变形以吸收振动。","부싱은 서스펜션 부품 사이에서 충격을 흡수합니다. 그림처럼 암이 움직일 때 금속 슬리브를 감싼 고무가 휘면서 진동을 줄입니다."],
   why:["The rubber is designed to move a little. Ask to see whether it has torn, pulled away from the metal or allowed the arm to move too far under load.","橡膠本身有一定彈性。可請技師展示橡膠有否撕裂、與金屬分離，或令控制臂在受力時出現過度移動。","橡胶本身有一定弹性。可以请技师展示橡胶是否撕裂、与金属分离，或导致控制臂在受力时移动过多。","고무가 조금 움직이는 것은 정상입니다. 고무가 찢어졌는지, 금속에서 떨어졌는지, 힘이 가해질 때 암이 너무 많이 움직이는지 보여 달라고 하세요."],
-  benefit:["If the mounting point is sound and the design allows it, the shop can fit a new bushing and keep the arm. Some bushings come only with the assembly.","若安裝位置完好且設計容許，技師可以保留控制臂，只更換襯套。有些襯套只隨整套組件供應。","如果安装位置完好且设计允许，技师可以保留控制臂，只更换衬套。有些衬套仅随总成供应。","장착 부위가 멀쩡하고 구조상 가능하다면 암은 그대로 두고 부싱만 교환할 수 있습니다. 일부 부싱은 암과 함께 공급됩니다."],
+  benefit:["Check the estimate for the part the shop plans to fit. For a torn control arm bushing, a complete arm with bushings already installed can save the labour of pressing them in separately.","請查看報價單上列明的更換部件。若控制臂襯套撕裂，更換已裝好襯套的控制臂總成，可省去單獨壓裝襯套的工序。","请查看报价单上列出的更换部件。如果控制臂衬套撕裂，更换已装好衬套的控制臂总成可以省去单独压装衬套的工序。","견적서에서 어떤 부품을 교환하는지 확인하세요. 컨트롤 암 부싱이 찢어졌을 때 새 부싱이 장착된 암으로 교환하면 부싱을 따로 압입하는 작업을 줄일 수 있습니다."],
   wait:["A badly torn bushing can let metal parts touch, making bumps louder and putting extra strain on nearby joints. Have new handling changes checked promptly.","襯套嚴重撕裂時，金屬部件可能互相碰撞，令行車噪音增加，鄰近接頭亦會承受更大負荷。操控如有變化，應盡快檢查。","衬套严重撕裂时，金属部件可能互相碰撞，导致异响并增加附近接头的负担。操控如有变化，应尽快检查。","부싱이 심하게 찢어지면 금속끼리 닿아 요철에서 소음이 커지고 주변 조인트에 부담이 갈 수 있습니다. 주행 감각이 달라졌다면 바로 점검받으세요."],
   symptoms:["You may feel more vibration through the floor or hear a dull knock as the car starts or stops. The location helps narrow down which bushing to check.","起步或停車時可能有悶響，或腳下感到較強震動。指出聲音或震動的位置，有助技師找出要檢查的襯套。","起步或停车时可能有闷响，或脚下感到更强的振动。指出声音或振动的位置有助于技师确定要检查的衬套。","출발하거나 멈출 때 둔탁한 소리가 나거나 바닥에서 진동이 더 크게 느껴질 수 있습니다. 어느 쪽인지 알려 주면 점검할 부싱을 찾는 데 도움이 됩니다."],
   question:["How much movement is normal?","襯套有多少活動幅度才算正常？","衬套有多大活动幅度才算正常？","부싱은 얼마나 움직여야 정상인가요?"],
@@ -2117,6 +2118,7 @@ const chassisKeys=new Set(chassisRepairs.map(item=>item.key));
 const chassisRepair=(()=>{
  const names=new Map();
  for(const item of chassisRepairs){
+  if(item.legacyOnly)continue;
   for(const name of [...item.names,...item.aliases]){
    names.set(name.toLowerCase().replace(/[-()（）]/g," ").replace(/\s+/g," ").trim(),item.key);
   }
@@ -2127,8 +2129,13 @@ const chassisRepair=(()=>{
    .replace(/^(?:both|2|two|4|all four|all 4|pair of) /,"")
    .replace(corner," ").replace(/\s+/g," ").trim()
    .replace(/^(?:and|&) /,"").replace(/ (?:replacement|pair|both)$/,"");
+  // Accept a finding after an explicit arm repair, never the finding on its own.
+  const arm=part.match(/^(.+) (?:due to|because of|for) (?:a |the )?(?:torn|split|separated|worn) bushings?$/);
+  if(arm&&/^(?:replace|change|renew|r\s*&\s*r|remove and replace|replacement of) /.test(q)){
+   const key=names.get(arm[1]);
+   if(key==="lc"||key==="uc")return key;
+  }
   part=part.replace(/^(?:upper|lower) (?=ball ?joints?$)/,"")
-   .replace(/^(?:(?:upper|lower) )?(?:lca|uca|wishbone|arm|control arm|a arm) (?=bush)/,"control arm ")
    .replace(/^(?:inner|outer) (?=cv |axle |tie ?rod)/,"")
    .replace(/^cv (?:inner|outer) /,"cv ")
    .replace(/^cv (?:axle|joint) (?:inner|outer) boots?$/,"cv boot");
