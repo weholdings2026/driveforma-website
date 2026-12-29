@@ -36,10 +36,19 @@ jobs:
           cp public/{index.html,mark.svg,guide.*,market.js,planner.*,care.*,catalogue.js,illustrations.js,lights.js,mazda.js,footer.css} stage/lane/
           cat public/{toyota-ca,schedule-jp,schedule-eu,schedule-us,schedule-kr}.js > stage/lane/schedules.js
           cp output/vehicles.js stage/lane/
-          curl -fsSL --max-time 30 https://driveforma.ai/font-assets/Manrope-variable.ttf -o stage/font-assets/Manrope-variable.ttf
-          for f in drive-product-dark.svg driveforma-wordmark-dark.svg; do curl -fsSL --max-time 30 "https://driveforma.ai/brand-assets/$f" -o "stage/brand-assets/$f"; done
+      - name: Public fonts and wordmarks
+        run: |
+          cd lane
+          curl --retry 3 -fsSL --max-time 30 https://driveforma.ai/font-assets/Manrope-variable.ttf -o stage/font-assets/Manrope-variable.ttf
+          for f in drive-product-dark.svg driveforma-wordmark-dark.svg; do curl --retry 3 -fsSL --max-time 30 "https://driveforma.ai/brand-assets/$f" -o "stage/brand-assets/$f"; done
+      - name: Prepare browser tests
+        run: |
+          cd lane
           npm install --ignore-scripts --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+      - name: Install browser engines
+        run: |
+          cd lane
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
       - id: ui
         name: Test the service milestones and mobile and desktop layout
         run: |
