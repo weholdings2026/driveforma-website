@@ -637,10 +637,11 @@ window.LanePlanner=(()=>{
     note(t("Compare the same test standard on the label and tester. CCA applies to a starting battery with a CCA rating. It does not measure the condition of a hybrid or EV traction battery.|標籤及測試儀須採用相同標準。CCA 適用於標有該額定值的起動電池，不能用來判斷混能車或電動車的動力電池狀況。|标签和测试仪须使用相同标准。CCA 适用于有该额定值的启动电池，不能用来判断混动或电动汽车的动力电池状况。|배터리 라벨과 측정기에 같은 시험 기준이 적용됐는지 확인하세요. 저온 시동 전류(CCA)는 CCA 등급이 표시된 시동용 배터리에만 적용됩니다. 이 수치로는 하이브리드차나 전기차의 구동 배터리 상태를 알 수 없습니다.")));
    cite(box,[["Virginia Tech · Kerley",studies.battery[1][0][1].replace("#page=14","#page=22")]]);target.append(box);
   }
-  if(serviceSources[key]&&!studies[key]){
+  const references=serviceSources[key]||catalog.find(item=>item.key===key)?.sources;
+  if(references&&!studies[key]){
    const box=el("details","","mx-evidence");
    box.append(el("summary",t("Sources|參考資料|参考资料|출처")));
-   cite(box,serviceSources[key]);target.append(box);
+   cite(box,references);target.append(box);
   }
   if(studies[key]){
    const box=el("details","","mx-evidence");
@@ -1542,6 +1543,21 @@ window.LanePlanner=(()=>{
    const name=id==="wa"?t("Wheel alignment & toe adjustment|四輪定位及前束調整|四轮定位及前束调整|휠 얼라인먼트 및 토 조정"):item.names[lang];
    d.append(el("summary",name),note(item.why[lang]),link(t("See the illustration|查看動畫|查看动画|그림으로 보기"),"#services-"+id+suffix(lang)));
    panel.append(d);
+  }
+  // Keep inspection-only guides compact and outside all recurring service rules.
+  for(const [heading,ids] of [
+   ["Control arms, steering & suspension|控制臂、轉向與懸掛|控制臂、转向与悬架|컨트롤 암, 조향 및 서스펜션",["lc","uc","bu","bj","sl","te"]],
+   ["CV axles, boots & wheel bearings|半軸、防塵套與車輪軸承|半轴、防尘套与轮毂轴承|드라이브 샤프트, 부트 및 휠 베어링",["ax","bo","cj","wh"]]
+  ]){
+   const group=el("details");
+   group.open=ids.includes(state.focus);
+   group.append(el("summary",t(heading)));
+   for(const id of ids){
+    const item=catalog.find(entry=>entry.key===id),line=note("");
+    line.append(link(item.names[lang],"#services-"+id+suffix(lang)));
+    group.append(line);
+   }
+   panel.append(group);
   }
   const ev=electric();
   for(const id of ev?["ac"]:["ac","me","ma","tb","of"]){

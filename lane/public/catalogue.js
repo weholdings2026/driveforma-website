@@ -32,12 +32,12 @@ const models = {
 // One directory for the advisor and customer screens. Link order stays independent.
 const serviceSections=[
  {"labels":["Brakes","煞車系統","刹车系统"],"keys":["bs","fm","rm","fr","rr","bf"]},
- {"labels":["Driveline","傳動系統","传动系统"],"keys":["fd","rd","at","mt"]},
+ {"labels":["Driveline","傳動系統","传动系统"],"keys":["fd","rd","at","mt","ax","bo","cj"]},
  {"labels":["Electrical & visibility","電器與行車視野","电气与行车视野"],"keys":["kf","lb","wi"]},
  {"labels":["Engine","引擎","发动机"],"keys":["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]},
  {"labels":["Filters & climate","濾芯與冷氣","滤芯与空调"],"keys":["cf","ac","ef"]},
- {"labels":["Suspension","懸掛系統","悬架系统"],"keys":["sh"]},
- {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮"],"keys":["ti","tr","ro","wb","wa","vs","be"]}
+ {"labels":["Suspension & steering","懸掛與轉向","悬架与转向"],"keys":["sh","lc","uc","bu","bj","sl","te"]},
+ {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
 ];
 const codes = {
  al:"zA",
@@ -1393,7 +1393,7 @@ const brakeChoicesKo={
  "bs": "네 바퀴 브레이크 정비"
 };
 {
- const sectionNames=["브레이크","동력 전달 장치","전기 장치 및 시야 확보","엔진","필터 및 냉난방","서스펜션","타이어 및 휠"];
+ const sectionNames=["브레이크","동력 전달 장치","전기 장치 및 시야 확보","엔진","필터 및 냉난방","서스펜션 및 조향","타이어 및 휠"];
  serviceSections.forEach(({labels},i)=>{labels[3]=sectionNames[i]});
  const koreanLabels={
   "langs": "ko",
@@ -1927,6 +1927,214 @@ const brakeChoicesKo={
   serviceQuestions[item.key][3]=question;
  }
 }
+// One guide per repair scope. Corner, axle and quantity belong on the estimate.
+// Keep this list append-only for shared links. Aliases identify a specific repair.
+// Broader keywords are searchable but must never choose a pasted recommendation.
+const chassisRepairs=[
+ {
+  key:"lc",
+  code:"zL",
+  aliases:["lower arm","lower control arm","lower control arms","lower control arm assembly","lower control arm assemblies","lower arms","LCA","LCAs","lower wishbone","lower wishbones","lower A arm","lower A arms","下擺臂","下摆臂","로어암","로워암"],
+  keywords:"lower suspension arm 下摇臂 下搖臂 하부암",
+  names:["Lower control arm replacement","更換下控制臂","更换下控制臂","로어 암 교환"],
+  cut:["replacement","下控制臂","下控制臂","로어 암"],
+  tags:[["Lower arm","下控制臂","下控制臂","로어 암"],["Bushing","襯套","衬套","부싱"]],
+  what:["The lower arm connects the bottom of the wheel carrier to the car. Its bushings flex as the wheel rises over a bump.","下控制臂連接車輪支架下方與車身。車輪越過凸起路面時，襯套會隨着控制臂的擺動而稍微變形。","下控制臂连接车轮支架下方与车身。车轮经过颠簸路面时，衬套会随着控制臂的摆动而轻微变形。","로어 암은 바퀴 지지대 아래쪽과 차체를 연결합니다. 바퀴가 턱을 넘을 때 부싱이 유연하게 움직여 암이 오르내릴 수 있습니다."],
+  why:["An impact can bend the arm. A torn bushing can also let it shift when you brake. Ask the technician to show you which part moved or bent.","撞擊可以令下控制臂彎曲。襯套撕裂也可能令控制臂在煞車時移位。可請技師指出哪個部位鬆動或變形。","撞击可能使下控制臂弯曲。衬套撕裂也可能导致控制臂在制动时移位。可以请技师指出哪个部位松动或变形。","충격으로 암이 휘거나 부싱이 찢어져 제동할 때 암이 밀릴 수 있습니다. 어느 부분이 휘었거나 흔들리는지 정비사에게 보여 달라고 하세요."],
+  benefit:["A new arm helps hold the wheel in position. If only the bushing has failed, ask whether it can be replaced separately and compare the installed prices.","新控制臂有助維持車輪位置。若只有襯套損壞，可查詢能否單獨更換，並比較兩種維修連工包料的費用。","新控制臂有助于保持车轮的位置。如果只有衬套损坏，可以询问能否单独更换，并比较两种方案的工时费和材料费总额。","암을 교환하면 바퀴가 제 위치를 유지하는 데 도움이 됩니다. 부싱만 손상됐다면 따로 교환할 수 있는지 확인하고 공임을 포함한 비용을 비교하세요."],
+  wait:["A shifting wheel can wear a tire unevenly and make the car pull. If the wheel has shifted visibly or the car is hard to steer, stop safely and arrange a tow.","車輪移位可令輪胎偏磨及車輛跑偏。若車輪明顯移位或難以控制方向，請在安全處停車並安排拖車。","车轮移位可能导致轮胎偏磨、车辆跑偏。如果车轮明显移位或难以控制方向，请在安全处停车并安排拖车。","바퀴 위치가 달라지면 타이어가 한쪽만 닳거나 차가 쏠릴 수 있습니다. 바퀴가 눈에 띄게 밀렸거나 조향이 어렵다면 안전한 곳에 정차하고 견인을 요청하세요."],
+  symptoms:["You might hear a thud when braking or feel the car pull after hitting a pothole. Several parts can cause these symptoms.","煞車時可能聽到一聲悶響，或駛過坑洞後車輛開始跑偏。其他部件損壞也會有類似徵兆。","制动时可能听到一声闷响，或驶过坑洞后车辆开始跑偏。其他部件损坏也会出现类似症状。","제동할 때 둔탁한 소리가 나거나 도로의 구덩이를 지난 뒤 차가 쏠릴 수 있습니다. 다른 부품도 같은 증상을 일으킬 수 있습니다."],
+  question:["Is the arm bent or is the bushing loose?","是控制臂變形，還是襯套鬆動？","是控制臂变形，还是衬套松动？","암이 휜 건가요, 부싱이 헐거워진 건가요?"],
+  sources:[["MOOG · Control arm designs","https://www.moogparts.com/en-ca/parts-matter/guide-to-control-arms.html"],["MOOG · Control arm damage","https://www.moogparts.com/parts-matter/Signs-of-a-Failing-Control-Arm.html"],["Delphi · Suspension bushings","https://www.delphiautoparts.com/resource-center/article/understanding-suspension-bushes"]],
+  brief:["Lower arm","下控制臂","下控制臂","로어 암"]
+ },
+ {
+  key:"uc",
+  code:"zU",
+  aliases:["upper arm","upper control arm","upper control arms","upper control arm assembly","upper control arm assemblies","upper arms","UCA","UCAs","upper wishbone","upper wishbones","upper A arm","upper A arms","上擺臂","上摆臂","어퍼암"],
+  keywords:"upper suspension arm 上摇臂 上搖臂 상부암",
+  names:["Upper control arm replacement","更換上控制臂","更换上控制臂","어퍼 암 교환"],
+  cut:["replacement","上控制臂","上控制臂","어퍼 암"],
+  tags:[["Upper arm","上控制臂","上控制臂","어퍼 암"],["Ball joint","球頭","球头","볼 조인트"]],
+  what:["On suspensions with two arms, the upper arm guides the top of the wheel carrier. Together the arms control how much the wheel tilts as it rises and falls.","採用上下控制臂的懸掛系統，由上控制臂引導車輪支架的上端。車輪上下移動時，兩支控制臂一起控制車輪的傾斜角度。","采用上下控制臂的悬架由上控制臂引导车轮支架的上端。车轮上下移动时，两根控制臂共同控制车轮的倾斜角度。","위아래에 암이 있는 서스펜션에서는 어퍼 암이 바퀴 지지대 위쪽을 잡아 줍니다. 바퀴가 오르내릴 때 두 암이 함께 바퀴의 기울기를 조절합니다."],
+  why:["Some upper arms have a ball joint built into the outer end. If the joint has too much play and cannot be serviced separately, the estimate may list the whole arm.","部分上控制臂的外端與球頭製成一體。若球頭間隙過大而又不能獨立更換，報價單便可能列出更換整支上控制臂。","有些上控制臂的外端和球头是一体的。如果球头间隙过大且无法单独更换，报价单上可能会列出更换整个上控制臂。","일부 어퍼 암은 바깥쪽 볼 조인트와 일체형입니다. 조인트의 유격이 너무 크고 따로 교환할 수 없다면 견적서에 어퍼 암 전체가 표시될 수 있습니다."],
+  benefit:["Replacing the damaged assembly steadies the top of the wheel. The shop can then check the wheel angles against the vehicle’s specifications.","換上新組件有助穩定車輪上端。技師可再量度車輪定位角度，核對是否符合原廠規格。","更换损坏的总成有助于稳定车轮上端。技师可以再测量车轮定位角度，核对是否符合厂家规格。","손상된 어퍼 암을 교환하면 바퀴 위쪽이 안정됩니다. 그다음 정비사가 휠 정렬 각도를 측정해 제조사 기준에 맞는지 확인할 수 있습니다."],
+  wait:["Extra movement can wear one edge of a tire. If a joint separates, you could lose control. If a wheel leans suddenly, stop safely and arrange a tow.","過大的間隙可能令輪胎單邊磨損。球頭一旦脫開，車輛可能失控。如車輪突然傾斜，請在安全處停車並安排拖車。","间隙过大可能使轮胎单侧磨损。球头一旦脱开，车辆可能失控。如果车轮突然倾斜，请在安全处停车并安排拖车。","유격이 커지면 타이어 한쪽이 닳을 수 있고 조인트가 빠지면 차량을 제어하기 어렵습니다. 바퀴가 갑자기 기울면 안전한 곳에 정차하고 견인을 요청하세요."],
+  symptoms:["A knock over bumps or wear along one tire edge can be a clue. The technician checks the upper and lower joints separately.","駛過顛簸路面時有敲擊聲，或輪胎單邊磨損，都是檢查線索。技師會分別檢查上下接頭。","驶过颠簸路面时有敲击声，或轮胎单侧磨损，都是检查线索。技师会分别检查上下接头。","요철에서 덜컹거리거나 타이어 한쪽 가장자리만 닳을 수 있습니다. 정비사가 위아래 조인트를 각각 확인합니다."],
+  question:["Why is the whole upper arm on the estimate?","球頭磨損，為甚麼要換整支上控制臂？","球头磨损，为什么要换整个上控制臂？","볼 조인트가 닳았는데 왜 어퍼 암 전체를 바꾸나요?"],
+  sources:[["MOOG · Control arm designs","https://www.moogparts.com/en-ca/parts-matter/guide-to-control-arms.html"],["Mevotech · Integrated and separate joints","https://www.mevotech.com/article/unitized-aluminum-control-arms/"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  brief:["Upper arm","上控制臂","上控制臂","어퍼 암"]
+ },
+ {
+  key:"bu",
+  code:"zD",
+  aliases:["suspension bushing","suspension bushings","suspension bush","suspension bushes","control arm bushing","control arm bushings","control arm bush","control arm bushes","sway bar bushings","sway bar bushing","stabilizer bar bushings","stabilizer bar bushing","trailing arm bushings","trailing arm bushing","懸掛膠套","摆臂胶套","컨트롤암 부싱"],
+  keywords:"bush bushes silent block 膠套 胶套 啤把膠 衬套 로어암부싱",
+  names:["Suspension bushing replacement","更換懸掛襯套","更换悬架衬套","서스펜션 부싱 교환"],
+  cut:["replacement","懸掛襯套","悬架衬套","부싱"],
+  tags:[["Rubber insert","橡膠層","橡胶层","고무층"],["Inner sleeve","內套管","内套管","내부 슬리브"]],
+  what:["A bushing cushions the connection between suspension parts. In this example, rubber around a metal sleeve flexes to absorb vibration as the arm pivots.","襯套在懸掛部件之間起緩衝作用。圖中的金屬套管外包着橡膠，控制臂擺動時，橡膠會稍微變形以吸收震動。","衬套在悬架部件之间起缓冲作用。图中的金属套管外包着橡胶，控制臂摆动时，橡胶会轻微变形以吸收振动。","부싱은 서스펜션 부품 사이에서 충격을 흡수합니다. 그림처럼 암이 움직일 때 금속 슬리브를 감싼 고무가 휘면서 진동을 줄입니다."],
+  why:["The rubber is designed to move a little. Ask to see whether it has torn, pulled away from the metal or allowed the arm to move too far under load.","橡膠本身有一定彈性。可請技師展示橡膠有否撕裂、與金屬分離，或令控制臂在受力時出現過度移動。","橡胶本身有一定弹性。可以请技师展示橡胶是否撕裂、与金属分离，或导致控制臂在受力时移动过多。","고무가 조금 움직이는 것은 정상입니다. 고무가 찢어졌는지, 금속에서 떨어졌는지, 힘이 가해질 때 암이 너무 많이 움직이는지 보여 달라고 하세요."],
+  benefit:["If the mounting point is sound and the design allows it, the shop can fit a new bushing and keep the arm. Some bushings come only with the assembly.","若安裝位置完好且設計容許，技師可以保留控制臂，只更換襯套。有些襯套只隨整套組件供應。","如果安装位置完好且设计允许，技师可以保留控制臂，只更换衬套。有些衬套仅随总成供应。","장착 부위가 멀쩡하고 구조상 가능하다면 암은 그대로 두고 부싱만 교환할 수 있습니다. 일부 부싱은 암과 함께 공급됩니다."],
+  wait:["A badly torn bushing can let metal parts touch, making bumps louder and putting extra strain on nearby joints. Have new handling changes checked promptly.","襯套嚴重撕裂時，金屬部件可能互相碰撞，令行車噪音增加，鄰近接頭亦會承受更大負荷。操控如有變化，應盡快檢查。","衬套严重撕裂时，金属部件可能互相碰撞，导致异响并增加附近接头的负担。操控如有变化，应尽快检查。","부싱이 심하게 찢어지면 금속끼리 닿아 요철에서 소음이 커지고 주변 조인트에 부담이 갈 수 있습니다. 주행 감각이 달라졌다면 바로 점검받으세요."],
+  symptoms:["You may feel more vibration through the floor or hear a dull knock as the car starts or stops. The location helps narrow down which bushing to check.","起步或停車時可能有悶響，或腳下感到較強震動。指出聲音或震動的位置，有助技師找出要檢查的襯套。","起步或停车时可能有闷响，或脚下感到更强的振动。指出声音或振动的位置有助于技师确定要检查的衬套。","출발하거나 멈출 때 둔탁한 소리가 나거나 바닥에서 진동이 더 크게 느껴질 수 있습니다. 어느 쪽인지 알려 주면 점검할 부싱을 찾는 데 도움이 됩니다."],
+  question:["How much movement is normal?","襯套有多少活動幅度才算正常？","衬套有多大活动幅度才算正常？","부싱은 얼마나 움직여야 정상인가요?"],
+  sources:[["Delphi · Suspension bushings","https://www.delphiautoparts.com/resource-center/article/understanding-suspension-bushes"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  brief:["Bushings","襯套","衬套","부싱"]
+ },
+ {
+  key:"bj",
+  code:"zJ",
+  aliases:["ball joint","ball joints","balljoint","balljoints","suspension ball joint","suspension ball joints","LBJ","UBJ","懸掛球頭","悬架球头","볼조인트"],
+  keywords:"upper lower 波子 下球头 上球头 上球頭 下球頭",
+  names:["Ball joint replacement","更換懸掛球頭","更换悬架球头","볼 조인트 교환"],
+  cut:["replacement","懸掛球頭","悬架球头","볼 조인트"],
+  tags:[["Ball stud","球頭銷","球头销","볼 스터드"],["Socket","球座","球座","소켓"]],
+  what:["The rounded end of a stud pivots in a socket. At a front wheel this lets the steering knuckle turn while the suspension moves up and down.","球頭銷圓形的一端可以在球座內轉動。在前輪，這個接頭讓轉向節在懸掛上下活動時仍可轉動。","球头销圆形的一端可以在球座内转动。在前轮，这个接头让转向节在悬架上下运动时仍能转动。","볼 스터드의 둥근 끝이 소켓 안에서 움직입니다. 앞바퀴에서는 서스펜션이 오르내리는 중에도 이 관절 덕분에 바퀴의 방향을 바꿀 수 있습니다."],
+  why:["A ball joint needs to pivot smoothly. The technician checks how far the stud shifts in its socket using the test and limits specified for your suspension.","球頭需要轉動順暢。技師會按照原廠為這款懸掛指定的檢查方法和限值，判斷球頭銷在球座內的間隙是否過大。","球头需要转动顺畅。技师会按照厂家为这款悬架指定的检查方法和限值，判断球头销在球座内的间隙是否过大。","볼 조인트는 부드럽게 회전해야 합니다. 정비사는 해당 차량의 점검 절차에 따라 소켓 안에서 스터드가 움직이는 양을 측정하고 허용 기준과 비교합니다."],
+  benefit:["Replacing a worn joint removes excess play at that pivot. Some joints fit separately, while others are part of the control arm assembly.","更換已磨損的球頭能消除接合處過大的間隙。部分球頭可以單獨更換，有些則需連同控制臂一起更換。","更换磨损的球头能消除连接处过大的间隙。部分球头可以单独更换，有些则需要连同控制臂一起更换。","마모된 조인트를 교환하면 연결부의 과도한 유격이 사라집니다. 차종에 따라 조인트만 교환할 수도 있고 컨트롤 암과 함께 교환해야 할 수도 있습니다."],
+  wait:["A badly worn joint can separate and cause loss of control. If the shop confirms a risk of separation, have the car towed before driving again.","嚴重磨損的球頭可能脫開，令車輛失控。若技師確認有脫開風險，請勿繼續駕駛，應安排拖車。","严重磨损的球头可能脱开，导致车辆失控。如果技师确认有脱开风险，请勿继续驾驶，应安排拖车。","마모가 심하면 조인트가 빠져 차량을 제어할 수 없게 될 수 있습니다. 정비사가 이탈 위험을 확인했다면 운전하지 말고 견인을 요청하세요."],
+  symptoms:["You may hear a clunk on bumps or notice the steering wander. Have the suspension inspected promptly if either develops.","經過顛簸路面時可能聽到撞擊聲，或行車時方向不穩。若出現這些徵兆，應盡快檢查懸掛。","经过颠簸路面时可能听到撞击声，或行驶时方向不稳。出现这些症状时应尽快检查悬架。","요철을 지날 때 덜컹 소리가 나거나 차가 똑바로 가지 않을 수 있습니다. 이런 증상이 나타나면 바로 서스펜션을 점검받으세요."],
+  question:["How does the shop check a ball joint?","技師如何檢查球頭？","技师如何检查球头？","볼 조인트는 어떻게 점검하나요?"],
+  sources:[["MOOG · Checking ball joint play","https://www.moogparts.com/en-eu/support/the-problem-solver/technical-support/educational-articles/check-worn-ball-joints.html"],["Mevotech · Integrated and separate joints","https://www.mevotech.com/article/unitized-aluminum-control-arms/"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  brief:["Ball joint","球頭","球头","볼 조인트"]
+ },
+ {
+  key:"sl",
+  code:"zN",
+  aliases:["stabilizer link","stabilizer links","stabilizer bar link","stabilizer bar links","stabiliser link","stabiliser links","stabiliser bar link","stabiliser bar links","sway bar link","sway bar links","sway bar end link","sway bar end links","sway link","sway links","swaybar link","swaybar links","end link","end links","endlink","endlinks","anti roll bar link","anti roll bar links","drop link","drop links","防倾杆连杆","平衡桿連桿","활대링크"],
+  keywords:"antiroll swaybar stabilizer endlinks 李仔串 平衡杆小拉杆 스테빌라이저",
+  names:["Stabilizer link replacement","更換防傾桿連桿","更换稳定杆连杆","스태빌라이저 링크 교환"],
+  cut:["replacement","防傾桿連桿","稳定杆连杆","링크"],
+  tags:[["Stabilizer bar","防傾桿","稳定杆","스태빌라이저 바"],["End link","連桿","连杆","링크"]],
+  what:["A short link connects the suspension to the end of the stabilizer bar, also called a sway bar. The bar helps limit how far the body leans in a turn.","短連桿把懸掛部件與防傾桿末端連接起來。車輛轉彎時，防傾桿有助減少車身側傾。","短连杆把悬架部件与稳定杆末端连接起来。车辆转弯时，稳定杆有助于减少车身侧倾。","짧은 링크가 서스펜션과 스태빌라이저 바의 끝을 연결합니다. 활대라고도 부르는 이 바는 코너를 돌 때 차체가 기우는 정도를 줄여 줍니다."],
+  why:["A loose joint at either end of the link can rattle on uneven pavement. The bar also sits in separate bushings, so the shop checks where the movement starts.","連桿任何一端的接頭鬆動，駛過不平路面時都可能發出響聲。防傾桿另有固定襯套，技師會檢查鬆動源自哪個部位。","连杆两端的接头松动，在不平路面上都可能发出异响。稳定杆还有独立的固定衬套，技师会检查松动来自哪个部位。","링크 양쪽 끝의 조인트가 헐거우면 고르지 않은 길에서 달그락거릴 수 있습니다. 바를 고정하는 부싱도 따로 있어 정비사는 어느 부분이 흔들리는지 확인합니다."],
+  benefit:["A new link reconnects the bar firmly to the suspension. If the bar and its mounting bushings are sound, those parts can stay in place.","新連桿能令防傾桿與懸掛重新穩固連接。若防傾桿及其固定襯套狀態良好，便可繼續使用。","新连杆能让稳定杆与悬架重新稳固连接。如果稳定杆及其固定衬套状态良好，就可以继续使用。","링크를 교환하면 바와 서스펜션이 다시 단단하게 연결됩니다. 바와 고정 부싱에 이상이 없다면 그대로 사용할 수 있습니다."],
+  wait:["A broken link can let the body lean more during turns or lane changes. If the car feels unstable, pull over safely and arrange assistance.","連桿斷裂可令車輛在轉彎或轉線時更為側傾。如感到車身不穩，請在安全處停車並求助。","连杆断裂可能让车辆在转弯或变道时侧倾加大。如感觉车身不稳，请在安全处停车并求助。","링크가 부러지면 회전하거나 차선을 바꿀 때 차체가 더 기울 수 있습니다. 차가 불안정하다면 안전한 곳에 정차하고 도움을 요청하세요."],
+  symptoms:["Listen for a light rattle as one wheel crosses a small bump. Other loose suspension parts can make a similar noise.","單邊車輪駛過小凸起時，可能聽到輕微而連續的敲擊聲。其他懸掛部件鬆動時也會發出類似聲音。","一侧车轮驶过小凸起时，可能听到轻微而连续的敲击声。其他悬架部件松动时也会发出类似声音。","한쪽 바퀴만 작은 턱을 넘을 때 가볍게 달그락거릴 수 있습니다. 다른 서스펜션 부품이 헐거워져도 비슷한 소리가 납니다."],
+  question:["Is the noise from the link or the bushing?","響聲來自連桿還是襯套？","异响来自连杆还是衬套？","링크와 부싱 중 어디에서 소리가 나나요?"],
+  sources:[["MOOG · Stabilizer links","https://www.moogparts.com/parts-matter/Symptoms-of-Bad-Sway-Bar-Links.html"],["Delphi · Links and bar bushings","https://www.delphiautoparts.com/en-gb/mom/need-to-know/article/symptoms-of-a-bad-anti-roll-bar-link"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  brief:["Stabilizer link","防傾桿連桿","稳定杆连杆","활대 링크"]
+ },
+ {
+  key:"te",
+  code:"zY",
+  aliases:["tie rod","tie rods","tie rod end","tie rod ends","tie rod assembly","tie rod assemblies","tierod","tierods","steering tie rod","steering tie rods","轉向拉桿","转向拉杆","拉杆球头","타이로드 엔드"],
+  keywords:"inner outer rack end 方向機拉桿 转向拉杆球头 타이 로드 엔드",
+  names:["Tie rod replacement","更換轉向拉桿","更换转向横拉杆","타이로드 교환"],
+  cut:["replacement","轉向拉桿","转向横拉杆","타이로드"],
+  tags:[["Inner tie rod","內拉桿","内拉杆","안쪽 타이로드"],["Outer end","外拉桿球頭","外拉杆球头","타이로드 엔드"]],
+  what:["When you turn the steering wheel, the steering rack pushes one tie rod and pulls the other. Each outer end connects to the part that turns a front wheel.","轉動方向盤時，轉向齒條推動一邊的拉桿，同時拉動另一邊的拉桿。外拉桿球頭連接轉向節，帶動前輪轉向。","转动方向盘时，转向齿条推动一侧的拉杆，同时拉动另一侧的拉杆。外拉杆球头连接转向节，带动前轮转向。","운전대를 돌리면 스티어링 랙이 한쪽 타이로드를 밀고 반대쪽을 당깁니다. 바깥쪽 끝은 앞바퀴 방향을 바꾸는 너클에 연결됩니다."],
+  why:["Wear can develop at the inner joint near the steering rack or the outer end beside the wheel. Ask the technician to show which joint moves before the wheel responds.","靠近轉向齒條的內接頭或車輪旁的外球頭都可能磨損。可請技師示範車輪尚未轉動時，哪個接頭已出現多餘間隙。","靠近转向齿条的内接头或车轮旁的外球头都可能磨损。可以请技师展示车轮尚未转动时，哪个接头已有多余间隙。","스티어링 랙 쪽 안쪽 조인트와 바퀴 쪽 바깥 조인트 모두 마모될 수 있습니다. 바퀴가 반응하기 전에 어느 조인트에 유격이 생기는지 보여 달라고 하세요."],
+  benefit:["Replacing the worn section restores a firm steering connection. Tie rod length affects toe, the direction the wheels point, so the shop checks alignment after the repair.","更換已磨損的部分有助恢復準確轉向。拉桿長度影響車輪向內或向外的角度，即前束角，所以維修後需檢查車輪定位。","更换磨损的部分有助于恢复准确转向。拉杆长度会影响车轮向内或向外的角度，即前束角，因此维修后需要检查车轮定位。","마모된 부분을 교환하면 조향 장치의 연결이 다시 단단해집니다. 타이로드 길이가 바퀴 앞쪽이 안팎으로 벌어지는 각도인 토에 영향을 주므로 수리 후 휠 얼라인먼트를 확인합니다."],
+  wait:["A separated tie rod can leave one wheel unable to follow your steering. If steering suddenly feels loose or unresponsive, stop safely and have the car towed.","拉桿一旦脫開，車輪可能無法跟隨方向盤轉動。若方向盤突然鬆動或轉向失去反應，請在安全處停車並安排拖車。","拉杆一旦脱开，车轮可能无法跟随方向盘转动。如果方向盘突然松动或转向失去响应，请在安全处停车并安排拖车。","타이로드가 빠지면 한쪽 바퀴가 운전대를 따라 움직이지 않을 수 있습니다. 갑자기 운전대가 헐거워지거나 반응하지 않으면 안전한 곳에 정차하고 견인을 요청하세요."],
+  symptoms:["A knock when turning, loose steering or wear on one edge of a tire can point to a problem. Have the steering checked right away.","轉向時有敲擊聲、方向盤鬆動，或輪胎單邊磨損，都可能是警號。應立即檢查轉向系統。","转向时有敲击声、方向盘松动，或轮胎单侧磨损，都可能是警示信号。应立即检查转向系统。","회전할 때 나는 소리, 헐거운 운전대 또는 타이어 한쪽 마모는 이상 신호일 수 있습니다. 즉시 조향 장치를 점검받으세요."],
+  question:["Is it the inner tie rod or the outer end?","是內拉桿還是外拉桿球頭磨損？","是内拉杆还是外拉杆球头磨损？","안쪽 타이로드와 바깥쪽 엔드 중 어디가 닳았나요?"],
+  sources:[["MOOG · Tie rods","https://www.moogparts.com/parts-matter/all-about-tie-rods.html"],["MOOG · Tie rods and alignment","https://www.moogparts.com/content/dam/marketing/emea/moog/pdf/competitor-tests/Competitor-Test-Axial-Rod.pdf#page=1"],["Delphi · Steering and suspension wear","https://www.delphiautoparts.com/resource-center/article/driving-a-car-with-worn-steering-and-suspension-parts"]],
+  brief:["Tie rod","轉向拉桿","转向拉杆","타이로드"]
+ },
+ {
+  key:"ax",
+  code:"zX",
+  aliases:["CV axle","CV axles","CV axle assembly","CV axle assemblies","CV shaft","CV shafts","CV axle shaft","CV axle shafts","half shaft","half shafts","halfshaft","halfshafts","drive axle half shaft","CV half shaft","constant velocity axle","傳動半軸","半轴总成","등속조인트 샤프트"],
+  keywords:"axles driveshaft drive shaft assembly 半軸 半轴 구동축",
+  names:["CV axle replacement","更換傳動半軸總成","更换驱动半轴总成","드라이브 샤프트 교환"],
+  cut:["replacement","傳動半軸總成","驱动半轴总成","교환"],
+  tags:[["Axle shaft","半軸本體","半轴杆","구동축"],["Outer CV joint","外側等速萬向節","外球笼","바깥쪽 등속 조인트"]],
+  what:["A CV axle, also called a half shaft, carries power to one wheel. A constant velocity (CV) joint at each end lets the shaft change angle as the wheel moves up and down.","傳動半軸將動力傳到其中一個驅動輪。兩端各有一個等速萬向節，讓半軸隨車輪上下移動而改變角度。","驱动半轴将动力传给一个驱动轮。两端各有一个等速万向节，俗称球笼，让半轴随车轮上下移动而改变角度。","드라이브 샤프트는 구동 바퀴 하나에 동력을 전달합니다. 양 끝에 있는 등속 조인트 덕분에 바퀴가 위아래로 움직일 때 축의 각도가 달라질 수 있습니다."],
+  why:["A bent shaft or wear in both joints can make a complete axle the better repair. If only one joint is worn, ask whether it’s available separately and compare the installed prices.","若軸身彎曲或兩端的萬向節都已磨損，更換整條半軸可能較合適。若只有一端磨損，可詢問能否單獨更換萬向節，並比較兩種做法連工包料的費用。","如果轴身弯曲或两端的球笼都已磨损，更换整根半轴可能更合适。如果只有一端磨损，可以询问能否单独更换球笼，再比较两种方案的工时费和配件费总额。","축이 휘었거나 양쪽 조인트가 모두 마모됐다면 샤프트 전체를 교환하는 편이 나을 수 있습니다. 한쪽만 닳았다면 조인트를 따로 구할 수 있는지 묻고 공임을 포함한 총비용을 비교해 보세요."],
+  benefit:["A complete assembly replaces the shaft, both joints and their protective boots on the affected side. This can stop a shudder caused by wear in that axle.","更換總成會一併換掉受影響一側的軸身、兩端的萬向節及防塵套，有助消除該半軸磨損引起的抖動。","更换总成会一并换掉故障一侧的轴身、内外球笼和防尘套，有助于消除这根半轴磨损引起的抖动。","문제가 있는 쪽의 샤프트를 통째로 교환하면 축과 양 끝의 조인트, 보호 부트가 함께 바뀝니다. 이 부품의 마모로 생긴 떨림을 줄일 수 있습니다."],
+  wait:["A broken axle can leave the car unable to move. If the car suddenly loses drive or shakes violently, pull over safely and arrange a tow.","半軸斷裂可能令車輛無法行駛。若行車時突然失去驅動力或車身劇烈震動，請在安全地點停車並安排拖車。","半轴断裂可能导致车辆无法行驶。如果行驶中突然失去驱动力或车身剧烈抖动，请在安全地点停车并安排拖车。","축이 부러지면 차가 움직이지 않을 수 있습니다. 주행 중 갑자기 구동력이 사라지거나 차가 심하게 떨리면 안전한 곳에 정차한 뒤 견인을 요청하세요."],
+  symptoms:["You may feel a shudder as you accelerate or hear a clunk when you lift off the accelerator. Worn engine mounts can also cause shaking.","加速時車身可能抖動，鬆開油門時可能聽到一下撞擊聲。引擎腳老化亦可引起抖動。","加速时车身可能抖动，松开加速踏板时可能听到咯噔一声。发动机支架老化也可能引起抖动。","가속할 때 차가 떨리거나 가속 페달에서 발을 뗄 때 덜컹 소리가 날 수 있습니다. 엔진 마운트가 닳아도 차가 떨릴 수 있습니다."],
+  question:["Why replace the whole axle?","為甚麼要更換整條半軸？","为什么要更换整根半轴？","왜 샤프트 전체를 교환하나요?"],
+  sources:[["GKN · CV joint and boot inspection","https://www.gknautomotive.com/media/jtgleypo/workshop_tips_spidan_cv_gb.pdf"],["GSP · CV axle noise and vibration","https://gspnorthamerica.com/blogs/news/vehicle-vibrates-when-accelerating-causes-repair-options"],["GSP · How a CV axle works","https://gspnorthamerica.com/blogs/news/cv-axle-vs-driveshaft-what-s-the-difference-and-which-one-is-failing"]],
+  brief:["CV axle","傳動半軸","驱动半轴","드라이브 샤프트"]
+ },
+ {
+  key:"bo",
+  code:"zF",
+  aliases:["CV boot","CV boots","CV axle boot","CV axle boots","CV joint boot","CV joint boots","CV shaft boot","CV shaft boots","CV boot set","axle boot kit","axle boot","axle boots","half shaft boot","half shaft boots","CV boot kit","CV gaiter","CV gaiters","driveshaft boot","drive shaft boot","傳動軸防塵套","球笼防尘套","球笼套","등속조인트 부트"],
+  keywords:"inner outer torn leaking grease gaiter 防塵套 防尘套 等速接頭防塵套 구동축 고무 부츠",
+  names:["CV axle boot replacement","更換半軸防塵套","更换半轴防尘套","등속 조인트 부트 교환"],
+  cut:["replacement","半軸防塵套","半轴防尘套","교환"],
+  tags:[["CV boot","防塵套","防尘套","보호 부트"],["Split in boot","防塵套裂口","防尘套裂口","찢어진 부분"]],
+  what:["The flexible, ribbed cover at each end of the axle is called a boot. It seals grease inside the constant velocity (CV) joint and keeps water and grit out.","半軸兩端各有一個可伸縮的波紋防塵套，將潤滑脂留在等速萬向節內，並阻隔水分和沙粒。","半轴两端各有一个能伸缩的波纹防尘套，既能把润滑脂留在等速万向节（球笼）内，又能挡住水和沙粒。","구동축 양 끝에 있는 주름진 덮개를 부트라고 합니다. 등속 조인트가 움직일 때도 그리스가 새지 않도록 하고 물과 모래가 들어오는 것을 막아 줍니다."],
+  why:["If the split is caught early and the joint is still in good condition, a boot alone may be enough. Ask whether the technician found grit, damaged surfaces or excess movement inside the joint.","若及早發現裂口，而萬向節仍然完好，可能只需更換防塵套。可向技師了解節內有沒有沙粒、表面損傷或間隙過大的情況。","如果及早发现裂口，球笼仍然完好，可能只需更换防尘套。可以问技师球笼内是否混入了沙粒，内部表面有没有损伤、间隙是否过大。","찢어진 부위를 일찍 발견했고 조인트가 양호하다면 부트만 바꿔도 됩니다. 조인트 안에 이물질이 들어갔는지, 표면에 손상이 있거나 유격이 지나치게 크지는 않은지 확인해 달라고 하세요."],
+  benefit:["The technician cleans and inspects the joint, adds the specified grease and secures a new boot with clamps. This protects the joint while keeping the original axle.","技師會清潔並檢查萬向節，加入指定的潤滑脂，再用束環固定新防塵套。這樣既能保護萬向節，又可保留原有半軸。","技师会清洁并检查球笼，加注规定的润滑脂，再用卡箍固定新防尘套。这样既能保护球笼，又可以保留原来的半轴。","정비사가 조인트를 세척·점검한 뒤 규격에 맞는 그리스를 채우고 새 부트를 밴드로 고정합니다. 기존 구동축을 그대로 쓰면서 조인트를 보호할 수 있습니다."],
+  wait:["Grease can escape through a split while dirt gets in. Once the joint’s metal surfaces wear away, a new boot can’t repair them. The joint or axle may then need replacement.","潤滑脂會從裂口漏出，沙塵亦可從裂口進入。萬向節的金屬表面一旦磨損，換新防塵套也無法修復，屆時可能要更換萬向節或整條半軸。","润滑脂会从裂口漏出，泥沙也会从裂口进入。球笼内部的金属表面一旦磨损，换新防尘套也无法修复，届时可能要更换球笼或整根半轴。","찢어진 틈으로 그리스가 새고 이물질이 들어갑니다. 조인트의 금속 표면이 이미 닳았다면 새 부트를 씌워도 복구되지 않아 조인트나 구동축을 교환해야 할 수 있습니다."],
+  symptoms:["You might see thick grease on the inside of the wheel or on nearby suspension parts. A boot can split before you hear any noise.","輪圈內側或附近的懸掛零件可能沾有濃稠的潤滑脂。即使未聽到異響，防塵套也可能已經裂開。","轮辋内侧或附近的悬架部件可能沾有黏稠的润滑脂。即使还没有异响，防尘套也可能已经裂开。","휠 안쪽이나 주변 서스펜션 부품에 끈적한 그리스가 묻어 있을 수 있습니다. 소음이 없어도 부트가 찢어져 있을 수 있습니다."],
+  question:["Can I replace just the boot?","可以只換防塵套嗎？","可以只换防尘套吗？","부트만 교환해도 되나요?"],
+  sources:[["Mevotech · CV boot inspection","https://www.mevotech.com/wp-content/uploads/2026/10/mevotech-tips-importance-of-frequent-cv-boot-inspection.pdf#page=1"],["GKN · CV joint and boot inspection","https://www.gknautomotive.com/media/jtgleypo/workshop_tips_spidan_cv_gb.pdf"]],
+  brief:["CV boot","半軸防塵套","半轴防尘套","조인트 부트"]
+ },
+ {
+  key:"cj",
+  code:"zQ",
+  aliases:["CV joint","CV joints","CVJ","constant velocity joint","constant velocity joints","CV axle joint","CV axle joints","等速接頭","等速万向节","球笼","등속조인트","등속 조인트"],
+  keywords:"inner outer clicking 萬向節 等速節 조인트",
+  names:["CV joint replacement","更換等速萬向節","更换等速万向节（球笼）","등속 조인트 교환"],
+  cut:["replacement","等速萬向節","等速万向节（球笼）","교환"],
+  tags:[["Steel balls","鋼珠","钢球","쇠구슬"],["Joint housing","萬向節外殼","球笼外壳","조인트 하우징"]],
+  what:["A constant velocity (CV) joint lets the axle deliver power at an angle. In the outer joint shown here, steel balls move along grooves inside the housing as the wheel turns to steer.","等速萬向節讓半軸在角度改變時仍可傳遞動力。圖中是外側萬向節，車輪轉向時，鋼珠會沿着外殼內的凹槽移動。","等速万向节俗称球笼，让半轴在角度变化时仍能传递动力。图中是外球笼，车轮转向时，钢球沿着外壳内的沟槽移动。","등속 조인트는 구동축이 비스듬한 상태에서도 동력을 전달합니다. 그림과 같은 바깥쪽 조인트에서는 바퀴의 방향이 바뀔 때 쇠구슬이 하우징 안의 홈을 따라 움직입니다."],
+  why:["As the balls pass over pits in worn grooves, they can make a rhythmic click. Ask which joint showed wear and how the technician traced the sound to it.","當鋼珠經過凹槽內磨蝕的小坑時，可能發出有節奏的咔咔聲。可請技師說明哪個萬向節有磨損，以及如何確認聲音來自該處。","钢球经过沟槽内磨出的小坑时，可能发出有节奏的咔咔声。可以请技师说明哪个球笼出现了磨损，以及如何确认声音来自这里。","쇠구슬이 마모로 패인 곳을 지날 때마다 딱딱 소리가 날 수 있습니다. 어느 쪽 조인트가 닳았는지, 소리가 그곳에서 나는지 어떻게 확인했는지 물어보세요."],
+  benefit:["If the joint is available separately and the rest of the axle is sound, the technician can fit a new joint, grease and boot while keeping the shaft and the other joint.","若萬向節可單獨更換，半軸其餘部分亦完好，技師便可換上新的萬向節和防塵套，加入潤滑脂，保留原有軸身及另一端的萬向節。","如果球笼可以单独更换，半轴其余部分状况良好，技师就能装上新球笼和防尘套，加注润滑脂，保留原来的轴身和另一端的球笼。","조인트를 따로 구할 수 있고 나머지 부품이 양호하다면 해당 조인트와 부트만 교환하고 새 그리스를 채웁니다. 축과 반대쪽 끝의 조인트는 그대로 쓸 수 있습니다."],
+  wait:["Wear can worsen until the joint can no longer turn the wheel. If the car loses drive or starts shaking severely, pull over safely and arrange a tow.","磨損加劇後，萬向節可能無法再帶動車輪。若車輛失去驅動力或車身劇烈震動，請在安全地點停車並安排拖車。","磨损加剧后，球笼可能无法再带动车轮。如果车辆失去驱动力或车身剧烈抖动，请在安全地点停车并安排拖车。","마모가 심해지면 조인트가 바퀴에 동력을 전달하지 못할 수 있습니다. 구동력이 사라지거나 차가 심하게 떨리면 안전한 곳에 정차한 뒤 견인을 요청하세요."],
+  symptoms:["An outer joint may click repeatedly through a tight turn. A worn inner joint can cause a shudder under acceleration. Other faults can feel similar.","急彎時外側萬向節可能連續發出咔咔聲。內側萬向節磨損則可能令車身在加速時抖動，其他故障也可有類似徵兆。","转急弯时外球笼可能连续发出咔咔声。内球笼磨损可能导致加速时车身抖动，其他故障也可能有类似表现。","바퀴를 많이 꺾고 돌 때 바깥쪽 조인트에서 딱딱 소리가 이어질 수 있습니다. 안쪽 조인트가 닳으면 가속할 때 차가 떨릴 수 있지만 다른 원인도 있습니다."],
+  question:["Why does it click when I turn?","為甚麼轉彎時會有咔咔聲？","为什么转弯时会有咔咔声？","왜 방향을 틀 때 딱딱 소리가 나나요?"],
+  sources:[["GKN · CV joint and boot inspection","https://www.gknautomotive.com/media/jtgleypo/workshop_tips_spidan_cv_gb.pdf"],["GSP · CV axle noise and vibration","https://gspnorthamerica.com/blogs/news/vehicle-vibrates-when-accelerating-causes-repair-options"]],
+  brief:["CV joint","等速萬向節","球笼","등속 조인트"]
+ },
+ {
+  key:"wh",
+  code:"zG",
+  aliases:["wheel bearing","wheel bearings","wheel hub bearing","wheel hub bearings","wheel hub assembly","wheel hub assemblies","hub bearing","hub bearings","hub and bearing assembly","wheel bearing and hub assembly","wheel bearing hub assembly","wheel hub and bearing","wheel bearing assembly","wbrg","車輪啤令","车轮轴承","허브 베어링"],
+  keywords:"wheelbearing hub assemblies bearing humming 啤令 軸承 轮毂 轴承 허브 휠베어링",
+  names:["Wheel bearing replacement","更換車輪軸承","更换轮毂轴承","휠 베어링 교환"],
+  cut:["replacement","車輪軸承","轮毂轴承","교환"],
+  tags:[["Wheel hub","輪轂","轮毂","휠 허브"],["Bearing","軸承","轴承","베어링"]],
+  what:["The wheel bolts to a hub. Inside the bearing, small balls or rollers carry the vehicle’s weight while letting the hub spin smoothly.","車輪固定在輪轂上。軸承內的小鋼珠或滾子承托車輛重量，讓輪轂順暢轉動。","车轮固定在轮毂上。轴承内的钢球或滚子承受车身重量，让轮毂平稳转动。","바퀴는 휠 허브에 고정됩니다. 베어링 안에 있는 작은 볼이나 롤러가 차량의 무게를 받치면서 허브가 부드럽게 돌도록 해 줍니다."],
+  why:["Uneven tire wear can sound like a worn bearing. The technician checks the tires, then checks each hub for noise, roughness as it turns and excessive movement.","輪胎磨損不均也會發出類似軸承磨損的聲音。技師會先檢查輪胎，再逐一檢查輪轂轉動時有沒有異響、卡澀或過度鬆動。","轮胎磨损不均也会发出类似轴承磨损的声音。技师会先检查轮胎，再逐一检查轮毂转动时是否有异响、卡涩或过度松动。","타이어가 고르지 않게 닳아도 베어링 소음과 비슷한 소리가 납니다. 정비사는 타이어를 살핀 뒤 각 허브를 돌려 보며 소음이나 걸리는 느낌이 있는지, 유격이 지나치게 큰지 확인합니다."],
+  benefit:["Replacing the worn bearing lets the wheel turn smoothly again. On some vehicles the bearing and hub come as one unit, so the estimate may list a hub assembly.","更換磨損的軸承可讓車輪恢復順暢轉動。有些車款的軸承與輪轂是一體式設計，所以報價單上可能會列出輪轂總成。","更换磨损的轴承能让车轮恢复平稳转动。有些车型的轴承和轮毂做成一体，所以报价单上可能会列出轮毂总成。","마모된 베어링을 교환하면 바퀴가 다시 부드럽게 돕니다. 차종에 따라 베어링과 허브가 일체형이라 견적서에 허브 어셈블리로 표시될 수 있습니다."],
+  wait:["A badly worn bearing can let the wheel wobble and affect steering. If a wheel wobbles or the car is hard to control, pull over safely and arrange a tow.","軸承嚴重磨損可令車輪搖晃，影響轉向。若車輪搖晃或車輛難以操控，請在安全地點停車並安排拖車。","轴承严重磨损可能使车轮晃动，影响转向。如果车轮晃动或车辆难以操控，请在安全地点停车并安排拖车。","베어링이 심하게 닳으면 바퀴가 흔들려 조향에 영향을 줄 수 있습니다. 바퀴가 흔들리거나 차를 제어하기 어렵다면 안전한 곳에 정차한 뒤 견인을 요청하세요."],
+  symptoms:["A low hum or rumble may grow louder as road speed rises. The sound can change as the car follows a gentle bend.","車速愈高，低沉的嗡嗡聲或隆隆聲可能愈明顯。駛過緩彎時，聲音亦可能有所變化。","车速越高，低沉的嗡嗡声或隆隆声可能越明显。驶过缓弯时，声音也可能发生变化。","속도가 올라갈수록 낮게 웅웅거리는 소리가 커질 수 있습니다. 완만한 굽은 길을 지날 때 소리가 달라지기도 합니다."],
+  question:["Is that hum coming from a bearing or a tire?","嗡嗡聲來自軸承還是輪胎？","嗡嗡声来自轴承还是轮胎？","웅웅거리는 소리는 베어링과 타이어 중 어디서 나나요?"],
+  sources:[["Timken · Checking a hub bearing","https://www.timken.com/wp-content/uploads/2017/08/LV3-Checking-Hub-Assembly.pdf#page=1"],["Timken · Wheel bearing symptoms","https://www.timken.com/wp-content/uploads/2017/08/LV5-Symptoms-of-a-Worn-Wheel-Hub-Bearing.pdf#page=1"],["MOOG · Wheel hub assemblies","https://www.moogparts.com/en-ca/parts-matter/all-about-hub-assemblies.html"]],
+  brief:["Wheel bearing","車輪軸承","轮毂轴承","휠 베어링"]
+ }
+];
+for(const item of chassisRepairs){
+ const {key,code,brief,symptoms,question}=item;
+ item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
+ codes[key]=code;
+ order.push(key);
+ serviceQuestions[key]=question;
+ serviceSymptoms[key]=symptoms;
+ catalog.push({...item,short:brief[0],shortKo:brief[3]});
+}
+const chassisKeys=new Set(chassisRepairs.map(item=>item.key));
+// Ignore position and quantity only while looking up a complete part name.
+// "Lower arm bushing" and "outer CV boot" must never select the whole assembly.
+const chassisRepair=(()=>{
+ const names=new Map();
+ for(const item of chassisRepairs){
+  for(const name of [...item.names,...item.aliases]){
+   names.set(name.toLowerCase().replace(/[-()（）]/g," ").replace(/\s+/g," ").trim(),item.key);
+  }
+ }
+ const corner=/\b(?:front|rear|left|right|lh|rh|lf|rf|lr|rr|fl|fr|rl|l h|r h)\b/g;
+ return q=>{
+  let part=q.replace(/^(?:replace|replacement of|change|renew|r\s*&\s*r|remove and replace) (?:the )?/,"")
+   .replace(/^(?:both|2|two|4|all four|all 4|pair of) /,"")
+   .replace(corner," ").replace(/\s+/g," ").trim()
+   .replace(/^(?:and|&) /,"").replace(/ (?:replacement|pair|both)$/,"");
+  part=part.replace(/^(?:upper|lower) (?=ball ?joints?$)/,"")
+   .replace(/^(?:(?:upper|lower) )?(?:lca|uca|wishbone|arm|control arm|a arm) (?=bush)/,"control arm ")
+   .replace(/^(?:inner|outer) (?=cv |axle |tie ?rod)/,"")
+   .replace(/^cv (?:inner|outer) /,"cv ")
+   .replace(/^cv (?:axle|joint) (?:inner|outer) boots?$/,"cv boot");
+  return names.get(part.replace(/^wheel brg$/,"wheel bearing"))||"";
+ };
+})();
 // Keep invalid edits out of the field. Don't salvage digits from a mixed
 // paste (e.g. 12.5, 1e5). Reject the edit together, including on mobile.
 function guardEntry(input,normalize,warning){
@@ -2025,7 +2233,7 @@ function encodeGuide(d){
 function decodeGuide(hash){
  const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
  if(readings)hash=hash.slice(0,-9);
- if(!/^#2[ETSK](?:XX|\d{2})[A-Z0-9]{2}(?:z?[A-Z][kti]?){1,39}(?:[1-9]|[1-3][0-9])$/.test(hash))return null;
+ if(!/^#2[ETSK](?:XX|\d{2})[A-Z0-9]{2}(?:z?[A-Z][kti]?){1,99}[1-9][0-9]?$/.test(hash))return null;
  const lang="ETSK".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
  const tokens=hash.slice(7).match(/z?[A-Z][kti]?/g);
  for(const token of tokens){

@@ -8,7 +8,7 @@ Run `node check.cjs` from this directory to exercise matching, clipboard formatt
 
 Use only permitted, minimal recommendations and review against the estimate. The optional first name appears only in the SMS draft. Drafts stay in tab memory. Link fragments are editable and cannot represent authorization.
 
-Version 2 fragments use language E/T/S, two-digit 2000s year or XX, model code or XX, ordered service codes with optional reason (i, k, t), and decimal count. A guide with 12 V battery replacement (V) may append c and two four-digit, zero-padded CCA readings after the count, rated first and tested second. A below-70% reading or a gap of at least 100 CCA flags an advisor review. Confirm the tester result before recommending replacement. These readings are visible to anyone with the link. Test delivery through the actual messaging channel before sharing with customers.
+Version 2 fragments use language E/T/S/K, two-digit 2000s year or XX, model code or XX, ordered service codes with optional reason (i, k, t), and decimal count. A guide with 12 V battery replacement (V) may append c and two four-digit, zero-padded CCA readings after the count, rated first and tested second. A below-70% reading or a gap of at least 100 CCA flags an advisor review. Confirm the tester result before recommending replacement. These readings are visible to anyone with the link. Test delivery through the actual messaging channel before sharing with customers.
 
 ## Dashboard symbols
 
@@ -60,6 +60,14 @@ The Canadian Mazda schedule dataset takes priority for matching models. Other ma
 ## Brake repairs
 
 Brake service covers all four wheels. Previous axle-specific links retain their original meanings. On each axle the advisor can choose new pads with either rotor machining or rotor replacement. These choices can accompany routine service. Ambiguous pasted repairs need advisor review. Brake inspection references include the [B.C. vehicle inspection manual](https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94).
+
+## When to split a service
+
+Give customers a separate guide when the part, repair, safety advice or decision changes. Keep one guide when only the corner, axle or quantity changes. Record those details on the estimate. For example, front and rear lower control arms share a guide. An upper arm has its own diagram. The axle boot, joint and complete CV axle each explain a different repair. Inner and outer tie rods share one diagram that identifies both ends.
+
+The advisor checklist, pasted recommendations and public directory share the repair names in `chassisRepairs`. Only complete repair names and explicit aliases select a repair on import. Use keywords to help customers search broader terms. Leave an unspecified control arm, axle or boot for review. Inspection findings determine these repairs. The planner links them under Beyond the calendar.
+
+Preserve the order and code of each existing entry when adding repairs. Upper and lower arms use `zU` and `zL`. Bushings, ball joints, stabilizer links and tie rods use `zD`, `zJ`, `zN` and `zY`. CV axles, boots, joints and wheel bearings use `zX`, `zF`, `zQ` and `zG`.
 
 ## Suspension and tire repairs
 

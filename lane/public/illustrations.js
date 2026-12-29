@@ -106,6 +106,164 @@ function draw(item,lang,oilMode="flush"){
     rep(3,i=>flows("M-60 "+(65+i*57)+"l-73 21",ice,3)+arrow(-135,85+i*57,163,ice,.77))
    ,`translate(218 0) scale(${side?1:-1} 1)`))+
    flows("M218 29V219","#a5c5ff",3)+tags([46,62,140,77],[389,153,277,139]);
+ }else if(k==='lc'||k==='uc'){
+  // Same double-wishbone corner in each view. Colour the chosen arm only.
+  const upper=k==='uc';
+  const wishbone=high=>{
+   const active=upper===high,fill=active?violet:rim,light=active?"#e8e1ff":sil;
+   const pivot=(x,y)=>dot(x,y,20,fill,ink,3.5)+dot(x,y,14,rub,ink,2)+dot(x,y,6,metal,ink,2);
+   return group(
+    path("M150 -42L285 -10L298 10L104 21L97 -10L222 -8L149 -18Z",fill,ink,4)+
+    glint("M158 -36L267 -10M115 -4L243 -2",light,3.5)+
+    glint("M129 13L265 6",active?"#45358d":"#48557b",4)+
+    pivot(150,-29)+pivot(100,5)+
+    group(box(-7,0,14,30,3,metal,ink,2)+path("M-19 2H19L13 20H-13Z",rub)+
+     glint("M-13 10H13",sil,2.4)+e(0,0,20,11,fill)+hex(0,-1,7),
+     "translate(288 0) scale(1 "+(high?1:-1)+")")+
+    (active?motion(glint("M118 3L264 1M171 -25L266 -3",white,3),"light"):""),
+    "translate(0 "+(high?72:193)+")");
+  };
+  art=box(318,23,72,210,30,rub,ink,4)+rep(10,i=>glint("M362 "+(37+19*i)+"l10 6 9 -6","#677a94",3))+
+   e(325,128,34,104,rub,ink,4)+e(325,128,27,79,rim)+e(325,128,19,66,ink)+
+   box(283,106,47,44,9,metal)+path("M275 90H299L315 126L299 174H275L289 129Z",rim,ink,4)+
+   dot(299,129,17,metal)+hex(299,129,10)+
+   group(box(-6,35,12,74,4,metal)+box(-14,95,28,92,4,rim)+
+    box(-29,131,58,8,4,metal)+
+    rep(5,i=>pipe("M-21 "+(49+18*i)+"q45 -2 42 7l-42 9",6)),
+    "translate(159 0) rotate(-16)")+
+   wishbone(true)+wishbone(false)+pal(44,45,.72)+
+   (upper?tags([219,24,234,73],[361,34,289,74]):tags([190,232,199,198],[53,135,90,193]));
+ }else if(k==='bu'){
+  // A bushing pressed into the eye of a suspension arm, enlarged on the right.
+  const ring=(x,y)=>dot(x,y,17,rim)+dot(x,y,12,rub,ink,2)+dot(x,y,5,metal,ink,2);
+  art=path("M56 73L153 132L62 200L50 171L115 135L46 95Z",violet,ink,4)+
+   glint("M65 85L146 132M63 180L122 144",lilac,3)+ring(54,84)+ring(59,189)+
+   dot(146,132,15,metal)+hex(146,132,9)+dot(59,189,23,none,gold,2.6)+
+   path("M57 166L225 56M78 202L242 211",none,gold,2,'stroke-dasharray="5 7"')+
+   path("M274 44H318A62 84 0 0 1 318 212H274Z",rim,ink,4)+glint("M273 54H332",white,3)+
+   e(273,128,68,84,metal,ink,4)+e(273,128,59,74,rub,ink,3)+
+   path("M233 93Q270 46 313 93L304 104Q274 76 243 105ZM233 164Q270 210 313 164L304 151Q274 180 243 151Z",ink,"#61718f",2)+
+   e(274,128,34,44,rub,"#6e7d9b",2.5)+
+   path("M273 93H248A27 35 0 0 0 248 163H273A27 35 0 0 0 273 93Z",metal,ink,3)+
+   e(247,128,27,35,metal,ink,3)+e(247,128,16,23,ink,"#516282",2)+
+   motion(glint("M245 88Q275 62 302 88M246 169Q274 194 301 169",ice,4),"light")+
+   pal(46,33,.67)+tags([396,69,321,119],[175,61,254,100]);
+ }else if(k==='bj'){
+  // Cross-section through the stud, liner and metal housing.
+  art=box(114,128,212,33,8,rim,ink,4)+hex(133,144,9)+hex(307,144,9)+
+   path("M157 117H283V177Q283 228 246 230H194Q157 228 157 177Z",metal,ink,4)+
+   path("M166 126H274V175Q273 218 241 219H199Q167 218 166 175Z",violet,ink,3)+
+   box(162,217,116,12,6,rim)+glint("M176 221H260",sil,2)+
+   path("M196 97H244L254 126A48 48 0 1 1 186 126Z",oil,ink,3)+
+   box(205,13,30,56,4,metal)+rep(7,i=>glint("M205 "+(22+i*6)+"l30 -4",dark,2.5))+
+   path("M205 63H235L242 127A40 40 0 1 1 198 127Z",metal,ink,3)+
+   path("M196 82H244Q256 83 252 94Q275 100 278 117L248 122L237 91H203L192 122L162 117Q165 100 188 94Q184 83 196 82Z",rub,ink,3)+
+   glint("M171 111Q175 103 190 100M191 90L196 87",sil,3)+
+   box(189,77,62,10,4,rim,ink,2)+[153,243].map(x=>box(x,114,44,11,4,rim,ink,2)).join("")+
+   glint("M189 163Q188 146 207 137M211 69V74",white,4)+
+   motion(glint("M177 173A44 44 0 0 0 263 173",gold,4),"light")+
+   glint("M147 72Q161 55 188 48M252 48Q279 55 293 72",ice,3)+arrow(147,72,130,ice,.8)+arrow(293,72,50,ice,.8)+
+   pal(378,45,.8)+tags([77,58,206,43],[358,201,266,189]);
+ }else if(k==='sl'){
+  // The bent bar runs through the chassis bushes. Its tip connects to the strut via the link.
+  const bend="M33 102H178Q211 102 222 126L252 187Q260 202 277 202H294";
+  const bush=x=>group(box(-25,71,50,12,5,rim)+path("M-21 81H21V110Q21 124 8 124H-8Q-21 124 -21 110Z",rub)+
+   path("M-15 80H15V106Q15 119 0 119Q-15 119 -15 106Z",metal,ink,2.6)+glint("M-8 88V105",white,2.5),"translate("+x+" 0)");
+  const linkEnd=(y,side)=>group(box(0,-7,55,14,3,metal)+box(38,-12,12,24,3,rim)+
+   path("M8 -15L30 -9V9L8 15Z",rub)+glint("M23 -8V8",sil,2)+dot(0,0,17,violet)+dot(0,0,10,rim,ink,2)+hex(0,0,6),
+   "translate(303 "+y+") scale("+side+" 1)");
+  art=box(357,18,17,82,5,metal)+box(345,58,41,155,10,rim,ink,4)+
+   glint("M354 93V190",sil,4)+box(340,54,50,13,5,metal)+box(338,194,55,18,4,metal)+
+   path("M350 71L329 62V96L350 111Z",metal)+
+   glint(bend,ink,27)+glint(bend,"#bd621e",20)+glint(bend,gold,14)+
+   glint("M31 98H175Q206 98 221 117",white,2.8)+bush(64)+bush(147)+
+   box(295,81,16,120,5,violet)+glint("M300 94V186",white,2)+linkEnd(78,1)+linkEnd(202,-1)+
+   motion(glint("M269 114V157",ice,3)+arrow(269,114,-90,ice,.8)+arrow(269,157,90,ice,.8),"light")+
+   pal(46,41,.71)+tags([147,191,214,132],[235,40,303,110]);
+ }else if(k==='te'){
+  // The rack boot is cut away to show the inner joint and its threaded adjustment.
+  art=box(19,106,92,55,7,rim)+box(34,96,23,75,4,metal)+
+   path("M55 88H68L77 97L86 88L95 97L104 88L113 97L122 88L131 97L140 88L149 97L158 88L167 97L176 88L188 104V163L176 179L167 170L158 179L149 170L140 179L131 170L122 179L113 170L104 179L95 170L86 179L77 170L68 179H55Z",rub,ink,4)+
+   rep(7,i=>glint("M"+(66+18*i)+" 96V171","#657796",3.5))+
+   box(53,84,12,99,4,metal)+box(183,100,12,67,4,metal)+
+   path("M65 111H194V156H65Z",ink,sil,2)+
+   box(57,121,68,25,4,metal)+box(94,111,46,45,8,rim)+
+   box(122,124,150,19,5,violet)+dot(121,133,16,violet)+glint("M110 131Q111 123 121 122M148 129H203",white,2.4)+
+   rep(7,i=>glint("M"+(201+6*i)+" 124l-5 18",ink,2))+
+   box(238,113,20,41,4,metal)+glint("M240 124H255M240 142H255",ink,2)+
+   path("M260 116H279Q289 116 308 133L350 160V195L294 164Q276 151 260 151Z",oil,ink,4)+
+   glint("M267 124H278Q284 124 301 138L335 162",white,3.5)+
+   box(344,82,23,73,4,metal)+rep(6,i=>glint("M344 "+(91+6*i)+"l23 -4",ink,2))+
+   path("M321 162Q318 149 331 145Q328 131 344 127H367Q382 131 379 145Q392 149 390 162Z",rub)+glint("M334 146H376",sil,2.4)+
+   box(319,158,73,40,9,oil,ink,4)+box(324,190,63,10,4,rim,ink,2)+glint("M328 166H377",white,3)+
+   motion(glint("M98 205H187",ice,3)+arrow(98,205,180)+arrow(187,205,0),"wave")+
+   pal(46,38,.77)+tags([174,42,167,132],[289,221,343,178]);
+ }else if(k==='ax'||k==='bo'||k==='cj'||k==='wh'){
+  // A wheel-side CV joint. Keep both ends of the shaft distinct from the rubber boots.
+  const splines=(x,y,w,r)=>group(
+   box(0,-r,w,r*2,3,metal,ink,2.5)+rep(5,i=>glint(`M3 ${(i-2)*r*.36}h${w-6}`,i===1?white:dark,1.7)),
+   `translate(${x} ${y})`);
+  const boot=group(
+   path("M0 -14H11L23 -20L39 -25L53 -32H74V32H53L39 25L23 20L11 14H0Z",rub,ink,2.5)+
+   [[16,21],[29,27],[42,33],[55,39]].map(([x,r])=>group(
+    path(`M-8 -${r-7}Q0 -${r+7} 7 -${r-5}Q14 0 7 ${r-5}Q0 ${r+7} -8 ${r-7}Q0 0 -8 -${r-7}Z`,rub,ink,2.5)+
+    glint(`M-3 -${r-5}Q0 -${r} 3 -${r-5}L5 -${r-15}`,"#a9bfdc",2.3)+
+    glint(`M4 4L3 ${r-11}`,"#384662",2),`translate(${x} 0)`)).join("")+
+   box(-1,-15,9,30,2,metal,ink,2)+box(64,-35,10,70,2,metal,ink,2)+
+   glint("M2 -11V-5M67 -29V-15",white,2));
+  const bell=path("M68 -33H90Q110 -32 118 -18L123 -13V13L118 18Q110 32 90 33H68Z",rim)+
+   box(80,-34,8,68,3,metal,ink,2)+glint("M94 -27Q106 -24 112 -16",white,3)+
+   glint("M93 24Q103 22 110 16",dark,3)+box(119,-18,10,36,2,metal,ink,2);
+  const ball=(x,y,r)=>dot(x,y,r,metal,ink,2.6)+glint(`M${x-r*.63} ${y-r*.25}q${r*.11} ${-r*.42} ${r*.55} ${-r*.48}`,white,r*.2);
+  if(k==="ax"){
+   const arc="M206 105C220 83 232 105 232 131S218 179 205 154";
+   art=pal(378,195,.79)+group(
+    box(80,119,269,24,5,violet)+glint("M146 125H294",white,2.8)+
+    group(splines(123,0,42,12)+box(65,-34,54,68,8,rim)+box(110,-32,12,64,4,metal)+
+     rep(3,i=>box(78,-26+i*21,28,10,5,i===1?metal:rub,ink,1.8))+boot,"translate(165 131) scale(-.89 .89)")+
+    group(splines(122,0,35,13)+box(154,-9,20,18,3,metal,ink,2)+rep(4,i=>glint(`M${158+4*i} -8l-3 16`,dark,1.6))+bell+boot,"translate(259 131) scale(.91)")+
+    glint(arc,ink,8)+glint(arc,"#346487",4)+flows(arc,ice,4)+arrow(205,154,-121,ice,.9),
+    "rotate(-14 220 131)")+
+    tags([144,45,186,139],[294,35,340,101]);
+  }else if(k==="bo"){
+   // Close-up of the corrugations, clamps and grease escaping a split.
+   art=pal(387,49,.73,true)+box(20,113,405,44,6,violet)+glint("M28 122H104M370 122H415",white,4)+
+    group(bell+boot,"translate(77 135) scale(2.48)")+
+    path("M209 62L226 81L218 90L231 106L220 100L222 119L205 96L210 86L202 76Z",ink,red,3)+
+    path("M215 81Q233 73 242 84Q250 91 239 99Q243 114 235 113Q228 113 228 105Q229 96 218 94Z",oil,ink,2.3)+
+    glint("M224 85Q232 82 238 88",white,2.6)+
+    motion(e(249,70,6,9,oil,ink,2)+dot(262,59,4,gold,ink,2),"splash")+
+    tags([66,215,145,181],[169,29,212,77]);
+  }else if(k==="cj"){
+   // Six steel balls carried between the tracks of the inner race and outer housing.
+   const cage=dot(0,0,72,rim)+dot(0,0,62,violet)+dot(0,0,47,metal)+
+    radial(0,0,6,dot(0,-62,24,rub,ink,2.5)+ball(0,-62,19)+
+     glint("M17 -43Q29 -39 29 -23",lilac,4))+
+    dot(0,0,31,rub)+radial(0,0,15,box(-2,-30,4,9,1,metal,none,0))+dot(0,0,20,ink,none);
+   art=pal(382,46,.77)+splines(307,130,99,30)+
+    path("M167 27H219Q285 30 323 92V168Q285 230 219 233H167Z",rim,ink,4)+
+    glint("M214 35Q282 38 310 92",white,4)+glint("M228 220Q284 212 312 164",dark,6)+
+    box(313,87,22,86,6,metal)+box(335,95,12,70,3,rub)+
+    group(dot(0,0,104,metal,ink,4)+dot(0,0,94,violet)+dot(0,0,85,dark)+cage,"translate(167 130) scale(.88 1)")+
+    motion(glint("M148 61Q155 49 169 50",white,3.5),"light")+
+    glint("M354 86C387 58 389 190 354 174",ink,8)+flows("M354 86C387 58 389 190 354 174",ice,4)+arrow(354,174,-155,ice,.87)+
+    tags([53,40,165,68],[364,219,272,191]);
+  }else{
+   // Exploded view along the hub axis. The cage travels more slowly than the hub.
+   const stud=dot(0,-72,12,dark,ink,2)+dot(0,-72,8,metal,ink,2)+dot(0,-72,4,sil,ink,1.5);
+   art=pal(389,46,.73)+
+    path("M174 83H317M174 177H317",none,ice,2.5,'stroke-dasharray="5 7"')+
+    group(dot(0,0,83,rim)+dot(-9,0,83,metal,ink,4)+dot(-9,0,70,rub)+
+     spin(-9,0,20,radial(-9,0,13,ball(-9,-56,12)))+
+     dot(-9,0,42,violet)+dot(-9,0,32,ink)+dot(-9,0,24,dark,ink,2),
+     "translate(330 130) scale(.93 1)")+
+    group(dot(0,0,102,rim)+dot(-11,0,102,metal,ink,4)+dot(-11,0,94,rim)+
+     group(spin(0,0,8,radial(0,0,5,stud+group(dot(0,-73,10,rub,ink,2),"rotate(36)")))+
+      dot(0,0,53,dark)+dot(0,0,46,violet)+dot(0,0,33,metal)+dot(0,0,26,rub)+
+      radial(0,0,16,box(-2,-25,4,7,1,sil,none,0)),"translate(-11 0)"),
+     "translate(136 130) scale(.91 1)")+
+    tags([37,45,106,89],[398,222,359,196]);
+  }
  }else if(k==='sh'){
   // A pair of dampers on the same axle. The leaking rod seal leaves oil down one housing.
   const mount=y=>dot(0,y,17,rim)+dot(0,y,12,rub,ink,2)+dot(0,y,6,metal,ink,2);
