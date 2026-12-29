@@ -107,7 +107,7 @@ function draw(item,lang){
    ,`translate(218 0) scale(${side?1:-1} 1)`))+
    flows("M218 29V219","#a5c5ff",3)+tags([46,62,140,77],[389,153,277,139]);
  }else if(k==='sh'){
-  // Two separate rear dampers. The leaking rod seal leaves oil down one housing.
+  // A pair of dampers on the same axle. The leaking rod seal leaves oil down one housing.
   const mount=y=>dot(0,y,17,rim)+dot(0,y,12,rub,ink,2)+dot(0,y,6,metal,ink,2);
   const damper=leak=>group(
    box(-9,40,18,81,4,metal)+glint("M-4 50V96",white,3)+
@@ -120,7 +120,7 @@ function draw(item,lang){
     glint("M12 98L18 108M21 114L22 123",white,2.5)+
     group(motion(path("M0 -11Q-14 9 0 10Q14 9 0 -11Z",oil,ink,2.5)+dot(-2,2,1.8,white,none),"light"),"translate(32 169) rotate(-12)"):""),
    leak?"translate(276 126) rotate(-12) translate(0 -126)":"translate(167 126) rotate(12) translate(0 -126)");
-  art=car(false)+damper(false)+damper(true)+
+  art=car("both")+damper(false)+damper(true)+
    glint("M218 64V98",ice,3)+arrow(218,65,-90,ice,.8)+arrow(218,97,90,ice,.8)+
    pal(369,44,.74,true)+tags([55,111,178,74],[383,177,300,122]);
  }else if(k==='vs'||k==='be'){

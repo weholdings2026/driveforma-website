@@ -14,7 +14,7 @@
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};
  const source=new Map(catalog.map(c=>[c.key,c]));
- const short={sh:["Rear shocks","後避震器","后减振器","뒤 쇼크"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
+ const short={sh:["Shocks","避震器","减振器","쇼크 업소버"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
  let selected=null,active="",language=0;
  let planning=false,plannerLoading=false;
  const words={
@@ -220,7 +220,7 @@
  bc:["Battery terminal service","電池接線柱保養","蓄电池接线柱保养","배터리 단자 정비","corrosion corroded clean clamps cables acid 腐蝕 腐蚀"],
  oc:["Engine oil & filter","更換機油及濾芯","更换机油和机滤","엔진 오일 및 필터","oil change lube lof oil filter 機油 机油"],
  wb:["Wheel balancing","車輪平衡","车轮平衡","휠 밸런스","vibration wheel weights imbalance shake 輪胎平衡 轮胎平衡"],
- sh:["Rear shock replacement","更換後避震器","更换后减振器","뒤 쇼크 업소버 교환","replace both rear shocks shock absorbers dampers leaking oil leak bounce lr rr suspension 後減震器 漏油 后避震器 后减震器 리어 쇼바 누유"],
+ sh:[...source.get("sh").names,"replace both front rear shocks shock absorbers dampers leaking oil leak bounce lf rf lr rr suspension 更換前避震器 更換後避震器 前減震器 後減震器 漏油 更换前减振器 更换后减振器 前避震器 后避震器 前减震器 后减震器 앞 뒤 프론트 리어 쇼바 누유"],
  vs:["Tire valve stem replacement","更換輪胎氣嘴","更换轮胎气门嘴","타이어 밸브 스템 교환","replace 2 two front wheels stems tyre valves tpms leak air pressure 風嘴 氣門嘴 气嘴 气门嘴 공기압"],
  be:["Tire bead resealing","輪胎胎唇重新密封","轮胎胎圈重新密封","타이어 비드 재밀봉","tyre apply bead seal sealer reseal sealing leak leaking air rim seat both front tires repair 胎邊漏氣 胎唇漏氣 胎圈漏气 轮毂漏气 공기 누출"],
  wa:["Wheel alignment & toe adjustment","四輪定位及前束調整","四轮定位及前束调整","휠 얼라인먼트 및 토 조정","adjust toe camber steering pull tracking 四輪定位 四轮定位"],
@@ -417,8 +417,10 @@
   get("heading").replaceChildren(heading.slice(0,at),colored,heading.slice(at+accent.length));
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
   const component=item.brakeService||active;
-  const axle=["fd","fb"].includes(component)?"front":["rd","rb","sh"].includes(component)?"rear":"example";
-  set("caption",active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"][l]:labels[axle][l]);
+  const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
+  const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
+   active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:labels[axle];
+  set("caption",caption[l]);
   set("what",item.what[l]);showBattery(l);
   const signs=get("signs");
   if(signs.datasetKey!==active)signs.open=false;

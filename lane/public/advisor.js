@@ -7,7 +7,7 @@ const display={
  bc:"Battery terminal service",
  oc:"Engine oil & filter",
  wb:"Wheel balancing",
- sh:"Rear shock replacement (both)",
+ sh:"Shock absorber replacement",
  vs:"Tire valve stem replacement",
  be:"Tire bead resealing",
  wa:"Wheel alignment (toe adjustment)",
@@ -84,13 +84,17 @@ function normalizeItem(value){
 // Require an explicit repair and match the entire cell. A generic tire repair
 // remains a puncture repair unless the note specifically calls for a bead seal.
 function suspensionOrWheel(q){
- const shocks=q.replace(/^(?:replace|r&r) /,"");
- if(/^(?:(?:both |2 |two )?rear (?:shocks|shock absorbers)(?: replacement)?|rear shock(?: absorber)? replacement|rear shock(?: absorber)? pair)(?: (?:lr|rr|left rear|right rear) shock (?:is )?leaking)?$/.test(shocks))return "sh";
+ // Position and quantity stay on the estimate. All shocks share one guide.
+ if(/^(?:更換[前後]避震器|更换[前后]减振器|(?:앞|뒤) 쇼크 업소버 교환)$/.test(q))return "sh";
+ const shocks=q.replace(/^(?:replace|replacement of|change|r&r) (?:the )?/,"")
+   .replace(/^(?:both|two|2|all four|all 4|four|4) /,"")
+   .replace(/^(?:front (?:(?:and|&) )?rear|(?:left |right )?(?:front|rear)(?: left| right)?|lf|rf|lr|rr|fl|fr|rl) /,"");
+ if(/^(?:suspension )?(?:shocks?|shock absorbers?)(?: replacement(?: both)?| pair)?(?: (?:lf|rf|lr|rr|fl|fr|rl|(?:left|right) (?:front|rear)) shock (?:is )?leaking)?$/.test(shocks))return "sh";
  const stems=q.replace(/^valve stems? (?:replace|change) /,"").replace(/^(?:replace|change|r&r) /,"");
  if(/^(?:(?:both|two|2|four|4) )?(?:(?:front|rear) )?(?:(?:tires?|tyres?|wheel) )?valve stems?(?: replacement)?(?: on (?:both )?(?:front|rear) (?:wheels?|tires?|tyres?))?$/.test(stems))return "vs";
  const bead=q.replace(/^(?:tire|tyre) repair /,"");
  if(/^(?:(?:apply )?(?:(?:tire|tyre|wheel) )?bead (?:seal|sealing|reseal|resealing|leak repair)|reseal (?:both )?(?:(?:tire|tyre|wheel) )?beads?)(?: on (?:both )?(?:front|rear) (?:tires?|tyres?|wheels?))?(?: air (?:is )?leaking (?:from|form) (?:the )?bead)?$/.test(bead))return "be";
- if(/^(?:adjust toe|toe adjustment|(?:adjust toe )?(?:perform )?(?:(?:4|four) )?(?:wheel )?alignment(?: (?:and )?toe adjustment)?(?: after (?:rear )?shocks? replacement)?)$/.test(q))return "wa";
+ if(/^(?:adjust toe|toe adjustment|(?:adjust toe )?(?:perform )?(?:(?:4|four) )?(?:wheel )?alignment(?: (?:and )?toe adjustment)?(?: after (?:(?:front|rear) )?(?:suspension )?(?:shocks?|shock absorbers?) replacement)?)$/.test(q))return "wa";
  return "";
 }
 // Match only explicit axle repairs. Generic service covers all four wheels.

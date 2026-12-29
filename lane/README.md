@@ -63,9 +63,9 @@ Brake service covers all four wheels. Previous axle-specific links retain their 
 
 ## Suspension and tire repairs
 
-Use the inspection findings to select rear shocks as a pair, valve stems, bead resealing and wheel alignment independently. Generic tire repair keeps the original puncture guide. A leak at the rim, a leaking valve and a tread puncture have different repair paths. Wheel alignment includes toe adjustment where measurements justify it. None of these four additions assigns a mileage deadline.
+Use one Shock absorber replacement item for front, rear or combined work. The estimate identifies the position and quantity. Select valve stems, bead resealing and wheel alignment independently based on inspection findings. Generic tire repair keeps the original puncture guide. A leak at the rim, a leaking valve and a tread puncture have different repair paths. Wheel alignment includes toe adjustment where measurements justify it. None of these four additions assigns a mileage deadline.
 
-The new service codes are `zH` for rear shocks, `zI` for valve stems and `zE` for bead resealing. Wheel alignment retains `zW`. Existing shared links keep their order and meaning.
+The service codes are `zH` for shock absorber replacement, `zI` for valve stems and `zE` for bead resealing. Wheel alignment retains `zW`. Existing shared links keep their order and meaning.
 
 ## Reading behind the service guides
 
