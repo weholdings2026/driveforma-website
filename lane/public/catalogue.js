@@ -1082,13 +1082,14 @@ const catalog = [
  {
   "key": "of",
   "names": [
-   "Hot oil flush",
-   "熱機油清洗",
-   "热机油清洗"
+   "Engine Oil Flush",
+   "引擎機油系統清洗",
+   "发动机油路清洗"
   ],
+  "aliases": ["HOF","Hot Oil Flush","Hot engine oil flush","Hot oil service","熱機油清洗","热机油清洗","열간 오일 플러싱"],
   "short": "Oil flush",
   "cut": [
-   "oil flush",
+   "Oil Flush",
    "清洗",
    "清洗"
   ],
@@ -1677,7 +1678,7 @@ const brakeChoicesKo={
     "대시보드 안쪽의 코일은 왜 청소하나요?"
   ],
   "of": [
-    "열간 오일 플러싱",
+    "엔진 오일 플러싱",
     "오일 플러싱",
     "오일 플러싱",
     "오일 공급 구멍",

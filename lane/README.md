@@ -67,9 +67,9 @@ Use one Shock absorber replacement item for front, rear or combined work. The es
 
 The service codes are `zH` for shock absorber replacement, `zI` for valve stems and `zE` for bead resealing. Wheel alignment retains `zW`. Existing shared links keep their order and meaning.
 
-## Hot oil flush
+## Engine Oil Flush
 
-The existing `O` guide at `#services-of` compares suspended particles with deposits on oil passage walls. Its two views illustrate a possible outcome using a warm cleaner. Both retain some deposits. The drawing is schematic and does not predict cleaning effectiveness. The switch only changes the illustration. Regular oil and filter service retains its own `zO` code. No flush interval is assigned.
+Search and pasted recommendations accept HOF, Hot Oil Flush and Engine Oil Flush as a single item. The existing `O` guide at `#services-of` compares suspended particles with deposits on oil passage walls. Its two views illustrate a possible outcome using a warm cleaner. Both retain some deposits. The drawing is schematic and does not predict cleaning effectiveness. The switch only changes the illustration. Regular oil and filter service retains its own `zO` code. No flush interval is assigned.
 
 - [King Engine Bearings · Oil supply to main bearings](https://www.kingbearings.com/wp-content/uploads/2014/10/Oil-hole-of-new-design-for-high-performance-bearings.pdf#page=2)
 - [Wynn’s · Example of a warm detergent flush](https://www.wynns.eu/products/TDS/W51265_TDS_EN.pdf) describes the product’s intended use. Check vehicle-specific guidance before considering it.

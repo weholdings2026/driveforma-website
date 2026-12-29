@@ -2374,8 +2374,9 @@ async function tests(files,origin="https://preview.example"){
  go("#services");
  ok(filter("driveline")==="fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
  ok(filter("變速箱")==="at,mt","transmission search");
- for(const q of ["hot oil flush","engine oil flush","oil galleries","oil feed holes","HOF","油泥","供油孔","오일 통로"]){
+ for(const q of ["Hot Oil Flush","Engine Oil Flush","oil galleries","oil feed holes","HOF","油泥","供油孔","오일 통로","熱機油清洗","열간 오일 플러싱"]){
   ok(filter(q)==="of","find the oil flush guide by "+q);
+  ok(serviceButtons()[0].textContent==="Engine Oil Flush","consistent result for "+q);
  }
  ok(filter("")==="bf,fm,rm,fr,rr,bs,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,sh,be,tr,ti,ro,vs,wa,wb","component order");
  for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","be,tr,ti,vs"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
@@ -2572,17 +2573,31 @@ async function tests(files,origin="https://preview.example"){
  ok(g("preview").href.endsWith("#2EXXXXGYU3"),"four wheel service can accompany a repair on each axle");
  g("paste").value="Rear brake service, Cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"single-axle text is not silently expanded");
- for(const label of ["HOF","Hot oil flush","Engine oil flush","Hot engine oil flush","熱機油清洗","热机油清洗","엔진 오일 플러싱"]){
+ const findService=q=>{
+  g("service-search").value=q;g("service-search").oninput();
+  return g("choices").children.filter(s=>!s.hidden).flatMap(s=>s.children[1].children.filter(label=>!label.hidden));
+ };
+ for(const label of ["HOF","hof","Hot Oil Flush","Engine Oil Flush","Hot engine oil flush","熱機油清洗","热机油清洗","엔진 오일 플러싱","열간 오일 플러싱","Perform HOF"]){
+  const matches=findService(label);
+  ok(matches.length===1&&matches[0].children[0].value==="of"&&matches[0].children[1]==="Engine Oil Flush","one advisor search result for "+label);
   g("paste").value=label;click("import");
-  ok(g("preview").href.endsWith("#2EXXXXO1"),"existing oil flush code for "+label);
+  ok(!g("service-search").value&&g("preview").href.endsWith("#2EXXXXO1"),"reset search and preserve oil flush code for "+label);
  }
+ g("paste").value="HOF, Hot Oil Flush, Engine Oil Flush";click("import");sel("status","ready");
+ ok(g("total").textContent==="1"&&g("matching").hidden,"all oil flush aliases resolve to one service");
+ ok(!findService("unmatched service").length&&!g("search-empty").hidden,"no search result");
+ g("service-search").onkeydown({key:"Escape",preventDefault(){}});
+ ok(!g("service-search").value&&g("search-empty").hidden&&g("choices").children.every(group=>!group.hidden),"clear search");
+ ok(findService("HOF")[0].children[0].checked&&g("status").value==="ready"&&g("total").textContent==="1"&&g("preview").href.endsWith("#2EXXXXO1"),"filtering preserves a reviewed draft");
  for(const [l,code] of [..."ETSK"].entries()){
   const oil=run("index.html","#2"+code+"XXXXO1"),field=s=>oil.get("ln-"+s);
   const picture=()=>field("art").innerHTML;
   const note=()=>field("oil-note").textContent;
   const flushText=note();
   ok(field("first").textContent===["Oil feed holes","供油孔","供油孔","오일 공급 구멍"][l]&&field("second").textContent===["Sludge buildup","積聚的油泥","堆积的油泥","쌓인 슬러지"][l],"oil cutaway labels "+code);
-  ok(!field("oil-compare").hidden&&!field("oil-note").hidden&&picture().includes("ln-gallery")&&picture().includes("ln-lift")&&field("oil-flush").attrs["aria-pressed"]==="true","open hot oil comparison "+code);
+  const name=["Engine Oil Flush","引擎機油系統清洗","发动机油路清洗","엔진 오일 플러싱"][l];
+  ok(field("oil-flush").textContent===name&&picture().includes(name),"consistent oil flush comparison title "+code);
+  ok(!field("oil-compare").hidden&&!field("oil-note").hidden&&picture().includes("ln-gallery")&&picture().includes("ln-lift")&&field("oil-flush").attrs["aria-pressed"]==="true","open oil comparison "+code);
   oil.click("ln-replay");oil.click("ln-oil-change");
   ok(note()&&note()!==flushText&&!picture().includes("ln-lift")&&picture().includes("ln-carry")&&field("oil-change").attrs["aria-pressed"]==="true","oil change retains wall deposits "+code);
   ok(field("shell").attrs["data-paused"]==="true"&&field("oil-flush").attrs["aria-pressed"]==="false","comparison preserves pause "+code);
