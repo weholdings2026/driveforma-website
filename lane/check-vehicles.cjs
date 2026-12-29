@@ -10,6 +10,7 @@ for(const name of ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us
 require("./public/market.js");
 const byModel=q=>q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase();
 const {match}=window.LaneMarket;
+require("./check-intervals.cjs")(window);
 // Independent, immutable inventory of the 14,496 manual-only entries at 99f266f.
 // Missing listings and generic brand links both count against that original total.
 const inventory=fs.readFileSync(require("node:path").join(__dirname,"unverified-v17.psv"),"utf8").trimEnd().split("\n").map(l=>l.split("|"));

@@ -40,9 +40,22 @@ async function test(browserType){
     assert.deepEqual(clipped,[]);
     if((width===390||width===1440)&&(!locale||locale==="-ko"))await timeline.screenshot({path:"output/"+name+locale+"-"+width+".png"});
    }
+   stage=name+" "+locale+" enlarged text";
+   await page.setViewportSize({width:390,height:844});
+   await page.addStyleTag({content:".mx-visit, .mx-visit-head, .mx-visit-head * {font-size: 20px !important}"});
+   assert(await timeline.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
    stage=name+" "+locale+" source";
    assert(await panel.getByRole("link").evaluateAll(nodes=>nodes.some(x=>x.href.includes("2026-subaru-warranty"))));
   }
+  stage=name+" 2025 Forester";
+  await page.goto("about:blank");await page.goto(base+"#maintenance");
+  await select("year","2025");await select("make","Subaru");await select("model","Forester AWD");
+  await page.getByPlaceholder("Enter km").fill("49000");
+  await page.locator("button.mx-run").click();
+  await page.locator("#mx-service-milestones").waitFor();
+  assert((await panel.locator("#mx-brakeFluid").innerText()).includes("60,000 km"));
+  assert((await panel.locator("#mx-rotate").innerText()).includes("20,000 km"));
+  assert(await panel.getByRole("link").evaluateAll(nodes=>nodes.some(x=>x.href.includes("2025-subaru-warranty"))));
   stage=name+" navigation";
   await page.goto("about:blank");
   await page.goto(base+"#maintenance");

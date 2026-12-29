@@ -1,0 +1,55 @@
+"use strict";
+// Cross-market, model year, powertrain and first-service regressions.
+// Runs against the same loaded resolver as the catalogue validator.
+module.exports=({LaneMarket})=>{
+ const assert=require("node:assert/strict");
+ const get=(market,year,make,model,engine="",gear="",kind="",drive="")=>
+  LaneMarket.match({market,year,make,model,engine,gear,kind,drive});
+ const forester=y=>get("CA",y,"Subaru","Forester AWD","2.5 L · 4 cyl","AV8","","AWD");
+ const newer=forester(2026),older=forester(2025);
+ assert.deepEqual(newer.rules.rotate,[10000,6]);
+ assert.deepEqual(newer.rules.oilSevere,[5000,3]);
+ assert.deepEqual(newer.rules.brakeFluid,[50000,30]);
+ assert.deepEqual(older.rules.rotate,[20000,12]);
+ assert.deepEqual(older.marks.brakeFluid,[[60000,36]]);
+ assert.notEqual(older.sources[0],newer.sources[0]);
+ const hybrid=get("CA",2026,"Subaru","Forester Hybrid AWD","2.5 L · 4 cyl","AV6","HEV","AWD");
+ assert.deepEqual(hybrid.rules.inverter,[220000,132,120000,72]);
+ assert(!hybrid.rules.brakeFluid);
+ const lex=get("CA",2025,"Lexus","NX 350 AWD","2.4 L · 4 cyl","AS8","","AWD");
+ assert.equal(lex.scope,"brand");
+ assert.deepEqual(lex.rules.brakes,[8000,6,0,0]);
+ const mazda=get("MX",2025,"Mazda","MAZDA3 SEDAN","2.5 L · 4 cyl","Automática");
+ assert.deepEqual(mazda.rules.oil,[10000,6]);
+ assert.deepEqual(mazda.rules.oilSevere,[5000,3]);
+ assert.deepEqual(mazda.rules.fuelFilter,[60000,0]);
+ assert.equal(mazda.visits.brakeFluid,4);
+ assert.equal(mazda.visits.air,2);
+ assert(!mazda.rules.plug);
+ const onix=gear=>get("MX",2026,"Chevrolet","ONIX B","1.0 L",gear);
+ assert.deepEqual(onix("Automática").rules.at,[72000,0]);
+ assert(!onix("Manual").rules.at);
+ assert.deepEqual(onix("Manual").rules.rotate,[10000,12]);
+ assert.deepEqual(onix("Manual").rules.visit,[6000,6]);
+ const aveo=(y,gear)=>get("MX",y,"Chevrolet","AVEO C","1.5 L",gear);
+ assert.deepEqual(aveo(2025,"Cvt").rules.brakeFluid,[0,36]);
+ assert.deepEqual(aveo(2025,"Cvt").rules.at,[60000,0]);
+ assert.deepEqual(aveo(2025,"Manual").rules.mt,[6000,0,24000,0]);
+ assert.deepEqual(aveo(2025,"Manual").rules.oil,[6000,6,12000,12]);
+ assert.deepEqual(aveo(2026,"Manual").rules.oil,[6000,6,0,0]);
+ assert(!aveo(2026,"Manual").rules.mt);
+ const ev=get("US",2025,"Kia","EV9 AWD","BEV","Automatic","BEV","AWD");
+ assert.deepEqual(ev.rules.brakeFluid,[48000,48]);
+ assert.deepEqual(ev.rules.coolEV,[120000,120,24000,24]);
+ assert(!ev.rules.oil&&!ev.rules.plug);
+ for(const market of ["CA","US"]){
+  const ram=(engine,drive)=>get(market,2027,"Ram","1500 "+(drive==="RWD"?"2WD":"4WD"),engine,"A8",drive==="RWD"?"HEV":"",drive);
+  const turbo=ram("3.0 L · 6 cyl · Turbo","4WD"),six=ram("3.6 L · 6 cyl · HEV","RWD");
+  assert.deepEqual(turbo.rules.plug,[market==="CA"?96000:60000,0]);
+  assert.deepEqual(six.rules.plug,[market==="CA"?160000:100000,0]);
+  assert(!six.rules.transfer);
+  const diesel=get(market,2020,"Jeep","Wrangler Unlimited 4WD","3.0 L · 6 cyl · Diesel","A8","Diesel","4WD");
+  assert.deepEqual(diesel.rules.fuelFilter,[market==="CA"?32000:20000,0]);
+  assert(!diesel.rules.plug);
+ }
+};

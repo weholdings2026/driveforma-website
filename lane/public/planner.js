@@ -709,12 +709,14 @@ window.LanePlanner=(()=>{
    else if(r.chartNames?.[i])label=r.chartNames[i];
    else if(r.dealerGuide&&i===0)label=t("Dealer guidance|經銷商指引|经销商指引|딜러 안내");
    else if(r.toyotaCycle==="general"&&i===1)label=t("Oil and brake fluid|機油和煞車油|机油和制动液|엔진 오일 및 브레이크액");
+   else if(r.scope==="manual")label=t("Owner resources|車主資料|车主资料|차량 소유자 자료");
    else if(r.scope==="brand")label=t("Service guidance|保養指引|保养指引|정비 안내");
    return [r.make+" · "+label,url];
   });
   return r.sources.map((url,i)=>[i?t("Additional source|補充資料|补充资料|추가 출처")+" "+i+" · "+url.split("/")[2]:(r.verified?t("Mazda schedule|Mazda 保養表|马自达保养表|마쓰다 정비 일정"):t("Mazda announcement|Mazda 公告|马自达公告|마쓰다 공지"))+" · "+r.year+" "+r.model+(/#page=/.test(url)?" · PDF "+url.split("#page=")[1]:""),url])}
  function open(node,l,db){root=node;lang=l;data=db;rows=db.rows;build()}
  function coverageTitle(){
+  if(row?.scope==="brand"&&row.ownerChecksOnly)return "Owner checks only. Service intervals unverified.|只列車主檢查項目，保養週期未核實。|只列车主检查项目，保养周期未核实。|자가 점검만 안내합니다. 정비 주기는 아직 확인되지 않았습니다.";
   if(row?.scope==="brand"&&row.make==="Toyota"&&profile?.visit&&Object.keys(profile).length===1)return "Visit timing only. Individual services are unverified.|僅有保養時間，尚未核實個別項目。|仅有保养时间，尚未核实个别项目。|점검 시기만 안내합니다. 개별 정비 항목은 아직 확인되지 않았습니다.";
   if(row?.scope!=="specific"||!profile)return "";
   const services=new Set([...Object.keys(profile),...Object.keys(row.visits||{})].map(k=>k.replace(/Severe$/,"")));
@@ -741,7 +743,7 @@ window.LanePlanner=(()=>{
   wrap.append(el("strong",t(row.dealerGuide?"General dealer guidance|經銷商一般指引|经销商一般指引|딜러의 일반 정비 안내":coverageTitle()||labels[row.scope])));
   if(row.pumpCheck)wrap.append(note(t("Only with the 2ZR-FAE engine, replace the brake booster vacuum pump at 200,000 km or 150 months. Confirm the engine code first.|僅配備 2ZR-FAE 引擎的車輛需在 200,000 公里或 150 個月更換煞車助力真空泵。請先核對引擎編號。|仅配备 2ZR-FAE 发动机的车辆需在 200,000 公里或 150 个月更换制动助力真空泵。请先核对发动机型号。|2ZR-FAE 엔진에만 해당합니다. 200,000km 또는 150개월에 브레이크 부스터 진공 펌프를 교환하세요. 먼저 엔진 코드를 확인하세요.")));
   if(row.scope==="manual")wrap.append(note(t("Lane hasn’t verified factory intervals for this vehicle. Add a repeating interval from your manual below.|Lane 尚未核實此車的原廠週期，請在下方加入手冊列明的定期保養項目。|Lane 尚未核实此车的原厂周期，请在下方添加手册列明的定期保养项目。|Lane에서 이 차량의 제조사 정비 주기를 아직 확인하지 못했습니다. 아래에 사용 설명서의 정기 정비 주기를 추가하세요.")));
-  else if(row.advice)wrap.append(note(t(row.advice)));
+  if(row.advice)wrap.append(note(t(row.advice)));
   if(row.emissions)wrap.append(note(t("Spark plugs depend on the emissions label. Check the guide for PZEV eligibility before using 150,000 mi instead of the regular 120,000 mi or 144 months.|火花塞週期視乎排放標籤。一般為 120,000 英里或 144 個月，使用 150,000 英里前請查證手冊的 PZEV 資格。|火花塞周期取决于排放标签。一般为 120,000 英里或 144 个月，使用 150,000 英里前请核对手册的 PZEV 资格。|점화 플러그 교환 주기는 배출가스 인증 라벨에 따라 달라집니다. 일반 기준인 120,000마일 또는 144개월 대신 150,000마일을 적용하려면 먼저 설명서에서 PZEV 해당 여부를 확인하세요.")));
   if(row.code){
    const help=el("details","","mx-edit");
@@ -1326,7 +1328,7 @@ window.LanePlanner=(()=>{
    "Service limits|保養上限|保养上限|정비 한도":"Recent and upcoming service|近期及即將到期的保養|近期和即将到期的保养|최근 및 다음 정비"));
   panel.append(note(t(monitor?
    "Follow the dashboard first. These limits may come later than the service reminder.|先依照儀錶提示，實際保養可能早於以下上限。|请优先遵照仪表提示，实际保养可能早于以下上限。|계기판 알림을 먼저 따르세요. 아래 한도보다 먼저 정비가 필요할 수 있습니다.":
-   "Check past milestones against receipts. Where both limits apply, use the earlier one. See individual items below for conditions and visit counts.|請用單據核對過往項目。里數或時間以先到者為準。適用條件及保養次數見下方各項。|请用收据核对过往项目。里程或时间以先到者为准。适用条件和保养次数见下方各项。|지난 정비 시점을 영수증과 대조하세요. 두 기준이 있으면 먼저 도달한 기준을 따르세요. 조건과 점검 횟수는 아래 항목을 확인하세요.")));
+   "See individual items for conditions and visit counts.|適用條件及保養次數見下方各項。|适用条件和保养次数见下方各项。|조건과 점검 횟수는 아래 항목을 확인하세요.")));
   let shown=0;
   for(const axis of [0,1]){
    if(axis&&start==null&&!items.some(x=>state.records[x.id]))continue;

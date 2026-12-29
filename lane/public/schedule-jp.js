@@ -201,10 +201,37 @@
       }
     }
   }
+  // These North American factory manuals identify vehicles for Canada
+  // separately in the model tables and share the service chapter.
+  if(ca&&b==="Mitsubishi"&&!kind){
+   const galant=(y===2007||y===2009)&&/^GALANT(?: #)?$/.test(s)&&/^(2\.4|3\.8) L/.test(engine);
+   const lancer=y===2008&&s==="LANCER"&&/^2\.0 L/.test(engine)&&/^(AV|M5)$/.test(r.gear);
+   if(galant||lancer){
+    const book=lancer?"https://www.scribd.com/document/947269752/archivetempManual-Mitsubishi-Lancer-08-10-Vol-1":
+     y===2007?"https://jdmfsm.info/Auto/Japan/Mitsubishi/Galant/Manuals/2007%20Galant%20Workshop/Workshop%20manual/CPSE07E1CD/GR00000200-00.pdf#page=47":
+     "https://mmc-manuals.ru/manuals/galant/maintenance/Galant_2009_MMNA_Service_Manual_BRM/GR00005900-00.pdf#page=47";
+    const spec={oil:[12000,6],oilSevere:[6000,3],rotate:[12000,0],brakes:[24000,12],brakeLines:[24000,12],boots:[24000,12],
+     air:[48000,24],steering:[48000,24],suspension:[48000,24],beltCheck:[48000,24],fuelLines:[48000,24],exhaust:[48000,24],
+     cooling:[48000,24],plug:[168000,84]};
+    if(galant)Object.assign(spec,{cool:[96000,48,48000,24],timingBelt:[168000,0]});
+    if(lancer&&r.gear==="M5")spec.mtCheck=[48000,24];
+    return found(spec,book,"specific",
+     "North American factory service manual, section 00. The plug interval is for iridium plugs. Under severe use, inspect the disc brakes every 12,000 km or six months. Check the severe table for transmission and other changes.|北美原廠維修手冊第 00 節。火嘴週期適用於銥金火嘴。嚴苛行駛時，每 12,000 公里或六個月檢查碟式煞車。變速箱及其他項目請參閱嚴苛保養表。|北美原厂维修手册第 00 节。火花塞周期适用于铱金火花塞。严苛行驶时，每 12,000 公里或六个月检查盘式制动器。变速箱及其他项目请参阅严苛保养表。|북미 공장 정비 매뉴얼 00장 기준입니다. 점화 플러그 주기는 이리듐 플러그에 적용됩니다. 가혹 조건에서는 12,000km 또는 6개월마다 디스크 브레이크를 점검하세요. 변속기 등 다른 항목은 가혹 조건 정비표를 확인하세요.");
+   }
+  }
+  if(us&&b==="Isuzu"&&y===2008&&!kind&&s==="ASCENDER 5-PASSENGER 4WD"&&parseFloat(engine)===4.2){
+   const book="https://gm.saturn.team/Isuzu/Ascender___4WD/2008/88/";
+   return found({oilLimit:[0,12],fuelLines:[25000,0],exhaust:[25000,0],air:[50000,0],at:[100000,0,0,0],plug:[100000,0,0,0],
+    cool:[150000,60],beltCheck:[150000,0,0,0]},book+"14/6759/74155","monitor",
+    "Service within 600 miles of the oil alert and at least annually. Rotate tires and check brakes, tire pressure, coolant and washer fluid at both services I and II. Do the mileage items at the first service after each mark. Severe use shortens transmission service to 50,000 miles. Automatic transfer case fluid is also due every 50,000 miles if fitted.|換油提示後 600 英里內保養，每年至少一次。I 及 II 級均包括輪胎換位和檢查煞車、胎壓、冷卻液及洗窗液。里程項目在達標後首次保養時進行。嚴苛行駛時每 50,000 英里保養變速箱。如有自動分動箱，也每 50,000 英里換油。|换油提示后 600 英里内保养，每年至少一次。I 及 II 级均包括轮胎换位和检查制动器、胎压、冷却液及玻璃水。里程项目在达标后首次保养时进行。严苛行驶时每 50,000 英里保养变速箱。如有自动分动箱，也每 50,000 英里换油。|오일 경고 후 600마일 이내에, 최소 연 1회 정비하세요. I과 II 정비 모두 타이어 위치 교환, 브레이크, 공기압, 냉각수 및 워셔액 점검을 포함합니다. 거리별 작업은 기준을 지난 첫 정비 때 시행하세요. 가혹 조건에서는 50,000마일마다 변속기를 정비하세요. 자동 트랜스퍼 케이스 장착 시 오일 교환도 50,000마일마다 하세요.",
+    {sources:[book+"14/6759/74155",book+"24/6743/122187"]});
+  }
   // Mitsubishi booklet editions. Turbo and non-turbo vehicles use separate schedules.
   if(b==="Mitsubishi"&&(ca||us)){
     if(ca&&y===2025&&(!kind&&/^(RVR|ECLIPSE CROSS)\b/.test(s)||kind==="PHEV"&&/^OUTLANDER\b/.test(s)))
-      return general({oil:[8000,5],rotate:[8000,5]},"https://www.mitsubishi-motors.ca/en/milife/maintaining-your-mitsubishi--understanding-what-is-needed--when","Mitsubishi Canada’s general maintenance guidance. Check your vehicle’s service booklet for the exact engine and driving conditions.|這是三菱加拿大的一般保養建議。請按引擎和行車情況核對隨車保養手冊。|这是三菱加拿大的一般保养建议。请按发动机和驾驶情况核对随车保养手册。|미쓰비시 캐나다의 일반 정비 안내입니다. 엔진 사양과 운행 조건에 맞는 기준은 차량 정비 수첩에서 확인하세요.");
+      return general({oil:[8000,5],rotate:[8000,5],cabinCheck:[8000,5],brakes:[24000,15],suspension:[24000,15],
+       airCheck:[24000,15],atCheck:[48000,30],brakeLines:[48000,30],boots:[48000,30],tires:[0,1],washer:[0,1],lights:[0,1]},
+       "https://www.mitsubishi-motors.ca/en/milife/maintaining-your-mitsubishi--understanding-what-is-needed--when","Mitsubishi Canada’s general maintenance guidance. Check your vehicle’s service booklet for the exact engine and driving conditions.|這是三菱加拿大的一般保養建議。請按引擎和行車情況核對隨車保養手冊。|这是三菱加拿大的一般保养建议。请按发动机和驾驶情况核对随车保养手册。|미쓰비시 캐나다의 일반 정비 안내입니다. 엔진 사양과 운행 조건에 맞는 기준은 차량 정비 수첩에서 확인하세요.");
     if(us&&y===2012&&kind==="BEV"&&/^I[- ]?MIEV\b/.test(s))
       return found({brakeFluid:[45000,36],coolEV:[0,240]},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-iMiEV%20.pdf","specific","The 240-month coolant interval covers the electric motor and heater circuits.|240 個月的冷卻液更換週期適用於電動馬達和暖氣系統。|240 个月的冷却液更换周期适用于驱动电机和暖风系统。|240개월 냉각수 교환 주기는 전기 모터와 히터의 냉각 회로에 적용됩니다.");
     if(us&&y===2023&&!kind&&/^OUTLANDER\b/.test(s)&&!/PHEV|PLUG.IN|SPORT/.test(s))
@@ -2307,6 +2334,19 @@
       "2011 LANCER SPORTBACK":"https://charm.li/Mitsubishi/2011/Lancer%20Sportback%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/"
     }[y+" "+s];
     if(spec)return found({visit:[5000,0]},spec,"specific","The US turbo service schedule lists normal visits every 5,000 miles. Under severe use the visits come every 3,000 miles instead. Check the Warranty and Maintenance Manual for time limits and the work at each visit. Use an earlier deadline if one applies.|美規渦輪車款一般每 5,000 英里保養一次。嚴苛用車時改為每 3,000 英里一次。請查閱保固及保養手冊，核對時間限制及每次保養項目，以較早到期者為準。|美规涡轮车型一般每 5,000 英里保养一次。严苛用车时改为每 3,000 英里一次。请查阅保修及保养手册，核对时间限制及每次保养项目，以较早到期者为准。|미국 터보 모델 정비표에 따르면 일반 운행 시 5,000마일마다, 가혹 운행 시 3,000마일마다 정비를 받습니다. 정비 기한과 방문 시기별 작업은 보증 및 정비 설명서를 확인하세요. 더 이른 기한이 적용된다면 그에 따르세요.",{sources:[spec,guide].filter(Boolean)});
+  }
+
+  // Only the general monthly owner checks are independent of the service
+  // package. Do not export the 2025 oil and filter schedule to other years.
+  if(ca&&b==="Mitsubishi"&&y>=2005&&y<=2027&&/^(ECLIPSE|ENDEAVOR|GALANT|LANCER|MONTERO|OUTLANDER|RVR|I-MIEV)\b/.test(s)){
+    const monthly="https://www.mitsubishi-motors.ca/en/milife/maintaining-your-mitsubishi--understanding-what-is-needed--when";
+    const sources=[monthly];
+    if(y===2011&&/^ECLIPSE(?: SPYDER)?$/.test(s))sources.push("https://www.carmanualsonline.info/mitsubishi-eclipse-2011-4-g-owners-manual/42");
+    if(y===2012&&/^ECLIPSE(?: SPYDER)?$/.test(s))sources.push("https://www.autoguidegalaxy.com/2012-mitsubishi-eclipse-owners-manual/3/?srch=spare");
+    sources.push(guide);
+    return found({tires:[0,1],lights:[0,1],washer:[0,1]},monthly,"brand",
+     "Monthly home checks from Mitsubishi Canada only. We could not verify a service schedule for this model and year. Check your warranty and maintenance booklet for required service intervals.|僅列三菱加拿大的每月自行檢查項目。此年款的保養週期尚未核實。請查閱隨車保固及保養手冊確認所需的保養週期。|仅列三菱加拿大的每月自行检查项目。此年款的保养周期尚未核实。请查阅随车保修及保养手册确认所需的保养周期。|미쓰비시 캐나다의 월간 자가 점검 항목만 표시합니다. 해당 모델 및 연식의 정비 주기는 확인되지 않았습니다. 필요한 정비 주기는 보증 및 정비 수첩을 확인하세요.",
+     {sources,ownerChecksOnly:true});
   }
 
   // U.S. Scion schedule booklets. Archive hosts carry the original Scion editions.

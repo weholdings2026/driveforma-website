@@ -15,11 +15,17 @@ jobs:
         shell: bash
     outputs:
       stage: ${{ steps.ui.outputs.stage }}
+      change: ${{ steps.inventory.outputs.change }}
       counts: ${{ steps.inventory.outputs.counts }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9ddbc198b1f9ec8833ada35ed4830a51aa3544c3
+          persist-credentials: false
+          path: previous
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,7 +37,32 @@ jobs:
           mkdir -p output
           curl --fail --retry 2 --max-time 45 https://driveforma.ai/lane/vehicles.js -o output/vehicles.js
           node check-vehicles.cjs output/vehicles.js | tee output/report.txt
-          if [ -f audit.cjs ]; then node audit.cjs output/vehicles.js output/coverage.csv; fi
+          node audit.cjs output/vehicles.js output/coverage.csv
+          cp audit.cjs ../previous/lane/
+          GITHUB_OUTPUT="" GITHUB_STEP_SUMMARY="" node ../previous/lane/audit.cjs output/vehicles.js previous.csv >previous-report.txt
+          python3 - <<'PY'
+          import os,csv,collections
+          with open('previous.csv') as old,open('output/coverage.csv') as new,open('output/changed.csv','w') as changed,open('output/manual-only.csv','w') as gaps:
+              before,after=csv.DictReader(old),csv.DictReader(new)
+              writer=csv.DictWriter(changed,fieldnames=['previous coverage']+after.fieldnames)
+              writer.writeheader()
+              gap=csv.DictWriter(gaps,fieldnames=after.fieldnames)
+              gap.writeheader()
+              count=collections.Counter()
+              for a,b in zip(before,after,strict=True):
+                  assert list(a.values())[:8]==list(b.values())[:8]
+                  if b['coverage']=='manual': gap.writerow(b)
+                  if any(a[k]!=b[k] for k in ['coverage','rules','finite milestones','visit counts']):
+                      writer.writerow({'previous coverage':a['coverage'],**b})
+                      count['changed']+=1
+                      if a['coverage']=='manual': count['formerlyManual']+=1
+                      if a['coverage']!='manual' and b['coverage']=='manual': count['newlyManual']+=1
+                      if b['coverage'] in ('multiple','single','visit'): count['nowSpecific']+=1
+              line='Changed profiles '+str(count['changed'])+' previously manual '+str(count['formerlyManual'])+' newly manual '+str(count['newlyManual'])+' changed specific '+str(count['nowSpecific'])
+              print(line)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('change='+line,file=out)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out: print('\n'+line,file=out)
+          PY
       - name: Assemble a synthetic static preview
         run: |
           set -eu
@@ -67,6 +98,6 @@ jobs:
     needs: audit
     if: always()
     runs-on: ubuntu-latest
-    name: Results ${{ needs.audit.outputs.counts }} ${{ needs.audit.outputs.stage }}
+    name: Results ${{ needs.audit.outputs.counts }} ${{ needs.audit.outputs.change }} ${{ needs.audit.outputs.stage }}
     steps:
       - run: echo 'Total, multiple, single, visit only, monitor with limits, monitor only, general and manual only. See audit summary for make details.'

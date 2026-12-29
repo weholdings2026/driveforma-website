@@ -139,6 +139,17 @@ window.LaneMarket=(()=>{
  };
 
  function manual(country,make){
+  if(country==="MX")return ({
+   Mazda:"https://www.mazda.mx/servicio-mazda/mantenimiento-mazda/mantenimiento",
+   Chevrolet:"https://www.chevrolet.com.mx/servicios-de-asistencia/manual-de-propietario",
+   Lexus:"https://www.lexus.mx/servicio",
+   Honda:"https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf",
+   Porsche:"https://www.porsche.com/mexico/accessoriesandservice/porscheservice/vehicleinformation/",
+   "Land Rover":"https://www.landrover.com.mx/ownership/contact-us/faq.html"
+  })[make]||"";
+  if(make==="Scion")return manuals.Toyota[country==="CA"?0:1];
+  if(make==="Aston Martin")return "https://www.astonmartin.com/en/owners/owners-guides";
+  if(make==="Rolls-Royce")return "https://www.rolls-roycemotorcars.com/en_US/ownership/your-motor-car.html";
   const name=["Ram","Chrysler","Dodge","Jeep","FIAT"].includes(make)?"Mopar":make;
   return manuals[name]?.[{CA:0,US:1}[country]]||"";
  }
@@ -206,7 +217,19 @@ window.LaneMarket=(()=>{
    const result=rule(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas});
    if(result)return result;
   }
+  if(c==="MX"&&b==="Land Rover"&&!ev)return general({visit:[21000,24]},guide,
+   "Land Rover Mexico gives a general service interval. Driving conditions can shorten it. Follow your vehicle and InControl alerts first.|這是墨西哥 Land Rover 的一般週期。駕駛狀況可能令週期縮短，請優先遵從車輛及 InControl 提示。|这是墨西哥 Land Rover 的一般周期。驾驶状况可能使周期缩短，请优先遵循车辆及 InControl 提示。|멕시코 Land Rover의 일반 점검 주기입니다. 운행 조건에 따라 더 짧아질 수 있으니 차량 및 InControl 알림을 우선하세요.");
   if(!us&&!ca)return found({},null,"manual");
+  if(us&&b==="Roush Performance"&&!kind&&/\bSupercharged\b/i.test(engine))return general({oilLimit:[3000,0]},
+   "https://www.roushperformance.com/blogs/news/under-the-hood-the-importance-of-regular-oil-changes",
+   "Roush suggests changing oil at 3,000 to 5,000 miles in normal use. The reminder marks the start of this range. Consider an oil change after track days and before and after extended storage.|Roush 建議一般行駛每 3,000 至 5,000 英里換機油。提示設於此範圍的起點。賽道駕駛後、長期存放前後亦可考慮換油。|Roush 建议正常行驶每 3,000 至 5,000 英里换机油。提示设在此范围的起点。赛道驾驶后、长期存放前后也可考虑换油。|Roush는 일반 주행 시 3,000~5,000마일마다 오일 교환을 권장합니다. 알림은 범위의 시작점입니다. 서킷 주행 후와 장기 보관 전후에도 오일 교환을 고려하세요.");
+  if(b==="Bentley"){
+   const id=/^BENTAYGA\b/.test(s)?"bentayga":/^CONTINENTAL (?:GT|GTC)\b/.test(s)?"continental":/^FLYING SPUR\b/.test(s)?"flying-spur":"";
+   if(id)return found({},"https://support.bentleymotors.com/"+(id==="flying-spur"?"content/brandmaster/bentleymotors-mybentley-regions/":"")+"na/en/support-bentley/services/"+id+"-services.html","manual",
+    "If connected, open My Bentley and check My car status for your service interval and warnings.|如已連線，請在 My Bentley 的 My car status 查看保養週期及警示。|如已连接，请在 My Bentley 的 My car status 查看保养周期及警示。|연결되어 있으면 My Bentley 앱의 My car status에서 정비 주기와 경고를 확인하세요.");
+  }
+  if(b==="Rolls-Royce")return found({},"https://www.rolls-roycemotorcars.com/en_US/ownership/technology-and-car-data.html","manual",
+   "If your vehicle has active TeleServices, your authorized dealer can receive service alerts. Ask for the current list of work due for your VIN.|如已啟用 TeleServices，授權經銷商可收到保養提示。請提供車身號碼索取到期項目清單。|如已启用 TeleServices，授权经销商可收到保养提示。请提供车辆识别码索取到期项目清单。|TeleServices를 사용 중이면 공식 딜러가 정비 알림을 받을 수 있습니다. 차대번호로 필요한 정비 목록을 확인하세요.");
   if(ca&&hondas[b]&&!ev){
    const base=Object.keys(hondas[b]).find(k=>s===k||s.startsWith(k+" ")||s.startsWith(k+"("));
    if(base){

@@ -2397,6 +2397,58 @@
   if(us&&b==="Genesis"&&s==="ELECTRIFIED GV70"&&y===2024&&kind==="BEV"&&r.drive==="AWD"&&engine==="BEV · 160 kW PMSM")return found({rotate:[8000,12],cabin:[16000,24],coolEV:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manualslib.com/manual/3499187/Genesis-Electrified-Gv70-2024.html?page=40","specific","For the all-wheel-drive electric model with a 160 kW motor at each axle. The severe-use table lists reduction gear fluid at 80,000 miles.|適用於前後軸各配一台 160 kW 馬達的四輪驅動純電車型。嚴苛使用表列明每 80,000 英里更換減速齒輪油。|适用于前后轴各配一台 160 kW 电机的四轮驱动纯电车型。严苛使用表列明每 80,000 英里更换减速齿轮油。|앞뒤 차축에 각각 160 kW 모터가 장착된 사륜구동 전기차에 해당합니다. 가혹 조건 정비표의 감속기 오일 교환 시점은 80,000마일입니다.");
 
 
+  // Last-resort owner guidance only. Keep model, powertrain and edition rules above.
+  if(ca&&b==="Kia"&&y>=2005&&y<=2027&&(!kind||["HEV","PHEV","BEV"].includes(kind))){
+    const tips="https://www.kia.ca/en/owners/maintenance-and-service/maintenance";
+    return found({tires:[0,1],wiperCheck:[0,6]},tips,"brand",
+     "These are Kia Canada’s general checks. Check tire pressure when cold and before long trips. Check wiper blades each season and replace them if they streak. Use your manual for service visits and fluid intervals.|以下是 Kia 加拿大的一般檢查。請在冷胎時及長途出發前檢查胎壓。換季時檢查雨刷，如留下水痕請更換。到店保養及油液週期請依車主手冊。|以下是 Kia 加拿大的一般检查。请在冷胎时及长途出发前检查胎压。换季时检查雨刷，如留下水痕请更换。到店保养及油液周期请按车主手册执行。|기아 캐나다의 일반 점검 항목입니다. 타이어가 식었을 때와 장거리 운행 전에 공기압을 확인하세요. 환절기에 와이퍼를 점검하고 물자국이 남으면 교환하세요. 정비 방문과 오일 및 액체류 교환 주기는 사용설명서에서 확인하세요.",
+     {ownerChecksOnly:true,sources:[tips,"https://www.kia.ca/en/shopping-tools/kia-research/fall-vehicle-maintenance-guide-canada",guide].filter(Boolean)});
+  }
+
+  // Hyundai Canada, FAQ > Maintenance and Genuine Parts > Windshield Wipers.
+  // These are owner checks between services. Keep this after all edition-specific matches.
+  if(ca&&b==="Hyundai"&&y>=2005&&y<=2027&&(!kind||["HEV","PHEV","BEV"].includes(kind))){
+    const faq="https://www.hyundaicanada.com/en/about/faq";
+    const parts="https://www.hyundaicanada.com/en/parts-and-accessories/parts";
+    const monthly=[0,1],q={tires:monthly,lights:monthly,washer:monthly,wipers:[0,12]};
+    if(!ev){
+      q.coolantCheck=monthly;
+      // Conventional automatic only. Do not apply to DCT, CVT or manual gearboxes.
+      if(!kind&&/^AS?[45678]$/.test(r.gear))q.atCheck=[0,12];
+    }
+    // Calgary Hyundai's archived factory charts have separate dealer recommendations.
+    // Use only the vehicle-specific entries, with explicit equipment matches and brand scope.
+    if(!kind&&y<=2010&&q.atCheck){
+      const a4=/^AS?4$/.test(r.gear),a5=/^AS?5$/.test(r.gear),a6=/^AS?6$/.test(r.gear);
+      const litres=parseFloat(engine),two=!r.drive||r.drive==="FWD",four=/^(?:4WD|AWD|4X4)$/.test(r.drive);
+      const chart=
+       s==="ACCENT"&&litres===1.6&&y===2005&&a4&&two?
+        ["9bd58cb30deedfd7810061ce59023929e07ffaf26fb3b15c5fe8235552059979",{plug:[48000,24],fuelFilter:[84000,42],timingBelt:[96000,48]}]:
+       s==="ELANTRA"&&litres===2&&y>=2007&&a4&&two?
+        ["6fb6800e73ed0b07a171c242bc085cb228a2b238d844e885f2928f55084dc096",{fuelFilter:[84000,42],plug:[96000,48],valveCheck:[96000,48],timingBelt:[144000,72]}]:
+       /^TUCSON(?: WAGON)?$/.test(s)&&litres===2&&y<=2009&&a4&&two?
+        ["c435c8114c4ac0c136c9718cc6065baa4799ff9cdf4600b4fc8ffb028f5a036a",{fuelFilter:[84000,42],plug:[96000,48],timingBelt:[96000,48],valveCheck:[96000,48]}]:
+       /^TUCSON(?: WAGON)? (?:AWD|4X4)$/.test(s)&&litres===2.7&&y<=2009&&a4&&four?
+        ["8da7f15746ea6aa0349fd85666b5850ce89a418de43f7c94e192d42280da131e",{fuelFilter:[84000,42],timingBelt:[96000,48],plug:[156000,78],transfer:[96000,0]}]:
+       s==="SANTA FE 4X4"&&litres===3.3&&y>=2007&&y<=2009&&a5&&four?
+        ["1da5433d9ee67ddc8e9120920ae5a139a0770cf3c562938fd03ff8883bf4dc47",{valveCheck:[96000,48],transfer:[120000,60],plug:[156000,78]}]:
+       s==="SONATA"&&litres===3.3&&y>=2006&&a5&&two?
+        ["ea32df07c0f5ecf9310a523383642727a63a2012e62a5e9e17c091a2d2202cb3",{fuelFilter:[60000,30],valveCheck:[96000,48],plug:[156000,78]}]:
+       /^VERACRUZ (?:4X4|4WD)$/.test(s)&&litres===3.8&&y>=2007&&a6&&four?
+        ["ad420bc4524c3530c1ccc94cd7af7805d94b46ac62f7149648265f469b3f3696.pdf#page=1",{visit:[6000,6],rotate:[12000,12],boots:[12000,12],brakes:[12000,12],beltCheck:[12000,12],brakeLines:[24000,24],fuelFilter:[60000,30],valveCheck:[96000,48],transfer:[120000,60],plug:[156000,78]}]:null;
+      if(chart){
+        const src="https://manuals.plus/m/"+chart[0];
+        return found({...q,cabin:[0,12],...chart[1]},src,"brand",
+         "These checks combine Hyundai Canada’s general guidance with selected factory intervals reproduced by Calgary Hyundai. Confirm the listed limits and your oil interval in the Canadian manual, including any severe-use requirements.|以下結合現代加拿大的一般檢查建議與 Calgary Hyundai 轉載的部分原廠週期。請在加拿大版手冊核對所列週期、換機油時間及嚴苛使用規定。|以下结合现代加拿大的一般检查建议与 Calgary Hyundai 转载的部分原厂周期。请在加拿大版手册核对所列周期、换机油时间及严苛使用规定。|현대 캐나다의 일반 점검 지침과 Calgary Hyundai가 옮긴 제조사 정비 주기 일부입니다. 캐나다판 사용설명서에서 표시된 주기, 엔진 오일 교환 시기와 가혹 조건 요건을 확인하세요.",
+         {sources:[src,faq,parts,guide].filter(Boolean)});
+      }
+    }
+    const note=ev?
+     "These are Hyundai Canada’s general owner checks between services. Check the spare tire if fitted. Replace worn blades sooner. Use your manual for service visits and electric coolant requirements.|以下是現代加拿大建議車主在定期保養之間進行的一般檢查。如有後備輪胎也要檢查。雨刷磨損須提早更換。到店保養及電動系統冷卻液要求請依車主手冊。|以下是现代加拿大建议车主在定期保养之间进行的一般检查。如有备胎也要检查。雨刷磨损须提早更换。到店保养及电动系统冷却液要求请按车主手册执行。|현대 캐나다가 정기 정비 사이에 권장하는 일반 점검입니다. 예비 타이어가 있다면 함께 확인하세요. 마모된 와이퍼는 더 일찍 교환하세요. 정비 방문과 전기 구동계 냉각수 기준은 사용설명서에서 확인하세요.":
+     "These are Hyundai Canada’s general checks between services. Check oil and washer fluid at each fill-up. Replace worn blades sooner. Use your manual’s severe-use table for oil changes and service visits.|以下是現代加拿大建議在定期保養之間進行的一般檢查。每次加油時檢查機油與洗窗水。雨刷磨損須提早更換。換機油與到店保養請核對車主手冊的嚴苛使用保養表。|以下是现代加拿大建议在定期保养之间进行的一般检查。每次加油时检查机油与玻璃水。雨刷磨损须提早更换。换机油与到店保养请核对车主手册的严苛使用保养表。|현대 캐나다가 정기 정비 사이에 권장하는 일반 점검입니다. 주유할 때마다 엔진 오일과 워셔액을 확인하세요. 마모된 와이퍼는 더 일찍 교환하세요. 엔진 오일 교환과 정비 방문 주기는 사용설명서의 가혹 조건 정비표에서 확인하세요.";
+    return found(q,faq,"brand",note,{ownerChecksOnly:true,sources:[faq,parts,guide,"https://www.hyundaicanada.com/en/owners-section/manuals"].filter(Boolean)});
+  }
+
 // Resolve these editions before the generic Canadian Service Passport fallback.
 // Do not transfer one market's oil or coolant limits to another market.
 function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
