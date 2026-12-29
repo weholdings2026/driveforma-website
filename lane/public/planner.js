@@ -479,7 +479,32 @@ window.LanePlanner=(()=>{
  }
  function byModel(q){return q.replace(/ (PHEV|Hybrid|RF)$/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase()}
  const same=(year,model)=>row&&(!year||+year===+row.year)&&(!model||byModel(row.model)===byModel(model)&&(!/PHEV|Hybrid/.test(model)||row.engine.includes(model.split(" ").pop())));
- const ttl=()=>[row.year,row.make||"Mazda",row.model,row.engine,row.gear,row.drive].filter(Boolean).join(" · ");
+ const gearTitle=id=>id==="auto"?t("Automatic|自動波|自动挡"):id==="manual"?t("Manual|手波|手动挡"):id?t("Unspecified|未註明|未注明"):"";
+ const gearName=raw=>gearTitle(window.LaneMarket.transmission(raw));
+ // Multiple automatic gearboxes can share a listing. Preserve only the
+ // same maintenance operations and limits, never pick a different gearbox
+ // on the driver's behalf. Trim conflicts are still resolved by the trim field.
+ function sharedTransmission(cars){
+  if(cars.length<2||!state.gear||!cars.every(r=>r.market&&r.kind===cars[0].kind&&r.engine===cars[0].engine&&r.drive===cars[0].drive)||
+     unique(cars.map(r=>r.gear)).length!==cars.length)return null;
+  const menus=cars.map(r=>window.LaneMarket.match(r));
+  const first=menus[0],item={...cars[0],grouped:true};
+  if(menus.every(m=>JSON.stringify(m)===JSON.stringify(first)))return Object.assign(item,first);
+  const same=(m,key)=>JSON.stringify(m.rules[key])===JSON.stringify(first.rules[key])&&
+    JSON.stringify(m.marks?.[key])===JSON.stringify(first.marks?.[key])&&
+    JSON.stringify(m.visits?.[key])===JSON.stringify(first.visits?.[key]);
+  const rules={},marks={},visits={};
+  for(const key of Object.keys(first.rules)){
+   if(!menus.every(m=>same(m,key)))continue;
+   rules[key]=first.rules[key];
+   if(first.marks?.[key])marks[key]=first.marks[key];
+   if(first.visits?.[key])visits[key]=first.visits[key];
+  }
+  const scope=Object.keys(rules).length?menus.every(m=>m.scope==="specific")?"specific":"brand":"manual";
+  return Object.assign(item,{scope,rules,marks,visits:Object.keys(visits).length?visits:null,
+    sources:unique(menus.flatMap(m=>m.sources)),advice:"Only items shared by the matching transmissions are shown. Check the vehicle manual for transmission-specific work.|只列出各相符變速箱共有的保養項目。請查閱車主手冊以核對個別要求。|只列出各匹配变速箱共有的保养项目。请查阅车主手册以核对个别要求。"});
+ }
+ const ttl=()=>[row.year,row.make||"Mazda",row.model,row.engine,gearName(row.gear),row.drive].filter(Boolean).join(" · ");
  // A local preventive suggestion stays out of the factory schedule and due-date engine.
  function localDiffApplies(){
   return row&&!row.market&&!electric()&&profile&&row.drive!=="FWD"&&!profile.rearDiff&&!profile.rearDiffSevere&&!profile.rearDiffLoad;
@@ -579,7 +604,7 @@ window.LanePlanner=(()=>{
   const n=el("label",t(label)),s=el("select");
   s.setAttribute("aria-label",t(label));s.name=key;
   if(blank||!options.length){const a=el("option",blank||"—");a.value="";s.append(a)}
-  for(const value of options){const a=el("option",key==="market"?t(regions[value]):value);a.value=value;s.append(a)}
+  for(const value of options){const a=el("option",key==="market"?t(regions[value]):key==="gear"?gearTitle(value):value);a.value=value;s.append(a)}
   s.value=state[key];s.disabled=options.length<1||(options.length===1&&!blank);
   s.onchange=()=>{
    const previous=state[key];state[key]=s.value;
@@ -759,14 +784,15 @@ window.LanePlanner=(()=>{
   if(trims.length)fields.append(pick("Trim|版本|配置","trim",trims,t("All trims|全部版本|全部配置")));else modelChoice.className="mx-wide";
   if(state.trim)pool=pool.filter(r=>grades(r).includes(state.trim));
   for(const [key,label] of [["engine","Engine / motor|引擎或電動機|发动机或电机"],["gear","Transmission|變速箱|变速箱"],["drive","Drivetrain|驅動方式|驱动方式"]]){
-   const opts=pool.some(r=>r[key])?unique(pool.map(r=>r[key]||"—")).sort():[];
+   const option=r=>(key==="gear"?window.LaneMarket.transmission(r.gear):r[key])||"—";
+   const opts=pool.some(r=>r[key])?unique(pool.map(option)).sort():[];
    if(!opts.includes(state[key]))state[key]=opts.length===1?opts[0]:"";
    const n=pick(label,key,opts,opts.length>1?choose:"");
    if(key==="engine")n.className="mx-wide";
-   if(opts.length||!state.model)fields.append(n);if(opts.length)pool=pool.filter(r=>(r[key]||"—")===state[key]);
+   if(opts.length||!state.model)fields.append(n);if(opts.length)pool=pool.filter(r=>option(r)===state[key]);
   }
-  row=pool.length===1?pool[0]:null;
-  if(row?.market){
+  row=pool.length===1?pool[0]:sharedTransmission(pool);
+  if(row?.market&&!row.grouped){
    const options=window.LaneToyotaCA?.grades(row)||[];
    if(!options.includes(state.grade))state.grade="";
    if(options.length){
@@ -776,7 +802,7 @@ window.LanePlanner=(()=>{
    Object.assign(row,window.LaneMarket.match(row));
   }
   profile=row?.rules||(row?.verified?data.profiles[row.profile]:null);
-  comparisons=profile?window.LaneMarket.comparisons(row):{};
+  comparisons=profile&&!row.grouped?window.LaneMarket.comparisons(row):{};
   const [odo,k]=field(unit()==="mi"?"Odometer · mi|里數 · mi|里程 · mi":"Odometer · km|里數 · km|里程 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
   odo.className="mx-wide";fields.append(odo,roadYear,roadMonth);
   const alert=note("");alert.setAttribute("role","alert");
@@ -800,7 +826,7 @@ window.LanePlanner=(()=>{
    hero.append(el("div",row?ttl():t(regions[state.market])+" · "+years.at(-1)+" – "+years[0],"mx-tag"),
     subhead(row?scopeTitle():"Time or distance, whichever comes first.|時間或里數，以先到者為準。|时间或里程，以先到者为准。"),
     note(row?scopeNote():t("Choose where your car was first sold, then its year and make. Even a car that’s rarely driven can reach a service date before it reaches the mileage limit.|請先選擇愛車最初銷售的市場，再選年份和品牌。即使很少開車，也可能先到保養期限。|请先选择爱车最初销售的市场，再选年份和品牌。即使很少开车，也可能先到保养期限。")));
-   if(pool.length>1&&state.drive&&state.gear&&state.engine)hero.append(note(t("Choose a trim to match the brake equipment.|請選擇版本以核對煞車配備。|请选择配置以核对制动设备。")));
+   if(!row&&pool.length>1&&state.drive&&state.gear&&state.engine)hero.append(note(t("Choose a trim to match the brake equipment.|請選擇版本以核對煞車配備。|请选择配置以核对制动设备。")));
    results.replaceChildren(hero);
    if(row)cite(results,refs(row));
    results.append(note(t("Vehicle listings and service schedules come from different sources. Coverage varies by year and configuration. Check your manual for the full list of work.|車型資料與保養表來自不同來源，涵蓋範圍視年份及配置而定。完整保養項目請參閱車主手冊。|车型数据与保养表来自不同来源，覆盖范围取决于年份和配置。完整保养项目请查看车主手册。")));
@@ -1060,7 +1086,7 @@ window.LanePlanner=(()=>{
   const checks=all.filter(x=>inspections.has(x.id)&&!(cleanBrakes&&x.id==="brakes"));
   const entries=all.filter(x=>x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
-  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,row.gear,row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
+  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,gearName(row.gear),row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
   if(row.market)sourceInfo(top);
   toyotaVisits(top,km,start,now);
   cite(top,refs(row));

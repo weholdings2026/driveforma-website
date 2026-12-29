@@ -68,7 +68,7 @@ for(const [market,years] of Object.entries(directory)){
  // Track all Toyota configurations, including the brand-only reminders
  // that predate the original manual-only inventory. No user data involved.
  const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0,checklists:0,specificChecklists:0,generalChecklists:0,dealerGuidance:0,trimOptions:0};
- const toyotaModels={};
+ const toyotaModels={},transmissions=new Set();
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
  const numeric={specific:0,monitor:0,brand:0};
@@ -111,6 +111,7 @@ for(const [market,years] of Object.entries(directory)){
    const key=JSON.stringify([year,make,model,engine,gear,drive]);
    assert(!seen.has(key),"Ambiguous configuration "+key);seen.add(key);
    if(make==="Mazda"&&curated.some(r=>r.year===+year&&byModel(model.replace(/ (?:4WD|AWD|2WD|FWD|RWD|GT|Turbo|4-Door|5-Door|4DR|5DR|Sport)\b.*$/i,"").replace(/^Mazda(?=\d)/i,""))===byModel(r.model.replace(/^Mazda(?=\d)/i,""))))continue;
+   if(gear&&window.LaneMarket.transmission(gear)==="unknown")transmissions.add(gear);
    const result=match({market,year:+year,make,model,engine,gear,drive,kind});
    const {rules,sources,scope}=result;
    if(make==="Toyota"){
@@ -169,6 +170,7 @@ for(const [market,years] of Object.entries(directory)){
  for(const [id,item] of limited)if(outcomes.get(id)==="specific")single[item]=(single[item]||0)+1;
  const oneService=Object.values(single).reduce((total,n)=>total+n,0);
  assert(oneService<=progress.specific);
+ console.log("Lane transmission review",market,JSON.stringify([...transmissions]));
  console.log("Lane Toyota coverage",market,JSON.stringify(toyota));
  for(const [year,models] of Object.entries(toyotaModels))console.log("Lane Toyota review",year,JSON.stringify(models));
  console.log("Lane single item",market,JSON.stringify(single));
