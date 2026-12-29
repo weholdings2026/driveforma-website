@@ -2375,7 +2375,7 @@ async function tests(files,origin="https://preview.example"){
  ok(filter("driveline")==="fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
  ok(filter("變速箱")==="at,mt","transmission search");
  ok(filter("")==="bf,fm,rm,fr,rr,bs,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,sh,be,tr,ti,ro,vs,wa,wb","component order");
- for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","be,tr,ti,vs"],["tyre repai","be,tr"],["rear shocks","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
+ for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","be,tr,ti,vs"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
@@ -2533,6 +2533,8 @@ async function tests(files,origin="https://preview.example"){
    const titles=group.children[1].children.map(label=>label.children[1]);
    ok(titles.every((t,i)=>!i||titles[i-1].localeCompare(t,"en")<=0),"alphabetical services in "+group.children[0].textContent);
  }
+ const suspension=g("choices").children.find(group=>group.children[0].textContent==="Suspension");
+ ok(suspension.children[1].children.length===1&&suspension.children[1].children[0].children[1]==="Shock absorber replacement","one shock option for either axle");
  const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
  ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
  const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
@@ -2586,7 +2588,13 @@ async function tests(files,origin="https://preview.example"){
  for(const [name,code] of [["Rear shocks","zH"],["Tire repair","P"],["Valve stems","zI"],["Apply bead seal","zE"],["Adjust toe","zW"]]){
   g("paste").value=name;click("import");ok(g("preview").href.endsWith("#2EXXXX"+code+"1"),"distinct work "+name);
  }
- g("paste").value="Tire leak, Replace front shocks, Valve stem seals, Declined bead seal, Cabin air filter";click("import");
+ for(const note of ["Replace front shocks","Replace both front shocks. LF shock is leaking.","Replacement of shocks","Suspension shock replacement","R&R front left shock","Rear shock replacement (both)","Shock absorber replacement","Replace front and rear shocks","Replace front shocks\nReplace rear shocks","更換前避震器","更换后减振器","뒤 쇼크 업소버 교환"]){
+  g("paste").value=note;click("import");
+  ok(g("total").textContent==="1"&&g("preview").href.endsWith("#2EXXXXzH1"),"same guide for "+note);
+ }
+ g("paste").value="Alignment after front shock replacement";click("import");
+ ok(g("preview").href.endsWith("#2EXXXXzW1"),"alignment after shock work is a separate recommendation");
+ g("paste").value="Tire leak, Front shock is leaking, Declined rear shocks, Replace shock mounts, Valve stem seals, Declined bead seal, Cabin air filter";click("import");
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"do not infer an ambiguous or declined repair");
  const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
  ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===33,"full guide including extra brake service");
@@ -2605,6 +2613,11 @@ async function tests(files,origin="https://preview.example"){
      ok(test.get("ln-shift").hidden===!["at","mt"].includes(c.key),"shift advice only on transmissions");
      if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗","세척"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯","필터"][lang]:["synchronizer","同步環","同步环","동기화 링"][lang]),"what a fluid service can fix");
      ok(test.get("ln-damper").hidden===(c.key!=="bt"),"hydraulic damper only for tensioner");
+     if(c.key==="sh"){
+      ok(c.names[lang]===["Shock absorber replacement","更換避震器","更换减振器","쇼크 업소버 교환"][lang],"general shock title "+lang);
+      ok(text("caption")===["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"][lang],"shock diagram applies to either axle "+lang);
+      ok([24,84].every(x=>art.includes("translate("+x+" 4) rotate(90)")),"shock diagram shows both possible locations "+lang);
+     }
      if(c.key==="bt")ok(text("damper-text").includes(["seal","油封","油封","밀봉"][lang]),"explain tensioner oil seal");
      if(["fm","fr","rm","rr","bs"].includes(c.key))ok(/vibrat|震動|振动|진동|떨/.test(text("symptoms")),"brake vibration "+c.key);
      ok(text("why-title").endsWith(lang===1||lang===2?"？":"?")&&text("why-title").length>5,"customer question "+c.key);
