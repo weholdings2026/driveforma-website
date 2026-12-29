@@ -2105,7 +2105,7 @@ async function tests(files,origin="https://preview.example"){
   for(const m of src.matchAll(/ id="([^"]+)"/g)){ok(!dom[m[1]],"Duplicate ID "+m[1]);dom[m[1]]=new El(m[1])}
   const get=id=>{ok(!!dom[id],id);return dom[id]};
   const doc={documentElement:{},createElement:t=>new El(t),getElementById:get};
-  const window={location:{hash,origin,pathname,replace:url=>{window.redirect=url}},addEventListener:(n,f)=>window[n]=f,scrollTo(){}};
+  const window={history:{replaceState:(_,title,path)=>{window.normalized=path}},location:{hash,origin,pathname,search:"?source=QR",replace:url=>{window.redirect=url}},addEventListener:(n,f)=>window[n]=f,scrollTo(){}};
   const nav={clipboard:{writeText:async t=>{nav.text=t}}};
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
@@ -2342,6 +2342,13 @@ async function tests(files,origin="https://preview.example"){
  sel("year","");
  ok(options().join()===full.join()&&g("preview").href.endsWith("XXXXFRK3"),"Any restores generic guide");
  sel("year","2025");sel("model","M9");await click("copy");
+ for(let mask=0;mask<16;mask++){
+  const path="/"+[..."lane"].map((c,i)=>mask&(1<<i)?c.toUpperCase():c).join("");
+  for(const slash of ["","/"]){
+   const alias=run("index.html","#2E25M9FRK3",path+slash);
+   ok(alias.window.normalized===(path+slash==="/lane"?undefined:"/lane?source=QR#2E25M9FRK3"),"public path "+path+slash);
+  }
+ }
  const live=nav.text.split('\n').pop();ok(live===guideURL+"#2E25M9FRK3","example "+live);
  const sample=nav.text;
  ok(!files["index.html"].includes("__WORKSPACE__")&&!files["index.html"].includes("advisor.js"),"public guide isolation");

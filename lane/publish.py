@@ -4,6 +4,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from itertools import product
 from datetime import datetime, timezone
 
 src = Path(__file__).resolve().parent / "public"
@@ -127,6 +128,20 @@ schedule_files = ["schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-k
 (guide / "schedules.js").write_text("\n".join((src / n).read_text(encoding="utf-8") for n in schedule_files), encoding="utf-8")
 for folder in (guide, legacy):
     (folder / "index.html").write_text(lane_html, encoding="utf-8")
+
+# Render's static paths are case-sensitive. Only alias the public entry page.
+# All assets keep their absolute /lane/ paths. Never copy the advisor folder.
+for spelling in product(*[(c, c.upper()) for c in "lane"]):
+    name = "".join(spelling)
+    if name == "lane":
+        continue
+    alias = root / name
+    if alias.exists() and alias.samefile(guide):  # local case-insensitive volume
+        continue
+    if alias.exists() or alias.with_suffix(".html").exists():
+        raise SystemExit("Lane alias would overwrite " + name)
+    alias.mkdir()
+    (alias / "index.html").write_text(lane_html, encoding="utf-8")
 
 from vehicles import build as build_vehicles
 build_vehicles(guide)

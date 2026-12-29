@@ -4,6 +4,12 @@
   window.location.replace("https://driveforma.ai/lane"+window.location.hash);
   return;
  }
+ // Render serves the same guide at every capitalisation. Fold only the
+ // public path, keeping the query and case-sensitive customer code intact.
+ const {pathname:entryPath,search:entrySearch,hash:entryHash}=window.location;
+ if(/^\/lane\/?$/i.test(entryPath)&&entryPath!=="/lane"){
+  window.history?.replaceState(null,"","/lane"+(entrySearch||"")+entryHash);
+ }
  const get=id=>document.getElementById("ln-"+id);
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};

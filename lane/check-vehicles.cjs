@@ -65,6 +65,10 @@ for(const [market,years] of Object.entries(directory)){
   const old=outcomes.get(id);
   if(!old||rank.indexOf(old)<rank.indexOf(type))outcomes.set(id,type);
  }
+ // Track all Toyota configurations, including the brand-only reminders
+ // that predate the original manual-only inventory. No user data involved.
+ const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0};
+ const toyotaModels={};
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
  const numeric={specific:0,monitor:0,brand:0};
@@ -109,6 +113,15 @@ for(const [market,years] of Object.entries(directory)){
    if(make==="Mazda"&&curated.some(r=>r.year===+year&&byModel(model.replace(/ (?:4WD|AWD|2WD|FWD|RWD|GT|Turbo|4-Door|5-Door|4DR|5DR|Sport)\b.*$/i,"").replace(/^Mazda(?=\d)/i,""))===byModel(r.model.replace(/^Mazda(?=\d)/i,""))))continue;
    const result=match({market,year:+year,make,model,engine,gear,drive,kind});
    const {rules,sources,scope}=result;
+   if(make==="Toyota"){
+    toyota.total++;toyota[scope]++;
+    const ids=Object.keys(rules);
+    if(ids.length===1&&ids[0]==="visit")toyota.visitOnly++;
+    if(ids.length===1&&ids[0]==="oil")toyota.oilOnly++;
+    if(market==="CA"&&scope!=="specific"&&scope!=="monitor"){
+     (toyotaModels[year]||=[]).push([model,engine,gear,drive,kind]);
+    }
+   }
    for(const [id,marks] of Object.entries(result.marks||{})){
     assert(marks.length&&rules[id]&&marks[0].every((v,i)=>v===rules[id][i]),"First mark "+key+" "+id);
     assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
@@ -139,6 +152,8 @@ for(const [market,years] of Object.entries(directory)){
  for(const [id,item] of limited)if(outcomes.get(id)==="specific")single[item]=(single[item]||0)+1;
  const oneService=Object.values(single).reduce((total,n)=>total+n,0);
  assert(oneService<=progress.specific);
+ console.log("Lane Toyota coverage",market,JSON.stringify(toyota));
+ for(const [year,models] of Object.entries(toyotaModels))console.log("Lane Toyota review",year,JSON.stringify(models));
  console.log("Lane single item",market,JSON.stringify(single));
  console.log("Lane original backlog",market,JSON.stringify({...progress,oneService,rotationOnly:single.rotate||0,absent:pending.size,remaining:progress.brand+progress.manual+pending.size}));
  console.log("Lane outstanding",market,JSON.stringify(sorted));
