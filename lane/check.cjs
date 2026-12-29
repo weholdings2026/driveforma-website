@@ -2778,6 +2778,11 @@ async function tests(files,origin="https://preview.example"){
  ok(hasText("For reference only")&&hasText("No first-on-road date")&&hasText("100,000 km"),"mileage plan without in-service date");
  choose("roadYear","2017");choose("roadMonth","04");schedule();
  ok(hasText("For reference only")&&!hasText("No first-on-road date"),"date supplied");
+ mw.fetch=async()=>reply({ErrorCode:"6",Make:"MAZDA",ModelYear:"2018",Model:"Mazda3",Trim:"Touring",DisplacementL:"2.5",DriveType:"FWD"});
+ await look("JM1BN1V30J1000000");
+ ok(control("model").value==="Mazda3"&&control("engine").value==="2.5L I4"&&control("drive").value==="FWD"&&!control("gear").value&&!control("trim").value&&query(n=>n.textContent.includes("Choose below · Trim / Transmission")),"retain known Mazda fields when only US trim is decoded");
+ choose("trim","GT");choose("gear","manual");
+ ok(query(n=>n.textContent.startsWith("2018 Mazda3 GT · Confirm"))&&!query(n=>n.textContent.includes("Mazda3 Touring"))&&control("engine").value==="2.5L I4"&&control("gear").value==="manual","show local trim after the driver completes a VIN match");
  const cx={ErrorCode:"6",Make:"MAZDA",ModelYear:"2025",Model:"CX-5",Trim:"GT",DriveType:"AWD"};
  mw.fetch=async()=>reply(cx);
  await look("JM3KFBCD4S0000000");

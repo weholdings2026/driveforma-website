@@ -909,7 +909,10 @@ window.LanePlanner=(()=>{
   box.append(label,lookup,help,status);fields.append(box);
   return status;
  }
- function vinSummary(v){return [v.year,v.make,v.model,v.trim].filter(Boolean).join(" ")}
+ function vinSummary(v){
+  const make=normalized(v.make)==="MAZDA"&&/^Mazda\d/i.test(v.model)?"":v.make;
+  return [v.year,make,v.model,v.trim].filter(Boolean).join(" ");
+ }
  function build(lookupComplete=false){
   const v=decoded;
   const suggest=key=>v&&!pickedByHand.has(key)&&!state[key];
@@ -1007,7 +1010,11 @@ window.LanePlanner=(()=>{
    Object.assign(row,window.LaneMarket.match(row));
   }
   if(v){
-   const summary=vinSummary(v);
+   // A decoded trim can use another market’s name. Once the driver
+   // chooses a local trim, the confirmation must reflect that choice.
+   const hasTrimField=trims.length||row?.grade!==undefined;
+   const summary=vinSummary({year:v.year,make:state.make||v.make,model:state.model||v.model,
+    trim:hasTrimField?state.trim||state.grade:v.trim});
    const next=pending.length?t("Choose below|請在下方選擇|请在下方选择|아래에서 선택해 주세요")+" · "+pending.join(" / "):
     !v.trim&&!state.trim&&!state.grade?t("Trim unavailable. Check the details below.|未能識別版本，請核對以下資料。|未能识别配置，请核对以下信息。|트림을 확인하지 못했습니다. 아래 정보를 확인하세요."):
     t("Confirm the details below.|請核對以下資料。|请核对以下信息。|아래 정보를 확인하세요.");

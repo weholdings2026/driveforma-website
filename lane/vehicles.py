@@ -194,17 +194,37 @@ def collect(task):
         print("Lane catalogue input unavailable",market,str(src).split("/")[-1],type(err).__name__,getattr(err,"code",""))
         return set()
 
+def canadian_slice(src, year, kind):
+    # Three feeds can contain the same year and make. A complete list
+    # of years alone does not tell us whether electric cars are present.
+    if "battery-electric" in src:return kind=="BEV"
+    if "plug-in" in src:return kind=="PHEV"
+    span=re.search(r"/my(\d{4})(?:-(\d{4}))?-fuel-",src)
+    return (kind not in ("BEV","PHEV") and span is not None and
+            int(span[1])<=year<=int(span[2] or span[1]))
+
+def collect_with_retry(task):
+    batch=collect(task)
+    if not batch and task[0]=="CA":
+        for _ in range(2):
+            batch=collect(task)
+            if batch:break
+    return batch
+
 def build(directory):
     tasks=[("US",US)]+[("CA",url) for url in CA]+[("MX",year) for year in MX]
     records=set()
+    missing_ca=set()
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for batch in pool.map(collect,tasks):records.update(batch)
+        for (market,src),batch in zip(tasks,pool.map(collect_with_retry,tasks)):
+            if market=="CA" and not batch:missing_ca.add(src)
+            records.update(batch)
     fleet={}
     for region,y,brand,name,*spec in sorted(records):
         fleet.setdefault(region,{}).setdefault(str(y),{}).setdefault(brand,[]).append([name,*spec])
     # Keep the last public data for a missing market/year if a source is temporarily down.
     # Re-serialize data only. No code is imported or evaluated from the website.
-    if any(region not in fleet or len(fleet[region])<minimum for region,minimum in (("CA",23),("US",23),("MX",2))):
+    if missing_ca or any(region not in fleet or len(fleet[region])<minimum for region,minimum in (("CA",23),("US",23),("MX",2))):
         try:
             old=read("https://driveforma.ai/lane/vehicles.js").decode("utf-8")
             prefix="window.LaneVehicles="
@@ -213,14 +233,29 @@ def build(directory):
                 for market,years in previous.items():
                     if market not in ("CA","US","MX"):continue
                     for year,makes in years.items():
-                        if year in fleet.get(market,{}) or not year.isdigit() or not 2005<=int(year)<=MAX_YEAR:continue
+                        if not year.isdigit() or not 2005<=int(year)<=MAX_YEAR:continue
+                        if year in fleet.get(market,{}) and not (market=="CA" and missing_ca):continue
                         if isinstance(makes,dict) and all(re.fullmatch(r"[\w .&'-]{1,80}",make) and not make.startswith("_") and
                               isinstance(values,list) and all(isinstance(v,list) and len(v)==5 and all(isinstance(p,str) and len(p)<=140 for p in v) for v in values)
                               for make,values in makes.items()):
+                            if market=="CA" and missing_ca:
+                                for make,values in makes.items():
+                                    for row in values:
+                                        if any(canadian_slice(src,int(year),row[-1]) for src in missing_ca):
+                                            models=fleet.setdefault("CA",{}).setdefault(year,{}).setdefault(make,[])
+                                            if row not in models:models.append(row)
+                                continue
                             fleet.setdefault(market,{})[year]=makes
                             print("Lane catalogue retained year", market,year)
         except Exception as err:
             print("Previous vehicle directory unavailable",type(err).__name__)
+    for src in sorted(missing_ca):
+        restored=sum(1 for year,makes in fleet.get("CA",{}).items()
+                     for values in makes.values() for row in values
+                     if canadian_slice(src,int(year),row[-1]))
+        if not restored:
+            raise RuntimeError("Missing Canadian vehicle data: "+src.split("/")[-1])
+        print("Lane catalogue retained Canadian rows", src.split("/")[-1], restored)
     for region,years in fleet.items():
         brands={make for makes in years.values() for make in makes}
         count=sum(len(models) for makes in years.values() for models in makes.values())
