@@ -7,7 +7,10 @@ const display={
  bc:"Battery terminal service",
  oc:"Engine oil & filter",
  wb:"Wheel balancing",
- wa:"Wheel alignment",
+ sh:"Rear shock replacement (both)",
+ vs:"Tire valve stem replacement",
+ be:"Tire bead resealing",
+ wa:"Wheel alignment (toe adjustment)",
  ro:"Tire rotation",
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
@@ -75,7 +78,20 @@ function parseExcerpt(input,catalog){
  return [{name,year,model,items,missed,share:false,lang:0,state:"check",origin:"Pasted"}];
 }
 function normalizeItem(value){
- return clean(value).toLowerCase().replace(/[,.:()·\-/]/g," ").replace(/\s+/g," ").trim();
+ return clean(value).toLowerCase().replace(/^[-•*]\s*/,"").replace(/^(?:memo|recommended)\s*:\s*/,"").replace(/[,.:()·\-/]/g," ").replace(/\s+/g," ").trim();
+}
+// A repair order may include a heading and a finding in the same cell.
+// Require an explicit repair and match the entire cell. A generic tire repair
+// remains a puncture repair unless the note specifically calls for a bead seal.
+function suspensionOrWheel(q){
+ const shocks=q.replace(/^(?:replace|r&r) /,"");
+ if(/^(?:(?:both |2 |two )?rear (?:shocks|shock absorbers)(?: replacement)?|rear shock(?: absorber)? replacement|rear shock(?: absorber)? pair)(?: (?:lr|rr|left rear|right rear) shock (?:is )?leaking)?$/.test(shocks))return "sh";
+ const stems=q.replace(/^valve stems? (?:replace|change) /,"").replace(/^(?:replace|change|r&r) /,"");
+ if(/^(?:(?:both|two|2|four|4) )?(?:(?:front|rear) )?(?:(?:tires?|tyres?|wheel) )?valve stems?(?: replacement)?(?: on (?:both )?(?:front|rear) (?:wheels?|tires?|tyres?))?$/.test(stems))return "vs";
+ const bead=q.replace(/^(?:tire|tyre) repair /,"");
+ if(/^(?:(?:apply )?(?:(?:tire|tyre|wheel) )?bead (?:seal|sealing|reseal|resealing|leak repair)|reseal (?:both )?(?:(?:tire|tyre|wheel) )?beads?)(?: on (?:both )?(?:front|rear) (?:tires?|tyres?|wheels?))?(?: air (?:is )?leaking (?:from|form) (?:the )?bead)?$/.test(bead))return "be";
+ if(/^(?:adjust toe|toe adjustment|(?:adjust toe )?(?:perform )?(?:(?:4|four) )?(?:wheel )?alignment(?: (?:and )?toe adjustment)?(?: after (?:rear )?shocks? replacement)?)$/.test(q))return "wa";
+ return "";
 }
 // Match only explicit axle repairs. Generic service covers all four wheels.
 function brakeRepair(q){
@@ -95,7 +111,7 @@ function matchItem(line,catalog){
  if(!q)return "";
  const exact=catalog.find(s=>[s.short,display[s.key],...s.names].some(n=>n&&normalizeItem(n)===q));
  if(exact)return exact.key;
- const repair=brakeRepair(q);
+ const repair=brakeRepair(q)||suspensionOrWheel(q);
  if(repair)return repair;
  const aliases=[
  ["al",/^(?:replace )?alternator(?: assembly)?(?: replacement)?$/],

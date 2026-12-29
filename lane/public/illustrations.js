@@ -106,6 +106,59 @@ function draw(item,lang){
     rep(3,i=>flows("M-60 "+(65+i*57)+"l-73 21",ice,3)+arrow(-135,85+i*57,163,ice,.77))
    ,`translate(218 0) scale(${side?1:-1} 1)`))+
    flows("M218 29V219","#a5c5ff",3)+tags([46,62,140,77],[389,153,277,139]);
+ }else if(k==='sh'){
+  // Two separate rear dampers. The leaking rod seal leaves oil down one housing.
+  const mount=y=>dot(0,y,17,rim)+dot(0,y,12,rub,ink,2)+dot(0,y,6,metal,ink,2);
+  const damper=leak=>group(
+   box(-9,40,18,81,4,metal)+glint("M-4 50V96",white,3)+
+   box(-14,37,28,11,4,rim)+mount(27)+
+   box(-11,192,22,25,5,rim)+mount(222)+
+   box(-23,104,46,95,11,violet,ink,4)+glint("M-14 120V184Q-14 190 -9 191",lilac,4)+
+   glint("M15 128V182","#5545a7",4)+box(-24,178,48,8,3,rim,ink,2)+
+   box(-17,94,34,15,4,rub)+box(-26,101,52,14,5,metal)+glint("M-19 105H16",white,2)+
+   (leak?path("M3 92Q14 89 17 96L23 105Q31 106 28 119Q24 124 27 144Q26 151 20 149Q14 149 16 137L13 118Q6 127 3 119Q1 114 5 108Q11 104 3 92Z",oil,ink,2.5)+
+    glint("M12 98L18 108M21 114L22 123",white,2.5)+
+    group(motion(path("M0 -11Q-14 9 0 10Q14 9 0 -11Z",oil,ink,2.5)+dot(-2,2,1.8,white,none),"light"),"translate(32 169) rotate(-12)"):""),
+   leak?"translate(276 126) rotate(-12) translate(0 -126)":"translate(167 126) rotate(12) translate(0 -126)");
+  art=car(false)+damper(false)+damper(true)+
+   glint("M218 64V98",ice,3)+arrow(218,65,-90,ice,.8)+arrow(218,97,90,ice,.8)+
+   pal(369,44,.74,true)+tags([55,111,178,74],[383,177,300,122]);
+ }else if(k==='vs'||k==='be'){
+  // The locator shows whether the leak is at the valve or the tire-to-rim joint.
+  const stem=k==='vs',x=stem?124:138,y=stem?107:151;
+  const locator=dot(90,128,72,rub,ink,4)+radial(90,128,30,glint("M87 62l6 4","#697b9b",2.6))+
+   dot(90,128,53,metal)+dot(90,128,46,ink,ink,2)+
+   radial(90,128,5,path("M83 123L78 81H102L97 123Z",rim,ink,2.4)+glint("M85 86L88 114",sil,2))+
+   dot(90,128,18,metal)+radial(90,128,5,dot(90,116,2.5,ink,none))+dot(90,128,7,violet,ink,2)+
+   dot(124,107,4.5,rub,sil,1.6)+dot(x,y,13,none,gold,3)+
+   path(`M${x+9} ${y-10}L210 52M${x+9} ${y+10}L210 204`,none,gold,2.5,'stroke-dasharray="5 7"');
+  if(stem){
+   // Rubber snap-in stem, threaded brass neck, valve pin and separate dust cap.
+   art=locator+
+    path("M194 156L264 150V180L196 186Q186 171 194 156ZM297 150L376 156L384 186L297 180Z",metal,ink,3.5)+
+    glint("M198 161L253 156M309 156L371 161",white,3)+
+    box(264,55,33,49,5,oil)+rep(6,i=>glint(`M265 ${63+i*5}l31 -3`,"#77432c",2))+
+    box(276,46,9,13,2,metal,ink,2)+e(280,56,16,4,gold,ink,2.4)+
+    path("M262 89Q281 84 299 89L311 138Q313 147 298 150V180Q322 180 322 197Q322 211 309 212H252Q239 211 239 197Q239 180 263 180V150Q248 147 250 138Z",rub,ink,4)+
+    glint("M268 96L260 134M249 196Q252 189 266 189",sil,3.5)+
+    glint("M251 140Q280 145 310 140","#7988ab",2.2)+
+    motion(glint("M263 155V176M298 155V176",gold,4),"light")+
+    group(box(-21,-22,42,44,7,rub)+rep(5,i=>glint(`M${i*7-14} -15v23`,sil,2))+e(0,17,19,5,ink,sil,2),"translate(211 65) rotate(-19)")+
+    pal(390,46,.69)+tags([370,90,291,104],[370,221,340,170]);
+  }else{
+   // Section through the sidewall and wire bundle, with the rim flange on the left.
+   art=locator+
+    path("M186 117Q178 101 197 97Q217 94 221 116L229 170Q232 181 244 182L337 174Q350 163 363 173L394 194L381 214L349 196L239 207Q211 208 207 183L201 130Q201 120 186 117Z",metal,ink,4)+
+    glint("M190 110Q209 99 212 125L221 178Q224 195 243 194L335 186",white,3.4)+
+    path("M200 46L252 26Q259 74 296 111Q305 123 324 145L342 173L243 181Q230 181 228 167L222 121Q218 83 200 46Z",rub,ink,4)+
+    glint("M213 50Q228 78 233 121L238 158Q241 173 257 171L318 165","#8699b5",4)+
+    glint("M244 39Q250 72 281 108Q298 127 311 147",lilac,4)+
+    dot(267,140,25,ink,sil,2.4)+dot(267,140,6,oil,ink,1.5)+
+    radial(267,140,6,dot(267,126,6,oil,ink,1.5))+
+    motion(glint("M228 163Q227 184 245 182L333 175",gold,5),"light")+
+    motion(dot(206,88,7,blue,white,1.8)+dot(193,73,4.5,blue,white,1.6),"splash")+
+    pal(394,46,.69,true,blue)+tags([334,70,287,125],[303,230,277,189]);
+  }
  }else if(k==='tr'){
   art=pal(370,50,.8)+
   path("M45 184L78 97Q89 75 123 74H317Q345 78 358 98L391 184L347 203L313 144H127L92 203Z",rub,ink,5)+

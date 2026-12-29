@@ -2266,7 +2266,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 34"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 37"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -2348,7 +2348,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===34,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===37,"compatible "+hash);
   const names=new Set();
   for(const option of serviceButtons()){
    option.onclick();
@@ -2356,7 +2356,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===34,"unique library items");
+  ok(names.size===37,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===serviceButtons()[0].value,"plain service URL starts at first menu item");
@@ -2365,7 +2365,7 @@ async function tests(files,origin="https://preview.example"){
  ok(home.window.location.hash==="#services-fd","front differential has an explicit URL");
  home.window.hashchange();ok(active()==="fd","front differential survives reload");
  go("#services");
- ok(sectionTitles()==="Brakes|Driveline|Electrical & visibility|Engine|Filters & climate|Tires & wheels","six service sections");
+ ok(sectionTitles()==="Brakes|Driveline|Electrical & visibility|Engine|Filters & climate|Suspension|Tires & wheels","seven service sections");
  h("signs").open=true;
  serviceButtons().find(x=>x.value==="at").onclick();
  ok(active()==="at"&&!h("signs").open&&!h("shift").hidden&&h("shift-text").textContent.includes("filter"),"AT explanation and signs reset");
@@ -2374,19 +2374,19 @@ async function tests(files,origin="https://preview.example"){
  go("#services");
  ok(filter("driveline")==="fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
  ok(filter("變速箱")==="at,mt","transmission search");
- ok(filter("")==="bf,fm,rm,fr,rr,bs,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,tr,ti,ro,wa,wb","component order");
- for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","tr,ti"],["tyre repai","tr"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
+ ok(filter("")==="bf,fm,rm,fr,rr,bs,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,sh,be,tr,ti,ro,vs,wa,wb","component order");
+ for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","be,tr,ti,vs"],["tyre repai","be,tr"],["rear shocks","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(serviceButtons().length===34&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(serviceButtons().length===37&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
  ok(h("art").innerHTML.includes(apiNames.get("bf")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(serviceButtons().length===34,"escape clears search");
+ ok(serviceButtons().length===37,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
@@ -2536,7 +2536,7 @@ async function tests(files,origin="https://preview.example"){
  const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
  ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
  const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
- for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Tires & wheels",["ti","tr","ro","wb","wa"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
+ for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Suspension",["sh"]],["Tires & wheels",["ti","tr","ro","wb","wa","be","vs"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
  click("new");check("at");check("mt");ok(g("preview").href.endsWith("#2EXXXXzM1"),"one transmission type per guide");
  g("paste").value="ATF, MTF, cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"conflicting transmissions require review");
@@ -2567,8 +2567,29 @@ async function tests(files,origin="https://preview.example"){
  ok(g("preview").href.endsWith("#2EXXXXGYU3"),"four wheel service can accompany a repair on each axle");
  g("paste").value="Rear brake service, Cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"single-axle text is not silently expanded");
+ // A puncture, a leaking valve and a leaking bead require different explanations.
+ const repairs=[
+  "MEMO: REPLACE BOTH REAR SHOCKS. LR SHOCK IS LEAKING.",
+  "Valve Stems: REPLACE 2 VALVE STEMS ON FRONT WHEELS",
+  "*Tire Repair: APPLY BEAD SEAL ON BOTH FRONT TIRES. AIR IS LEAKING FORM BEAD",
+  "ADJUST TOE: PERFORM WHEEL ALIGNMENT AFTER SHOCKS REPLACEMENT"
+ ];
+ const fourRepairs="zWzHzIzE4";
+ for(const [prefix,head] of [["","#2EXXXX"],["VEHICLE: 2021 CX-5\nAdditional Service Recommendations\n","#2E21M5"]]){
+  g("paste").value=prefix+repairs.join("\n");click("import");
+  ok(g("total").textContent==="4"&&g("preview").href.endsWith(head+fourRepairs),"match four recommendations "+g("preview").href);
+ }
+ for(const l of "ETSK"){
+  const guide=run("index.html","#2"+l+"XXXX"+fourRepairs);
+  ok(serviceButtons(guide.get("ln-list")).map(x=>x.value).join()==="sh,be,vs,wa","four repair guides "+l);
+ }
+ for(const [name,code] of [["Rear shocks","zH"],["Tire repair","P"],["Valve stems","zI"],["Apply bead seal","zE"],["Adjust toe","zW"]]){
+  g("paste").value=name;click("import");ok(g("preview").href.endsWith("#2EXXXX"+code+"1"),"distinct work "+name);
+ }
+ g("paste").value="Tire leak, Replace front shocks, Valve stem seals, Declined bead seal, Cabin air filter";click("import");
+ ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"do not infer an ambiguous or declined repair");
  const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
- ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===30,"full guide including extra brake service");
+ ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===33,"full guide including extra brake service");
  let n=0;for(const lang of [0,1,2,3])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);
@@ -2686,6 +2707,7 @@ async function tests(files,origin="https://preview.example"){
  const walk=n=>n&&typeof n==="object"?[n,...n.children.flatMap(walk)]:[];
  const tree=()=>walk(planner.get("ln-planner")),query=f=>tree().find(f);
  ok(!files["planner.js"].includes("116,000")&&query(n=>n.placeholder==="Enter km"),"neutral odometer hint");
+ for(const id of ["sh","vs","be","wa"])ok(query(n=>n.href==="#services-"+id),"condition-based item "+id);
  const control=name=>query(n=>n.name===name);
  const choose=(key,val)=>{const n=control(key);ok(n&&!n.disabled&&n.children.some(o=>o.value===val),"select "+key+" "+val);n.value=val;n.onchange()};
  const roadOptions=()=>control("roadYear").children.slice(1).map(x=>x.value);

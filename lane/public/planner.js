@@ -478,6 +478,14 @@ window.LanePlanner=(()=>{
   return {due,review,soon,done,dueKm,dueDate,lastKm:dist.last,lastMonth:time.last==null?null:start+time.last,kmLeft,moLeft};
  }
  const koreanSources={
+  "Monroe · Shock leaks":"Monroe · 쇼크 업소버 누유",
+  "Monroe · Replacing a pair":"Monroe · 양쪽 동시 교환",
+  "Michelin · Bead and rim inspection":"Michelin · 비드 및 림 점검",
+  "Firestone · Slow tire leaks":"Firestone · 타이어 미세 누출",
+  "USTMA · Tire valves":"USTMA · 타이어 밸브",
+  "Schrader · TPMS service":"Schrader · 공기압 센서 정비",
+  "Michelin · Wheel alignment":"Michelin · 휠 얼라인먼트",
+  "Monroe · Alignment after suspension work":"Monroe · 서스펜션 작업 후 얼라인먼트",
   "SAE · Shift clutch friction": "SAE · 변속 클러치 마찰",
   "FTC · Transmission diagnosis": "FTC · 변속기 진단",
   "SAE · Manual transmission synchronizers": "SAE · 수동변속기 동기화 장치",
@@ -589,7 +597,11 @@ window.LanePlanner=(()=>{
   fm:[["B.C. Vehicle Inspection Manual · Disc brakes","https://www.bclaws.gov.bc.ca/civix/document/id/mo/mo/m0214_2025#page=94"],["Vermont DMV · Surface rust and pitting","https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Department%20of%20Motor%20Vehicles/W~Nick%20Hendry~Vermont%20Periodic%20Inspection%20Manual%20%28VPIM%29%202025%20Inspection%20Station%20Rusted%20Rotor%20Amendment~4-10-2025.pdf#page=1"],["Automotive Brake Systems · Rotor thickness","https://jameshalderman.com/wp-content/uploads/2020/09/brakes7_short_answer_ch_15.pdf#page=2"]]
  };
  serviceSources.al=serviceSources.st;
- serviceSources.ro=serviceSources.wa=serviceSources.wb;
+ serviceSources.ro=serviceSources.wb;
+ serviceSources.wa=[["Michelin · Wheel alignment","https://www.michelin.ca/en/auto/learn/tire-maintenance/wheel-alignment-balancing"],["Monroe · Alignment after suspension work","https://www.monroe.com/technical-resources/tech-tips/importance-of-alignment-shock-strut-replacement.html"]];
+ serviceSources.sh=[["Monroe · Shock leaks","https://aftermarket.monroe.com/technical-resources/servicegrams/weepage-vs-leakage-shocks-struts.html"],["Monroe · Replacing a pair","https://www.monroe.com/technical-resources/shocks-101/should-shocks-and-struts-be-replaced-in-pairs.html"]];
+ serviceSources.vs=[["USTMA · Tire valves","https://www.ustires.org/system/files/files/2024-05/Care%20and%20Service%20Passenger%20and%20Light%20Truck%20Tires%20FINAL%2006%2028%2017.pdf#page=31"],["Schrader · TPMS service","https://www.schradertpms.com/sites/default/files/2017-08/TPMS%20Best%20Practices_CA10004-02.pdf#page=1"]];
+ serviceSources.be=[["Michelin · Bead and rim inspection","https://www.michelin.ca/en/auto/learn/tire-maintenance/visual-inspection"],["Firestone · Slow tire leaks","https://www.firestonecompleteautocare.com/blog/tires/slow-tire-leak-causes/"]];
  serviceSources.rd=serviceSources.fd;
  serviceSources.fb=serviceSources.rb=serviceSources.bs;
  serviceSources.fr=serviceSources.rm=serviceSources.rr=serviceSources.fm;
@@ -1518,6 +1530,14 @@ window.LanePlanner=(()=>{
    diff.append(el("summary",t("Differential oil|差速器油|差速器油|디퍼렌셜 오일")),localDiff(),
     link(t("See the illustration|查看動畫|查看动画|그림으로 보기"),"#services-"+(state.focus==="fd"?"fd":"rd")+suffix(lang)));
    panel.append(diff);
+  }
+  // A leak or a measurement triggers these jobs. Never infer a due date from distance.
+  for(const id of ["sh","vs","be","wa"]){
+   const item=catalog.find(entry=>entry.key===id),d=el("details");
+   d.open=state.focus===id;
+   const name=id==="wa"?t("Wheel alignment & toe adjustment|四輪定位及前束調整|四轮定位及前束调整|휠 얼라인먼트 및 토 조정"):item.names[lang];
+   d.append(el("summary",name),note(item.why[lang]),link(t("See the illustration|查看動畫|查看动画|그림으로 보기"),"#services-"+id+suffix(lang)));
+   panel.append(d);
   }
   const ev=electric();
   for(const id of ev?["ac"]:["ac","me","ma","tb","of"]){
