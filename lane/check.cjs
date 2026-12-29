@@ -2113,6 +2113,36 @@ async function tests(files,origin="https://preview.example"){
    }
    ok(result.sources.every(u=>u.startsWith("https://")),"source "+row.make);
  }
+ // The same nameplate can change service frequency across years and gearboxes.
+ const canadianToyota=(year,model,engine,gear,drive="",grade="")=>probe.LaneMarket.match({market:"CA",make:"Toyota",year,model,engine,gear,drive,kind:"",grade});
+ for(const year of [2017,2018,2019,2020,2022,2023,2024,2025,2026,2027]){
+  for(const gear of ["M6","AS6"]){
+   const gr=year>=2022;
+   const x=canadianToyota(year,gr?"GR86":"86",(gr?"2.4":"2.0")+" L · 4 cyl",gear);
+   ok(x.rules.visit[0]===(gr?12000:8000)&&x.rules.oil[0]===(gr?12000:16000),"Coupe visit and oil "+year+gear);
+   ok(x.toyotaEnd===10*x.rules.visit[0]&&x.sources[0].includes("T86.year-"+year+"."),"Coupe mileage chart "+year+gear);
+   ok(gear==="M6"?!x.rules.at:!x.rules.clutchCheck,"Coupe transmission "+year+gear);
+  }
+ }
+ for(const year of [2023,2024,2025,2026]){
+  for(const gear of year<2025?["M6"]:["M6","AS8"]){
+   const x=canadianToyota(year,"GR Corolla","1.6 L · 3 cyl",gear);
+   ok(x.rules.brakeFluid[0]===(year<2025?32000:40000)&&x.rules.transfer[0]===32000&&x.rules.oil[0]===8000,"GR Corolla year "+year+gear);
+   ok(!!x.rules.shiftCheck===(gear==="M6"&&year<2026),"GR shift inspection "+year+gear);
+  }
+ }
+ for(const year of [2006,2007]){
+  for(const gear of ["A4","M5"]){
+   const x=canadianToyota(year,"Corolla","1.8 L · 4 cyl",gear);
+   ok(x.dealerGuide&&!x.toyotaMenu&&x.scope==="brand","Do not assume CE");
+   const ce=canadianToyota(year,"Corolla","1.8 L · 4 cyl",gear,"",gear==="A4"?"CE 4A":"CE 5M");
+   ok(ce.toyotaMenu&&ce.rules.cool[0]===128000&&(gear==="A4"?ce.rules.at[0]===96000&&!ce.rules.mt:ce.rules.mt[0]===64000&&!ce.rules.at),"Corolla CE powertrain "+year+gear);
+  }
+ }
+ const six05=canadianToyota(2005,"4Runner 4X4","4.0 L · 6 cyl","A5","4WD");
+ const eight05=canadianToyota(2005,"4Runner 4X4","4.7 L · 8 cyl","A5","4WD");
+ ok(!six05.rules.timingBelt&&six05.rules.plug[0]===48000&&!six05.rules.cabin&&six05.rules.transfer[0]===64000,"2005 4Runner V6");
+ ok(eight05.rules.timingBelt[1]===72&&eight05.rules.plug[0]===192000,"2005 4Runner V8");
  class El{
   constructor(n){this.name=n;this.children=[];this.attrs={};this.textContent="";this.value="";this.hidden=false;this.disabled=false}
   append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n}
@@ -2128,7 +2158,7 @@ async function tests(files,origin="https://preview.example"){
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -2708,8 +2738,14 @@ async function tests(files,origin="https://preview.example"){
  ok(at(96000)[0].includes("Replace spark plugs")&&query(n=>n.id==="mx-propService"),"Truck shaft and plug service");
  startPlan("CA","2025","Toyota","Corolla (1-mode)");choose("grade","LE CVT");at(48010);
  ok(query(n=>String(n.href).includes("maintenance-id-2663"))&&hasText("Replace brake fluid")&&!query(n=>n.id==="mx-cabin"),"Inspect, do not assume cabin replacement");
- startPlan("CA","2025","Toyota","GR Corolla");at(20000);
- ok(!milestones().length&&!query(n=>n.id==="mx-oil"),"No ordinary Corolla oil interval for GR");
+ startPlan("CA","2025","Toyota","GR Corolla");
+ ok(at(7999)[0].includes("Change engine oil")&&crossText("oil").includes("8,000 km"),"GR Corolla oil at the first visit");
+ ok(at(31847)[1].includes("Maintenance #2")&&milestones()[1].includes("Change transfer case oil")&&!milestones()[1].includes("Replace brake fluid"),"GR Corolla has no third service");
+ ok(at(40000)[0].includes("Replace brake fluid")&&!query(n=>n.id==="mx-shiftCheck"),"GR Corolla AT brake fluid");
+ startPlan("CA","2025","Toyota","GR86");
+ ok(at(7792)[0].includes("12,000 km")&&milestones()[0].includes("Change engine oil")&&crossText("oil").includes("12,000 km or 6 months"),"GR86 mileage and separate age chart");
+ ok(at(95123)[1].includes("96,000 km")&&milestones()[1].includes("Replace spark plugs")&&milestones()[1].includes("Inspect clutch fluid")&&!query(n=>n.id==="mx-at"),"GR86 manual jobs at 96k");
+ ok(at(118906)[1].includes("Replace fuel filter")&&!at(140000).length,"GR86 last published visit");
  startPlan("CA","2025","Toyota",'bZ4X AWD (18" Wheels)');choose("grade","XLE");
  ok(at(47999)[1].includes("Replace cabin air filter")&&hasText("Check electric transaxle")&&!hasText("engine oil")&&!query(n=>n.id==="mx-air"),"EV service");
  startPlan("CA","2012","Toyota","Corolla");at(64000);

@@ -35,6 +35,10 @@ window.LaneToyotaCA=(()=>{
   const {year:y,engine:e,gear:g,kind:k,drive:d}=r;
   const v=r.model.toUpperCase().replace(/[\s-]/g,"");
   const awd=d==="AWD",fwd=!d||d==="FWD";
+  if((y===2006||y===2007)&&v==="COROLLA"&&!k&&fwd&&e==="1.8 L · 4 cyl"){
+   if(g==="A4")return {"CE 4A":y===2006?390:481};
+   if(g==="M5")return {"CE 5M":y===2006?389:480};
+  }
   if(y===2021&&!k){
    if(e.startsWith("1.8 L · 4 cyl")&&g==="AV"&&fwd){
     if(v==="COROLLA")return {"LE CVT":2074};
@@ -89,6 +93,37 @@ window.LaneToyotaCA=(()=>{
   if(r.market!=="CA"||r.make!=="Toyota")return [];
   const m=menu(r);
   return m&&typeof m==="object"?Object.keys(m):[];
+ }
+ function serviceAdvantage(r,found){
+  const {model,drive:d,gear:g,engine:e}=r;
+  const full=[32000,24,16000,12],four=d==="4WD",truck=/^(Tacoma|Tundra|4Runner)/.test(model);
+  const v6=e.includes("6 cyl"),v8=e.includes("8 cyl"),standard=truck&&v6||model.startsWith("Echo");
+  const q={visit:[8000,6],oil:[8000,6],tires:[8000,6],fluidCheck:[8000,6],lights:[8000,6],
+   locks:[8000,6],airCheck:[8000,6],rotate:[16000,12],brakes:full,brakeLines:full,steering:full,
+   suspension:full,exhaust:full,fuelLines:[32000,24],valveCheck:[64000,48],cool:[128000,96,64000,48],
+   plug:standard?[48000,36]:[192000,144]};
+  if(model==="Prius")q.inverter=q.cool.slice();
+  if(/^(Avalon|Corolla|Celica|Matrix|Prius|Camry|Solara|RAV4|Highlander|Sienna)/.test(model))q.cabin=[16000,12];
+  if(g.startsWith("M"))q.mt=[64000,48];else if(g.startsWith("A"))q.at=[96000,72];
+  if(four||d==="RWD"||truck)q.rearDiff=[64000,48];
+  if(four){
+   q.transfer=[64000,48];
+   if(truck||/^(Sequoia|Sienna)/.test(model))q.propService=[16000,12];
+  }
+  if(v8||v6&&!truck)q.timingBelt=[144000,72];
+  return found(q,"https://toyotaspace.com/wp-content/uploads/2025/06/2004-05-Schedule-E.pdf","specific",
+   "Archived Toyota Service Advantage+ chart for 2005. Both visit types include oil and filter. Check the supplement for severe driving.|2005 年 Toyota Service Advantage+ 存檔保養表。兩類保養均包括換機油和濾芯。嚴苛行車請核對手冊附錄。|2005 年 Toyota Service Advantage+ 存档保养表。两类保养均包括更换机油和机滤。严苛行驶请核对手册附录。",
+   {toyotaCycle:"classic"});
+ }
+ function corollaCE(r,id,found,guide){
+  const auto=r.gear==="A4",prefix=menuBase+"COR.year-"+r.year+".model-BR32E"+(auto?"P":"M")+".maintenance-id-"+id+".type-milage.count-";
+  const sources=[1,80001].map(n=>prefix+n+".average-1333.pdf");
+  const q={visit:[8000,0],oil:[8000,0],cabin:[16000,0],heaterCheck:[16000,0],cool:[128000,0,0,0]};
+  if(auto)q.at=[96000,0,0,0];else q.mt=[64000,0,0,0];
+  const marks={cabin:Array.from({length:9},(_,i)=>[(i+1)*16000,0])};
+  return found(q,sources[0],"specific",
+   "Corolla CE sedan. Both visits include oil and filter. Check the Canadian menu for age limits and the full inspection list.|Corolla CE 房車。兩類保養均包括換機油和濾芯。請查加拿大原廠保養表的時間上限及完整檢查項目。|Corolla CE 轿车。两类保养均包括更换机油和机滤。请查加拿大原厂保养表的时间上限及完整检查项目。",
+   {toyotaCycle:"ce",toyotaEnd:144000,toyotaMenu:id,marks,sources:[...sources,guide].filter(Boolean)});
  }
  function classic(r,found){
   const {year:y,engine:e,gear:g,kind:k,drive:d}=r;
@@ -148,25 +183,77 @@ window.LaneToyotaCA=(()=>{
    {toyotaCycle:"classic",pumpCheck:y>=2014&&/^COROLLA(?!MATRIX)/.test(v)&&e.startsWith("1.8 L")});
  }
 
+ // Toyota Canada lookup, mileage from new. Pairs are model code and
+ // Toyota maintenance ID for the manual, then the automatic. The grade used
+ // for each comparison is shown because the catalogue can group several.
+ const coupe={
+  2017:["ZNAA1M",1554,"ZNAA1T",1555],
+  2018:["ZNAA1M",1807,"ZNAA1T",1810],
+  2019:["ZNAA1M",1831,"ZNAA1T",1834],
+  2020:["ZNAA1M",1966,"ZNAA3T",1969],
+  2022:["ZNBB6M",2272,"ZNBC6T",2273],
+  2023:["ZNBB6M",2331,"ZNBC6T",2330],
+  2024:["ZNBB6M",2622,"ZNBC6T",2623],
+  2025:["ZNBB6M",2719,"ZNBF6T",2717],
+  2026:["ZNBB6M",2847,"ZNBF6T",2844],
+  2027:["ZNBB6M",2904,"ZNBF6T",2902]
+ };
+ const hatch={
+  2023:["ABAAEM",2413],2024:["ABAAEM",2546],
+  2025:["ABAAEM",2664,"ABAAET",2690],2026:["ADADEM",2878,"ADADET",2879]
+ };
+ function sports(r,found,guide){
+  const {year:y,kind:k,gear:g,engine:e,drive:d,model}=r;
+  const gr=model==="GR86",cor=model==="GR Corolla",manual=g==="M6";
+  if(k||!manual&&g!==(cor?"AS8":"AS6")||d&&d!==(cor?"AWD":"RWD"))return;
+  if(cor?!hatch[y]||e!=="1.6 L · 3 cyl":
+    !coupe[y]||model!==(y>=2022?"GR86":"86")||e!==(gr?"2.4":"2.0")+" L · 4 cyl")return;
+  const [code,id]=(cor?hatch:coupe)[y].slice(manual?0:2);
+  if(!id)return;
+  const edition=cor?manual?y<2025?"GR Corolla":"GR Corolla MT":"GR Corolla Premium AT":
+   gr?manual?"GR86 MT":y>=2025?"GR86 Premium AT":"GR86 AT":manual?"86 6M":y===2020?"86 6A GT":"86 6A";
+  const url=menuBase+(cor?"GRA":"T86")+".year-"+y+".model-"+code+".maintenance-id-"+id+".type-";
+  const sources=[url+"milage.count-1.average-1333.pdf"];
+  // The mileage chart contains projected dates. Use months only from
+  // the separate age chart or an applicable Canadian supplement.
+  const timed=id===2719;
+  if(timed)sources.push(url+"age.count-1.pdf");
+  const step=gr?12000:8000,end=step*10,measure=cor?2:4;
+  const every=n=>[step*n,timed?6*n:0];
+  const q={visit:[step,!gr||timed?6:0],oil:every(gr||cor?1:2),rotate:every(1),
+   tires:every(1),brakes:every(1),fluidCheck:every(1),airCheck:every(1),cabinCheck:every(1),
+   brakeMeasure:every(measure),batteryCheck:every(measure),brakeFluid:every(cor?(y<2025?4:5):gr?4:6)};
+  if(gr){
+   if(manual&&y>=2023)q.clutchCheck=every(2);
+   if(!manual&&[2022,2024,2025,2027].includes(y))q.at=[96000,0,0,0];
+   q.plug=[96000,timed?60:0,0,0];
+   q.fuelFilter=[120000,0,0,0];
+  }else if(cor){
+   Object.assign(q,{steering:every(2),suspension:every(2),shaftBolts:every(2),transfer:every(4)});
+   if(id!==2664)q.rearDiff=every(4);
+   if(y<2025)q.shiftCheck=every(3);
+   if(id===2664)q.shiftCheck=[48000,0,0,0];
+  }else q.heaterCheck=every(2);
+  const marks={};
+  for(const key of ["brakeFluid","transfer","rearDiff","shiftCheck","shaftBolts","clutchCheck"]){
+   if(q[key])marks[key]=Array.from({length:Math.floor(end/q[key][0])},(_,i)=>q[key].slice(0,2).map(a=>a*(i+1)));
+  }
+  const label=y+" "+edition;
+  return found(q,sources[0],"specific",
+   "Toyota Canada chart for "+label+". Confirm your trim and any time limits with Toyota. Rotate only matching tires.|依據加拿大 Toyota "+label+" 保養表。請向原廠確認車型和時間上限，只為規格相容的輪胎換位。|依据加拿大 Toyota "+label+" 保养表。请向原厂确认车型和时间上限，仅为规格相容的轮胎换位。",
+   {toyotaCycle:gr?"gr86":cor?"grCorolla":"coupe",toyotaMenu:id,toyotaEnd:end,marks,sources:[...sources,guide].filter(Boolean)});
+ }
+
  function match(r,found,guide){
   const {year:y,kind:k,gear:g,engine:e}=r;
   const name=r.model.toUpperCase();
   const ev=k==="BEV"||k==="FCEV";
+  if(y===2005&&!ev&&/^(?:4RUNNER|AVALON|CAMRY|CELICA|COROLLA|ECHO|HIGHLANDER|MATRIX|PRIUS|RAV4|SEQUOIA|SIENNA|TACOMA|TUNDRA)\b/.test(name))return serviceAdvantage(r,found);
   if(!ev&&supplements[y]&&/^(?:4RUNNER|AVALON|CAMRY|COROLLA|FJ CRUISER|HIGHLANDER|MATRIX|PRIUS|RAV4|SEQUOIA|SIENNA|SOLARA|TACOMA|TUNDRA|VENZA|YARIS)\b/.test(name))return classic(r,found);
-  if(!k&&["AS6","M6"].includes(g)&&(name==="86"&&y===2019&&e.startsWith("2.0 L · 4 cyl")||
-     name==="GR86"&&y>=2022&&y<=2026&&e.startsWith("2.4 L · 4 cyl"))){
-   const books={
-     "2019": "documents/manuals/en/OMS1019U/OMS1019U.pdf#page=20",
-     "2023": "pdf/2023_owners_supplement_en.pdf#page=25",
-     "2024": "documents/manuals/en/C0C022024B01-U/C0C022024B01-U.pdf#page=25",
-     "2025": "documents/manuals/en/C0C022025B01-U/C0C022025B01-U.pdf#page=26",
-     "2026": "pdf/2026_owners_supplement_en.pdf#page=26"
-   };
-   const book=y===2022?"https://s3.amazonaws.com/toyota.site.p01/toyota/manuals/OM55555U/OM55555U.pdf#page=24":"https://www.toyota.ca/content/dam/toyota/"+books[y];
-   return found({visit:[8000,6]},book,"specific","Only the service visit is confirmed. Use Toyota’s Canadian menu to verify oil and other work for this sports car before booking.|僅核實了回廠週期。預約前請從 Toyota 加拿大保養表核實此跑車的換油及其他項目。|仅核实了到店周期。预约前请从 Toyota 加拿大保养表核实该跑车的换油及其他项目。");
-  }
+  if(["86","GR86","GR COROLLA"].includes(name))return sports(r,found,guide);
   const m=menu(r);
   const id=typeof m==="number"?m:m&&Object.hasOwn(m,r.grade)?m[r.grade]:0;
+  if([389,390,480,481].includes(id))return corollaCE(r,id,found,guide);
   if(id){
    // Generated PDFs use a single axis. Ignore example dates calculated from
    // average driving. Do not invent a monthly limit for distance-only jobs.
@@ -207,9 +294,11 @@ window.LaneToyotaCA=(()=>{
     "Typical Toyota Canada cycle for normal use. Lane hasn’t verified this exact configuration. Confirm the oil specification, brake fluid timing and any extra work for towing, dust or short trips in Toyota’s menu.|加拿大 Toyota 一般行車週期，尚未核實此具體配置。請查原廠保養表，確認機油規格、煞車油週期及拖車、多塵或短程行駛的額外要求。|加拿大 Toyota 一般行驶周期，尚未核实此具体配置。请查原厂保养表，确认机油规格、制动液周期及拖车、多尘或短途行驶的额外要求。",
     {toyotaCycle:"general",sources:[cycle,fluids,guide]});
   }
-  if(!ev&&y>=2005&&y<=2007){
-   return found({visit:[8000,6],oil:[8000,6]},"https://www.newmarkettoyota.ca/oil-changes/","brand",
-    "Canadian dealer guidance for older models. Lane hasn’t verified the full factory menu for your vehicle. Check the original supplement for filters, brakes, coolant and spark plugs.|加拿大經銷商的舊款車指引，尚未核實完整原廠保養表。請查原車手冊附錄所列濾芯、煞車、冷卻液及火花塞週期。|加拿大经销商的旧款车指引，尚未核实完整原厂保养表。请查原车手册附录所列滤芯、制动、冷却液及火花塞周期。",{dealerGuide:true});
+  if(!ev&&y>=2006&&y<=2007){
+   const dealer="https://www.newmarkettoyota.ca/oil-changes/",service="https://www.toyota.ca/en/owners/service/";
+   return found({visit:[8000,6],oil:[8000,6],tires:[8000,6],airCheck:[8000,0],cabinIfFitted:[16000,12]},dealer,"brand",
+    "Oil timing comes from a Canadian dealer. Tire and filter guidance is from Toyota Canada. Lane hasn’t verified the complete factory menu for this vehicle.|換油週期來自加拿大經銷商。輪胎及濾芯指引來自加拿大 Toyota，尚未核實此車的完整原廠保養表。|换油周期来自加拿大经销商。轮胎及滤芯指引来自加拿大 Toyota，尚未核实此车的完整原厂保养表。",
+    {dealerGuide:true,sources:[dealer,service,guide].filter(Boolean)});
   }
  }
  return {match,grades};

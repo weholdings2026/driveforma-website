@@ -67,7 +67,7 @@ for(const [market,years] of Object.entries(directory)){
  }
  // Track all Toyota configurations, including the brand-only reminders
  // that predate the original manual-only inventory. No user data involved.
- const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0,checklists:0,trimOptions:0};
+ const toyota={total:0,specific:0,monitor:0,brand:0,manual:0,visitOnly:0,oilOnly:0,checklists:0,specificChecklists:0,generalChecklists:0,dealerGuidance:0,trimOptions:0};
  const toyotaModels={};
  const count={specific:0,monitor:0,brand:0,manual:0};
  // Count actual interval availability separately from the source classification.
@@ -118,7 +118,14 @@ for(const [market,years] of Object.entries(directory)){
     const ids=Object.keys(rules);
     if(ids.length===1&&ids[0]==="visit")toyota.visitOnly++;
     if(rules.oil&&ids.every(k=>["visit","oil","oilSevere"].includes(k)))toyota.oilOnly++;
-    if(result.toyotaCycle)toyota.checklists++;
+    if(result.dealerGuide)toyota.dealerGuidance++;
+    if(result.toyotaCycle){
+     toyota.checklists++;
+     if(scope==="specific")toyota.specificChecklists++;else toyota.generalChecklists++;
+     assert(rules.visit?.[0]>0&&ids.some(k=>!["visit","oil","oilSevere"].includes(k)),"Empty Toyota checklist "+key);
+     if(result.toyotaMenu)assert(result.sources[0].includes("maintenance-id-"+result.toyotaMenu+"."),"Menu source "+key);
+     if(kind==="BEV")assert(!rules.oil&&!rules.air&&!rules.plug,"EV with engine work "+key);
+    }
     if(market==="CA"){
      const vehicle={market,year:+year,make,model,engine,gear,drive,kind};
      for(const grade of window.LaneToyotaCA.grades(vehicle)){

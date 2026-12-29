@@ -2141,14 +2141,6 @@
    return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2014_war_and_maint.pdf#page=36","specific","The U.S. XV Crosstrek chart covers both powertrains. Repeated short trips or extreme cold shorten oil service. High humidity or mountain driving shortens the brake fluid interval. See pages 36–37 for severe-use CVT and differential fluid requirements.|美國 XV Crosstrek 保養表涵蓋兩種動力。經常短途或嚴寒行車須提早換機油。高濕度或山區行車須提早換煞車油。嚴苛使用時的無段變速箱油及差速器油要求請參閱第 36 至 37 頁。|美国 XV Crosstrek 保养表涵盖两种动力。经常短途或严寒行车须提早换机油。高湿度或山区行车须提早换制动液。严苛使用时的无级变速箱油及差速器油要求请参阅第 36 至 37 页。");
   }
 
-  // The all-model Canadian supplements specify visits. The US FR-S or
-  // Subaru BRZ parts schedule is not evidence for a Canadian 86.
-  if(ca&&b==="Toyota"&&s==="86"&&!kind&&engine.startsWith("2.0 L")&&["AS6","M6"].includes(r.gear)&&[2017,2018,2020].includes(y)){
-   const book="https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/"+y+"_owners_supplement_en.pdf#page="+(y===2020?11:26);
-   const modelInfo={2017:"https://media.toyota.ca/content/dam/media-toyota/general/specifications/17-toyota-86-brochure_EN.pdf",2018:"https://media.toyota.ca/en/releases/2018/the-true-sports-car-the-2018-toyota-86.html",2020:"https://media.toyota.ca/content/dam/media-toyota/general/unassigned/20145/20-toyota-86-brochure-en.pdf"};
-   return found({visit:[8000,6]},book,"specific","Toyota Canada’s supplement for this model year sets the service visit interval. The work varies by visit. Use the maintenance menu for your 86 to check oil, filters and transmission service. Severe use may call for extra work.|加拿大 Toyota 本年款手冊附錄列明回廠保養週期。每次項目不同，請依 86 的保養表核對機油、濾芯和變速箱保養。嚴苛使用時可能需要額外項目。|加拿大 Toyota 本年款手册附录列明到店保养周期。每次项目不同，请按 86 的保养表核对机油、滤芯和变速箱保养。严苛使用时可能需要额外项目。",{sources:[book,modelInfo[y],guide].filter(Boolean)});
-  }
-
   if(ca&&b==="Subaru"){
    if(!kind&&(y===2024||y===2025)&&((s==="BRZ"&&/^2\.4 L/.test(engine)&&/^(AS6|M6)$/.test(r.gear))||(s==="ASCENT AWD"&&/^2\.4 L/.test(engine)&&r.gear==="AV8")||(/^CROSSTREK(?: WILDERNESS)? AWD$/.test(s)&&/^2\.[05] L/.test(engine)&&r.gear==="AV8"))){
     const ref=y===2024?"https://viewer.joomag.com/2024-warranty-maintenance-roadside-assistance/0552868001697835497/p25":"https://viewer.joomag.com/2025-subaru-warranty-maintenance-roadside-assistance/0870173001761231050/p26";
