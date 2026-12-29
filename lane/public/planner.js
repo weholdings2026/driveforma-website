@@ -375,7 +375,7 @@ window.LanePlanner=(()=>{
   "Climate control service|冷氣系統清潔|空调系统清洁|냉난방 장치 정비"
  ],
  "of": [
-  "An oil change removes contaminants carried in the old oil. A hot oil flush may loosen soft deposits that cling to narrow oil passages. Routine engine flushes aren’t recommended. Follow the oil and filter schedule, even on short trips. Have heavy sludge or restricted flow diagnosed first.|換油能帶走舊機油中的雜質。熱機油清洗可能有助鬆解黏在狹窄油道內的軟油泥。日常保養毋須定期清洗，即使只行短途也要按時更換機油及濾芯。若油泥嚴重或供油不暢，請先查明原因。|换油可带走旧机油中的杂质。热机油清洗可能有助于松动附着在狭窄油道内的软油泥。日常保养无需定期清洗，即使只跑短途也要按时更换机油和机滤。若油泥严重或供油不畅，请先查明原因。|오일을 교환하면 오일에 떠 있던 이물질이 빠져나갑니다. 열간 오일 플러싱은 좁은 오일 통로에 붙은 부드러운 슬러지를 일부 떼어낼 수 있습니다. 정기적인 플러싱은 권장하지 않습니다. 단거리 위주로 주행해도 오일과 필터는 제때 교환하세요. 슬러지가 심하거나 오일 흐름이 원활하지 않다면 먼저 원인을 진단받으세요.",
+  "An oil change removes contaminants carried in the old oil. An engine oil flush may loosen soft deposits that cling to narrow oil passages. Routine engine flushes aren’t recommended. Follow the oil and filter schedule, even on short trips. Have heavy sludge or restricted flow diagnosed first.|換油能帶走舊機油中的雜質。引擎機油系統清洗可能有助鬆解黏在狹窄油道內的軟油泥。日常保養毋須定期清洗，即使只行短途也要按時更換機油及濾芯。若油泥嚴重或供油不暢，請先查明原因。|换油可带走旧机油中的杂质。发动机油路清洗可能有助于松动附着在狭窄油道内的软油泥。日常保养无需定期清洗，即使只跑短途也要按时更换机油和机滤。若油泥严重或供油不畅，请先查明原因。|오일을 교환하면 오일에 떠 있던 이물질이 빠져나갑니다. 엔진 오일 플러싱은 좁은 오일 통로에 붙은 부드러운 슬러지를 일부 떼어낼 수 있습니다. 정기적인 플러싱은 권장하지 않습니다. 단거리 위주로 주행해도 오일과 필터는 제때 교환하세요. 슬러지가 심하거나 오일 흐름이 원활하지 않다면 먼저 원인을 진단받으세요.",
   [
    ["King Bearings · Oil feed holes","https://www.kingbearings.com/wp-content/uploads/2014/10/Oil-hole-of-new-design-for-high-performance-bearings.pdf#page=2"],
    ["Wynn’s · Cleaner product data","https://www.wynns.eu/products/TDS/W51265_TDS_EN.pdf"],
@@ -388,7 +388,7 @@ window.LanePlanner=(()=>{
     "https://www.mazda.ca/en/digital-owners-manual/2025/cx-50/contents/68140800.html"
    ]
   ],
-  "Hot oil flush and sludge|熱機油清洗與油泥|热机油清洗与油泥|열간 오일 플러싱과 슬러지"
+  "Engine Oil Flush and sludge|引擎機油系統清洗與油泥|发动机油路清洗与油泥|엔진 오일 플러싱과 슬러지"
  ]
 };
  Object.assign(terms,{

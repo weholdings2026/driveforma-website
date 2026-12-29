@@ -14,7 +14,7 @@ const display={
  ro:"Tire rotation",
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
- mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":"Hot oil flush"};
+ mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":catalog.find(item=>item.key==="of").names[0]};
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 
@@ -110,10 +110,14 @@ function brakeRepair(q){
  if(/^(?:(?:replace |new )?pads? (?:replace |new )?(?:rotors?|discs?)(?: replacement)?|(?:replace |new )(?:rotors?|discs?) (?:replace |new )?pads?)$/.test(task))return side+"r";
  return "";
 }
+function serviceNames(item){
+ return [display[item.key],item.short,...item.names,...(item.aliases||[])].filter(Boolean);
+}
 function matchItem(line,catalog){
  const q=normalizeItem(line);
  if(!q)return "";
- const exact=catalog.find(s=>[s.short,display[s.key],...s.names].some(n=>n&&normalizeItem(n)===q));
+ const normalized=q.replace(/^(?:replace|change|renew|perform|service|r&r) /,"");
+ const exact=catalog.find(s=>serviceNames(s).some(n=>normalizeItem(n)===(s.aliases?normalized:q)));
  if(exact)return exact.key;
  const repair=brakeRepair(q)||suspensionOrWheel(q);
  if(repair)return repair;
@@ -142,13 +146,11 @@ function matchItem(line,catalog){
  ["bt",/^(?:drive |serpentine )?belts? (?:w |with |and |\+ |& )?tensioner$/],
  ["db",/^(?:drive|serpentine) belts?(?: only| replacement| without tensioner)?$/],
  ["sp",/^spark ?plugs?(?: replacement)?$/],["co",/^(?:coolant|cooling system) (?:flush|replacement|change|exchange|service)$/],
- ["of",/^(?:hof|(?:hot |engine |hot engine )?oil flush|hot oil service|引擎機油系統清洗|发动机油路清洗|엔진 오일 플러싱)$/],
  ["ac",/^(?:climate control(?: service)?|(?:a\s?c )?evaporator clean(?:ing)?)$/],
  ["me",/^(?:mes|major emissions service)$/],["tr",/^(?:flat )?tires? (?:puncture )?repair$/],
  ["ti",/^(?:\d+ )?(?:new )?tires?(?: replacement)?$/],
  ["lb",/^(?:light |headlight |headlamp |brake light )?bulbs?(?: replacement)?$/]
  ];
- const normalized=q.replace(/^(?:replace|change|renew|perform|service|r&r) /,"");
  return aliases.find(a=>a[1].test(normalized))?.[0]||"";
 }
 function parseBatch(text,catalog){
@@ -272,6 +274,8 @@ function sms(d,href){
  }
  function select(row){
    d=row;
+   search.value="";
+   filterChoices();
    $("name").value=d.name;
    $("cca-rated").value=d.cca?.[0]??"";
    $("cca-tested").value=d.cca?.[1]??"";
@@ -355,8 +359,31 @@ function sms(d,href){
    const i=labels.langs.indexOf($("langs").value);
    if(i>=0){d.lang=i;refresh(false)}
  };
+ // Filter the existing checkboxes without changing a draft or its review status.
+ const search=$("service-search"),sections=[];
+ function filterChoices(){
+   const q=normalizeItem(search.value),terms=q.split(" ");
+   const exact=q&&matchItem(q,catalog);
+   let found=0;
+   for(const {group,entries} of sections){
+     let visible=0;
+     for(const {key,label,words} of entries){
+       label.hidden=key!==exact&&!terms.every(term=>words.includes(term));
+       if(!label.hidden)visible++;
+     }
+     group.hidden=!visible;
+     found+=visible;
+   }
+   $("search-empty").hidden=found>0;
+ }
+ search.oninput=filterChoices;
+ search.onkeydown=e=>{
+   if(e.key==="Escape"&&!e.isComposing){e.preventDefault();search.value="";filterChoices()}
+ };
  for(const [title,items] of groups){
    const group=create("fieldset"),grid=create("div","grid");
+   const entries=[];
+   sections.push({group,entries});
    group.append(create("legend","",title),grid);
    for(const key of items){
     const label=create("label","pick"),input=create("input");input.type="checkbox";input.value=key;input.autocomplete="off";
@@ -369,6 +396,8 @@ function sms(d,href){
       refresh();
     };
     label.append(input,display[key]);boxes.set(key,input);grid.append(label);
+    const item=catalog.find(s=>s.key===key);
+    entries.push({key,label,words:normalizeItem([title,...serviceNames(item)].join(" "))});
    }
    $("choices").append(group);
  }

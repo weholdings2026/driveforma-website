@@ -229,7 +229,7 @@
  at:["Transmission fluid (automatic)","更換自動波箱油","更换自动变速箱油","자동 변속기 오일","at atf a/t automatic transmission fluid oil gearbox 自動波 波箱油 自動變速箱 自动挡 变速箱油"],
  mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","수동 변속기 오일","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手動變速箱 手动挡 变速箱油"],
  "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","12V 배터리 교체","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
- "of":[...source.get("of").names,"engine oil flush hof sludge deposits buildup oil gallery galleries feed holes passages lubrication 機油系統清洗 机油系统清洗 发动机油路清洗 油泥 機油油道 机油油道 供油孔 潤滑 润滑 엔진 오일 플러싱 슬러지 오일 통로 공급 구멍"],
+ "of":[...source.get("of").names,"sludge deposits buildup oil gallery galleries feed holes passages lubrication 機油系統清洗 机油系统清洗 发动机油路清洗 油泥 機油油道 机油油道 供油孔 潤滑 润滑 엔진 오일 플러싱 슬러지 오일 통로 공급 구멍"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","냉난방 장치 정비","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","브레이크액","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
  "fm": [brakeChoices.fm,"前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","앞 브레이크 패드 교체 및 디스크 연마","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
@@ -261,7 +261,7 @@
  const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb");
  const topicRoute=new RegExp("^#services(?:-("+sortedKeys.join("|")+"))?(?:-(tc|sc|ko))?$");
  const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff\uac00-\ud7a3]+/g)||[];
- const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names].join(" "))]));
+ const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names,...(source.get(k).aliases||[])].join(" "))]));
  const input=get("search"),list=get("list"),sidebar=get("directory");
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
  let matching=[],buttons=[],expanded=false;
@@ -372,7 +372,7 @@
  const oilViews={
   change:[["Oil change","一般換油","常规换油","오일 교환"],
     ["Loose particles leave with the old oil. Some sludge can stay on the walls.","舊機油會帶走懸浮的雜質，部分油泥仍可能黏在油道壁上。","旧机油会带走悬浮的杂质，部分油泥仍可能附着在油道壁上。","오일에 떠 있는 이물질은 폐유와 함께 빠져나가지만 벽에 붙은 슬러지는 남을 수 있습니다."]],
-  flush:[["Hot oil flush","熱機油清洗","热机油清洗","열간 오일 플러싱"],
+  flush:[source.get("of").names,
     ["A cleaner circulating in warm oil may loosen some of the sludge before the oil drains.","清潔劑隨溫熱的機油循環，可在放油前幫助鬆解部分油泥。","清洗剂随温热的机油循环，可能在放油前松动部分油泥。","따뜻한 오일과 함께 순환하는 세정제가 오일을 빼기 전에 슬러지를 일부 떼어낼 수 있습니다."]]
  };
  function paint(){
