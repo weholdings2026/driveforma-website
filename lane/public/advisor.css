@@ -7,6 +7,8 @@ main,.bar{width:min(1140px,100% - 64px);margin:auto}
 .bar,.mast,.row{justify-content:space-between}
 .bar{padding:17px 0}
 .brand{gap:11px;font-size:14px}
+.brand .ln-brandlink{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;border-radius:4px}
+.brand .ln-brandlink:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
 .brand svg{display:block;width:69px}
 .brand>span{margin-top:5px}
 .brand b{font-size:16px;letter-spacing:-.055em}

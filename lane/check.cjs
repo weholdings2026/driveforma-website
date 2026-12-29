@@ -2414,6 +2414,7 @@ async function tests(files,origin="https://preview.example"){
  const live=nav.text.split('\n').pop();ok(live===guideURL+"#2E25M9FRK3","example "+live);
  const sample=nav.text;
  ok(!files["index.html"].includes("__WORKSPACE__")&&!files["index.html"].includes("advisor.js"),"public guide isolation");
+ ok(/<header>[^]*?<div class="brand"><a class="ln-brandlink" href="\/lane" aria-label="Lane home" referrerpolicy="no-referrer"><svg[^>]*class="ln-logo"[^]*?<\/svg><\/a>/.test(files["advisor.html"]),"Advisor wordmark links to public Lane home");
  ok(files["advisor.html"].split("__WORKSPACE__").length===3,"private assets");
  ok(run("index.html","#2E25M9FRK3","/service").window.redirect===live,"legacy link");
  const c=run("index.html",live.slice(guideURL.length)),el=id=>c.get('ln-'+id);
