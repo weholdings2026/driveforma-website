@@ -69,6 +69,14 @@ async function test(browserType){
    stage=name+" "+locale+" source";
    assert(await panel.getByRole("link").evaluateAll(nodes=>nodes.some(x=>x.href.includes("2026-subaru-warranty"))));
   }
+  stage=name+" Automatic gearbox detail";
+  await page.goto("about:blank");await page.goto(base+"#maintenance");
+  await select("year","2011");await select("make","Mitsubishi");await select("model","Lancer");
+  await select("engine","2.0 L · 4 cyl");await select("gear","auto");
+  await select("gearbox","AV");
+  assert((await panel.locator(".mx-intervals").innerText()).includes("8,000 km"));
+  await select("gearbox","AS6");
+  assert(!(await panel.locator(".mx-intervals").innerText()).includes("8,000 km"));
   stage=name+" 2025 Forester";
   await page.goto("about:blank");await page.goto(base+"#maintenance");
   await select("year","2025");await select("make","Subaru");await select("model","Forester AWD");

@@ -106,6 +106,11 @@
    return found({visit:[10000,12]},"https://dealer.porsche.com/mx/cancun/es-MX/Noticias-y-eventos/Porsche-Tips","brand",
     "Porsche Centre Cancún’s general gasoline service includes an annual oil change. Check the maintenance booklet for this model and any earlier or track-use requirements.|Porsche Centre Cancún 的一般汽油車指引包括每年更換機油。請核對車型手冊及較早或賽道用途的要求。|Porsche Centre Cancún 的一般汽油车指引包括每年更换机油。请核对车型手册及更早或赛道用途的要求。|포르쉐 센터 칸쿤의 일반 가솔린 차량 안내에는 매년 오일 교환이 포함됩니다. 해당 차량의 정비 책자와 더 이른 주기 및 트랙 주행 조건을 확인하세요.",{dealerGuide:true});
   }
+  if(us&&b==="Porsche"&&y===2005&&!kind&&s==="TURBO 2 911 GT2"&&/^3\.6 L .*6 cyl/.test(engine)&&r.gear==="Manual 6-spd"){
+   return found({plug:[30000,0],mt:[90000,0],belt:[60000,0],brakeFluid:[0,24],fuelFilter:[60000,0]},
+    "https://rennkit.com/wp-content/uploads/2016/07/Turbo-996-Maintenance-MY01-to-MY05-USA.pdf#page=13","specific",
+    "The 996 GT2 US supplement covers additional work. The fuel filter is a recommendation. Check the main service record for oil, inspections and earlier limits.|996 GT2 美規補充表列出額外項目，燃油濾芯屬建議更換。機油、檢查及較早期限請核對主保養手冊。|996 GT2 美规补充表列出额外项目，燃油滤芯属建议更换。机油、检查及较早期限请核对主保养手册。|미국형 996 GT2의 추가 정비표입니다. 연료 필터 교체는 권장 사항입니다. 오일과 점검 및 더 이른 주기는 기본 정비 수첩을 확인하세요.");
+  }
 
     // North American New Range Rover Passport to Service tables, separate from the outgoing models.
   if((us||ca)&&b==="Land Rover"&&[2022,2023].includes(y)&&/^NEW RANGE ROVER\b/.test(s)){

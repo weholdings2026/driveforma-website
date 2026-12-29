@@ -535,14 +535,20 @@ window.LanePlanner=(()=>{
    if(first.visits?.[key])visits[key]=first.visits[key];
   }
   const scope=Object.keys(rules).length?menus.every(m=>m.scope==="specific")?"specific":"brand":"manual";
-  return Object.assign(item,{scope,rules,marks,visits:Object.keys(visits).length?visits:null,
+  return Object.assign(item,{chooseGearbox:true,scope,rules,marks,visits:Object.keys(visits).length?visits:null,
     sources:unique(menus.flatMap(m=>m.sources)),advice:"Only items shared by the matching transmissions are shown. Check the vehicle manual for transmission-specific work.|只列出各相符變速箱共有的保養項目。請查閱車主手冊以核對個別要求。|只列出各匹配变速箱共有的保养项目。请查阅车主手册以核对个别要求。|해당 변속기 모델에 공통으로 적용되는 항목만 표시합니다. 변속기별 정비 항목은 차량 사용 설명서에서 확인하세요."});
  }
  function modelName(make,model){
   if(make!=="Ferrari")return model;
   return ({"F167 ABA":"12Cilindri (F167 ABA)","F167 ADA":"12Cilindri Spider (F167 ADA)","F175 AHA":"Purosangue (F175 AHA)"})[model]||model;
  }
- const ttl=()=>[row.year,row.make||"Mazda",modelName(row.make,row.model),row.engine,gearName(row.gear),row.drive].filter(Boolean).join(" · ");
+ function gearboxLabel(code){
+  if(code==="AV")return "CVT";
+  const count=/^(?:AS?(\d+)|(\d+)At)$/i.exec(code);
+  if(count)return (count[1]||count[2])+t("-speed| 速| 速|단")+" ("+code+")";
+  return code;
+ }
+ const ttl=()=>[row.year,row.make||"Mazda",modelName(row.make,row.model),row.engine,gearName(row.gear),state.gearbox&&gearboxLabel(state.gearbox),row.drive].filter(Boolean).join(" · ");
  // A local preventive suggestion stays out of the factory schedule and due-date engine.
  function localDiffApplies(){
   return row&&!row.market&&!electric()&&profile&&row.drive!=="FWD"&&!profile.rearDiff&&!profile.rearDiffSevere&&!profile.rearDiffLoad;
@@ -634,7 +640,7 @@ window.LanePlanner=(()=>{
  function reset(){
   decoded=null;pickedByHand.clear();
   state.market="CA";
-  for(const k of ["year","make","model","trim","engine","gear","drive","grade","km","start","focus"])state[k]="";
+  for(const k of ["year","make","model","trim","engine","gear","drive","gearbox","grade","km","start","focus"])state[k]="";
   clearRecords();state.show=false;row=null;
  }
  function clearRecords(){state.manual={};state.records={};state.flags={};ready=false}
@@ -643,7 +649,7 @@ window.LanePlanner=(()=>{
   const n=el("label",t(label)),s=el("select");
   s.setAttribute("aria-label",t(label));s.name=key;
   if(blank||!options.length){const a=el("option",blank||"—");a.value="";s.append(a)}
-  for(const value of options){const a=el("option",key==="market"?t(regions[value]):key==="gear"?gearTitle(value):key==="model"?modelName(state.make,value):value);a.value=value;s.append(a)}
+  for(const value of options){const a=el("option",key==="market"?t(regions[value]):key==="gear"?gearTitle(value):key==="gearbox"?gearboxLabel(value):key==="model"?modelName(state.make,value):value);a.value=value;s.append(a)}
   s.value=state[key];s.disabled=options.length<1||(options.length===1&&!blank);
   s.onchange=()=>{
    const previous=state[key];state[key]=s.value;
@@ -653,7 +659,7 @@ window.LanePlanner=(()=>{
      decoded=null;pickedByHand.clear();
     }else pickedByHand.add(key);
    }
-   const keys=["market","year","make","model","trim","engine","gear","drive","grade"];
+   const keys=["market","year","make","model","trim","engine","gear","drive","gearbox","grade"];
    for(const k of keys.slice(keys.indexOf(key)+1)){
     if(key==="year"&&k==="make"&&!previous)continue;
     if(!decoded||!pickedByHand.has(k))state[k]="";
@@ -734,12 +740,15 @@ window.LanePlanner=(()=>{
  }
  function scopeTitle(){
   if(row.dealerGuide)return "General dealer guidance|經銷商一般指引|经销商一般指引|딜러의 일반 정비 안내";
+  if(row.chooseGearbox&&!Object.keys(profile).length)return "Check your gearbox type|核對變速箱類型|核对变速箱类型|변속기 종류 확인";
   if(!profile||row.scope==="manual")return "Use your owner’s manual|按車主手冊規劃|按车主手册规划|차량 사용 설명서를 확인하세요";
   if(row.scope==="monitor")return "Follow your dashboard reminder|依照儀錶保養提示|按仪表保养提示|계기판의 정비 알림을 따르세요";
   if(row.scope==="brand")return coverageTitle()||"General service reminders|一般保養提示|常规保养提醒|일반 정비 안내";
   return coverageTitle()||"Time or distance, whichever comes first.|時間或里數，以先到者為準。|时间或里程，以先到者为准。|기간과 주행거리 중 먼저 도달하는 기준을 따르세요.";
  }
  function scopeNote(){
+  if(row.chooseGearbox&&!Object.keys(profile).length)return t("Choose your gearbox type to see its service intervals. The automatic versions have different schedules.|請選擇變速箱類型以查看保養週期。不同自動變速箱的週期有別。|请选择变速箱类型查看保养周期。不同自动变速箱的周期有别。|변속기 종류를 선택하면 정비 주기가 표시됩니다. 자동 변속기 종류에 따라 일정이 다릅니다.");
+  if(row.chooseGearbox)return t(row.advice);
   if(!profile)return t("We’re still checking this schedule. Refer to the manual for your vehicle.|保養表仍在核對中，請查看車主手冊。|保养表仍在核对中，请查看车主手册。|이 차량의 정비 일정을 확인 중입니다. 차량 사용 설명서를 참고하세요.");
   if(row.scope==="manual")return t("Lane lists this vehicle but hasn’t verified its factory intervals. Enter your odometer and choose See my schedule to calculate dates and mileage using the intervals in your manual.|已找到車輛，但尚未核實原廠週期。請輸入里數並選「查看保養計劃」，便可按車主手冊的週期計算日期及里數。|已找到车辆，但尚未核实原厂周期。请输入里程并选“查看保养计划”，即可按车主手册的周期计算日期和里程。|차량은 목록에 있지만 제조사의 정비 주기는 아직 확인되지 않았습니다. 누적 주행거리를 입력하고 ‘내 정비 일정 보기’를 누른 다음, 사용 설명서의 주기를 입력하면 정비 시기와 거리를 계산할 수 있습니다.");
   if(row.advice)return t(row.advice);
@@ -1011,6 +1020,15 @@ window.LanePlanner=(()=>{
    if(opts.length)pool=pool.filter(r=>option(r)===state[key]);
   }
   row=pool.length===1?pool[0]:sharedTransmission(pool);
+  if(row?.chooseGearbox){
+   const boxes=pool.map(car=>car.gear).sort();
+   if(!boxes.includes(state.gearbox))state.gearbox="";
+   const box=pick("Gearbox type|變速箱類型|变速箱类型|변속기 종류","gearbox",boxes,t("Unsure · shared items only|不確定 · 只列共通項目|不确定 · 仅显示通用项目|모름 · 공통 항목만 보기"));
+   box.className="mx-wide";
+   if(!state.gearbox&&!Object.keys(row.rules).length)need(box,"Gearbox type|變速箱類型|变速箱类型|변속기 종류");
+   fields.append(box);
+   if(state.gearbox)row=pool.find(car=>car.gear===state.gearbox);
+  }else state.gearbox="";
   if(row&&!row.market&&!row.verified){
    // The Canadian release table may predate a newer verified manual.
    row={...row,market:"CA",make:"Mazda",note:"",kind:row.engine.includes("PHEV")?"PHEV":row.engine.includes("MHEV")?"HEV":""};
@@ -1406,7 +1424,7 @@ window.LanePlanner=(()=>{
   // Without a visit or oil card, inspections still need their own result.
   const entries=all.filter(x=>!core||x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
-  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,gearName(row.gear),row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
+  top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,modelName(row.make,row.model)].filter(Boolean).join(" ")),note([row.engine,gearName(row.gear),state.gearbox&&gearboxLabel(state.gearbox),row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
   const notice=el("aside","","mx-disclaimer");
   notice.append(el("strong",t("For reference only|僅供參考|仅供参考|참고용 안내")),note(t("This plan is based on the information you provided. Confirm the intervals for your vehicle and driving conditions in the manufacturer’s maintenance guide or with an authorized dealer. If they differ, follow the manufacturer’s instructions.|本計劃按你提供的資料編製。請查閱原廠保養手冊或向授權經銷商核對適用於你的車輛及駕駛環境的保養週期。如有差異，以原廠指引為準。|本计划根据您提供的信息编制。请查阅厂家保养手册或向授权经销商核对适用于您的车辆及驾驶环境的保养周期。如有差异，以厂家指引为准。|입력하신 정보를 바탕으로 작성한 일정입니다. 제조사 정비 지침이나 공식 서비스센터를 통해 차량 사양과 운행 조건에 맞는 정비 주기를 확인하세요. 내용이 다르면 제조사 지침을 따르세요.")));
   if(start==null)notice.append(note(t("No first-on-road date was entered. This plan can’t calculate deadlines from the vehicle’s age. Time-based service may be due sooner.|未填首次上路日期，無法按車齡計算期限。按時間計算的保養可能更早到期。|未填首次上路日期，无法按车龄计算期限。按时间计算的保养可能更早到期。|최초 운행 연월을 입력하지 않아 차량 사용 기간에 따른 정비 기한을 계산할 수 없습니다. 기간 기준의 정비 시기가 더 빠를 수 있습니다.")));

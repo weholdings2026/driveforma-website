@@ -1,6 +1,18 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  // Scion Canada C0TCI-WMR15-01, pp. 25–26 and engine air filter explanation. Both alternating visits include oil and filter.
+  if(ca&&b==="Scion"&&y===2015&&!kind&&({TC:"2.5",XB:"2.4",IQ:"1.3","FR-S":"2.0"})[s]===engine.split(" ")[0]){
+   const fr=s==="FR-S",spec={oil:[8000,6],air:[48000,0],brakeService:[32000,24],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:fr?[96000,72]:[192000,144]};
+   if(s!=="IQ")spec.cabin=[16000,12];
+   if(fr){
+    spec.fuelFilter=[96000,72];
+    if(r.gear==="AS6")spec.at=[96000,72];
+   }
+   const note=s==="IQ"?"Clean the cabin filter mesh every 16,000 km or 12 months. Scion Canada includes oil and filter changes in both types of visit. See pages 25–26 for special driving conditions.|每 16,000 公里或 12 個月清潔車廂濾網。加拿大 Scion 的兩種保養均包括更換機油和濾芯。特殊駕駛情況請參閱第 25 至 26 頁。|每 16,000 公里或 12 个月清洁座舱滤网。加拿大 Scion 的两种保养均包括更换机油和滤芯。特殊驾驶情况请参阅第 25 至 26 页。|16,000km 또는 12개월마다 실내 공기 필터의 망을 청소하세요. 사이언 캐나다는 두 가지 정비 방문 모두에 엔진 오일과 필터 교환을 포함합니다. 특수 운행 조건은 25~26쪽을 확인하세요.":"Scion Canada includes oil and filter changes in both types of visit. The more extensive service starts at 32,000 km or 24 months and repeats every 16,000 km or 12 months. See pages 25–26 for special driving conditions.|加拿大 Scion 的兩種保養均包括更換機油和濾芯。較全面的保養從 32,000 公里或 24 個月開始，之後每 16,000 公里或 12 個月一次。特殊駕駛情況請參閱第 25 至 26 頁。|加拿大 Scion 的两种保养均包括更换机油和滤芯。较全面的保养从 32,000 公里或 24 个月开始，之后每 16,000 公里或 12 个月一次。特殊驾驶情况请参阅第 25 至 26 页。|사이언 캐나다는 두 가지 정비 방문 모두에 엔진 오일과 필터 교환을 포함합니다. 종합 정비는 32,000km 또는 24개월에 시작하고 이후 16,000km 또는 12개월마다 반복합니다. 특수 운행 조건은 25~26쪽을 확인하세요.";
+   return found(spec,"https://usersmanualguide.com/scion/automobile/2015-series/operating-manual/1vtbw?page=27","specific",note,{sources:["https://usersmanualguide.com/scion/automobile/2015-series/operating-manual/1vtbw?page=27","https://www.toyota.ca/en/owners/manuals/"]});
+  }
+
   // Verified Nissan and Infiniti model-year service tables. Each row stores
   // source host, URL parameters, interval profile and any severe brake fluid limits.
   if((us||ca)&&(b==="Nissan"||b==="Infiniti")&&(!kind||kind==="Diesel")&&!/TAXI|HYBRID|FLEX|FFV|E85|NISMO|PHEV|PLUG.IN|ROGUE SELECT|KICKS PLAY/i.test(s+" "+engine)){
@@ -2152,9 +2164,16 @@
   if(us&&b==="Toyota"&&s==="GR 86"&&y===2025&&!kind&&engine.startsWith("2.4 L")&&r.drive==="RWD"){
    return found({oil:[7500,7.5],oilSevere:[3750,3],cabin:[15000,15],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],brakes:[15000,15],cool:[135000,132,75000,72]},"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-25_86/pdf/T-MMS-25_86.pdf#page=38","specific","The shorter oil interval applies to repeated short trips below freezing and the special conditions in the guide. Follow the earlier of the mileage or time shown.|低溫結冰時頻繁短程行駛，或符合手冊列出的特殊工況，請使用較短的換油週期。以里程或時間先到者為準。|气温低于冰点时频繁短途行驶，或符合手册列出的特殊工况，请使用较短的换油周期。以里程或时间先到者为准。|영하에서 단거리 주행을 반복하거나 안내서의 특수 운행 조건에 해당하면 엔진 오일 교환 주기가 짧아집니다. 표시된 주행거리와 기간 중 먼저 도래하는 시점을 따르세요.");
   }
-  if(us&&b==="Toyota"&&s==="GR SUPRA"&&y===2026&&r.drive==="RWD"&&engine.startsWith("3.0 L")&&!kind){
-   return found({oilLimit:[10000,12],oilSevere:[5000,6],brakeFluid:[0,36,0,24]},"https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","monitor","Use the oil reminder if earlier. Dirt or dusty roads and repeated trips under five miles in freezing weather shorten the oil interval. Brake fluid is due after three years, then every two.|如換油提示較早出現，請提前更換。泥路、多塵道路，或在冰點以下頻繁行駛少於五英里，均須縮短換油週期。煞車油首次於三年更換，之後每兩年更換。|如换油提示较早出现，请提前更换。土路、多尘道路，或在冰点以下频繁行驶少于五英里，均须缩短换油周期。制动液首次于三年更换，之后每两年更换。|엔진 오일 교환 알림이 먼저 뜨면 그에 따르세요. 비포장도로나 먼지가 많은 도로에서 운행하거나 영하에서 5마일 미만의 주행을 반복하면 교환 주기가 짧아집니다. 브레이크액은 처음 3년 후에 교환하고 이후 2년마다 교환하세요.",{sources:["https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","https://www.toyota.com/owners/warranty-owners-manuals/vehicle/supra/2026"]});
+  // US Toyota T-MMS-25Supra and T-MMS-26Supra pp. 36, 38–39. The charts give distance only for filters and plugs.
+  if(us&&b==="Toyota"&&s==="GR SUPRA"&&(y===2025||y===2026)&&!kind&&r.drive==="RWD"&&/^3\.0 L · 6 cyl · Turbo$/.test(engine)&&/^(Automatic \(S8\)|Manual 6-spd)$/.test(r.gear)){
+    const pdf="https://manuals.plus/m/"+(y===2025?"258d173468409bd03359faaad3cc5fa648465240f189fb5379456a1b1f948abc":"acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d")+".pdf#page=39";
+    const visit=[10000,12],ten=[10000,0],forty=[40000,0];
+    return found({visit,oil:visit,oilSevere:[5000,6],brakes:ten,fluidCheck:ten,coolantCheck:ten,cabin:[20000,0],
+      brakeFluid:[30000,36,20000,24],plug:forty,air:forty,brakeLines:forty,steering:forty,lights:forty,tires:forty,wiperCheck:forty},
+      pdf,"monitor","Follow earlier service alerts. Use the shorter oil interval for mainly dirt or dusty roads or repeated trips under five miles below freezing. At each visit check fluid levels and wiper blades. See pages 38–39 for the full chart through 150,000 miles.|如保養提示較早出現，請按提示保養。主要行駛泥路或多塵道路，或經常在冰點以下行駛不足 5 英里，請採用較短換油週期。每次保養均檢查油液及雨刷膠條。第 38–39 頁列出至 150,000 英里的完整保養表。|如保养提示提前出现，请按提示保养。主要行驶土路或多尘道路，或经常在冰点以下行驶不足 5 英里，请采用较短的换油周期。每次保养均检查油液和雨刷胶条。第 38–39 页列出至 150,000 英里的完整保养表。|정비 알림이 더 이르면 알림을 따르세요. 주로 비포장도로나 먼지가 많은 도로를 달리거나 영하에서 5마일 미만의 주행을 반복하면 짧은 오일 교환 주기를 적용하세요. 정비 때마다 오일과 각종 액체 수위, 와이퍼 블레이드를 점검하세요. 150,000마일까지의 전체 정비표는 38~39쪽을 참조하세요.",
+      {sources:[pdf,"https://www.toyota.com/owners/warranty-owners-manuals/vehicle/gr-supra/"+y]});
   }
+
   // North American handbook service displays count down to the inspection, not oil life.
   if((ca||us)&&b==="Mitsubishi"){
     const path=["eclipse-cross/26_Eclipse_Cross_English_T00UMW758P.pdf","rvr/26_RVR_english_T00UMW781P.pdf","mirage-g4/17_Mirage_G4_English.pdf","mirage-g4/18_Mirage_G4_English.pdf","mirage-g4/19_Mirage_G4_English.pdf","i-miev/16_i-MiEV_English.pdf","i-miev/17_i-MiEV_English.pdf"];
@@ -2228,8 +2247,7 @@
    const six=/^3\.0 L · 6 cyl/.test(engine),four=/^2\.0 L · 4 cyl/.test(engine);
    const na=ca&&(r.gear==="AS8"||y>=2023&&six&&r.gear==="M6")&&
      (y===2020&&six&&s==="GR SUPRA"||y>=2021&&six&&s==="GR SUPRA 3.0"||y>=2021&&y<=2024&&four&&s==="GR SUPRA 2.0");
-   const usa=us&&y===2025&&six&&s==="GR SUPRA"&&r.drive==="RWD"&&/^(Automatic \(S8\)|Manual 6-spd)$/.test(r.gear);
-   if(na||usa){
+   if(na){
     const book=[
      "https://manuals.plus/m/e845db51a268c0ab1faf9115c42196cb0f8c24829c666d563abc9e7d5bfa8693",
      "https://manuals.plus/m/9967dd4d2d61aaa4df5ca85439d1b05d250d9a027497fc0a2572e40b2e702fbc",
@@ -2265,7 +2283,7 @@
 
   // Scion Canada C0TCI-WMR13-01, pp. 25–26. Both alternating visits include oil and filter.
   if(ca&&b==="Scion"&&y===2013&&!kind&&({TC:"2.5",XB:"2.4",XD:"1.8",IQ:"1.3","FR-S":"2.0"})[s]===engine.split(" ")[0]){
-   const fr=s==="FR-S",spec={oil:[8000,6],brakeService:[32000,24],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:fr?[96000,72]:[192000,144]};
+   const fr=s==="FR-S",spec={oil:[8000,6],air:[48000,0],brakeService:[32000,24],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:fr?[96000,72]:[192000,144]};
    if(s!=="IQ")spec.cabin=[16000,12];
    if(fr){
     spec.fuelFilter=[96000,72];
