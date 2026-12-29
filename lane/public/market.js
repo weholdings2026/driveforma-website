@@ -323,8 +323,8 @@ window.LaneMarket=(()=>{
  function transmission(value){
   const raw=String(value||"").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   if(!raw||raw==="—")return "";
-  if(/AUTOMAT|AUTO\b|CVT|VARIABLE|DCT|DUAL.CLUTCH|DIRECT.DRIVE|SINGLE.SPEED|^A(?:M|S|V)?\d*$|^\d+AT$|^AT\b|^AMT\b|TIPTRONIC|DSG|UNICA|REDUCTOR|ELECTRIC/.test(raw))return "auto";
-  if(/^M(?:T)?\s*\d*$|^\d+MT$|MANUAL|STANDARD|ESTANDAR/.test(raw))return "manual";
+  if(/AUTOMAT|AUTO\b|CVT|VARIABLE|DCT|DUAL.CLUTCH|DIRECT.DRIVE|SINGLE.SPEED|^A(?:M|S|V)?\d*$|^\d+AT$|^AT\b|^AMT\b|TIPTRONIC|DSG|UNICA|REDUCTOR|ELECTRIC|^(?:DHT|DIRECTA|IVT|T\/A|AUT0MATICA)$/.test(raw))return "auto";
+  if(/^M(?:T)?\s*\d*$|^\d+MT$|MANUAL|STANDARD|ESTANDAR|MECANICA/.test(raw))return "manual";
   return "unknown";
  }
  return {sources,manual,match,comparisons,transmission};

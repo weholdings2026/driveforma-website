@@ -37,7 +37,7 @@ if 'id="lane"' not in page:
     page = insert_before(page, '<li><a href="#purposes">', '<li><a href="#lane">3A. Lane service guides</a></li>')
     page = insert_before(page, '<section class="legal-section" id="purposes"', notice)
     page = page.replace('<time datetime="2026-11-03">November 3, 2026</time>',
-                        '<time datetime="2026-12-27">December 27, 2026</time>', 1)
+                        '<time datetime="2026-12-29">December 29, 2026</time>', 1)
     page = page.replace("across our websites, dealership workspaces and connected services.",
                         "across our websites, Lane service guides, dealership workspaces and connected services.", 1)
     page = page.replace("across its website, automotive sales workspace, dealership accounts and connected services.",

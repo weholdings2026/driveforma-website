@@ -123,3 +123,18 @@
 #lane-example .mx-visits summary{cursor:pointer;color:var(--violet);font-size:14px;font-weight:650}
 #lane-example .mx-visits details[open] summary{margin-bottom:14px}
 @media(max-width:560px){#lane-example .mx-visit{grid-template-columns:1fr}#lane-example .mx-visit-head{flex-flow:row wrap;gap:1px 10px;align-items:baseline}#lane-example .mx-visit-head .mx-tag{width:100%;margin:0}}
+
+#lane-example .mx-vin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px 8px;border-bottom:1px solid #e6e5df;padding-bottom:15px;min-width:0}
+#lane-example .mx-vin input{font-size:16px;text-transform:uppercase}
+#lane-example .mx-vin input::placeholder{text-transform:none}
+#lane-example .mx-vin .mx-copy{grid-column:1/-1;margin:0}
+#lane-example .mx-vin [role=status]{color:var(--violet);font-weight:650}
+#lane-example .mx button.mx-lookup{background:#eeeafa;color:var(--violet);font-size:14px;font-weight:650;border:0;min-height:45px;padding:9px 12px;margin:0}
+#lane-example .mx button.mx-lookup:hover:enabled{background:#e1dbfc}
+#lane-example .mx button.mx-lookup:disabled{opacity:.65}
+#lane-example .mx-road{font-size:14px;margin-top:3px}
+#lane-example .mx-road .mx-copy,#lane-example .mx-disclaimer .mx-copy{margin-top:4px}
+#lane-example .mx-disclaimer{margin:16px 0;padding:14px 16px;background:#eeedf8;border-radius:12px;font-size:15px}
+#lane-example .mx-disclaimer .mx-copy{font-size:14px}
+#lane-example .mx-vin{container-type:inline-size}
+@container (max-width:360px){#lane-example .mx-vin :is(label,button.mx-lookup){grid-column:1/-1}}

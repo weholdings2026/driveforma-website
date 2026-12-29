@@ -2576,7 +2576,13 @@ async function tests(files,origin="https://preview.example"){
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
   for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","#maintenance","/lane#maintenance","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
- for(const f of Object.values(files))ok(!/fetch\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content");
+ const vinOrigin="https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/";
+ const vinCall='window.fetch("'+vinOrigin+'"+pattern+"?format=json&modelyear="+yearCode,';
+ ok(files["planner.js"].includes(vinCall)&&files["index.html"].includes("connect-src "+vinOrigin+";"),"Only allow the NHTSA pattern endpoint");
+ for(const [name,file] of Object.entries(files)){
+ const f=name==="planner.js"?file.replace(vinCall,""):file;
+ ok(!/fetch\s*\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content in "+name);
+ }
  // Canadian maintenance catalogue, calculations and language routing.
  const guidance=files["planner.js"]+files["catalogue.js"];
  ok(!/\/tsbs\/|\bbulletin\b|service alert|技術通告|技术通告|01-020\/15/i.test(guidance),"customer guidance excludes bulletin links and case notes");
@@ -2716,6 +2722,54 @@ async function tests(files,origin="https://preview.example"){
  for(const c of api.catalog)for(const langSuffix of ["","-tc","-sc"]){
   const detail=run("index.html","#services-"+c.key+langSuffix);
   ok(!walk(detail.get("ln-timing")).some(n=>n.href?.startsWith("#maintenance")),"no standalone interval link "+c.key+langSuffix);
+ }
+ {
+ // Synthetic numbers with valid check digits. No external calls in CI.
+ const look=async vin=>{
+  const n=control("vin");n.value=vin;n.oninput();
+  await query(b=>b.textContent==="Look up VIN").onclick();
+ };
+ const reply=value=>({ok:true,json:async()=>({Results:[value]})});
+ const sample={ErrorCode:"6",Make:"SUBARU",ModelYear:"2018",Model:"Impreza",BodyClass:"Sedan",DisplacementL:"2.0",DriveType:"AWD",TransmissionStyle:"Manual/Standard"};
+ let hits=[];
+ mw.fetch=async(url,opts)=>{hits.push([url,opts]);return reply(sample)};
+ await look("IIIIIIIIIIIIIIIII");await look("4S3GKAB60J3000000");await look("123");
+ ok(!hits.length&&query(n=>n.textContent.includes("Check all 17")),"validate before network");
+ await look(" 4s3gkab69 j3000000 ");
+ const [address,settings]=hits[0];
+ ok(address===vinOrigin+"4S3GKAB6*J3?format=json&modelyear=2018"&&settings.credentials==="omit"&&settings.cache==="no-store"&&settings.referrerPolicy==="no-referrer"&&settings.redirect==="error"&&!control("vin").value,"pattern only, no serial or check digit");
+ ok(control("make").value==="Subaru"&&control("model").value==="Impreza 4-Door AWD"&&control("gear").value==="manual"&&query(n=>n.textContent.includes("Trim unavailable")),"VIN partial match without guessing trim");
+ setOdo("98327");schedule();
+ ok(hasText("For reference only")&&hasText("No first-on-road date")&&hasText("100,000 km"),"mileage plan without in-service date");
+ choose("roadYear","2017");choose("roadMonth","04");schedule();
+ ok(hasText("For reference only")&&!hasText("No first-on-road date"),"date supplied");
+ const cx={ErrorCode:"6",Make:"MAZDA",ModelYear:"2025",Model:"CX-5",Trim:"GT",DriveType:"AWD"};
+ mw.fetch=async()=>reply(cx);
+ await look("JM3KFBCD4S0000000");
+ ok(control("trim").value==="GT"&&control("engine").value==="2.5L I4"&&!control("roadYear").value&&!query(n=>n.placeholder==="Enter km").value,"clear previous car and match a single exact trim");
+ mw.fetch=async()=>reply({...cx,Trim:"GT / Sport Design"});
+ await look("JM3KFBCD4S0000000");
+ ok(!control("trim").value&&!control("engine").value,"ambiguous trim");
+ mw.fetch=async()=>reply({...cx,Model:"CX-50",ModelYear:"2022"});
+ await look("JM3KFBCD4S0000000");
+ ok(control("model").value==="CX-5"&&query(n=>n.textContent.includes("No match")),"reject conflicting model year");
+ mw.fetch=async()=>reply({...sample,ErrorCode:"6,14"});
+ await look("4S3GKAB69J3000000");ok(control("make").value==="Mazda","reject decoder errors");
+ mw.fetch=async()=>{throw Error("offline")};
+ await look("4S3GKAB69J3000000");ok(query(n=>n.textContent.includes("lookup is unavailable"))&&control("make").value==="Mazda","manual fallback");
+ let release;
+ mw.fetch=()=>new Promise(r=>{release=r});
+ const delayed=look("4S3GKAB69J3000000");choose("year","2024");release(reply(sample));await delayed;
+ ok(control("year").value==="2024","late VIN response ignored");
+ query(n=>n.textContent==="Reset").onclick();choose("market","US");
+ mw.fetch=async()=>reply({ErrorCode:"6",Make:"TOYOTA",Model:"Camry",ModelYear:"2024",DisplacementL:"2.5"});
+ await look("4T1G11AK5RU000000");
+ ok(control("market").value==="US"&&control("engine").value==="2.5 L · 4 cyl"&&query(n=>n.placeholder==="Enter mi"),"VIN matches engine and respects original market");
+ query(n=>n.textContent==="Reset").onclick();
+ mw.fetch=async()=>reply({ErrorCode:"6",Make:"TOYOTA",Model:"RAV4",ModelYear:"2024",Trim:"XLE",ElectrificationLevel:"Strong HEV (Hybrid Electric Vehicle)"});
+ await look("2T3P1RFV2RC000000");
+ ok(control("grade").value==="XLE"&&control("model").value==="RAV4 Hybrid AWD","matched Canadian Toyota grade");
+ delete mw.fetch;
  }
  const startPlan=(market,year,brand,model)=>{
   query(n=>n.textContent==="Reset").onclick();

@@ -626,11 +626,11 @@ window.LanePlanner=(()=>{
  // Limit only the in-service date. A service record may be many years later.
  function firstOnRoad(){
   const year=el("select"),mo=el("select");
-  const yLabel=t("First on road · year|首次上路年份|首次上路年份"),mLabel=t("Month|月份|月份");
+  const yLabel=t("Year|年份|年份"),mLabel=t("Month|月份|月份");
   const yBox=el("label",yLabel),mBox=el("label",mLabel);
   yBox.append(year);mBox.append(mo);
   year.name="roadYear";mo.name="roadMonth";
-  year.setAttribute("aria-label",yLabel);mo.setAttribute("aria-label",t("First on road · month|首次上路月份|首次上路月份"));
+  year.setAttribute("aria-label",t("First on road · year (optional)|首次上路年份（選填）|首次上路年份（选填）"));mo.setAttribute("aria-label",t("First on road · month|首次上路月份|首次上路月份"));
   const add=(n,value,text)=>{const opt=el("option",text);opt.value=value;n.append(opt)};
   const [y0,m0]=state.start.split("-"),y=+state.year,now=today();
   const years=y?[y-1,y,y+1].filter(v=>v*12<=now).map(String):[];
@@ -739,7 +739,114 @@ window.LanePlanner=(()=>{
    note(t("Use a repeating interval. Fill in distance, months or both. Leave any limit your manual doesn’t specify blank.|請輸入重複保養的里數、月數或兩者。手冊沒有列明的限期請留空。|请输入重复保养的里程、月数或两者。手册没有列明的期限请留空。")),grid,alert);
   host.append(box);
  }
- function build(){
+ // A VIN stays in the input until lookup. Only the vehicle pattern can
+ // cross the network boundary. Never keep the serial, even in planner state.
+ let version=0;
+ const normalized=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const only=a=>a.length===1?a[0]:"";
+ function vehiclePattern(raw){
+  const vin=raw.trim().toUpperCase().replace(/[\s-]/g,"");
+  if(!/^[A-HJ-NPR-Z0-9]{8}[0-9X][A-HJ-NPR-Z0-9]{8}$/.test(vin))return "";
+  // 49 CFR 565.15, tables III and IV. Catch transcription errors locally.
+  const weights=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  const value=c=>/\d/.test(c)?c:"12345678123457923456789"["ABCDEFGHJKLMNPRSTUVWXYZ".indexOf(c)];
+  const remainder=[...vin].reduce((sum,c,i)=>sum+Number(value(c))*weights[i],0)%11;
+  return vin[8]===String(remainder===10?"X":remainder)?vin.slice(0,8)+"*"+vin.slice(9,11):"";
+ }
+ async function decodePattern(pattern){
+  if(!/^[A-HJ-NPR-Z0-9]{8}\*[A-HJ-NPR-Z0-9]{2}$/.test(pattern))return null;
+  const index="ABCDEFGHJKLMNPRSTVWXY123456789".indexOf(pattern[9]);
+  if(index<0)return null;
+  const yearCode=(/\d/.test(pattern[6])?1980:2010)+index;
+  const response=await window.fetch("https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/"+pattern+"?format=json&modelyear="+yearCode,{
+   credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",redirect:"error",
+   signal:window.AbortSignal?.timeout?.(12000)
+  });
+  if(!response.ok)throw new Error("lookup");
+  const v=(await response.json()).Results?.[0];
+  const read=k=>typeof v?.[k]==="string"?v[k].trim().slice(0,90):"";
+  const year=read("ModelYear"),make=read("Make"),model=read("Model");
+  if(+year!==yearCode||!/^\d{4}$/.test(year)||!normalized(make)||!normalized(model)||
+     !read("ErrorCode").split(/,\s*/).every(c=>["0","6"].includes(c)))return null;
+  const drive=read("DriveType").match(/\b(AWD|4WD|FWD|RWD)\b/i)?.[1].toUpperCase();
+  const electrification=read("ElectrificationLevel");
+  const kind=/PHEV|plug.in hybrid/i.test(electrification)?"PHEV":/BEV|battery electric/i.test(electrification)?"BEV":/HEV|hybrid/i.test(electrification)?"HEV":"";
+  return {year,make,model,trim:read("Trim"),drive,kind,litres:Number(read("DisplacementL")),
+   gear:window.LaneMarket.transmission(read("TransmissionStyle")),body:read("BodyClass")};
+ }
+ function matchTrim(options,v){
+  if(!v?.trim||/[/,;|]|\bor\b/i.test(v.trim))return "";
+  return only(options.filter(x=>normalized(x)===normalized(v.trim)||
+   (v.drive&&normalized(x)===normalized(v.trim+" "+v.drive))));
+ }
+ function matchModel(pool,v){
+  const base=s=>normalized(s.replace(/^Mazda(?=\s*\d)/i,""));
+  const model=base(v.model),trim=normalized(v.trim);
+  // Limit suffixes to known equipment descriptors. Never match a model
+  // by prefix alone (Corolla vs Corolla Cross, CX-5 vs CX-50).
+  const descriptor=/\b(?:AWD|4WD|2WD|FWD|RWD|4X4|[245]-?Door|[245]DR|Hybrid|HEV|PHEV|Plug-in Hybrid|Hatchback|Sedan|Stop\/Start)\b/gi;
+  const candidates=pool.filter(r=>{
+   const m=base(r.model.replace(descriptor,"").replace(/\(Prime\)/i,""));
+   if(base(r.model)!==model&&m!==model&&!(trim&&m===model+trim))return false;
+   if(v.drive&&r.drive&&r.drive!=="—"&&r.drive!==v.drive&&!([v.drive,r.drive].every(d=>["4WD","AWD"].includes(d))))return false;
+   if(v.kind&&r.market&&(r.kind||"")!==v.kind)return false;
+   if(["auto","manual"].includes(v.gear)&&["auto","manual"].includes(window.LaneMarket.transmission(r.gear))&&window.LaneMarket.transmission(r.gear)!==v.gear)return false;
+   if(/sedan/i.test(v.body)&&/5-door|hatchback/i.test(r.model))return false;
+   if(/hatchback/i.test(v.body)&&/4-door|sedan/i.test(r.model))return false;
+   const l=parseFloat(r.engine);
+   return !v.litres||!l||Math.abs(l-v.litres)<0.11;
+  });
+  const models=unique(candidates.map(r=>r.model));
+  const explicit=trim&&!/[/,;|]/.test(v.trim)?models.filter(m=>base(m.replace(descriptor,""))===model+trim):[];
+  return only(explicit)||only(models);
+ }
+ function vinPanel(fields,regional,years,v){
+  const box=el("div","","mx-vin mx-wide"),label=el("label",t("VIN (optional)|車身號碼 VIN（選填）|车架号 VIN（选填）"));
+  const input=el("input"),status=note(""),help=note(t("Look up a vehicle or enter it below. Only a partial VIN goes to NHTSA. The last six characters stay on your device.|可查詢車輛或在下方手動選擇。查詢只向美國 NHTSA 傳送部分車身號碼，末六位留在裝置上。|可查询车辆或在下方手动选择。查询只向美国 NHTSA 发送部分车架号，末六位留在设备上。"));
+  input.name="vin";input.type="text";input.autocomplete="off";input.spellcheck=false;
+  input.setAttribute("autocapitalize","characters");input.setAttribute("autocorrect","off");
+  input.placeholder=t("17 characters|17 位英文字母及數字|17 位字母和数字");
+  help.id="mx-vin-help";input.setAttribute("aria-describedby",help.id);
+  label.append(input);status.setAttribute("role","status");status.tabIndex=-1;
+  const lookup=btn("Look up VIN|查詢 VIN|查询 VIN",async()=>{
+   if(lookup.disabled)return;
+   const pattern=vehiclePattern(input.value);
+   if(!pattern){
+    status.textContent=t("Check all 17 characters. VINs don’t use I, O or Q. You can also choose your car below.|請核對全部 17 位，車身號碼不含 I、O 或 Q。也可在下方手動選擇。|请核对全部 17 位，车架号不含 I、O 或 Q。也可在下方手动选择。");
+    input.focus();return;
+   }
+   const request=++version;
+   input.value="";lookup.disabled=true;
+   status.textContent=t("Looking up your vehicle…|正在查詢車輛…|正在查询车辆…");
+   let result;
+   try{result=await decodePattern(pattern)}
+   catch{
+    if(request===version)status.textContent=t("VIN lookup is unavailable. Try again or choose your vehicle below.|查詢暫時未能使用，請重試或在下方手動選擇。|查询暂时不可用，请重试或在下方手动选择。");
+    return;
+   }finally{if(request===version)lookup.disabled=false}
+   if(request!==version)return;
+   const year=result?.year,brands=Object.keys(regional[year]||{});
+   if(state.market==="CA"&&rows.some(r=>String(r.year)===year))brands.push("Mazda");
+   const make=only(unique(brands).filter(m=>normalized(m)===normalized(result?.make)));
+   if(!result||!years.includes(year)||!make){
+    status.textContent=(result?vinSummary(result)+" · ":"")+t("No match for this market. Check the original market or choose your vehicle below.|此市場找不到相符車輛，請核對原銷售市場或手動選擇。|此市场找不到匹配车辆，请核对原销售市场或手动选择。");
+    return;
+   }
+   const market=state.market;
+   reset();Object.assign(state,{market,year,make});build(result);
+  },"mx-lookup");
+  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();lookup.onclick()}};
+  input.oninput=()=>{version++;lookup.disabled=false;status.textContent=""};
+  box.append(label,lookup,help,status);fields.append(box);
+  if(v){
+   status.textContent=vinSummary(v)+" · "+(v.trim?t("Check the suggested trim and vehicle details below.|請核對建議版本及下方車輛資料。|请核对建议配置及下方车辆信息。"):t("Trim unavailable. Confirm your vehicle details below.|未能識別版本，請核對下方車輛資料。|无法识别配置，请核对下方车辆信息。"));
+   status.focus();
+  }
+  return status;
+ }
+ function vinSummary(v){return [v.year,v.make,v.model,v.trim].filter(Boolean).join(" ")}
+ function build(v=null){
+  version++;
   const head=el("div","","mx-top"),title=el("h1",t("Your |你的|您的"));
   title.append(el("span",t("maintenance plan.|保養計劃|保养计划"),"accent"));
   head.append(el("p",t("North America  /  Maintenance planner|北美  /  保養計劃|北美  /  保养计划"),"lane-kicker"),title,note(t("Find the service milestones for your car. Add the month it first went on the road to check time as well as distance.|找出愛車的保養里程碑。填寫首次上路的年月，就能一併計算車齡和里數。|查看爱车的保养节点。填写首次上路的年月，就能同时计算车龄和里程。")));
@@ -755,6 +862,7 @@ window.LanePlanner=(()=>{
   origin.className="mx-wide";fields.append(origin);
   const regional=directory[state.market]||{};
   const years=unique([...Object.keys(regional),...(state.market==="CA"?rows.map(r=>String(r.year)):[])]).sort().reverse();
+  const vinStatus=vinPanel(fields,regional,years,v);
   const choose=t("Select|請選擇|请选择");
   if(!years.includes(state.year))state.year="";
   fields.append(pick("Model year|年份|年份","year",years,choose));
@@ -769,6 +877,10 @@ window.LanePlanner=(()=>{
   }));
   let pool=[...covered,...imported];
   const models=unique(pool.map(r=>r.model)).sort();
+  if(v){
+   state.model=matchModel(pool,v);
+   if(!state.model)vinStatus.textContent=vinSummary(v)+" · "+t("Choose the matching model below. Confirm the trim before using the schedule.|請在下方選擇相符型號，並核對版本。|请在下方选择匹配车型，并核对配置。");
+  }
   if(!models.includes(state.model)){
    const desired=state.model;
    state.model=models.find(m=>byModel(m)===byModel(desired))||"";
@@ -781,11 +893,13 @@ window.LanePlanner=(()=>{
   pool=pool.filter(r=>r.model===state.model);
   const grades=r=>r.trim?r.trim.split(/,\s*(?![^()]*\))/).map(x=>x.trim()).filter(Boolean):[];
   const trims=unique(pool.flatMap(grades)).sort();
+  if(v)state.trim=matchTrim(trims,v);
   if(trims.length)fields.append(pick("Trim|版本|配置","trim",trims,t("All trims|全部版本|全部配置")));else modelChoice.className="mx-wide";
   if(state.trim)pool=pool.filter(r=>grades(r).includes(state.trim));
   for(const [key,label] of [["engine","Engine / motor|引擎或電動機|发动机或电机"],["gear","Transmission|變速箱|变速箱"],["drive","Drivetrain|驅動方式|驱动方式"]]){
    const option=r=>(key==="gear"?window.LaneMarket.transmission(r.gear):r[key])||"—";
    const opts=pool.some(r=>r[key])?unique(pool.map(option)).sort():[];
+   if(v)state[key]=key==="engine"?only(opts.filter(x=>Math.abs(parseFloat(x)-v.litres)<0.11)):v[key]||"";
    if(!opts.includes(state[key]))state[key]=opts.length===1?opts[0]:"";
    const n=pick(label,key,opts,opts.length>1?choose:"");
    if(key==="engine")n.className="mx-wide";
@@ -794,6 +908,7 @@ window.LanePlanner=(()=>{
   row=pool.length===1?pool[0]:sharedTransmission(pool);
   if(row?.market&&!row.grouped){
    const options=window.LaneToyotaCA?.grades(row)||[];
+   if(v)state.grade=matchTrim(options,v);
    if(!options.includes(state.grade))state.grade="";
    if(options.length){
     const field=pick("Confirm trim (optional)|確認版本（選填）|确认配置（选填）","grade",options,t("Other or unsure|其他或不確定|其他或不确定"));
@@ -804,7 +919,9 @@ window.LanePlanner=(()=>{
   profile=row?.rules||(row?.verified?data.profiles[row.profile]:null);
   comparisons=profile&&!row.grouped?window.LaneMarket.comparisons(row):{};
   const [odo,k]=field(unit()==="mi"?"Odometer · mi|里數 · mi|里程 · mi":"Odometer · km|里數 · km|里程 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
-  odo.className="mx-wide";fields.append(odo,roadYear,roadMonth);
+  const road=el("div","","mx-road mx-wide");
+  road.append(el("strong",t("First on road (optional)|首次上路日期（選填）|首次上路日期（选填）")),note(t("Leave both blank to plan by distance. Time-based service may be due sooner.|留空則只按里數規劃。按時間計算的保養可能更早到期。|留空则仅按里程规划。按时间计算的保养可能更早到期。")));
+  odo.className="mx-wide";fields.append(odo,road,roadYear,roadMonth);
   const alert=note("");alert.setAttribute("role","alert");
   const show=()=>{
    if(!profile)return;
@@ -820,7 +937,7 @@ window.LanePlanner=(()=>{
   wholeNumber(k,7,lang);
   k.onkeydown=ev=>{if(ev.key==="Enter")show()};
   if(profile)options(side);
-  side.append(alert,go,note(t("Only this tab uses your entries. Reloading clears them. Trim names are grouped by powertrain. Match the engine, transmission and drive before using the schedule.|資料只在本分頁使用，重新載入即清除。版本按動力系統分組，請核對引擎、變速箱和驅動方式。|信息仅在当前标签页使用，重新加载即清除。配置按动力系统分组，请核对发动机、变速箱和驱动方式。")));
+  side.append(alert,go,note(t("Check the engine, transmission and drivetrain. Reloading clears this plan.|請核對引擎、變速箱和驅動方式。重新載入即清除計劃。|请核对发动机、变速箱和驱动方式。重新加载即清除计划。")));
   function intro(){
    const hero=el("div","","mx-note");
    hero.append(el("div",row?ttl():t(regions[state.market])+" · "+years.at(-1)+" – "+years[0],"mx-tag"),
@@ -1087,12 +1204,15 @@ window.LanePlanner=(()=>{
   const entries=all.filter(x=>x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
   top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,gearName(row.gear),row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
+  const notice=el("aside","","mx-disclaimer");
+  notice.append(el("strong",t("For reference only|僅供參考|仅供参考")),note(t("This plan is based on the information you provided. Confirm the intervals for your vehicle and driving conditions in the manufacturer’s maintenance guide or with an authorized dealer. If they differ, follow the manufacturer’s instructions.|本計劃按你提供的資料編製。請查閱原廠保養手冊或向授權經銷商核對適用於你的車輛及駕駛環境的保養週期。如有差異，以原廠指引為準。|本计划根据您提供的信息编制。请查阅厂家保养手册或向授权经销商核对适用于您的车辆及驾驶环境的保养周期。如有差异，以厂家指引为准。")));
+  if(start==null)notice.append(note(t("No first-on-road date was entered. This plan can’t calculate deadlines from the vehicle’s age. Time-based service may be due sooner.|未填首次上路日期，無法按車齡計算期限。按時間計算的保養可能更早到期。|未填首次上路日期，无法按车龄计算期限。按时间计算的保养可能更早到期。")));
+  top.append(notice);
   if(row.market)sourceInfo(top);
   toyotaVisits(top,km,start,now);
   cite(top,refs(row));
   if(list.some(x=>x.marks))top.append(note(t("These milestones are measured from new. Check your records at each distance or date, whichever comes first. Follow an earlier service reminder.|以下里程碑從新車起計。里數或日期以先到者為準，請核對紀錄。如車輛提早提示保養，請依提示處理。|以下里程碑从新车起算。里程或日期以先到者为准，请核对记录。如车辆提前提示保养，请按提示处理。")));
   else if(list.length)top.append(note(t("Use the earlier limit and follow an earlier service reminder. Compare past milestones with receipts. Add a completed service below to calculate from that visit.|以先到的期限為準，若車輛提早提示請遵照提示。請用單據核對過往里程碑，填入已完成的保養以重新計算。|以先到的期限为准，若车辆提前提示请遵照提示。请用单据核对以往的保养节点，填入已完成的保养重新计算。")));
-  if(!start&&list.some(x=>x.rule[1]))top.append(el("strong",t("Distance only until you enter the first month on the road.|未填首次上路年月，只按里數計算。|未填首次上路年月，仅按里程计算。"),"mx-alert"));
   if(row.note)top.append(note(localNote(row.note)));
   if(row.visits)top.append(note(t("Count scheduled visits on your service records. The distance and date limits are the latest points. The visit may come sooner.|請按保養紀錄核對次數。里數和時間是上限，指定保養次數可能更早到達。|请按保养记录核对次数。里程和时间是上限，指定保养次数可能更早到达。")));
   if(row.model==="B-Series")top.append(note(t("For special use, check the truck’s Schedule 2 grid for item-specific changes and the 200-hour idling rule. Only the oil mileage and time override is applied here.|特殊用途請核對表二的各項要求及長時間怠速的 200 小時限制。本頁只調整機油里數及時間。|特殊用途请核对表二的各项要求及长时间怠速的 200 小时限制。本页只调整机油里程和时间。")));
