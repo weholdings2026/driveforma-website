@@ -1788,7 +1788,7 @@ async function tests(files,origin="https://preview.example"){
  {"row":{"market":"CA","make":"Jaguar","year":2013,"model":"XF","engine":"3.0 L · 6 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{}},
  {"row":{"market":"US","make":"Aston Martin","year":2024,"model":"DB12","engine":"4.0 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"oil":[9300,0],"rearDiff":[40000,0]}},
  {"row":{"market":"CA","make":"Aston Martin","year":2019,"model":"DB11","engine":"5.2 L · 12 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[16000,12]}},
- {"row":{"market":"US","make":"Ferrari","year":2017,"model":"488 GTB","engine":"3.9 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[12427,12]}},
+ {"row":{"market":"US","make":"Ferrari","year":2017,"model":"488 GTB","engine":"3.9 L · 8 cyl","kind":"","gear":"AS8","drive":"AWD"},"rules":{"visit":[12500,12]}},
  {"row":{"market":"CA","make":"Lamborghini","year":2025,"model":"Revuelto","engine":"6.5 L · 12 cyl","kind":"PHEV","gear":"AS8","drive":"AWD"},"rules":{"visit":[15000,12]}},
  {"row":{"market":"US","make":"Honda","model":"CIVIC CNG","year":2006,"engine":"2.4 L · 4 cyl","gear":"A5","drive":"FWD","kind":""},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},
  {"row":{"market":"US","make":"Honda","model":"CIVIC Hybrid","year":2009,"engine":"2.4 L · 4 cyl","gear":"A5","drive":"FWD","kind":"HEV"},"rules":{"oilLimit":[0,12],"brakeFluid":[0,36]}},

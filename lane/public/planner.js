@@ -538,7 +538,11 @@ window.LanePlanner=(()=>{
   return Object.assign(item,{scope,rules,marks,visits:Object.keys(visits).length?visits:null,
     sources:unique(menus.flatMap(m=>m.sources)),advice:"Only items shared by the matching transmissions are shown. Check the vehicle manual for transmission-specific work.|只列出各相符變速箱共有的保養項目。請查閱車主手冊以核對個別要求。|只列出各匹配变速箱共有的保养项目。请查阅车主手册以核对个别要求。|해당 변속기 모델에 공통으로 적용되는 항목만 표시합니다. 변속기별 정비 항목은 차량 사용 설명서에서 확인하세요."});
  }
- const ttl=()=>[row.year,row.make||"Mazda",row.model,row.engine,gearName(row.gear),row.drive].filter(Boolean).join(" · ");
+ function modelName(make,model){
+  if(make!=="Ferrari")return model;
+  return ({"F167 ABA":"12Cilindri (F167 ABA)","F167 ADA":"12Cilindri Spider (F167 ADA)","F175 AHA":"Purosangue (F175 AHA)"})[model]||model;
+ }
+ const ttl=()=>[row.year,row.make||"Mazda",modelName(row.make,row.model),row.engine,gearName(row.gear),row.drive].filter(Boolean).join(" · ");
  // A local preventive suggestion stays out of the factory schedule and due-date engine.
  function localDiffApplies(){
   return row&&!row.market&&!electric()&&profile&&row.drive!=="FWD"&&!profile.rearDiff&&!profile.rearDiffSevere&&!profile.rearDiffLoad;
@@ -639,7 +643,7 @@ window.LanePlanner=(()=>{
   const n=el("label",t(label)),s=el("select");
   s.setAttribute("aria-label",t(label));s.name=key;
   if(blank||!options.length){const a=el("option",blank||"—");a.value="";s.append(a)}
-  for(const value of options){const a=el("option",key==="market"?t(regions[value]):key==="gear"?gearTitle(value):value);a.value=value;s.append(a)}
+  for(const value of options){const a=el("option",key==="market"?t(regions[value]):key==="gear"?gearTitle(value):key==="model"?modelName(state.make,value):value);a.value=value;s.append(a)}
   s.value=state[key];s.disabled=options.length<1||(options.length===1&&!blank);
   s.onchange=()=>{
    const previous=state[key];state[key]=s.value;
@@ -650,7 +654,10 @@ window.LanePlanner=(()=>{
     }else pickedByHand.add(key);
    }
    const keys=["market","year","make","model","trim","engine","gear","drive","grade"];
-   for(const k of keys.slice(keys.indexOf(key)+1))if(!decoded||!pickedByHand.has(k))state[k]="";
+   for(const k of keys.slice(keys.indexOf(key)+1)){
+    if(key==="year"&&k==="make"&&!previous)continue;
+    if(!decoded||!pickedByHand.has(k))state[k]="";
+   }
    if(key==="market"||key==="year"||(key==="make"||key==="model")&&previous){state.start="";state.km=""}
    clearRecords();state.show=false;
    build();root.querySelector?.('select[name="'+key+'"]')?.focus({preventScroll:true});
@@ -726,6 +733,7 @@ window.LanePlanner=(()=>{
   return "One verified service interval|已核實一項保養週期|已核实一项保养周期|정비 항목 한 가지의 주기만 확인됨";
  }
  function scopeTitle(){
+  if(row.dealerGuide)return "General dealer guidance|經銷商一般指引|经销商一般指引|딜러의 일반 정비 안내";
   if(!profile||row.scope==="manual")return "Use your owner’s manual|按車主手冊規劃|按车主手册规划|차량 사용 설명서를 확인하세요";
   if(row.scope==="monitor")return "Follow your dashboard reminder|依照儀錶保養提示|按仪表保养提示|계기판의 정비 알림을 따르세요";
   if(row.scope==="brand")return coverageTitle()||"General service reminders|一般保養提示|常规保养提醒|일반 정비 안내";
@@ -946,7 +954,9 @@ window.LanePlanner=(()=>{
   if(!years.includes(state.year))state.year="";
   fields.append(pick("Model year|年份|年份|연식","year",years,choose));
   const curated=state.market==="CA"?rows.filter(r=>String(r.year)===state.year):[];
-  const makes=regional[state.year]||{},brands=unique([...Object.keys(makes),...(curated.length?["Mazda"]:[])]).sort((a,b)=>a.localeCompare(b,"en"));
+  const makes=regional[state.year]||{};
+  const available=state.year?Object.keys(makes):Object.values(regional).flatMap(m=>Object.keys(m));
+  const brands=unique([...available,...(curated.length||!state.year&&state.market==="CA"&&rows.length?["Mazda"]:[])]).sort((a,b)=>a.localeCompare(b,"en"));
   if(!brands.includes(state.make))state.make="";
   const makeChoice=pick("Make|品牌|品牌|제조사","make",brands,choose);
   if(v&&!state.make)need(makeChoice,"Make|品牌|品牌|제조사");
@@ -1031,6 +1041,7 @@ window.LanePlanner=(()=>{
    if(lookupComplete)vinStatus.focus();
   }
   profile=row?.rules||(row?.verified?data.profiles[row.profile]:null);
+  if(row?.predictive&&state.flags.predictive&&!state.manual.oil)profile={...profile,oil:row.predictive};
   comparisons=profile&&!row.grouped?window.LaneMarket.comparisons(row):{};
   const [odo,k]=field(unit()==="mi"?"Odometer · mi|里數 · mi|里程 · mi|누적 주행거리 · 마일":"Odometer · km|里數 · km|里程 · km|누적 주행거리 · km","km",state.km),[roadYear,roadMonth,d]=firstOnRoad();
   const road=el("div","","mx-road mx-wide");
@@ -1059,12 +1070,38 @@ window.LanePlanner=(()=>{
     note(row?scopeNote():t("Choose where your car was first sold, then its year and make. Even a car that’s rarely driven can reach a service date before it reaches the mileage limit.|請先選擇愛車最初銷售的市場，再選年份和品牌。即使很少開車，也可能先到保養期限。|请先选择爱车最初销售的市场，再选年份和品牌。即使很少开车，也可能先到保养期限。|차량이 처음 판매된 지역을 선택한 다음 연식과 제조사를 선택하세요. 주행거리가 짧아도 기간 기준의 정비 시기가 먼저 올 수 있습니다.")));
    if(!row&&pool.length>1&&state.drive&&state.gear&&state.engine)hero.append(note(t("Choose a trim to match the brake equipment.|請選擇版本以核對煞車配備。|请选择配置以核对制动设备。|차량의 브레이크 사양에 맞는 트림을 선택하세요.")));
    results.replaceChildren(hero);
+   if(row&&profile)intervalPreview(results);
    if(row)cite(results,refs(row));
    results.append(note(t("Vehicle listings and service schedules come from different sources. Coverage varies by year and configuration. Check your manual for the full list of work.|車型資料與保養表來自不同來源，涵蓋範圍視年份及配置而定。完整保養項目請參閱車主手冊。|车型数据与保养表来自不同来源，覆盖范围取决于年份和配置。完整保养项目请查看车主手册。|차량 목록과 정비 일정은 출처가 서로 다릅니다. 연식과 사양에 따라 확인된 항목이 다를 수 있습니다. 전체 정비 항목은 사용 설명서를 확인하세요.")));
-   if(directory[state.market])cite(results,[[t("Vehicle data · |車型資料 · |车型数据 · |차량 정보 출처 · ")+window.LaneMarket.sources[state.market][0],window.LaneMarket.sources[state.market][1]]]);
+   if(directory[state.market]){
+    const label=t("Vehicle data · |車型資料 · |车型数据 · |차량 정보 출처 · ");
+    const source=window.LaneMarket.sources[state.market];
+    const ferrari=state.make==="Ferrari";
+    const links=ferrari&&state.market==="MX"?[["SEDEMA","https://verificacionvehicular.sedema.cdmx.gob.mx/Listado/"]]:
+     ferrari&&state.market==="CA"&&+state.year>=2009&&+state.year<=2023?
+      [["Transport Canada","https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2022534-ferrari"],["The Car Guide","https://www.guideautoweb.com/en/makes/ferrari/"]]:
+     ferrari&&state.market==="US"&&/^296 /.test(state.model)&&[2023,2024].includes(+state.year)?[["Ferrari","https://www.ferrari.com/en-EN/auto/296-gtb"]]:[source];
+    cite(results,links.map(([name,url])=>[label+name,url]));
+   }
    extras(results);
   }
   if(state.show&&profile){ready=true;paint(results)}else intro();
+ }
+ // Use the same equipment choices and finite tables as the due-date calculator.
+ function intervalPreview(host){
+  const items=rules().filter(x=>!x.manual);
+  if(!items.length)return;
+  const box=el("section","","mx-intervals"),more=el("details");
+  box.append(subhead(row.ownerChecksOnly?"Owner checks|車主檢查|车主检查|자가 점검":"Service intervals|保養週期|保养周期|정비 주기"));
+  if(items.length>4)more.append(el("summary",t("More intervals|更多週期|更多周期|다른 주기 보기")+" ("+(items.length-4)+")"));
+  items.forEach((x,i)=>{
+   const line=el("div","","mx-cadence");
+   line.append(el("span",terms[x.id][lang]),el("strong",cadence(x)));
+   (i<4?box:more).append(line);
+  });
+  if(items.length>4)box.append(more);
+  box.append(note(t("Enter the odometer to see what’s due. Add the first on-road date to include time limits.|輸入里數查看到期項目。加入首次上路日期可計算時間期限。|输入里程查看到期项目。加入首次上路日期可计算时间期限。|주행거리를 입력하면 정비 시기를 확인할 수 있습니다. 기간 기준도 적용하려면 최초 운행 연월을 추가하세요.")));
+  host.append(box);
  }
  function options(side){
   const flags=state.flags;
@@ -1073,6 +1110,7 @@ window.LanePlanner=(()=>{
    c.onchange=()=>{flags[name]=c.checked;build();root.querySelector?.('input[name="'+name+'"]')?.focus({preventScroll:true})};
    lab.append(c,el("span",t(label)));side.append(lab);
   }
+  if(row.predictive&&!state.manual.oil)check("predictive","My car has Ferrari Predictive Maintenance|我的車已加入 Ferrari 預測性保養計劃|我的车已加入 Ferrari 预测性保养计划|페라리 예측 정비 프로그램 적용 차량");
   if(row.tesla==="cybertruck")check("hepaSevere","Driving off-road or on dirt roads|越野或泥路行駛|越野或土路行驶|오프로드 또는 비포장도로 주행");
   if(profile.oilSevere)check("oilSevere",!row.market&&row.visits?
    ("Long idling, low speeds, mostly unpaved "+(profile.brakeFluidSevere?"or dusty ":"")+"roads, or mountain / uphill driving|長時間怠速、低速、主要行駛未鋪裝路面"+(profile.brakeFluidSevere?"或多塵路段":"")+"、山路或上坡|长时间怠速、低速、主要行驶未铺装路面"+(profile.brakeFluidSevere?"或多尘路段":"")+"、山路或上坡") : row.model==="B-Series"?

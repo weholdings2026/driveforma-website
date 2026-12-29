@@ -142,3 +142,14 @@
 #lane-example .mx .mx-needed select:enabled{border-color:#756ee0;background-color:#f6f5ff;box-shadow:0 0 0 1px #756ee0}
 #lane-example .mx .mx-needed{color:#4036b0}
 #lane-example .mx-vin [role=status]{line-height:1.45;padding:6px 0}
+
+#lane-example .mx-intervals{margin:24px 0 18px;overflow-wrap:anywhere}
+#lane-example .mx-intervals h2{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}
+#lane-example .mx-cadence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;padding:14px 0;border-bottom:1px solid #dad8d2;line-height:1.4}
+#lane-example .mx-cadence strong{text-align:right;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+#lane-example .mx-intervals summary{cursor:pointer;padding:14px 0;color:#274864;font-weight:650}
+#lane-example .mx-intervals .mx-copy{margin-top:14px;font-size:14px}
+@media(max-width:640px){
+ #lane-example .mx-cadence{grid-template-columns:1fr;gap:3px;padding:12px 0}
+ #lane-example .mx-cadence strong{text-align:left}
+}

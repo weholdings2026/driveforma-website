@@ -1,6 +1,112 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  // Lotus Service Notes OI, North America, LSL462d. Track editions use another sheet.
+  if(us&&b==="Lotus"&&!kind&&y>=2005&&y<=2011&&s==="ELISE/EXIGE"&&/^1\.8 L .*4 cyl/.test(engine)&&/^Manual 6-spd$/i.test(r.gear)){
+    const sheet="https://c1042593.r93.cf3.rackcdn.com/8717_1761_LSL462d_Elise-Exige_maintenance_schedule_USA.pdf#page=1";
+    const handbook="https://manuals.plus/m/e35317e78d35dc3d4e493c6a93e6a96cbcbf8009e1a22cd4aa8b449ff91d4d23.pdf#page=114";
+    const step=[7500,6];
+    const rules={visit:step,oil:step,oilSevere:[4000,6],air:[30000,0],plug:[30000,72],mt:[45000,72],cool:[0,48],
+      brakes:step,brakeLines:step,fluidCheck:step,beltCheck:step,coolantCheck:step,steering:step,suspension:step,
+      boots:step,tires:step,batteryCheck:step,wiperCheck:step};
+    // Do not choose between the early handbook and the revised sheet for combined Elise/Exige trims.
+    if(y===2005)rules.brakeFluid=[0,12];
+    return found(rules,sheet,"specific",
+      "For road cars, the initial service is at 1,000–1,500 miles or 12 months, whichever comes first. Check your booklet for brake fluid. The early Elise handbook says yearly and sheet LSL462d says every two years. Track use and special editions have separate requirements.|一般公路版首次保養為 1,000–1,500 英里或 12 個月，以先到者為準。請核對原車手冊的煞車油週期。早期 Elise 手冊列明每年更換，LSL462d 則為每兩年。賽道行駛和特別版另有要求。|普通公路版首次保养为 1,000–1,500 英里或 12 个月，以先到者为准。请核对原车手册的制动液周期。早期 Elise 手册要求每年更换，LSL462d 则为每两年。赛道驾驶和特别版另有要求。|일반 도로용 차량은 1,000~1,500마일 또는 12개월 중 먼저 도달할 때 첫 정비를 받으세요. 초기 Elise 설명서는 브레이크액 교환 주기를 1년, LSL462d는 2년으로 명시하므로 해당 차량의 책자를 확인하세요. 트랙 주행과 특별 사양은 별도 기준을 따릅니다.",
+      {sources:[sheet,handbook,"https://www.manualzz.com/doc/44417524/lotus-elise-2004-service-notes"]});
+  }
+  // Rolls-Royce Aftersales Bulletins of 8 April and 29 July 2014. The latter covers only MY15 cars built from August.
+  if((us||ca)&&b==="Rolls-Royce"&&!kind&&/^6\.6 L .*12 cyl/.test(engine)&&
+    ((y>=2010&&y<=2020&&/^GHOST(?: EWB| BLACK BADGE)?$/.test(s))||(y>=2014&&y<=2021&&/^WRAITH(?: BLACK BADGE)?$/.test(s)))){
+    const checks="https://static.nhtsa.gov/odi/tsbs/2014/MC-10148292-9999.pdf";
+    const data="https://www.rolls-roycemotorcars.com/content/dam/rrmc/marketUK/rollsroycemotorcars_com/downloads/Rolls-Royce_CarData_Data_Catalogue.pdf";
+    if(y===2015){
+      const policy="https://static.nhtsa.gov/odi/tsbs/2014/MC-10148143-9999.pdf";
+      return found({visit:[us?9321:15000,12]},policy,"monitor",
+        "Only for 2015 cars built from August 1, 2014. The factory specifies 15,000 km (about 9,321 miles) or one year. For earlier builds, use the original booklet. Follow the service display for earlier work and the items due at each visit.|此週期僅限 2014 年 8 月 1 日起生產的 2015 年款。原廠規定 15,000 公里（約 9,321 英里）或一年。較早生產的車請依原車手冊。每次保養項目及提前保養請依車內提示。|此周期仅适用于 2014 年 8 月 1 日起生产的 2015 年款。原厂规定 15,000 公里（约 9,321 英里）或一年。更早生产的车辆请按原车手册执行。每次保养项目及提前保养请按车内提示执行。|2014년 8월 1일 이후 생산된 2015년형에만 적용됩니다. 제조사 기준은 15,000km(약 9,321마일) 또는 1년입니다. 그 전에 생산된 차량은 원본 책자를 따르세요. 조기 정비와 방문별 작업은 차량 정비 화면을 확인하세요.",
+        {sources:[policy,checks,guide].filter(Boolean)});
+    }
+    return found({},checks,"monitor",
+      "Check the service display or ask for the Condition Based Service report from your key. Oil and filter, vehicle checks, brake fluid, cabin and engine air filters, spark plugs and brake pads can be due separately. The display or key report determines which are due.|請查看車內保養提示，或要求讀取車匙中的 CBS 保養報告。機油及濾芯、車輛檢查、煞車油、冷氣及引擎空氣濾芯、火咀和煞車皮可分別到期。請按提示或報告確認項目。|请查看车内保养提示，或要求读取钥匙中的 CBS 保养报告。机油和机滤、车辆检查、制动液、空调和发动机空气滤芯、火花塞及刹车片可分别到期。请按提示或报告确认项目。|차량 정비 화면을 확인하거나 차량 키에서 상태 기반 정비(CBS) 보고서를 읽어 달라고 요청하세요. 엔진 오일과 필터, 차량 점검, 브레이크액, 실내 및 엔진 공기 필터, 점화 플러그, 브레이크 패드는 정비 시기가 다를 수 있습니다. 화면이나 보고서에서 필요한 작업을 확인하세요.",
+      {sources:[checks,data,guide].filter(Boolean)});
+  }
+
+  // Bentley Motors, Power unit (07.2019), section 9, pp. 77–79. These are
+  // engine limits. Do not infer a gearbox service from the catalogue's transmission.
+  if((us||ca)&&b==="Bentley"&&!kind){
+    const book="https://fr.scribd.com/document/642254489/Continental-GT-2004-2010";
+    const d=us?10000:16000,oil=[d,0],cool=[5*d,60];
+    if(y>=2011&&y<=2020&&/^MULSANNE(?: EWB)?$/.test(s)&&/^6\.8 L · 8 cyl/.test(engine)){
+      return found({oil,cool},book,"specific",
+        "Bentley’s engine table lists the oil mileage and a separate coolant limit for the 6.75 L V8. Check the service book for the oil time limit even if you drive very little.|賓利引擎表列出 6.75 升 V8 的換油里程及冷卻液更換週期。即使行駛里程很少，也請查閱保養手冊的換油期限。|宾利发动机表列出 6.75 升 V8 的换油里程和冷却液更换周期。即使行驶里程很少，也请查阅保养手册的换油期限。|벤틀리 6.75L V8 엔진 표에 명시된 오일 교환 거리와 냉각수 교환 주기입니다. 주행거리가 짧아도 정비 수첩에서 오일 교환 기한을 확인하세요.");
+    }
+    const w12=/^6\.0 L · 12 cyl/.test(engine);
+    const first=w12&&(ca&&((y===2005&&s==="CONTINENTAL GT"&&r.gear==="AS5")||(y===2013&&s==="CONTINENTAL FLYING SPUR"&&r.gear==="AM6"))||
+      (y>=2010&&y<=2012&&s==="CONTINENTAL SUPERSPORTS")||(y===2011&&/^CONTINENTAL SUPERSPORTS CONV(?:ERTIBLE)?$/.test(s)));
+    if(first){
+      const sheet="https://www.scribd.com/document/561917345/D3E8034EED3-Maintenance";
+      return found({oil:[d,12],cabin:[d,12],brakeFluid:[2*d,24],air:[4*d,48],plug:[4*d,48]},sheet,"specific",
+        "The W12 checklist covers the first 20 years. Check the original service book for the initial inspection, additional work and later years.|W12 檢查表涵蓋首 20 年。首次檢查、額外項目及其後的保養請查閱原車保養手冊。|W12 检查表涵盖前 20 年。首次检查、额外项目和以后的保养请查阅原车保养手册。|W12 점검표는 처음 20년을 다룹니다. 최초 점검과 추가 작업 및 이후 일정은 차량 정비 수첩을 확인하세요.",
+        {sources:[sheet,book]});
+    }
+    const second=y===2015&&s==="CONTINENTAL GT3-R"&&/^4\.0 L · 8 cyl/.test(engine)||
+      w12&&(ca&&y===2013&&s==="CONTINENTAL GTC"&&r.gear==="AM6"||[2017,2018].includes(y)&&/^CONTINENTAL SUPERSPORTS(?: CONVERTIBLE)?$/.test(s));
+    if(second){
+      const sheet="https://www.scribd.com/document/992184512/D3E804320C4-Maintenance";
+      return found({oil:[d,12],cool},book,"specific",
+        "Bentley lists oil and filter service at the regular visit. Coolant has a separate five-year or mileage limit. Check the service book for other work on your version.|賓利定期保養包括更換機油與濾芯。冷卻液按五年或指定里程更換，以先到者為準。其他項目請核對該版本保養手冊。|宾利定期保养包括更换机油和滤芯。冷却液按五年或指定里程更换，以先到者为准。其他项目请核对该版本保养手册。|벤틀리 정기 정비에는 엔진 오일과 필터 교환이 포함됩니다. 냉각수는 5년 또는 지정 거리 중 먼저 도달할 때 교환하세요. 다른 항목은 해당 모델 정비 수첩에서 확인하세요.",
+        {sources:[book,sheet]});
+    }
+  }
+  // North American My Bentley setup and service status instructions.
+  // Do not apply Bentley UK's mileage plans to North America.
+  if((ca||us)&&b==="Bentley"&&y>=2019&&y<=2026&&(!kind||kind==="PHEV")){
+    const family=/^BENTAYGA(?: EWB| HYBRID| SPEED)?$/.test(s)?"bentayga":
+      y>=2020&&/^FLYING SPUR(?: HYBRID| SPEED)?$/.test(s)?"flying-spur":
+      y>=2020&&/^CONTINENTAL GTC?(?: (?:V8 |SPEED )?CONVERTIBLE(?: SPEED)?| SPEED)?$/.test(s)?"continental":"";
+    if(family){
+      const base="https://support.bentleymotors.com/na/en/support-bentley/";
+      const status=base+"services/"+family+"-services.html",setup=base+"set-up-guide/"+family+"-set-up-guide.html";
+      return found({},status,"monitor",
+        "Check the car’s service indicator. With active My Bentley remote services, scroll down on the app dashboard to My car status and pull down to refresh the interval. Check your service book if the app is unavailable or out of date.|請查看車上保養提示。如已啟用 My Bentley 遙距服務，在應用程式主頁往下捲至 My car status，再下拉更新保養週期。如無法使用或資料過時，請核對保養手冊。|请查看车上保养提示。如已启用 My Bentley 远程服务，在应用首页向下滚动至 My car status，再下拉刷新保养周期。如无法使用或数据过期，请核对保养手册。|차량의 정비 알림을 확인하세요. My Bentley 원격 서비스를 사용하면 앱 대시보드에서 My car status까지 스크롤한 뒤 아래로 당겨 정비 주기를 새로 고치세요. 앱을 쓸 수 없거나 정보가 오래되었다면 정비 수첩을 확인하세요.",
+        {sources:[status,setup,base+"service-availability.html"]});
+    }
+  }
+  // The BMW Group ISTA/P instructions for RR1/2/3 refer to the preparation
+  // and follow-up checklist (pp. 14–15). No fixed oil mileage is inferred.
+  if((ca||us)&&b==="Rolls-Royce"&&y>=2005&&y<=2009&&!kind&&/^PHANTOM(?: EWB| COUPE| DROPHEAD COUPE)?$/.test(s)){
+    const doc="https://pdfcoffee.com/bmw-ista-p-userx27s-manual-pdf-pdf-free.html";
+    return found({},doc,"monitor",
+      "Check the Phantom’s service display and make sure the car’s date and time are correct. The workshop can read the Condition Based Service data and confirm what is due. Check the service booklet for extra work.|請查看 Phantom 的保養顯示，並確認車上日期和時間正確。維修廠可讀取 CBS 車況保養資料，核對到期項目。額外項目請查閱保養手冊。|请查看 Phantom 的保养显示，并确认车上日期和时间正确。维修厂可读取 CBS 车况保养数据，核对到期项目。额外项目请查阅保养手册。|Phantom의 정비 화면과 차량 날짜 및 시간이 정확한지 확인하세요. 정비소에서 상태 기반 정비(CBS) 데이터를 읽어 필요한 작업을 확인할 수 있습니다. 추가 작업은 정비 수첩을 참고하세요.",
+      {sources:[doc,"https://www.amtgarageforum.nl/public/file/pdf/20120614-rolls_royce_technical_specifications_updated_oct_10.pdf#page=2",guide].filter(Boolean)});
+  }
+  // Aventador handbook pp. 3–6. Printed mile columns are rounded individually.
+  // Show the initial mileage-only visit separately so it cannot mask age limits.
+  if((us||ca)&&b==="Lamborghini"&&!kind&&y>=2012&&y<=2021&&/^6\.5 L · 12 cyl/.test(engine)&&
+      /^AVENTADOR (?:S )?(?:COUPE|ROADSTER)(?: S| SVJ| LP ?740(?:-4)?)?$/.test(s)){
+    const book="https://www.lamborghini.com/original/DAM/lamborghini/service/accordion_cinese_terzo_blocco/Aventador%C2%A0%E4%BF%9D%E5%85%BB%E6%89%8B%E5%86%8C.pdf#page=3";
+    const miles=[0,9000,18500,28000,37000,46500,56000,65000,74500,84000,93000,102500];
+    const rules={visit:[us?1500:2500,0,0,0],cool:[0,24]},marks={};
+    function aventadorWork(keys,years){
+      for(const id of keys){
+        marks[id]=years.map(n=>[us?miles[n]:15000*n,n*12]);
+        rules[id]=marks[id][0];
+      }
+    }
+    aventadorWork(["oil","steering","suspension","tires","brakes","brakeLines"],[1,2,3,4,5,6,7,8,9,10,11]);
+    aventadorWork(["air","cabin","plug","frontDiff","rearDiff","brakeFluid","fuelLines"],[2,4,6,8,10]);
+    aventadorWork(["belt"],[5,10]);
+    return found(rules,book,"brand",
+      "Lamborghini’s Chinese-language Aventador chart covers 11 years. Confirm your local booklet before using it. The separate 1,500 mi (2,500 km) visit includes engine oil and filter, gearbox oil and filter, both differential oils and checks of clutch wear, steering, suspension, tires and brakes. Check the gearbox oil schedule separately. Coolant changes are time-based.|林寶堅尼中文版 Aventador 保養表涵蓋首 11 年，請先核對當地手冊。另於 2,500 公里（1,500 英里）更換機油及濾芯、變速箱油及濾芯、前後差速器油，並檢查離合器磨損、轉向、懸掛、輪胎及煞車。其後的變速箱油週期請另查手冊。冷卻液按時間更換。|兰博基尼中文版 Aventador 保养表涵盖前 11 年，请先核对当地手册。另于 2,500 公里（1,500 英里）更换机油和机滤、变速箱油和滤芯、前后差速器油，并检查离合器磨损、转向、悬架、轮胎和制动系统。后续变速箱油周期请另查手册。冷却液按时间更换。|람보르기니의 중국어 Aventador 정비표는 처음 11년을 다룹니다. 먼저 현지 정비 수첩과 대조하세요. 별도의 2,500km(1,500마일) 정비 때는 엔진 오일과 필터, 변속기 오일과 필터, 앞뒤 디퍼렌셜 오일을 교환하고 클러치 마모, 조향 장치, 서스펜션, 타이어 및 브레이크를 점검합니다. 이후 변속기 오일 주기는 별도로 확인하세요. 냉각수는 기간 기준으로 교환합니다.",
+      {marks});
+  }
+
+  // Porsche Centre Cancun publishes this general interval for gasoline cars only.
+  if(c==="MX"&&b==="Porsche"&&(y===2025||y===2026)&&!kind&&!/HYBRID|TAYCAN|ELECTRIC|3\.6 LTS 541/.test(s)&&/cyl/.test(engine)){
+   return found({visit:[10000,12]},"https://dealer.porsche.com/mx/cancun/es-MX/Noticias-y-eventos/Porsche-Tips","brand",
+    "Porsche Centre Cancún’s general gasoline service includes an annual oil change. Check the maintenance booklet for this model and any earlier or track-use requirements.|Porsche Centre Cancún 的一般汽油車指引包括每年更換機油。請核對車型手冊及較早或賽道用途的要求。|Porsche Centre Cancún 的一般汽油车指引包括每年更换机油。请核对车型手册及更早或赛道用途的要求。|포르쉐 센터 칸쿤의 일반 가솔린 차량 안내에는 매년 오일 교환이 포함됩니다. 해당 차량의 정비 책자와 더 이른 주기 및 트랙 주행 조건을 확인하세요.",{dealerGuide:true});
+  }
+
     // North American New Range Rover Passport to Service tables, separate from the outgoing models.
   if((us||ca)&&b==="Land Rover"&&[2022,2023].includes(y)&&/^NEW RANGE ROVER\b/.test(s)){
    const sport=s.startsWith("NEW RANGE ROVER SPORT");
@@ -277,7 +383,7 @@
       p=mcar&&!(y===2023&&/^XM/.test(s))?3:6;
      }
      const x=/^X[1-7]\b/.test(s);
-     const sheet=x?{2019:"B000218%20Attachment%202%20CBS%20intervals%20REV4",2020:"B000419%20Attachment%202%20CBS%20intervals%2010_2021",2022:"B000221%20Attachment%202%20CBS%20intervals%2012-21"}[y]:
+     const sheet=x?{2021:"https://x3.xbimmers.com/forums/attachment.php?attachmentid=3516842",2019:"B000218%20Attachment%202%20CBS%20intervals%20REV4",2020:"B000419%20Attachment%202%20CBS%20intervals%2010_2021",2022:"B000221%20Attachment%202%20CBS%20intervals%2012-21"}[y]:
       {2018:"B000217%20Attachment%202%20CBS%20intervals%20Rev5%207_20",2019:"B000118%20Attachment%202%20CBS%20intervals%20Rev4%207_20",2020:"B000319%20Attachment%202%20CBS%20intervals%207_20",2022:"B000121%20Attachment%202%20CBS%20intervals%208_21"}[y];
      const included=x?(y!==2022||/^X2\b/.test(s)||mcar||kind==="PHEV"):
       (y===2018?/^(?:M?[234567]\d|M[23456]\b)/:y===2019?/^(?:M?[2345678]\d|M[2456]\b|Z4)/:/^(?:M?[234578]\d|M[23458]\b|Z4)/).test(s);
@@ -286,12 +392,13 @@
       const brakeFluid=fast?[0,24]:[0,36,0,24];
       if(!mcar&&!diesel){
        if(y===2018||y===2019)a=x?(/^X6\b/.test(s)?5:4):/^(M550|750|M760)/.test(s)?3:/^640I/.test(s)?(/GRAN TURISMO|\bGT\b/.test(s)?4:/GRAN COUPE|CONVERTIBLE|COUPE/.test(s)?5:0):/^(6|320I)/.test(s)?5:4;
+       if(y===2021)a=0; // SI B000320 lists the 4th and 6th oil services, not a recurring 4th.
        if(y===2020)a=x?0:/^M760/.test(s)?3:4;
        if(y===2022)a=x&&kind!=="PHEV"?0:/^M760/.test(s)?3:4;
        p=6;
       }
       const reference="BMW’s approximate oil service reference is 10,000 miles or 12 months. Driving conditions change this estimate. Use the car’s actual oil service count for related work.|BMW 換機油參考週期約為 10,000 英里或 12 個月，因行車環境而異。相關保養請按實際定期換機油次數安排。|BMW 换机油参考周期约为 10,000 英里或 12 个月，因驾驶条件而异。相关保养请按实际定期换机油次数安排。|BMW 엔진 오일 교환 참고 주기는 약 10,000마일 또는 12개월이며 운행 조건에 따라 달라집니다. 연계 작업은 실제 정기 오일 교환 횟수로 확인하세요.";
-      const source=serviceInfo+sheet+".pdf";
+      const source=sheet.startsWith("https:")?sheet:serviceInfo+sheet+".pdf";
       return found({brakeFluid},source,"monitor",advice(cbs,production,reference,!mcar&&cabin,air(a),plug(p),diesel&&fuel),
        {sources:[source,docs[book],guide].filter(Boolean)});
      }
@@ -676,14 +783,82 @@
     if(!ev&&!kind&&/GHOST|CULLINAN|PHANTOM/.test(s))return found({oil:[10000,12],air:[50000,0],plug:[60000,0],brakeFluid:[0,36,0,24]},book,"monitor","Use the production month for the start date. These are planning estimates. Follow the car’s Condition Based Service display if it calls for earlier work. Dust can shorten air filter life.|請以生產月份為起點。以上為預估值，若車內保養提示較早出現，請按提示保養。多塵環境可能縮短空氣濾芯壽命。|请以生产月份为起点。以上为估计值，若车内保养提示较早出现，请按提示保养。多尘环境可能缩短空气滤芯寿命。|생산 연월을 시작일로 입력하세요. 일정은 계획용 추정치입니다. 차량의 상태 기반 정비(CBS) 알림이 더 이르면 그에 따르세요. 먼지가 많으면 에어 필터 수명이 짧아질 수 있습니다.");
     if(ev&&y>=2024&&s.includes("SPECTRE")&&(y===2026||!s.includes("BLACK BADGE")))return found({visit:[0,12],cabin:[0,12]},book,"monitor","Use the production month for the start date. The Spectre schedule lists a yearly vehicle check and ventilation filter change. Follow the service display for brake fluid and brake wear.|請以生產月份為起點。Spectre 每年檢查車輛及更換通風濾芯。煞車油及煞車磨損請依照車內提示。|请以生产月份为起点。Spectre 每年检查车辆并更换通风滤芯。制动液及刹车磨损请按照车内提示。|생산 연월을 시작일로 입력하세요. Spectre는 매년 차량 점검과 환기 필터 교환을 지정합니다. 브레이크액과 브레이크 마모는 차량 정비 화면을 따르세요.");
   }
-  if(us&&b==="Ferrari"&&y>=2012&&y<=2014&&!kind&&/^(?:458 ITALIA(?: COUPE| SPIDER)?|458 SPIDER|CALIFORNIA|FF)$/.test(s)){
-   const source="https://www.autoweek.com/news/a1982796/ferrari-debuts-7-year-free-maintenance-plan/";
-   return found({visit:[12500,12]},source,"brand",
-    "Ferrari’s North American seven-year programme listed this visit interval. Confirm the current interval and work in your service book, especially after year seven.|法拉利北美七年保養計劃列出此到店週期。請查閱保養手冊確認現時週期及項目，特別是第七年之後。|法拉利北美七年保养计划列出此到店周期。请查阅保养手册确认当前周期及项目，特别是第七年之后。|페라리 북미 7년 정비 프로그램의 방문 주기입니다. 특히 7년이 지났다면 정비 수첩에서 현재 주기와 작업을 확인하세요.",
-    {sources:[source,"https://cdn.ferrari.com/cms/network/media/pdf/Annual_Report_2021_Ferrari_NV_WEB_12.04.2022.pdf",guide].filter(Boolean)});
-  }
-  if((us||ca)&&b==="Ferrari"&&y>=2020&&y<=2026&&/ROMA|F8|296|SF90|12CILINDRI|PUROSANGUE|812|PORTOFINO/.test(s)){
-   return general({visit:[us?12427:20000,12]},"https://cdn.ferrari.com/cms/network/media/pdf/CS_Ferrari_12Cilindri_Spider_def_gbr.pdf#page=10","Ferrari’s seven-year maintenance programme describes a visit every year or 20,000 km (about 12,427 mi). Confirm the actual work and coverage for your car in its service booklet.|法拉利七年保養計劃列明每年或每 20,000 公里（約 12,427 英里）保養一次。請核對該車手冊的保養項目及保障範圍。|法拉利七年保养计划列出每年或每 20,000 公里（约 12,427 英里）保养一次。请核对该车手册中的保养项目和保障范围。|Ferrari의 7년 정비 프로그램은 1년 또는 20,000km(약 12,427마일)마다 방문하도록 안내합니다. 실제 작업과 보장 범위는 차량 정비 책자를 확인하세요.");
+  // The North American booklet uses 12,500 miles, not the conversion of 20,000 km.
+  // Keep Daytona's own model publication and finite marks below.
+  if((us||ca||c==="MX")&&b==="Ferrari"&&y>=2005&&y<=2027&&s!=="DAYTONA SP3"){
+   const year=[0,12],d=us?12500:20000;
+   const technical="https://static.nhtsa.gov/odi/tsbs/";
+   const north=technical+"2016/MC-10195125-9999.pdf#page=1";
+   const predictive=technical+"2020/MC-10171114-0001.pdf#page=1";
+   const limits=technical+"2020/MC-10172053-0001.pdf#page=2";
+   const news="https://cdn.ferrari.com/cms/network/media/pdf/";
+   const handbooks="https://di-uploads-development.s3.us-east-1.amazonaws.com/ferrarioffortlauderdale/uploads/2020/05/";
+   const manuals="https://manualzz.com/doc/";
+   const extra=(...list)=>({sources:[...new Set([...list,guide].filter(Boolean))]});
+   const join=(...parts)=>[0,1,2,3].map(i=>parts.filter(Boolean).map(p=>p.split("|")[i]).join(i===0||i===3?" ":"")).join("|");
+   const annual="Check the car at least yearly, even at low mileage. Follow earlier mileage limits and the individual service items in the warranty booklet.|即使里數很少，也應至少每年檢查一次。如先達里數上限，請提早保養，並按保用手冊逐項核對。|即使里程很少，也应至少每年检查一次。如先达里程上限，请提前保养，并按保修手册逐项核对。|주행거리가 짧아도 매년 점검하세요. 주행거리 기준이 먼저 되면 앞당기고 보증서의 세부 항목을 확인하세요.";
+   const option="Only select predictive maintenance if Ferrari confirms enrollment. Then the oil and filter interval is an upper limit. Follow an earlier prompt. Otherwise use the oil schedule in your booklet.|僅在 Ferrari 確認已加入預測性保養計劃後才勾選。機油及濾芯週期為上限，請依較早提示更換。未加入請查閱手冊。|仅在 Ferrari 确认已加入预测性保养计划后才勾选。机油和滤芯周期为上限，请按较早提示更换。未加入请查阅手册。|페라리에서 예측 정비 가입을 확인한 경우에만 선택하세요. 오일과 필터는 표시된 한도보다 알림이 빠르면 먼저 교환하세요. 미가입 차량은 보증서 주기를 따르세요.";
+   if(us&&((y===2011&&s==="599 SA APERTA")||(y===2016&&s==="F60 AMERICA"))){
+    return found({visit:year},"https://www.ferrarilakeforest.com/whats-the-true-cost-of-owning-a-ferrari/","brand",
+     "Ferrari Lake Forest recommends an annual visit as a general guide. Lane has not verified this limited edition’s factory schedule. Ask Ferrari to check the VIN for earlier mileage limits and specific work.|Ferrari Lake Forest 經銷商一般建議每年檢查。Lane 尚未核實此限量版的原廠週期。請向 Ferrari 提供車身號碼核對較早的里數上限及具體項目。|Ferrari Lake Forest 经销商一般建议每年检查。Lane 尚未核实此限量版的原厂周期。请向 Ferrari 提供车架号核对较早的里程上限及具体项目。|Ferrari Lake Forest 딜러의 일반 권장 기준은 연 1회입니다. 이 한정판의 제조사 주기는 확인되지 않았습니다. 더 이른 주행거리 기준과 세부 항목은 차대번호로 페라리에 문의하세요.",
+     {dealerGuide:true});
+   }
+   if((us||ca)&&y<=2011){
+    const scud=/^430 SCUDERI/.test(s),f430=/^F430/.test(s),gtb=/^599 GTB|^F141$/.test(s);
+    const spider="https://porschecarshistory.com/wp-content/old/biblio2/52/Ferrari360TechManual.pdf#page=178";
+    const modena=manuals+"en/58870542/ferrari-360-modena-f1-owner-manual";
+    if(/^360 /.test(s)){
+     if(s==="360 SPIDER")return found({visit:year,oil:year,cabin:year,brakeFluid:year},spider,"specific",annual);
+     if(s==="360 MODENA")return found({visit:year},modena,"specific",annual);
+     if(us&&s==="360 MODENA/SPIDER/CHALLENGE")return found({visit:year},modena,"brand",
+      join(annual,"This listing combines several 360 versions. The US Spider and Challenge Stradale specify annual oil, brake fluid and cabin filter changes and timing belts at 30,000 mi or 36 months. Confirm your version before using those limits.|此選項包括多款 360。美規 Spider 和 Challenge Stradale 每年換機油、煞車油和冷氣濾芯，正時皮帶為 30,000 英里或 36 個月。請先確認版本。|此选项包括多款 360。美规 Spider 和 Challenge Stradale 每年换机油、制动液和空调滤芯，正时皮带为 30,000 英里或 36 个月。请先确认版本。|여러 360 모델이 함께 표시됩니다. 미국형 Spider와 Challenge Stradale의 오일, 브레이크액과 실내 필터는 매년, 타이밍 벨트는 30,000마일 또는 36개월입니다. 적용 모델을 먼저 확인하세요."),
+      extra(modena,spider,"https://iacpfa.org/wp-content/uploads/2021/08/Owners-Manual-360-Challenge-Stradale-2003-US.pdf#page=160"));
+    }
+    const eligible=/^(CALIFORNIA|458 ITALIA)$/.test(s);
+    const book=scud?"https://iacpfa.org/wp-content/uploads/2021/08/Owners-Manual-430-Scuderia-ENG.pdf#page=118":
+     s==="F430 SPIDER"?"https://manuals.plus/m/3f8c7a0c44c4ce108c02d892210922afbe5654ffd2894bb4dac05602402ee304.pdf#page=110":
+     f430?manuals+"65244369/ferrari-f430-2008-owner-s-manual":
+     /^575 ?M /.test(s)?manuals+"5863810/ferrari-575m-maranello-car-owner-s-manual":
+     s==="612 SCAGLIETTI"?manuals+"35590447/ferrari-612-scaglietti-owner-s-manual":
+     s==="599 GTO"?handbooks+"599gto.pdf#page=137":
+     gtb?"https://device.report/m/1861d25c143b8d1e7e2c701e8a877b96c1423708803b0b3e026abbdfa3e3ec82.pdf#page=160":
+     s==="CALIFORNIA"?manuals+"65244338/ferrari-california-2009-owner-s-manual":
+     s==="458 ITALIA"?manuals+"65244320/ferrari-458-2010-owner-s-manual":"";
+    if(book){
+     const grouped=s.includes(" AND ")||s==="F141";
+     const rules=grouped?{visit:year}:{visit:year,cabin:year};
+     return found(rules,book,grouped?"brand":"specific",join(annual,eligible&&option),
+      eligible?{...extra(book,predictive,limits),predictive:[d,24]}:extra(book));
+    }
+   }
+   if(us&&/^MONZA SP[12]$/.test(s)){
+    return found({oil:[12500,24]},technical+"2019/MC-10168605-0001.pdf","specific",
+     "This is the Monza oil and filter limit. The standard seven-year and predictive programs exclude these cars. Check the Monza booklet for other work.|這是 Monza 機油及濾芯上限，不適用一般七年或預測性計劃。其他項目請查 Monza 手冊。|这是 Monza 机油和滤芯上限，不适用一般七年或预测性计划。其他项目请查 Monza 手册。|몬자 오일 및 필터 교환 한도입니다. 일반 7년 및 예측 정비 프로그램 대상이 아닙니다. 나머지는 몬자 책자를 확인하세요.");
+   }
+   if(/^LAFERRARI( HYBRID| APERTA)?$/.test(s)){
+    return found({visit:year},news+"CS_Ferrari_Aftersales_2022_gbr_final.pdf#page=2","brand",
+     "LaFerrari Power includes an annual inspection for enrolled cars. If you do not have this extended warranty, check your individual service record with Ferrari.|LaFerrari Power 延保計劃包括每年檢查。未有此延保請向 Ferrari 核對個別保養記錄。|LaFerrari Power 延保计划包括每年检查。没有此延保请向 Ferrari 核对个人保养记录。|LaFerrari Power 연장 보증 가입 차량은 매년 점검합니다. 미가입 차량은 페라리에 해당 차량의 정비 기록을 확인하세요.");
+   }
+   if(y>=2012&&/^(458|488|812|296|F12|F8 |SF90|FF$|GTC4|CALIFORNIA|PORTOFINO|ROMA|PUROSANGUE|12CILINDRI|AMALFI|849 |F167 A[BD]A$|F175 AHA$|F80$)/.test(s)){
+    const programme="Ferrari’s seven-year program sets visits by time or distance, whichever comes first. Check the service booklet for individual work and the schedule after year seven.|Ferrari 七年保養計劃按時間或里數先到者安排保養。個別項目及七年後的週期請查閱保養手冊。|Ferrari 七年保养计划按时间或里程先到者安排保养。单项服务和七年后的周期请查看保养手册。|페라리 7년 정비 프로그램은 기간과 주행거리 중 먼저 도달한 기준을 따릅니다. 세부 항목과 7년 이후 주기는 정비 책자를 확인하세요.";
+    const automatic=(us||ca)&&s==="F8 TRIBUTO";
+    const eligible=(us||ca)&&/^(?:458 |488 |F12(?: |$)|FF$|GTC4|CALIFORNIA|812 SUPERFAST$|PORTOFINO$)/.test(s);
+    const berlinetta=/^F12(?: BERLINETTA)?$/.test(s);
+    const modelDoc=s==="F80"?news+"CS_F80_gbr_v2.pdf#page=15":
+     /^296/.test(s)?news+"CS_296_GTB_final_gbr.pdf#page=14":
+     /^AMALFI/.test(s)?news+"CS_Ferrari_Amalfi_gbr.pdf#page=7":
+     /^(PUROSANGUE|F175)/.test(s)?news+"CS_Ferrari_Purosangue_GBR_final.pdf#page=14":
+     /^(12CILINDRI|F167)/.test(s)?news+"CS_Ferrari_12Cilindri_Spider_def_gbr.pdf#page=10":
+     s==="ROMA SPIDER"?"https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_Ferrari_Roma_Spider_final_GBR_rev.pdf#page=9":null;
+    const detail=automatic?"F8 Tributo uses predictive oil service. Change the oil and filter when prompted, no later than the limit shown.|F8 Tributo 採用預測性保養，請依提示更換機油及濾芯，最遲不得超過所列上限。|F8 Tributo 采用预测性保养，请按提示更换机油和滤芯，最迟不得超过所列上限。|F8 Tributo는 예측 정비 대상입니다. 표시된 한도를 넘기지 말고 알림 시 오일과 필터를 교환하세요.":eligible&&option;
+    const facts=extra(c==="MX"?modelDoc:north,modelDoc,(automatic||eligible)&&predictive,(automatic||eligible)&&limits,berlinetta&&handbooks+"f12berlinetta.pdf#page=189");
+    if(!facts.sources.length||c==="MX"&&!modelDoc)return;
+    if(eligible)facts.predictive=[d,24];
+    const rules={visit:[d,12]};
+    if(automatic)rules.oil=[d,24];
+    if(berlinetta)rules.cabin=year;
+    return found(rules,facts.sources[0],automatic?"monitor":berlinetta?"specific":"brand",join(programme,detail),facts);
+   }
   }
 
   if((us||ca)&&y>=2005&&y<=2027&&(b==="BMW"||b==="MINI")){
@@ -834,9 +1009,6 @@
     }
   }
 
-  if((us||ca||c==="MX")&&b==="Ferrari"&&y>=2015&&y<=2027&&/^(458|488|812|296|F12|F8|SF90|FF|GTC4|CALIFORNIA|PORTOFINO|ROMA|PUROSANGUE|12CILINDRI|AMALFI|849)/.test(s)){
-    return general({visit:[us?12427:20000,12]},"https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf","Ferrari’s worldwide maintenance programme follows this interval for the first seven years. Check your service booklet for the work due at each visit and for subsequent years.|法拉利全球保養計劃首七年採用此週期。各次保養項目及其後的週期請查閱隨車保養手冊。|法拉利全球保养计划前七年采用此周期。各次保养项目和后续周期请查阅随车保养手册。|Ferrari의 전 세계 정비 프로그램은 처음 7년간 이 주기를 따릅니다. 각 방문의 작업과 이후 일정은 정비 책자를 확인하세요.");
-  }
   if((us||ca||c==="MX")&&b==="Aston Martin"){
    if(y===2019&&/^DB11/.test(s))return found({visit:[us?10000:16000,12],cool:[0,60]},"https://www.astonmartin.com/guides/KY53-19A321-HA.pdf","specific","Check the service tables in the owner’s guide for additional work by gearbox and equipment.|請查閱車主手冊的保養表，按波箱及配備核對其他保養項目。|请查阅车主手册的保养表，按变速箱和配置核对其他保养项目。|변속기와 장비별 추가 작업은 사용 설명서의 정비표를 확인하세요.");
    if(y===2021&&/VANTAGE/.test(s)&&/8 cyl/.test(engine))return found({oil:[us?10000:16000,12],brakeFluid:[0,24],cool:[0,72],air:[us?30000:48000,0]},"https://www.astonmartin.com/guides/MY63-19A321-AA.pdf","specific","Check the service tables in the owner’s guide for additional work by gearbox and equipment.|請查閱車主手冊的保養表，按波箱及配備核對其他保養項目。|请查阅车主手册的保养表，按变速箱和配置核对其他保养项目。|변속기와 장비별 추가 작업은 사용 설명서의 정비표를 확인하세요.");
