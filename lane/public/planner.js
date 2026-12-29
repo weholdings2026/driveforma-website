@@ -390,6 +390,8 @@ window.LanePlanner=(()=>{
  ]
 };
  Object.assign(terms,{
+  compatibleRotation:["Rotate tires if front and rear sizes match","前後輪尺寸相同才換位","前后轮尺寸相同才换位","앞뒤 타이어 규격이 같을 때만 위치 교환"],
+  wiperCheck:["Inspect wipers and washers","檢查雨刷及噴水器","检查雨刷和喷水器","와이퍼와 워셔 작동 점검"],
   mtCheck:["Inspect manual transmission oil","檢查手排變速箱油","检查手动变速箱油", "수동변속기 오일 점검","mt"],
   cvNuts:["Tighten rear inboard CV joint nuts","緊固後傳動軸內側等速接頭螺帽","紧固后传动轴内侧等速万向节螺母", "뒤쪽 등속 조인트 안쪽 너트 조임"],
   propService:["Tighten or lubricate the propeller shaft as specified","按規定緊固或潤滑傳動軸","按规定紧固或润滑传动轴", "제조사 지침에 따라 프로펠러 샤프트 체결부 조임 또는 윤활"],
@@ -715,7 +717,7 @@ window.LanePlanner=(()=>{
  function coverageTitle(){
   if(row?.scope==="brand"&&row.make==="Toyota"&&profile?.visit&&Object.keys(profile).length===1)return "Visit timing only. Individual services are unverified.|僅有保養時間，尚未核實個別項目。|仅有保养时间，尚未核实个别项目。|점검 시기만 안내합니다. 개별 정비 항목은 아직 확인되지 않았습니다.";
   if(row?.scope!=="specific"||!profile)return "";
-  const services=new Set(Object.keys(profile).map(k=>k.replace(/Severe$/,"")));
+  const services=new Set([...Object.keys(profile),...Object.keys(row.visits||{})].map(k=>k.replace(/Severe$/,"")));
   if(services.size!==1)return "";
   if(services.has("rotate"))return "Tire rotation only|僅限輪胎換位|仅限轮胎换位|타이어 위치 교환만 확인됨";
   if(services.has("visit"))return firstVisitOnly(profile.visit)?"First service only|僅限首次保養|仅限首次保养|최초 정비만 확인됨":"Service visits only|僅列保養到期時間|仅列保养到期时间|정기 점검 시기만 확인됨";
@@ -997,7 +999,13 @@ window.LanePlanner=(()=>{
    if(opts.length)pool=pool.filter(r=>option(r)===state[key]);
   }
   row=pool.length===1?pool[0]:sharedTransmission(pool);
-  if(row?.market&&!row.grouped){
+  if(row&&!row.market&&!row.verified){
+   // Keep the manual calculator available for announced Canadian Mazdas.
+   // Never borrow a previous model year's intervals.
+   row={...row,market:"CA",make:"Mazda",scope:"manual",rules:{},note:"",
+    sources:[window.LaneMarket.manual("CA","Mazda")]};
+  }
+  if(row?.market&&!row.grouped&&row.scope!=="manual"){
    const options=window.LaneToyotaCA?.grades(row)||[];
    if(suggest("grade"))state.grade=matchTrim(options,v);
    if(!options.includes(state.grade))state.grade="";
@@ -1172,7 +1180,7 @@ window.LanePlanner=(()=>{
  const inspections=new Set(["brakes","drumCheck","fluidCheck","beltCheck","batteryCheck","steering","suspension",
   "brakeLines","boots","exhaust","emissions","fuelLines","hinges","body","locks","tires","airCheck","coolantCheck",
   "lights","kit","bolts","washer","booster","atCheck","frontDiffCheck","rearDiffCheck","valveCheck","powerLevel",
-  "cabinCheck","hvCheck","heaterCheck","clutchCheck","shiftCheck","evCoolCheck","evGearCheck","brakeMeasure","mtCheck","cooling","parking","lugs","pcvCheck","shield"]);
+  "cabinCheck","hvCheck","heaterCheck","clutchCheck","wiperCheck","shiftCheck","evCoolCheck","evGearCheck","brakeMeasure","mtCheck","cooling","parking","lugs","pcvCheck","shield"]);
  function included(checks,host,rotation){
   const wrap=el("div","","mx-included"),details=el("details");
   const belt=checks.find(x=>x.id==="beltCheck");
@@ -1199,7 +1207,7 @@ window.LanePlanner=(()=>{
    block.append(el("strong",terms[x.id][lang]),note(cadence(x)));
    showComparison(block,x);details.append(block);
   }
-  if(!rotation&&!row.code)details.append(note(t("Tire rotation depends on wear and whether the tire setup allows it.|視乎輪胎磨損及輪胎配置是否適合，決定是否換位。|根据轮胎磨损情况及轮胎配置是否合适，决定是否换位。|타이어 위치 교환 여부는 마모 상태와 앞뒤 타이어의 규격 및 장착 방식에 따라 달라집니다.")));
+  if(!rotation&&!row.code&&!profile.compatibleRotation)details.append(note(t("Tire rotation depends on wear and whether the tire setup allows it.|視乎輪胎磨損及輪胎配置是否適合，決定是否換位。|根据轮胎磨损情况及轮胎配置是否合适，决定是否换位。|타이어 위치 교환 여부는 마모 상태와 앞뒤 타이어의 규격 및 장착 방식에 따라 달라집니다.")));
   if(belt){
    const b=el("div","","mx-checks");b.id="mx-beltCheck";b.tabIndex=-1;
    const mark=(when,km)=>[when!=null?date(when):"",km!=null?fmt(km):""].filter(Boolean).join(or());
@@ -1305,6 +1313,48 @@ window.LanePlanner=(()=>{
   }
   host.append(block);
  }
+ // Keep the distance and age grids independent. A dated service record
+ // supersedes that item's original repeating clock, not other components.
+ function serviceMilestones(host,all,start,now,reading){
+  if(row.toyotaCycle||row.scope==="manual")return;
+  const items=all.filter(x=>!x.manual&&!x.done&&x.id!=="visit"&&!x.visits);
+  if(items.length<2)return;
+  const panel=el("section","","mx-visits");
+  panel.id="mx-service-milestones";
+  const general=row.scope==="brand",monitor=row.scope==="monitor";
+  panel.append(subhead(general?"General maintenance reminders|一般保養提示|常规保养提醒|일반 정비 알림":monitor?
+   "Service limits|保養上限|保养上限|정비 한도":"Recent and upcoming service|近期及即將到期的保養|近期和即将到期的保养|최근 및 다음 정비"));
+  panel.append(note(t(monitor?
+   "Follow the dashboard first. These limits may come later than the service reminder.|先依照儀錶提示，實際保養可能早於以下上限。|请优先遵照仪表提示，实际保养可能早于以下上限。|계기판 알림을 먼저 따르세요. 아래 한도보다 먼저 정비가 필요할 수 있습니다.":
+   "Check past milestones against receipts. Where both limits apply, use the earlier one. See individual items below for conditions and visit counts.|請用單據核對過往項目。里數或時間以先到者為準。適用條件及保養次數見下方各項。|请用收据核对过往项目。里程或时间以先到者为准。适用条件和保养次数见下方各项。|지난 정비 시점을 영수증과 대조하세요. 두 기준이 있으면 먼저 도달한 기준을 따르세요. 조건과 점검 횟수는 아래 항목을 확인하세요.")));
+  let shown=0;
+  for(const axis of [0,1]){
+   if(axis&&start==null&&!items.some(x=>state.records[x.id]))continue;
+   const groups=new Map(),value=axis?now:reading;
+   function add(mark,x){
+    if(mark==null||!Number.isFinite(mark))return;
+    if(!groups.has(mark))groups.set(mark,new Set());
+    groups.get(mark).add(terms[x.id][lang]);
+   }
+   for(const item of items){
+    if(item.due)continue;
+    const last=axis?item.lastMonth:item.lastKm,next=axis?item.dueDate:item.dueKm;
+    if(item.review&&last<=value)add(last,item);
+    if(next>value)add(next,item);
+   }
+   const marks=Array.from(groups.keys()).sort((a,b)=>a-b);
+   const past=marks.filter(n=>n<=value).slice(-1),future=marks.filter(n=>n>value).slice(0,1);
+   for(const mark of [...past,...future]){
+    const status=mark===value?t("At this milestone|本次里程碑|当前节点|현재 정비 시점"):mark<value?
+     t("Check records|核對紀錄|核对记录|기록 확인"):axis?t("By date|按日期|按日期|날짜 기준"):t("By distance|按里數|按里程|주행거리 기준");
+    const block=el("div","","mx-visit"),label=el("div","","mx-visit-head");
+    label.append(el("span",status,"mx-tag"),el("strong",axis?date(mark):fmt(mark)));
+    block.append(label,el("div",Array.from(groups.get(mark)).join(compactScript()?"、":" · ")));
+    panel.append(block);shown++;
+   }
+  }
+  if(shown)host.append(panel);
+ }
  function paint(host){
   const list=rules(),now=today(),start=month(state.start),km=+state.km;
   const all=list.map(x=>({...x,...calc(x.rule,km,start,now,state.records[x.id],x.marks)}));
@@ -1314,7 +1364,8 @@ window.LanePlanner=(()=>{
      now>=start+row.plugReview-6)plugs.soon=true;
   const cleanBrakes=row.note?.startsWith("Mazda Canada also lists cleaning")&&!profile.brakeService;
   const checks=all.filter(x=>inspections.has(x.id)&&!(cleanBrakes&&x.id==="brakes"));
-  const entries=all.filter(x=>x===core||!checks.includes(x));
+  // Without a visit or oil card, inspections still need their own result.
+  const entries=all.filter(x=>!core||x===core||!checks.includes(x));
   const top=el("div","","mx-report"),bar=el("div","","mx-tabs");
   top.append(el("p",fmt(km)+"  ·  "+date(now),"mx-tag"),el("h2",[row.year,row.make,row.model].filter(Boolean).join(" ")),note([row.engine,gearName(row.gear),row.drive,state.trim||row.trim,row.grade].filter(Boolean).join(" · ")));
   const notice=el("aside","","mx-disclaimer");
@@ -1323,6 +1374,7 @@ window.LanePlanner=(()=>{
   top.append(notice);
   if(row.market)sourceInfo(top);
   toyotaVisits(top,km,start,now);
+  serviceMilestones(top,all,start,now,km);
   cite(top,refs(row));
   if(list.some(x=>x.marks))top.append(note(t("These milestones are measured from new. Check your records at each distance or date, whichever comes first. Follow an earlier service reminder.|以下里程碑從新車起計。里數或日期以先到者為準，請核對紀錄。如車輛提早提示保養，請依提示處理。|以下里程碑从新车起算。里程或日期以先到者为准，请核对记录。如车辆提前提示保养，请按提示处理。|신차 기준으로 계산한 정비 시점입니다. 주행거리와 날짜 중 먼저 도달한 기준에 맞춰 기록을 확인하세요. 정비 알림이 먼저 표시되면 그에 따르세요.")));
   else if(list.length)top.append(note(t("Use the earlier limit and follow an earlier service reminder. Compare past milestones with receipts. Add a completed service below to calculate from that visit.|以先到的期限為準，若車輛提早提示請遵照提示。請用單據核對過往里程碑，填入已完成的保養以重新計算。|以先到的期限为准，若车辆提前提示请遵照提示。请用单据核对以往的保养节点，填入已完成的保养重新计算。|주행거리와 기간 중 먼저 도달한 기준을 적용하고, 정비 알림이 더 일찍 뜨면 그에 따르세요. 지난 정비 시점을 영수증과 대조하세요. 아래에서 완료한 정비를 추가하면 그 시점부터 다시 계산합니다.")));

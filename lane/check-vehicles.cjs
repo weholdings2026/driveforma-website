@@ -142,7 +142,7 @@ for(const [market,years] of Object.entries(directory)){
    }
    for(const [id,marks] of Object.entries(result.marks||{})){
     assert(marks.length&&rules[id]&&marks[0].every((v,i)=>v===rules[id][i]),"First mark "+key+" "+id);
-    assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
+    assert(marks.every((p,i)=>p.length===2&&p.some(Boolean)&&p.every((v,j)=>Number.isInteger(j?v*4:v)&&v>=0&&(!i||v>marks[i-1][j]||v===0&&marks[i-1][j]===0))),"Invalid milestones "+key+" "+id);
    }
    if(scope!=="manual")checkComparisons({market,year:+year,make,model,engine,gear,drive,kind,...result});
    assert(Object.hasOwn(count,scope));

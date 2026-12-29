@@ -6,6 +6,23 @@
    if(edition)return edition;
   }
   if((us||ca)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
+   // Archived Kia US manuals. Keep the mileage-only guide separate from the full EV9 schedule.
+   if(us&&kind==="BEV"&&y===2025&&/^EV9\b/.test(s)){
+    const annual=[8000,12];
+    return found({rotate:annual,brakes:annual,fluidCheck:annual,batteryCheck:annual,brakeLines:annual,steering:annual,suspension:annual,
+     boots:[16000,24],cabin:[16000,24],brakeFluid:[48000,48],coolEV:[120000,120,24000,24]},
+     "https://cdn.dealereprocess.org/cdn/servicemanuals/kia/2025-ev9.pdf#page=556","specific",
+     "Rotate compatible tires only. Check Kia’s severe-use table to see if the 72,000-mile reduction gear fluid change applies. Replace this fluid after submersion.|僅可對調相容的輪胎。請查閱 Kia 嚴苛行駛條件表，確認是否須每 72,000 英里更換減速齒輪油。若曾浸水，須更換此油。|仅可换位使用相容的轮胎。请查阅 Kia 严苛驾驶条件表，确认是否须每 72,000 英里更换减速齿轮油。若曾浸水，须更换此油。|호환되는 타이어만 위치를 바꾸세요. 기아 가혹 조건 정비표에서 감속기 오일 72,000마일 교환 주기가 적용되는지 확인하세요. 침수 후에는 이 오일을 교환하세요.");
+   }
+   if(us&&!kind&&y===2012&&/^SORENTO (?:2WD|4WD)$/.test(s)&&parseFloat(engine)===2.4){
+    // The selector cannot reliably distinguish GDI from MPI. Do not assign MPI oil or plugs.
+    const q={rotate:[7500,0],cabinIfFitted:[15000,0],air:[30000,0],beltCheck:[60000,0,15000,0],cool:[120000,0,0,0]};
+    const marks={};
+    for(const [item,[start,,step=start]] of Object.entries(q))
+     marks[item]=Array.from({length:step?1+Math.floor((120000-start)/step):1},(_,i)=>[start+i*step,0]);
+    return found(q,"https://www.kianbattery.com/wp-content/uploads/2023/10/2012-kia-sorento-Features-Functions-Guide.pdf#page=40","specific",
+     "Selected work through 120,000 miles. Check your manual for time limits, engine oil and spark plugs by engine. On 4WD models, change transfer case and rear differential oil after submersion.|以下為首 120,000 英里的部分保養項目。請按引擎型號查閱手冊，核對時間限制、機油及火星塞週期。四輪驅動車輛浸水後須更換分動箱及後差速器油。|以下为前 120,000 英里的部分保养项目。请按发动机型号查阅手册，核对时间限制、机油及火花塞周期。四驱车辆浸水后须更换分动箱及后差速器油。|120,000마일까지의 일부 정비 항목입니다. 설명서에서 기간 기준과 엔진별 오일 및 점화 플러그 교환 주기를 확인하세요. 4륜 구동 차량은 침수 후 트랜스퍼 케이스 및 뒤 차동기어 오일을 교환하세요.",{marks});
+   }
    // Keys distinguish the market, powertrain and model year. Each path is a Kia table.
    // The second profile index, where present, is the specified alternate engine.
    const books={"USSorento2023":["MQ4a/2023/en_US/topics/chapter7_4_1.html",0],
@@ -1331,7 +1348,7 @@
     const log={"2011":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2011/servicepassport/2011hev-service-passport-eng_text.pdf","2012":"https://www.scribd.com/document/869595985/2012-Service-Passport-En","2015":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2015/servicepassport/2015-service-passport-en.pdf","2018":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2018/service-passport/2018-service-passport-en-ev.pdf","2019":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2019/servicepassport/hyundai-canada-all-19.pdf","2020":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2020/servicepassport/hyundai-canada-all-20myengmain-190319.pdf"}[y];
     const hybrid=kind==="HEV"||kind==="PHEV"||/HYBRID/.test(s);
     if(log&&(y===2011?hybrid:y<2018?!hybrid:true))
-     return found({oil:[6000,6]},log,"brand","Hyundai Canada’s Service Passport lists this interval in its oil and filter change log. Use the schedule in your owner’s manual if your engine or driving conditions have different requirements.|加拿大現代保養手冊的機油及濾芯更換紀錄列出此週期。若引擎或行車情況另有規定，以車主手冊為準。|加拿大现代保养手册的机油及滤芯更换记录列出此周期。若发动机或驾驶情况另有规定，以车主手册为准。|현대자동차 캐나다 정비 수첩(Service Passport)의 엔진 오일 및 필터 교환 기록표에 기재된 주기입니다. 엔진 또는 주행 조건에 따라 기준이 다르면 해당 차량의 사용설명서에 있는 정비표를 따르세요.");
+     return found({oil:[6000,6],visit:[12000,6]},log,"brand","Hyundai Canada’s Service Passport has separate records for oil changes and service visits. Use the earlier of time or distance for each. Check your manual for engine and severe-use requirements.|加拿大現代保養手冊分別記錄換機油與定期保養。各項以時間或里數先到者為準。請按車主手冊核對引擎與嚴苛行駛條件的要求。|加拿大现代保养手册分别记录换机油与定期保养。各项以时间或里程先到者为准。请按车主手册核对发动机与严苛驾驶条件的要求。|현대 캐나다 서비스 패스포트에는 엔진 오일 교환과 정기 점검 기록이 구분되어 있습니다. 각각 기간과 주행거리 중 먼저 도달한 기준을 따르세요. 엔진별 요건 및 가혹 조건은 사용설명서에서 확인하세요.");
    }
   }
   if(c==="MX"&&y===2025&&b==="Hyundai"&&!ev&&/^(?:CRETA|ELANTRA|GRAND I10|HB20|HYUNDAI PALISADE|SANTA FE|TUCSON)\b/.test(s))

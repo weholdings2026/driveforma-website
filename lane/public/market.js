@@ -149,12 +149,59 @@ window.LaneMarket=(()=>{
  };
  const minder="Follow the codes on the dashboard first. The car tracks how you drive. Change the oil at least once a year and the brake fluid at least every three years. The numbers below are time limits. Your car may call for service sooner.|請先遵從儀錶提示，系統會按駕駛情況計算。機油最少每年更換一次，煞車油最少每三年更換一次。以下為時間上限，車輛可能提早提示。|请优先遵循仪表提示，系统会根据驾驶情况计算。机油至少每年更换一次，刹车油至少每三年更换一次。以下是时间上限，车辆可能提前提示。|계기판 코드를 먼저 확인하세요. 차가 운전 패턴에 따라 정비 시기를 알려 줍니다. 엔진 오일은 적어도 1년에 한 번, 브레이크액은 3년에 한 번 교환하세요. 아래는 최대 기간이며 차량이 더 일찍 정비를 요청할 수 있습니다.";
  const basic="Use this as a reminder to check the service list for your exact model. Each visit can include different work. Follow the manual and any earlier dashboard reminder.|這是查看該車型保養清單的提示。每次保養內容或有不同，請以手冊和較早出現的儀錶提示為準。|这是查看该车型保养清单的提醒。每次保养内容可能不同，请以手册和较早出现的仪表提示为准。|내 차의 정확한 정비 목록을 확인하기 위한 참고용입니다. 방문할 때마다 작업이 다를 수 있습니다. 사용 설명서를 따르고 계기판에 더 이른 알림이 뜨면 그에 맞춰 정비하세요.";
+ // Keep intervals specific to the original sales market. A market-wide
+ // service menu does not override a vehicle's own maintenance chapter.
+ function mazdaMexico(r,found){
+  const service="https://www.mazda.mx/servicio-mazda/mantenimiento-mazda/mantenimiento";
+  const name=r.model.toUpperCase().replace(/^MAZDA\s*/,"").replace(/[^A-Z0-9]/g,"");
+  if(/^BT50/.test(name))return found({},"https://www.mazda.mx/","manual");
+  const three=/^3(?:SEDAN|HB|HATCHBACK|I|S|TURBO|$)/.test(name);
+  const small=name.startsWith("CX30");
+  const fifty=name.startsWith("CX50");
+  const pdf="https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/cx-50/2025_cx-50_manual_en_optimized.pdf#page=499";
+  const book=small||three&&r.year===2025?
+   "https://www.mazda.ca/en/digital-owners-manual/"+r.year+"/"+(small?"cx-30":"mazda3")+"/contents/"+(r.year===2026?"4802673803":"69031100")+".html":
+   fifty&&r.year===2025&&/TURBO|2[.]5T/i.test(r.model+" "+r.engine)?pdf:"";
+  if(book&&!/HYBRID|HIBRIDO|PHEV/.test(name)&&!r.kind){
+   const rules={visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,0],
+    fuelFilter:[60000,0],cabin:[40000,24],cool:[192000,120,96000,60]};
+   // A 2.5 L listing alone does not establish whether the engine is turbocharged.
+   if(/TURBO|2[.]5T/i.test(r.model+" "+r.engine))rules.plug=[64000,0];
+   else if(/^2\.0 L/.test(r.engine))rules.plug=[120000,0];
+   if(three)rules.kit=[0,12];
+   const visits={air:2,brakeFluid:4,beltCheck:1,brakes:1,steering:1,tires:1,lights:1,coolantCheck:1,
+    suspension:2,boots:2,brakeLines:2,exhaust:2,fuelLines:4,emissions:4};
+   return found(rules,book,"specific",
+    "The Mexico chapter sets a six-month maximum. Follow an earlier wrench light. Count full services for filter and brake fluid changes. An extra oil change does not count as a full service.|墨西哥版手冊列明最長六個月，扳手燈提早亮起時請跟從提示。按完整保養次數計算濾芯及煞車油更換，額外換機油不計在內。|墨西哥版手册规定最长六个月，扳手灯提前亮起时请遵照提示。按完整保养次数计算滤芯和制动液更换，额外换机油不计在内。|멕시코용 설명서에 따르면 최장 주기는 6개월입니다. 렌치 표시등이 먼저 켜지면 안내를 따르세요. 필터와 브레이크액 교환은 정기 점검 횟수를 기준으로 하며 추가 오일 교환은 제외합니다.",
+    {visits});
+  }
+  if(!/^(?:2|3|CX3|CX5|CX7|CX9|MX5)/.test(name))return;
+  // The national service menu covers S1 to S12. Keep it bounded.
+  const rules={},marks={};
+  function group(keys,first,step){
+   for(const id of keys){
+    const values=[];
+    for(let i=first;i<=12;i+=step)values.push([10000*i,12*i]);
+    rules[id]=values[0];marks[id]=values;
+   }
+  }
+  group(["visit","oil","rotate","brakes","tires","locks","hinges"],1,1);
+  group(["airClean"],1,2);
+  group(["air","boots","suspension","fuelLines","exhaust"],2,2);
+  group(["brakeFluid","brakeLines","emissions","steering","beltCheck"],4,4);
+  return found(rules,service,"brand",
+   "Mazda Mexico’s general service packages S1 to S12. A vehicle manual or the wrench indicator may call for earlier work. Check the model-specific interval before waiting a year.|墨西哥 Mazda 一般保養套餐 S1 至 S12。車主手冊或扳手提示可能要求提早保養，請先核對車型週期，切勿直接等到一年。|墨西哥 Mazda 常规保养套餐 S1 至 S12。车主手册或扳手提示可能要求提前保养，请先核对车型周期，切勿直接等到一年。|멕시코 마쓰다의 일반 정비 패키지 S1부터 S12까지입니다. 사용 설명서나 렌치 표시등에 따라 더 일찍 정비해야 할 수 있습니다. 1년을 기다리기 전에 해당 모델 주기를 확인하세요.",{marks});
+ }
  function match(r){
   const {market:c,year:y,make:b,model,engine,kind}=r;
   const us=c==="US",ca=c==="CA",s=model.toUpperCase(),ev=kind==="BEV"||kind==="FCEV";
   const guide=manual(c,b);
   const found=(rules,link,scope="specific",note="",more={})=>({rules,sources:[...new Set([link,guide].filter(Boolean))],scope,advice:note,...more});
   const general=(rules,link,note=basic)=>found(rules,link,"brand",note);
+  if(c==="MX"&&b==="Mazda"&&!ev&&[2025,2026].includes(y)){
+   const result=mazdaMexico(r,found);
+   if(result)return result;
+  }
   for(const rule of window.LaneSchedules||[]){
    const result=rule(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas});
    if(result)return result;
@@ -245,6 +292,15 @@ window.LaneMarket=(()=>{
    }
    return general({visit:[5000,6],rotate:[5000,6]},link,
     "Many U.S. Toyotas have inspections and tire rotation at these visits. Confirm wheel compatibility and look up the oil interval separately. Lane has not verified your exact model’s schedule.|不少美國 Toyota 會於此週期檢查及輪胎換位。請確認輪胎相容，另查換油週期。尚未核實此型號的完整保養表。|不少美国 Toyota 在该周期检查及轮胎换位。请确认轮胎相容，另查换油周期。尚未核实该车型的完整保养表。|미국 사양 Toyota 차량은 이 시기에 점검과 타이어 위치 교환을 하는 경우가 많습니다. 휠 호환성과 오일 교환 주기는 따로 확인하세요. Lane에서 이 모델의 정확한 일정을 확인하지 못했습니다.");
+  }
+  if(ca&&b==="Lexus"&&!ev){
+   // The check-in list applies to the first visit only. Lexus does not
+   // promise identical checks at every subsequent visit or a universal oil mileage.
+   const initial=[8000,6,0,0];
+   return found({visit:[8000,6],airCheck:[8000,6],oilLimit:[0,12],brakes:initial,
+    brakeLines:initial,cabinCheck:initial,compatibleRotation:initial,wiperCheck:initial},guide,"brand",
+    "Lexus Canada’s first 8,000 km check includes brake, wiper and filter inspections. Rotate only compatible wheels. Check your model’s oil interval, which can be shorter than a year. Replace the engine air filter as needed.|加拿大 Lexus 首次 8,000 公里保養包括檢查煞車、雨刷及濾芯。只為相容輪胎換位。請核對車型的換油週期，可能少於一年。引擎空氣濾芯按需要更換。|加拿大 Lexus 首次 8,000 公里保养包括检查制动系统、雨刷和滤芯。只为兼容轮胎换位。请核对车型的换油周期，可能短于一年。发动机空气滤芯按需更换。|캐나다 렉서스의 첫 8,000 km 점검에는 브레이크, 와이퍼 및 필터 점검이 포함됩니다. 호환되는 타이어만 위치를 바꾸세요. 차종별 오일 교환 주기는 1년보다 짧을 수 있습니다. 엔진 에어 필터는 필요시 교환하세요.",
+    {sources:[guide,"https://www.lexus.ca/en/maintain-your-lexus/genuine-parts/air-filters/"]});
   }
   if(["Toyota","Lexus"].includes(b)&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA/.test(s)){
    const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2026/simple-ways-to-keep-your-car-feeling-new/":"https://www.toyota.com/owners/maintenance-schedule"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/maintenance");

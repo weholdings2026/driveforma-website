@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:
+      stage: ${{ steps.ui.outputs.stage }}
       counts: ${{ steps.inventory.outputs.counts }}
     steps:
       - uses: actions/checkout@v4
@@ -27,14 +28,36 @@ jobs:
           curl --fail --retry 2 --max-time 45 https://driveforma.ai/lane/vehicles.js -o output/vehicles.js
           node check-vehicles.cjs output/vehicles.js | tee output/report.txt
           if [ -f audit.cjs ]; then node audit.cjs output/vehicles.js output/coverage.csv; fi
+      - name: Assemble a synthetic static preview
+        run: |
+          set -euo pipefail
+          cd lane
+          mkdir -p stage/lane stage/font-assets stage/brand-assets
+          cp public/{index.html,mark.svg,guide.*,market.js,planner.*,care.*,catalogue.js,illustrations.js,lights.js,mazda.js,footer.css} stage/lane/
+          cat public/{toyota-ca,schedule-jp,schedule-eu,schedule-us,schedule-kr}.js > stage/lane/schedules.js
+          cp output/vehicles.js stage/lane/
+          curl -fsSL --max-time 30 https://driveforma.ai/font-assets/Manrope-variable.ttf -o stage/font-assets/Manrope-variable.ttf
+          for f in drive-product-dark.svg driveforma-wordmark-dark.svg; do curl -fsSL --max-time 30 "https://driveforma.ai/brand-assets/$f" -o "stage/brand-assets/$f"; done
+          npm install --ignore-scripts --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - id: ui
+        name: Test the service milestones and mobile and desktop layout
+        run: |
+          cd lane
+          python3 -m http.server 8040 --directory stage --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node check-public-planner.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: lane-catalogue-audit
           path: lane/output/
           retention-days: 3
   coverage:
     needs: audit
+    if: always()
     runs-on: ubuntu-latest
-    name: ${{ needs.audit.outputs.counts }}
+    name: Results ${{ needs.audit.outputs.counts }} ${{ needs.audit.outputs.stage }}
     steps:
       - run: echo 'Total, multiple, single, visit only, monitor with limits, monitor only, general and manual only. See audit summary for make details.'
