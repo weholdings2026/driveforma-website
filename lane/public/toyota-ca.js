@@ -209,7 +209,7 @@ window.LaneToyotaCA=(()=>{
    if(extra?.[1].includes(code))distances.push(96000,144000);
    if(id===2155)distances.push(144000,192000);
    if(distances.length){
-    q[key]=every(6);marks[key]=distances.map(n=>[n,0]);
+    marks[key]=distances.map(n=>[n,0]);q[key]=marks[key][0];
    }
   }
   if(extended){

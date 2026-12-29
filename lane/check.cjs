@@ -2167,6 +2167,9 @@ async function tests(files,origin="https://preview.example"){
     for(const grade of grades.length?grades:[""]){
      const x=probe.LaneMarket.match({...car,grade});
      ok(x.toyotaMenu&&!ravIds.has(x.toyotaMenu)&&x.sources[0].includes(series+".year-"+y+".model-")&&x.sources[0].includes(".maintenance-id-"+x.toyotaMenu+"."),"Canadian RAV4 chart "+y+model+grade);
+     for(const plan of [x,common])for(const [key,points] of Object.entries(plan.marks)){
+      ok(points.length&&points[0].every((v,i)=>v===plan.rules[key][i]),"First displayed milestone "+y+model+grade+key);
+     }
      ravIds.add(x.toyotaMenu);
      ok(x.rules.oil[0]===16000&&x.rules.visit[0]===8000&&x.rules.brakeMeasure[0]===32000,"RAV4 cycle");
      ok(!x.rules.transfer||series==="RAV"&&drive==="AWD","No gasoline transfer service for hybrid or FWD");
