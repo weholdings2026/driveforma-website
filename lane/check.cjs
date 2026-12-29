@@ -2153,6 +2153,30 @@ async function tests(files,origin="https://preview.example"){
   }
  }
  ok(hatchIDs.size===24,"Separate CE, LE, SE charts for both gearboxes over four years");
+ {
+  const ravIds=new Set();
+  for(let y=2016;y<=2026;y++){
+   const cars=y<2026?[["RAV4 AWD",y<2019?"AS6":"AS8","AWD","","RAV"],["RAV4 Hybrid AWD",y<=2019?"AV6":"AV","AWD","HEV","RAH"]]:
+    ["LE","XLE","XSE/Limited","Woodland Edition"].map(grade=>["RAV4 AWD "+grade,"AV","AWD","","RAH"]);
+   if(y<=2022)cars.push(["RAV4",y<2019?"AS6":"AS8","","","RAV"]);
+   if(y>=2021&&y<=2025)cars.push(["RAV4 Prime","AV","","PHEV","RAP"]);
+   if(y===2026)for(const grade of ["SE","XSE","GR SPORT"])cars.push(["RAV4 Plug-in Hybrid AWD "+grade,"AV","AWD","PHEV","RAP"]);
+   for(const [model,gear,drive,kind,series] of cars){
+    const car={year:y,make:"Toyota",market:"CA",model,kind,engine:"2.5 L · 4 cyl"+(kind?" · "+kind:""),gear,drive};
+    const common=probe.LaneMarket.match(car),grades=probe.LaneToyotaCA.grades(car);
+    for(const grade of grades.length?grades:[""]){
+     const x=probe.LaneMarket.match({...car,grade});
+     ok(x.toyotaMenu&&!ravIds.has(x.toyotaMenu)&&x.sources[0].includes(series+".year-"+y+".model-")&&x.sources[0].includes(".maintenance-id-"+x.toyotaMenu+"."),"Canadian RAV4 chart "+y+model+grade);
+     ravIds.add(x.toyotaMenu);
+     ok(x.rules.oil[0]===16000&&x.rules.visit[0]===8000&&x.rules.brakeMeasure[0]===32000,"RAV4 cycle");
+     ok(!x.rules.transfer||series==="RAV"&&drive==="AWD","No gasoline transfer service for hybrid or FWD");
+     ok(Object.keys(common.rules).every(k=>x.rules[k]&&JSON.stringify(common.rules[k])===JSON.stringify(x.rules[k])),"Shared RAV4 work only");
+     for(const [key,points] of Object.entries(common.marks))ok(points.length&&points.every(([km])=>km<=common.toyotaEnd&&x.marks[key].some(p=>p[0]===km)),"No hidden or projected work "+key);
+    }
+   }
+  }
+  ok(ravIds.size===108,"108 distinct Toyota Canada RAV4 schedules");
+ }
  const six05=canadianToyota(2005,"4Runner 4X4","4.0 L · 6 cyl","A5","4WD");
  const eight05=canadianToyota(2005,"4Runner 4X4","4.7 L · 8 cyl","A5","4WD");
  ok(!six05.rules.timingBelt&&six05.rules.plug[0]===48000&&!six05.rules.cabin&&six05.rules.transfer[0]===64000,"2005 4Runner V6");
@@ -2172,7 +2196,7 @@ async function tests(files,origin="https://preview.example"){
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
   doc.head={append:script=>{
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
-   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2018":{"Subaru":[["Impreza 4-Door AWD","2.0 L · 4 cyl","AV7","AWD",""],["Impreza 4-Door AWD","2.0 L · 4 cyl","M5","AWD",""]],"Test make":[["Grouped","2.0 L · 4 cyl","AS6","AWD",""],["Grouped","2.0 L · 4 cyl","AV7","AWD",""],["Grouped","2.0 L · 4 cyl","M5","AWD",""]]},"2019":{"Toyota":[["Yaris Hatchback","1.5 L · 4 cyl","M5","",""],["Yaris","1.5 L · 4 cyl","AS6","",""]]},"2020":{"Toyota":[["Yaris (SIL)","1.5 L · 4 cyl","M6","",""]]},"2027":{"Toyota":[["bZ Woodland AWD (All-Terrain Tire)","BEV · 280 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","M6","",""]]},"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
+   if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2018":{"Subaru":[["Impreza 4-Door AWD","2.0 L · 4 cyl","AV7","AWD",""],["Impreza 4-Door AWD","2.0 L · 4 cyl","M5","AWD",""]],"Test make":[["Grouped","2.0 L · 4 cyl","AS6","AWD",""],["Grouped","2.0 L · 4 cyl","AV7","AWD",""],["Grouped","2.0 L · 4 cyl","M5","AWD",""]]},"2019":{"Toyota":[["Yaris Hatchback","1.5 L · 4 cyl","M5","",""],["Yaris","1.5 L · 4 cyl","AS6","",""]]},"2020":{"Toyota":[["Yaris (SIL)","1.5 L · 4 cyl","M6","",""]]},"2027":{"Toyota":[["bZ Woodland AWD (All-Terrain Tire)","BEV · 280 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","M6","",""]]},"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["RAV4 AWD","2.5 L · 4 cyl","AS8","AWD",""],["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS8","",""],["RAV4 AWD","2.5 L · 4 cyl","AS8","AWD",""],["RAV4 AWD (Stop/Start)","2.5 L · 4 cyl","AS8","AWD",""],["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"]],"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
    ok(script.src==="/lane/lights.js","fixed catalogue URL");
    new Function("window","document","navigator",files["lights.js"])(window,doc,nav);script.onload();
@@ -2769,6 +2793,9 @@ async function tests(files,origin="https://preview.example"){
  mw.fetch=async()=>reply({ErrorCode:"6",Make:"TOYOTA",Model:"RAV4",ModelYear:"2024",Trim:"XLE",ElectrificationLevel:"Strong HEV (Hybrid Electric Vehicle)"});
  await look("2T3P1RFV2RC000000");
  ok(control("grade").value==="XLE"&&control("model").value==="RAV4 Hybrid AWD","matched Canadian Toyota grade");
+ mw.fetch=async()=>reply({ErrorCode:"6",Make:"TOYOTA",Model:"RAV4",ModelYear:"2023",Trim:"XLE",TransmissionSpeeds:"8",DriveType:"4WD/4-Wheel Drive/4x4"});
+ await look("2T3P1RFV6PC000000");
+ ok(control("model").value==="RAV4 AWD"&&control("grade").value==="XLE","VIN resolves matching trim across stop/start versions");
  delete mw.fetch;
  }
  const startPlan=(market,year,brand,model)=>{
@@ -2791,16 +2818,20 @@ async function tests(files,origin="https://preview.example"){
   ok(line.includes(km.toLocaleString("en-CA")+" km")&&line.includes("Service #"+service)&&line.includes("Change engine oil")===oil&&line.includes("Replace brake fluid")===fluid,"Milestone "+reading);
  }
  ok(at(31247)[1].includes("Measure brake wear"),"Next service beyond a random odometer");
+ startPlan("CA","2021","Toyota","RAV4 AWD");choose("grade","XLE");
+ ok(at(159700)[1].includes("coolant")&&hasText("160,000 km"),"XLE coolant milestone");
+ ok(at(192000)[0].includes("Replace spark plugs")&&milestones()[0].includes("Change transfer case oil")&&milestones()[1].includes("vacuum pump"),"XLE 192k and 200k");
+ ok(at(240000).length===2&&hasText("Typical visits beyond this chart")&&!milestones()[0].includes("transfer case"),"General reminders after final chart, no unverified additions");
  startPlan("CA","2025","Toyota","RAV4 AWD LE");
  ok(at(48000)[0].includes("Change transfer case oil")&&hasText("Tighten propeller shaft bolts")&&query(n=>String(n.href).includes("maintenance-id-2707")),"Canadian LE gas AWD jobs");
  ok(!at(155000).length&&hasText("This menu ends at")&&!crossText("transfer").includes("144,000 km"),"No extrapolated transfer service");
  startPlan("CA","2024","Toyota","RAV4 Hybrid AWD");
- ok(at(31888)[1].includes("Service #3")&&hasText("General guidance")&&!query(n=>n.id==="mx-transfer"),"Hybrid general before trim confirmation");
+ ok(at(31888)[1].includes("Service #3")&&hasText("Items shared by the listed trims")&&!query(n=>n.id==="mx-transfer"),"Hybrid shared work before trim confirmation");
  choose("grade","XLE");schedule();
  ok(query(n=>String(n.href).includes("maintenance-id-2577"))&&milestones()[1].includes("Clean battery intake")&&!query(n=>n.id==="mx-transfer"),"Hybrid XLE chart, no gas transfer case");
  choose("grade","LE");schedule();
  ok(query(n=>String(n.href).includes("maintenance-id-2579"))&&!query(n=>String(n.href).includes("maintenance-id-2577")),"LE chart instead of XLE");
- choose("grade","");schedule();ok(hasText("General guidance")&&!query(n=>n.id==="mx-hvFilter"),"clear grade");
+ choose("grade","");schedule();ok(hasText("Items shared by the listed trims")&&!query(n=>n.id==="mx-hvFilter"),"clear grade");
  startPlan("CA","2024","Toyota","RAV4 Plug-in Hybrid (Prime)");choose("grade","XSE AWD");at(96573);
  ok(query(n=>String(n.href).includes("maintenance-id-2591"))&&!query(n=>n.id==="mx-transfer"),"Prime XSE only");
  startPlan("CA","2021","Toyota","Tacoma 4WD");choose("grade","Double Cab");

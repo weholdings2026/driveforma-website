@@ -771,7 +771,7 @@ window.LanePlanner=(()=>{
   const drive=read("DriveType").match(/\b(AWD|4WD|FWD|RWD)\b/i)?.[1].toUpperCase();
   const electrification=read("ElectrificationLevel");
   const kind=/PHEV|plug.in hybrid/i.test(electrification)?"PHEV":/BEV|battery electric/i.test(electrification)?"BEV":/HEV|hybrid/i.test(electrification)?"HEV":"";
-  return {year,make,model,trim:read("Trim"),drive,kind,litres:Number(read("DisplacementL")),
+  return {year,make,model,trim:read("Trim"),drive,kind,speeds:Number(read("TransmissionSpeeds")),litres:Number(read("DisplacementL")),
    gear:window.LaneMarket.transmission(read("TransmissionStyle")),body:read("BodyClass")};
  }
  function matchTrim(options,v){
@@ -789,7 +789,9 @@ window.LanePlanner=(()=>{
    const m=base(r.model.replace(descriptor,"").replace(/\(Prime\)/i,""));
    if(base(r.model)!==model&&m!==model&&!(trim&&m===model+trim))return false;
    if(v.drive&&r.drive&&r.drive!=="—"&&r.drive!==v.drive&&!([v.drive,r.drive].every(d=>["4WD","AWD"].includes(d))))return false;
-   if(v.kind&&r.market&&(r.kind||"")!==v.kind)return false;
+   const canadaHybrid=r.market==="CA"&&r.make==="Toyota"&&!r.kind&&
+    (/^Prius\b/.test(r.model)||r.year===2026&&/^RAV4 AWD\b/.test(r.model)&&r.gear==="AV");
+   if(v.kind&&r.market&&(canadaHybrid?"HEV":r.kind||"")!==v.kind)return false;
    if(["auto","manual"].includes(v.gear)&&["auto","manual"].includes(window.LaneMarket.transmission(r.gear))&&window.LaneMarket.transmission(r.gear)!==v.gear)return false;
    if(/sedan/i.test(v.body)&&/5-door|hatchback/i.test(r.model))return false;
    if(/hatchback/i.test(v.body)&&/4-door|sedan/i.test(r.model))return false;
@@ -797,6 +799,18 @@ window.LanePlanner=(()=>{
    return !v.litres||!l||Math.abs(l-v.litres)<0.11;
   });
   const models=unique(candidates.map(r=>r.model));
+  // Some Canadian RAV4 rows differ only by stop/start equipment.
+  // Select the base AWD row only when the decoded transmission and
+  // trim resolve to the same Toyota chart for every such listing.
+  if(model==="RAV4"&&v.speeds===8&&!v.kind&&["AWD","4WD"].includes(v.drive)){
+   const awd=candidates.filter(r=>r.market==="CA"&&r.make==="Toyota"&&r.gear==="AS8"&&
+    r.drive==="AWD"&&/^RAV4 AWD(?: \(Stop\/Start\))?$/.test(r.model));
+   const ids=awd.map(r=>{
+    const grade=matchTrim(window.LaneToyotaCA.grades(r),v);
+    return grade&&window.LaneMarket.match({...r,grade}).toyotaMenu;
+   });
+   if(ids[0]&&unique(ids).length===1&&awd.some(r=>r.model==="RAV4 AWD")&&!(trim==="LE"&&models.includes("RAV4 AWD LE")))return "RAV4 AWD";
+  }
   const explicit=trim&&!/[/,;|]/.test(v.trim)?models.filter(m=>base(m.replace(descriptor,""))===model+trim):[];
   return only(explicit)||only(models);
  }
@@ -1132,9 +1146,10 @@ window.LanePlanner=(()=>{
     "Compare these milestones from new with your receipts. A service can come earlier by time or distance.|以下由新車起計，請核對單據。時間或里數先到便應保養。|以下从新车起算，请核对单据。时间或里程先到即应保养。")));
   const axis=ageOnly?1:0,step=profile.visit[axis],value=ageOnly?now-start:reading;
   const before=Math.floor(value/step),first=Math.max(1,before);
-  const rowAt=(n,calendarMode=false)=>{
+  const rowAt=(n,calendarMode=false,typical=false)=>{
    const idx=calendarMode?1:axis,mark=n*profile.visit[idx];
    const includes=id=>{
+    if(typical&&!["rotate","oil","steering","brakeMeasure"].includes(id))return false;
     if(row.marks?.[id])return row.marks[id].some(p=>p[idx]===mark);
     const rule=profile[id],limit=rule?.[idx],again=rule?.[idx+2]??limit;
     return !!limit&&(mark===limit||mark>limit&&!!again&&(mark-limit)%again===0);
@@ -1171,6 +1186,7 @@ window.LanePlanner=(()=>{
      if(includes(key))tasks.push(terms[key][lang]+(lang?"。":"."));
     }
    }
+   if(!typical&&row.toyotaMenu===2155&&mark===200000)tasks.push(t("Inspect the vacuum pump.|檢查真空泵。|检查真空泵。"));
    if(tasks.length)body.append(note(tasks.join(lang?"":" ")));
    wrap.append(heading,body);return wrap;
   };
@@ -1178,6 +1194,12 @@ window.LanePlanner=(()=>{
   if(first<=limit)block.append(rowAt(first));
   if(first+1<=limit)block.append(rowAt(first+1));
   if(first+3>limit)block.append(note(t("This menu ends at |此保養表截至 |此保养表截至 ")+(ageOnly?months(row.toyotaEnd):fmt(row.toyotaEnd))+t(". Check Toyota’s current menu for later visits.|。後續保養請查閱 Toyota 最新保養表。|。后续保养请查阅 Toyota 最新保养表。")));
+  if(row.rav&&first+1>limit){
+   block.append(subhead("Typical visits beyond this chart|此表以後的一般保養|此表之后的常规保养"),
+    note(t("These are general Toyota Canada reminders. Confirm extra work for your trim, including fluid changes, in the official schedule.|以下為加拿大 Toyota 一般提示。請在原廠保養表核對版本相關的額外工作，包括油液更換。|以下为加拿大 Toyota 一般提示。请在原厂保养表核对配置相关的额外工作，包括油液更换。")));
+   if(first>limit)block.append(rowAt(first,false,true));
+   block.append(rowAt(first+1,false,true),link(t("Toyota Canada · Service overview|加拿大 Toyota · 保養簡介|加拿大 Toyota · 保养简介"),"https://www.toyota.ca/en/connect/2020/schedule-service-appointment/",true));
+  }
   // Time and distance are independent. Do not pretend that the distance in
   // a generated PDF implies the same number of months for a low-mileage car.
   if(!ageOnly&&start!=null&&(classic||mode==="general")){

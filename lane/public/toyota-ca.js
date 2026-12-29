@@ -110,11 +110,128 @@ window.LaneToyotaCA=(()=>{
  }
  // NRCan may group trims under a transmission, drive, or drive-mode count.
  // Empty choice retains general guidance. Never select a trim by default.
+ // Toyota Canada's public mileage planner, 1 km at 1,333 km/month.
+ // Preserve Toyota's chart identifier and model code for each trim. The
+ // first ten visits end at 80,000 km. Next windows are tracked separately.
+ const ravCharts={},ravGroups={};
+ function registerRav(series,year,code,grades,ids){
+  const choices={};
+  for(const [i,id] of ids.entries()){
+   const [label,prefix]=grades[i];
+   choices[label]=id;
+   ravCharts[id]={series,year,awd:series==="RAV"&&prefix!=="Z"&&prefix!=="W"};
+   if(!menus[id])menus[id]=lookupPath(series,year,prefix+code,id);
+  }
+  return choices;
+ }
+ for(const [y,a,b,h] of [
+  [2016,[1504,1505,1506,1507],[1509,1508],[1503,1502]],
+  [2017,[1595,1596,1597,1598],[1600,1599],[1688,1689,1687]],
+  [2018,[1767,1765,1766,1768],[1763,1764],[1760,1762,1761]]
+ ])ravGroups[y]={
+  awd:registerRav("RAV",y,"FREVT",[["LE","B"],["Limited","D"],["SE","J"],["XLE","R"]],a),
+  fwd:registerRav("RAV",y,"FREVT",[["LE","Z"],["XLE","W"]],b),
+  hev:registerRav("RAH",y,"JREVC",[["LE+","R"],["Limited","D"],["SE","J"]],h)
+ };
+ for(const [y,a,b,h,p] of [
+  [2019,[1931,1930,1929,1927],[1928,1923],[1925,1926,1924]],
+  [2020,[2027,2030,2032,2031],[2028,2029],[2035,2034,2033]],
+  [2021,[2156,2157,2152,2155],[2153,2154],[2165,2166,2164],[2088,2087]],
+  [2022,[2298,2299,2295,2297],[2296],[2303,2304,2302,2305,2306],[2301,2300]],
+  [2023,[2427,2428,2425,2426],[],[2424,2423,2421,2422,2420],[2415,2416]],
+  [2024,[2567,2568,2565,2566],[],[2579,2578,2577,2575,2576],[2590,2591]],
+  [2025,[2707,2708,2705,2706],[],[2713,2712,2711,2710,2709],[2725,2724]]
+ ])ravGroups[y]={
+  awd:registerRav("RAV",y,"1RFVT",[["LE","B"],["Limited","D"],["Trail","J"],["XLE","R"]],a),
+  fwd:b.length?registerRav("RAV",y,"1RFVT",[["LE","Z"],["XLE","W"]],b):null,
+  hev:registerRav("RAH",y,"WRFVC",[["LE","B"],["Limited","D"],["XLE","R"],["SE","S"],["XSE","X"]],h),
+  phev:p&&registerRav("RAP",y,"FVT",[["SE AWD","GB3"],["XSE AWD","GB4"]],p)
+ };
+ ravGroups[2026]={
+  hev:registerRav("RAH",2026,"BRAHC",[["LE","B"],["Limited","D"],["Woodland","V"],["XLE","R"],["XSE","X"]],[2872,2873,2875,2874,2876]),
+  phev:registerRav("RAP",2026,"RAPC",[["GR SPORT","GR"],["SE","SE"],["XSE","XE"]],[2869,2870,2871])
+ };
+ // The Canadian listings sometimes combine grades, or omit the word Hybrid.
+ // Restrict a match to the observed model, drive, engine and gearbox.
+ function ravMenu(r){
+  const {year:y,drive:d,kind:k,gear:g,engine:e}=r,group=ravGroups[y];
+  if(!group||!e.startsWith("2.5 L · 4 cyl"))return;
+  const v=r.model.replace(/ \(Stop\/Start\)$/i,""),awd=d==="AWD",fwd=!d||d==="FWD";
+  if(y===2026&&awd&&g==="AV"){
+   if(k==="PHEV")return ({"RAV4 Plug-in Hybrid AWD GR SPORT":2869,"RAV4 Plug-in Hybrid AWD SE":2870,"RAV4 Plug-in Hybrid AWD XSE":2871})[v];
+   if(!k||k==="HEV")return ({"RAV4 AWD LE":2872,"RAV4 AWD Woodland Edition":2875,"RAV4 AWD XLE":2874,"RAV4 AWD XSE/Limited":{XSE:2876,Limited:2873}})[v];
+  }
+  if(y>=2026)return;
+  if(!k&&g===(y<2019?"AS6":"AS8")){
+   if(fwd&&(v==="RAV4"||y<2019&&v==="RAV4 LE/XLE"))return group.fwd;
+   if(!awd)return;
+   if(v==="RAV4 AWD")return group.awd;
+   if(/^RAV4 (?:AWD LE|LE AWD)$/.test(v))return group.awd.LE;
+   if(y<2019&&v==="RAV4 Limited/SE AWD")return {Limited:group.awd.Limited,SE:group.awd.SE};
+  }
+  if(k==="HEV"&&awd&&g===(y<=2019?"AV6":"AV")&&v==="RAV4 Hybrid AWD")return group.hev;
+  if(k==="PHEV"&&g==="AV"&&(!d||awd)&&["RAV4 Plug-in Hybrid (Prime)","RAV4 Prime","RAV4 Prime AWD"].includes(v))return group.phev;
+ }
+ // At busy visits the web cards hide some additional work. Encode only
+ // displayed services for each window. b = brake fluid, t = transfer oil.
+ // First string: 48k. Second: 96k and 144k (80,001 km lookup).
+ const ravExtra={
+  1931:["bt","t"],1930:["bt","t"],1929:["t","b"],1927:["bt","bt"],
+  2027:["t","bt"],2030:["b","t"],2032:["b","t"],2031:["t","b"],
+  2156:["b",""],2157:["bt","bt"],2152:["bt",""],2155:["t",""],
+  2298:["bt","b"],2299:["",""],2295:["bt","bt"],2297:["","b"],
+  2427:["t","bt"],2428:["t","b"],2425:["","bt"],2426:["",""],
+  2567:["bt","bt"],2568:["bt","bt"],2565:["bt","t"],2566:["bt","bt"],
+  2706:["bt","b"],2708:["b",""],2705:["",""],
+  1923:["b","b"],2029:["b","b"],2154:["b","b"]
+ };
+ function ravChart(id,found,guide){
+  const {year,awd}=ravCharts[id],extra=ravExtra[id],extended=id===2155||id===2427;
+  const end=id===2155?224000:id===2427?176000:extra?144000:80000;
+  const every=n=>[8000*n,0],marks={};
+  const q={visit:[8000,6],rotate:every(1),brakes:every(1),tires:every(1),fluidCheck:every(1),
+   oil:every(2),airCheck:every(1),cabinCheck:every(1),steering:every(2),suspension:every(2),
+   exhaust:every(2),brakeMeasure:every(4),batteryCheck:every(4),fuelLines:every(4),valveCheck:every(4)};
+  if(year<2026)q.heaterCheck=every(2);
+  // Only the AWD gasoline charts from 2021 onward show the bolt check.
+  if(awd&&year>=2021){
+   q.shaftBolts=every(2);
+   marks.shaftBolts=Array.from({length:Math.floor(end/16000)},(_,i)=>[(i+1)*16000,0]);
+  }
+  const path=menuBase+menus[id],sources=[path],chartNames=["8,000 – 80,000 km"];
+  if(extra){
+   sources.push(path.replace("count-1.","count-80001."));
+   chartNames.push("80,000 – 144,000 km");
+  }
+  for(const [key,code] of [["brakeFluid","b"],["transfer","t"]]){
+   const distances=[];
+   if((extra?extra[0]:"b").includes(code))distances.push(48000);
+   if(extra?.[1].includes(code))distances.push(96000,144000);
+   if(id===2155)distances.push(144000,192000);
+   if(distances.length){
+    q[key]=every(6);marks[key]=distances.map(n=>[n,0]);
+   }
+  }
+  if(extended){
+   sources.push(id===2155?"https://www.scribd.com/document/950149040/Maintenance-Schedule-2021-RAV4-Toyota":"https://www.scribd.com/document/1090733882/Maintenance-Schedule-2023-RAV4-Toyota");
+   chartNames.push(id===2155?"104,000 – 224,000 km":"56,000 – 176,000 km");
+   q.cool=[160000,0,0,0];marks.cool=[[160000,0]];
+   if(id===2155){q.plug=[192000,0,0,0];marks.plug=[[192000,0]]}
+  }
+  if(guide)sources.push(guide);
+  return found(q,path,"specific",
+   "Selected RAV4 service items by mileage. Check Toyota’s chart for the full list of fluid changes, equipment-specific work and time limits.|以下列出 RAV4 部分里數保養項目。請查閱 Toyota 保養表，核對換油液、配備相關項目和時間上限。|以下列出 RAV4 部分里程保养项目。请查阅 Toyota 保养表，核对油液更换、配置相关项目和时间上限。",
+   {toyotaCycle:"menu",toyotaMenu:id,toyotaEnd:end,marks,sources,chartNames,rav:true});
+ }
  function menu(r){
   const {year:y,engine:e,gear:g,kind:k,drive:d}=r;
   const v=r.model.toUpperCase().replace(/[\s-]/g,"");
   const awd=d==="AWD",fwd=!d||d==="FWD";
   if(k==="BEV")return electricMenu(r);
+  if(v.startsWith("RAV4")){
+   const chart=ravMenu(r);
+   if(chart)return chart;
+  }
   if(y>=2016&&v.startsWith("YARIS"))return yarisMenu(r);
   if((y===2006||y===2007)&&v==="COROLLA"&&!k&&fwd&&e==="1.8 L · 4 cyl"){
    if(g==="A4")return {"CE 4A":y===2006?390:481};
@@ -330,17 +447,22 @@ window.LaneToyotaCA=(()=>{
   const id=typeof m==="number"?m:m&&Object.hasOwn(m,r.grade)?m[r.grade]:0;
   const yaris=m&&name.startsWith("YARIS");
   if(yaris&&id)return yarisChart(r,id,found);
-  if((ev||yaris)&&m&&!id){
+  const rav=m&&name.startsWith("RAV4")&&Object.values(typeof m==="number"?[m]:m).every(key=>ravCharts[key]);
+  if(rav&&id&&![2707,2577,2579,2591].includes(id))return ravChart(id,found,guide);
+  if((ev||yaris||rav)&&m&&!id){
    const charts=Object.keys(m).map(grade=>match({...r,grade},found,guide));
-   const q={},marks={};
+   const q={},marks={},end=Math.min(...charts.map(x=>x.toyotaEnd));
    for(const [key,pair] of Object.entries(charts[0].rules)){
     if(!charts.every(x=>JSON.stringify(x.rules[key])===JSON.stringify(pair)))continue;
     q[key]=pair;
-    if(charts[0].marks[key])marks[key]=charts[0].marks[key].filter(([km])=>charts.every(x=>x.marks[key]?.some(mark=>mark[0]===km)));
+    if(charts[0].marks[key]){
+     const shared=charts[0].marks[key].filter(([km])=>km<=end&&charts.every(x=>x.marks[key]?.some(mark=>mark[0]===km)));
+     if(shared.length)marks[key]=shared;else delete q[key];
+    }
    }
    return found(q,charts[0].sources[0],"specific",
     "Items shared by the listed trims. Choose your trim for its chart. Check time limits separately.|列出各版本共有的項目。選擇版本可查閱相應保養表，另請核對時間上限。|列出各配置共有的项目。选择配置可查阅相应保养表，另请核对时间上限。",
-    {toyotaCycle:yaris?"yaris":"electric",toyotaEnd:Math.min(...charts.map(x=>x.toyotaEnd)),marks,chartNames:Object.keys(m),sources:[...charts.map(x=>x.sources[0]),guide].filter(Boolean)});
+    {toyotaCycle:yaris?"yaris":rav?"menu":"electric",toyotaEnd:end,marks,rav:!!rav,chartNames:Object.keys(m),sources:[...charts.map(x=>x.sources[0]),guide].filter(Boolean)});
   }
   if([389,390,480,481].includes(id))return corollaCE(r,id,found,guide);
   if(id){
