@@ -2278,7 +2278,7 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-wl-motion");ok(h("shell").attrs["data-paused"]==="true","pause gauge");
  home.click("ln-wl-motion");
  const cards=()=>h("wl-grid").children;
- const symbolCount=55;
+ const symbolCount=95;
  const lightSearch=q=>{h("wl-query").value=q;h("wl-query").oninput();return cards().map(c=>c.attrs["data-light"])};
  for(const [l,suffix] of ["","-tc","-sc","-ko"].entries()){
   go("#lights"+suffix);
@@ -2294,6 +2294,14 @@ async function tests(files,origin="https://preview.example"){
    const id=card.attrs["data-light"],[face,action,detail]=card.children;
    const svg=face.children[0].innerHTML;
    ok(svg.includes("<svg")&&!/undefined|NaN|<script|<animate/i.test(svg),"steady symbol "+id);
+   const other=detail.children.find(c=>c.className==="wl-markings");
+   if(other){
+    ok(other.children[0].textContent&&other.children[1].children.length>0,"dashboard variations "+id);
+    for(const sample of other.children[1].children){
+     if(sample.className==="wl-variant")ok(sample.innerHTML.includes("<svg")&&!/undefined|NaN|<script|<animate/i.test(sample.innerHTML),"alternate symbol "+id);
+     else ok(!!sample.textContent,"instrument wording "+id);
+    }
+   }
    if(["sbs","sbs-off","bsm-off","fuel-door"].includes(id)){
     ok(svg.includes(">OFF<")===id.endsWith("-off"),"match OFF marking "+id);
     ok(svg.includes(id==="fuel-door"?"wl-white":"wl-amber"),"default lamp colour "+id);
@@ -2333,17 +2341,38 @@ async function tests(files,origin="https://preview.example"){
   ["Mazda yellow",["service","sbs","sbs-off","bsm-off"]],["Mazda seatbelt",["belt"]],["white cruise main",["cruise"]],
   ["SBS/SCBS",["sbs","sbs-off"]],["Smart City Brake Support OFF",["sbs-off"]],["red flashing SBS",["sbs"]],
   ["amber two cars star arrow",["sbs","sbs-off"]],["BSM OFF",["bsm-off"]],["blind spot off",["bsm-off"]],
-  ["white gas pump arrow",["fuel-door"]],["yellow fuel pump",["fuel"]],
+  ["white gas pump arrow",["fuel-door"]],["yellow fuel pump",["fuel","fuel-sensor","hydrogen"]],
   ["盲點監察關閉",["bsm-off"]],["智能制动辅助关闭",["sbs-off"]],["주유구 방향",["fuel-door"]]
  ])ok(lightSearch(q).join()===ids.join(),"match cluster symbols "+q);
+ // Same artwork in a different state can require a different action.
+ for(const [q,id] of [
+  ["FLAT TIRE","flat"],["amber brake system","brake-assist"],["ABS ACTIVE","abs-active"],["ABS 4x4","abs"],
+  ["DTC","dtc"],["LOW TRAC","traction"],["ESP OFF","esc-off"],["EPB","epb-fault"],["red P","park"],
+  ["white brake override","brake-override"],["press brake pedal","shift-lock"],["rear seat belts","rear-belt"],
+  ["sunroof","sunroof"],["power top","roof"],["A/T OIL TEMP","trans-hot"],["AT CHECK","trans"],
+  ["A/T P","at-park"],["powertrain","powertrain"],["4LO","low-range"],["4x4 LOW","low-range"],
+  ["DIFF LOCK","diff-lock"],["4WD LOCK","four-lock"],["SERV AWD","awd"],["CLOSE GAS CAP","gas-cap"],
+  ["yellow pump !","fuel-sensor"],["LOW WASHER FLUID","washer"],["low hydrogen","hydrogen"],["hydrogen leak","hydrogen-leak"],
+  ["MAINT REQD","service"],["PS","eps"],["KEY SYSTEM FAULT","key-fault"],["key battery low","key-battery"],
+  ["green key","key-ready"],["PCS OFF","fcw-off"],["LDW OFF","lane-off"],["red lane departure","lane"],
+  ["CHECK BSM","blind-fault"],["i-ACTIVSENSE","assist-fault"],["yellow AUTO HOLD","hold-fault"],["green AUTO HOLD","hold"],
+  ["park lamp","lamps"],["AFLS","afs"],["automatic high beam warning","auto-fault"],["ACC OFF","acc-off"],
+  ["ACC unavailable","acc-fault"],["LIM","limiter"],["Tow Haul","tow"],["snow mode","snow"],["SPORT","sport"],
+  ["ECON","eco"],["custom mode","custom"],["EV MODE","ev-mode"],["变速箱油温","trans-hot"]
+ ])ok(lightSearch(q)[0]===id,"first symbol for "+q);
+ for(const phrase of ["BSM OFF","BLINDSPOT MONITOR OFF","blind spot monitoring off","盲點監察關閉","盲区监测关闭","사각지대 감지 꺼짐"]){
+  ok(lightSearch(phrase).join()==="bsm-off","disabled blind spot system "+phrase);
+ }
+ ok(lightSearch("blind spot").join()==="blind,bsm-off,blind-fault","mirror alert, OFF and unavailable remain distinct");
  ok(!lightSearch("qqzz").length&&!h("wl-empty").hidden,"dashboard empty state");
  home.click("ln-wl-clear");ok(cards().length===symbolCount,"restore lamps");
- h("wl-filters").children[1].onclick();ok(cards().length<51&&cards().every(c=>c.children[0].children[0].innerHTML.includes("wl-red")),"colour filter");
+ h("wl-filters").children[1].onclick();ok(cards().length<symbolCount&&cards().every(c=>c.children[0].children[0].innerHTML.includes("wl-red")),"colour filter");
  lightSearch("triangle");languageChoice(h("langs"),1);
  ok(cards().length===1&&cards()[0].attrs["data-light"]==="master"&&h("wl-query").value==="triangle","retain search and colour on translation");
  go("#lights");
  home.click("ln-wl-mode");
  ok(cards().length===symbolCount&&cards()[0].href==="#lights-cel","shape gallery");
+ ok(lightSearch("blindspot monitor off").length===1&&cards()[0].href==="#lights-bsm-off","blind spot OFF shape deep link");
  ok(lightSearch("SCBS OFF").length===1&&cards()[0].href==="#lights-sbs-off","match OFF by shape");
  lightSearch("tpm");ok(cards().length===1&&cards()[0].href==="#lights-tpms","filter symbols by shape");
  languageChoice(h("langs"),1);
