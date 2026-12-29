@@ -9,6 +9,8 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      counts: ${{ steps.inventory.outputs.counts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test offline schedules and public vehicle catalogue
+      - id: inventory
+        name: Test offline schedules and public vehicle catalogue
         run: |
           cd lane
           node check.cjs
@@ -29,3 +32,9 @@ jobs:
           name: lane-catalogue-audit
           path: lane/output/
           retention-days: 3
+  coverage:
+    needs: audit
+    runs-on: ubuntu-latest
+    name: ${{ needs.audit.outputs.counts }}
+    steps:
+      - run: echo 'Total, multiple, single, visit only, monitor with limits, monitor only, general and manual only. See audit summary for make details.'
