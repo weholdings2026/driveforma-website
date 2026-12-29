@@ -138,3 +138,7 @@
 #lane-example .mx-disclaimer .mx-copy{font-size:14px}
 #lane-example .mx-vin{container-type:inline-size}
 @container (max-width:360px){#lane-example .mx-vin :is(label,button.mx-lookup){grid-column:1/-1}}
+
+#lane-example .mx .mx-needed select:enabled{border-color:#756ee0;background-color:#f6f5ff;box-shadow:0 0 0 1px #756ee0}
+#lane-example .mx .mx-needed{color:#4036b0}
+#lane-example .mx-vin [role=status]{line-height:1.45;padding:6px 0}

@@ -157,8 +157,8 @@ function draw(item,lang){
  }else if(k==='me'){
   // Same intake stroke and scale in both sections. Only the fuel path and deposits change.
   const panel=direct=>{
-   const title=(direct?["Direct injection (GDI)","缸內直噴（GDI）","缸内直喷（GDI）"]:["Port injection (PFI)","進氣道噴射（PFI）","进气道喷射（PFI）"])[lang];
-   const caption=(direct?["Fuel enters below the valve. Oily vapours can leave carbon on its back.","汽油從氣門下方噴入。油氣可在氣門背面形成積碳。","汽油从气门下方喷入。油气可能在气门背面形成积碳。"]:["Fuel sprays onto the back of the intake valve, helping rinse away residue.","汽油噴向進氣門背面，有助沖走污垢。","汽油喷向进气门背面，有助冲走污垢。"])[lang];
+   const title=(direct?["Direct injection (GDI)","缸內直噴（GDI）","缸内直喷（GDI）","직접 분사(GDI)"]:["Port injection (PFI)","進氣道噴射（PFI）","进气道喷射（PFI）","포트 분사(PFI)"])[lang];
+   const caption=(direct?["Fuel enters below the valve. Oily vapours can leave carbon on its back.","汽油從氣門下方噴入。油氣可在氣門背面形成積碳。","汽油从气门下方喷入。油气可能在气门背面形成积碳。","연료가 밸브 아래에서 분사됩니다. 오일 증기로 밸브 뒷면에 탄소가 쌓일 수 있습니다."]:["Fuel sprays onto the back of the intake valve, helping rinse away residue.","汽油噴向進氣門背面，有助沖走污垢。","汽油喷向进气门背面，有助冲走污垢。","연료가 흡기 밸브 뒷면에 분사되어 퇴적물을 씻어 내는 데 도움이 됩니다."])[lang];
    const label=([item.names[lang],title,caption].join(" · ")).replaceAll("&","&amp;");
    const chamber=path("M48 208V137L89 116H192L239 137V208Z",rub,ink,3)+
     path("M12 56Q86 46 124 77L165 95L185 132L95 139Q83 102 12 104Z",rub,ink,3)+
@@ -185,7 +185,7 @@ function draw(item,lang){
     }),"jet");
    const back=direct?
     [[112,118,5],[119,115,6],[126,111,5],[132,105,4],[133,96,3],[156,106,4],[162,112,5],[169,115,4],[175,118,4]].map(([x,y,r])=>dot(x,y,r,"#ae6844",ink,1.5)+dot(x-1,y-1,1.5,"#ffcc88",none)).join("")+
-    glint("M165 108L183 84H217",white,1.6)+'<text x="220" y="78" fill="#ffcf94" font-size="14" font-weight="700" text-anchor="middle">'+["Carbon","積碳","积碳"][lang]+'</text>':
+    glint("M165 108L183 84H217",white,1.6)+'<text x="220" y="78" fill="#ffcf94" font-size="14" font-weight="700" text-anchor="middle">'+["Carbon","積碳","积碳","탄소 퇴적물"][lang]+'</text>':
     motion(star(120,104,7,white)+star(161,104,5,white),"light");
    const air=path("M12 81C80 73 80 92 97 131Q104 149 129 159",none,ice,3.5,'class="ln-flow" stroke-dasharray="6 9"')+arrow(129,159,25,ice,.79);
    const calls=flag("A",190,35,146,86)+(direct?flag("B",273,170,246,136):flag("B",21,26,55,49));

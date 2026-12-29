@@ -181,19 +181,21 @@
       const url=base+(Object.keys(spec).some(id=>!id.startsWith("oil"))?"":"engine-oil-and-filter/")+tails[t];
       if(kind==="Diesel"||/DIESEL/i.test(s+" "+engine)){
         if(slug==="titan-xd"&&parseFloat(engine)===5&&(us&&[2017,2018,2019].includes(y)||ca&&[2016,2017].includes(y)))
-          return found({oil:[us?10000:16000,12],oilSevere:[us?5000:8000,0]},base+"engine-oil-and-filter/"+tails[t],"specific","5.0 L turbo diesel. Check the severe service conditions and follow any earlier oil reminder.|5.0 公升渦輪增壓柴油引擎。請核對嚴苛行車條件，並按較早出現的換油提示保養。|5.0 升涡轮增压柴油发动机。请核对严苛工况，并按较早出现的换油提示保养。");
+          return found({oil:[us?10000:16000,12],oilSevere:[us?5000:8000,0]},base+"engine-oil-and-filter/"+tails[t],"specific","5.0 L turbo diesel. Check the severe service conditions and follow any earlier oil reminder.|5.0 公升渦輪增壓柴油引擎。請核對嚴苛行車條件，並按較早出現的換油提示保養。|5.0 升涡轮增压柴油发动机。请核对严苛工况，并按较早出现的换油提示保养。|5.0L 터보 디젤 엔진 기준입니다. 가혹 운행 조건을 확인하고 오일 교환 알림이 먼저 표시되면 그에 따르세요.");
       }else if(slug!=="titan-xd"||parseFloat(engine)===5.6){
-        const note=["Check the manufacturer’s chart for severe driving and follow any earlier service reminders.","請查閱原廠的嚴苛行車保養表，並按較早出現的保養提示安排服務。","请查阅原厂的严苛工况保养表，并按较早出现的保养提示安排服务。"];
+        const note=["Check the manufacturer’s chart for severe driving and follow any earlier service reminders.","請查閱原廠的嚴苛行車保養表，並按較早出現的保養提示安排服務。","请查阅原厂的严苛工况保养表，并按较早出现的保养提示安排服务。","제조사의 가혹 운행 정비표를 확인하세요. 정비 알림이 먼저 뜨면 그에 따르세요."];
         if(y<=2014&&/^(TITAN|ARMADA)$/.test(family)){
           note[0]+=" These figures apply to gasoline models. Flex-fuel models have a separate schedule.";
           note[1]+=" 此表適用於汽油車。彈性燃料車另有保養表。";
           note[2]+=" 此表适用于汽油车。灵活燃料车另有保养表。";
+          note[3]+=" 이 기준은 가솔린 모델에 적용됩니다. 혼합 연료 차량에는 별도 정비표가 있습니다.";
         }
         if(severe){
           const dist=severe.toLocaleString("en-US")+(us?" mi":" km");
           note[0]+=" Under severe conditions, change brake fluid every "+dist+" or "+months+" months, whichever comes first.";
           note[1]+=" 嚴苛行車時，每 "+dist+" 或 "+months+" 個月更換煞車油，以較早者為準。";
           note[2]+=" 严苛工况下，每 "+dist+" 或 "+months+" 个月更换制动液，以先到者为准。";
+          note[3]+=" 가혹 운행 시에는 "+dist+" 또는 "+months+"개월 중 먼저 도래하는 시점마다 브레이크액을 교환하세요.";
         }
         return found(spec,url,"specific",note.join("|"));
       }
@@ -202,15 +204,15 @@
   // Mitsubishi booklet editions. Turbo and non-turbo vehicles use separate schedules.
   if(b==="Mitsubishi"&&(ca||us)){
     if(ca&&y===2025&&(!kind&&/^(RVR|ECLIPSE CROSS)\b/.test(s)||kind==="PHEV"&&/^OUTLANDER\b/.test(s)))
-      return general({oil:[8000,5],rotate:[8000,5]},"https://www.mitsubishi-motors.ca/en/milife/maintaining-your-mitsubishi--understanding-what-is-needed--when","Mitsubishi Canada’s general maintenance guidance. Check your vehicle’s service booklet for the exact engine and driving conditions.|這是三菱加拿大的一般保養建議。請按引擎和行車情況核對隨車保養手冊。|这是三菱加拿大的一般保养建议。请按发动机和驾驶情况核对随车保养手册。");
+      return general({oil:[8000,5],rotate:[8000,5]},"https://www.mitsubishi-motors.ca/en/milife/maintaining-your-mitsubishi--understanding-what-is-needed--when","Mitsubishi Canada’s general maintenance guidance. Check your vehicle’s service booklet for the exact engine and driving conditions.|這是三菱加拿大的一般保養建議。請按引擎和行車情況核對隨車保養手冊。|这是三菱加拿大的一般保养建议。请按发动机和驾驶情况核对随车保养手册。|미쓰비시 캐나다의 일반 정비 안내입니다. 엔진 사양과 운행 조건에 맞는 기준은 차량 정비 수첩에서 확인하세요.");
     if(us&&y===2012&&kind==="BEV"&&/^I[- ]?MIEV\b/.test(s))
-      return found({brakeFluid:[45000,36],coolEV:[0,240]},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-iMiEV%20.pdf","specific","The 240-month coolant interval covers the electric motor and heater circuits.|240 個月的冷卻液更換週期適用於電動馬達和暖氣系統。|240 个月的冷却液更换周期适用于驱动电机和暖风系统。");
+      return found({brakeFluid:[45000,36],coolEV:[0,240]},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-iMiEV%20.pdf","specific","The 240-month coolant interval covers the electric motor and heater circuits.|240 個月的冷卻液更換週期適用於電動馬達和暖氣系統。|240 个月的冷却液更换周期适用于驱动电机和暖风系统。|240개월 냉각수 교환 주기는 전기 모터와 히터의 냉각 회로에 적용됩니다.");
     if(us&&y===2023&&!kind&&/^OUTLANDER\b/.test(s)&&!/PHEV|PLUG.IN|SPORT/.test(s))
-      return found({oil:[10000,12],rotate:[7500,0],cool:[105000,84,75000,60],plug:[105000,0],beltCheck:[40000,48,10000,12],brakes:[10000,12],brakeLines:[10000,12],boots:[10000,12],kit:[0,12]},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2023%20Outlander.pdf#page=47","specific","After an oil change reminder, arrange service within two weeks or 500 miles, whichever comes first. Check the severe schedule for towing or dusty roads.|收到換油提示後，請在兩星期或 500 英里內保養，以較早者為準。拖車或經常行駛於多塵路面，請參閱嚴苛行車保養表。|收到换油提醒后，请在两周或 500 英里内保养，以先到者为准。牵引拖车或经常行驶在多尘路面，请参阅严苛工况保养表。");
+      return found({oil:[10000,12],rotate:[7500,0],cool:[105000,84,75000,60],plug:[105000,0],beltCheck:[40000,48,10000,12],brakes:[10000,12],brakeLines:[10000,12],boots:[10000,12],kit:[0,12]},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2023%20Outlander.pdf#page=47","specific","After an oil change reminder, arrange service within two weeks or 500 miles, whichever comes first. Check the severe schedule for towing or dusty roads.|收到換油提示後，請在兩星期或 500 英里內保養，以較早者為準。拖車或經常行駛於多塵路面，請參閱嚴苛行車保養表。|收到换油提醒后，请在两周或 500 英里内保养，以先到者为准。牵引拖车或经常行驶在多尘路面，请参阅严苛工况保养表。|오일 교환 알림이 표시되면 2주 이내 또는 추가 주행 500마일 이내 중 먼저 도달하는 시점까지 정비받으세요. 견인하거나 먼지가 많은 도로를 주행한다면 가혹 조건 정비표를 확인하세요.");
     if(us&&y>=2012&&y<=2014&&!kind&&!/PHEV|PLUG.IN/i.test(s+" "+engine)){
       const turbo=/EVOLUTION|RALLIART|TURBO/i.test(s+" "+engine);
       if(turbo&&/^LANCER\b/.test(s)&&(y===2012||y===2014))
-        return found({oilLimit:[3000,6],oilFilter:[9000,18],rotate:[6000,12],air:[15000,30],plug:[60000,120]},y===2012?"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-Turbos%20.pdf":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2014MY_MMC_Turbo_Models_Warranty_Booklet_Complete.pdf","specific","For severe driving, change engine oil every 3,000 miles or 3 months, whichever comes first. See the severe schedule for earlier filter changes and tire rotations.|嚴苛行車時，每 3,000 英里或 3 個月更換偈油，以較早者為準。請參閱嚴苛行車保養表，提早更換濾芯及調換輪胎位置。|严苛工况下，每 3,000 英里或 3 个月更换机油，以先到者为准。请参阅严苛工况保养表，提前更换滤芯和进行轮胎换位。");
+        return found({oilLimit:[3000,6],oilFilter:[9000,18],rotate:[6000,12],air:[15000,30],plug:[60000,120]},y===2012?"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-Turbos%20.pdf":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2014MY_MMC_Turbo_Models_Warranty_Booklet_Complete.pdf","specific","For severe driving, change engine oil every 3,000 miles or 3 months, whichever comes first. See the severe schedule for earlier filter changes and tire rotations.|嚴苛行車時，每 3,000 英里或 3 個月更換偈油，以較早者為準。請參閱嚴苛行車保養表，提早更換濾芯及調換輪胎位置。|严苛工况下，每 3,000 英里或 3 个月更换机油，以先到者为准。请参阅严苛工况保养表，提前更换滤芯和进行轮胎换位。|가혹 운행 시에는 3,000마일 또는 3개월 중 먼저 도달하는 시점마다 엔진 오일을 교환하세요. 필터 교환과 타이어 위치 교환 시기가 앞당겨지는지 가혹 조건 정비표에서 확인하세요.");
       if(!turbo&&(/^(LANCER|OUTLANDER)\b/.test(s)||y===2012&&/^(ECLIPSE|GALANT)\b/.test(s)||y===2014&&/^MIRAGE\b/.test(s)&&!/G4/.test(s))){
         const book={"2012":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-Non-Turbos%20.pdf","2013":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2013-Mitsubishi-Warranty-Non-turbo.pdf","2014":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2014_pass_car_and_suv_booklet_complete.pdf"}[y];
         const data={oil:[7500,6],oilSevere:[3750,3],air:[30000,24],beltCheck:[30000,24],plug:[105000,84]};
@@ -219,7 +221,7 @@
           data.cool=[120000,96,90000,72];
           if(/^(OUTLANDER|MIRAGE)\b/.test(s)&&!/SPORT/.test(s))data.brakeFluid=[45000,36];
         }
-        return found(data,book,"specific","The plug interval applies to iridium plugs. Check the booklet for severe conditions and the tire rotation schedule for your wheel size.|火咀週期適用於銥合金火咀。請參閱手冊，核對嚴苛行車的保養要求及相應輪圈尺寸的輪胎換位週期。|火花塞周期适用于铱金火花塞。请参阅手册，核对严苛工况的保养要求和相应轮毂尺寸的轮胎换位周期。");
+        return found(data,book,"specific","The plug interval applies to iridium plugs. Check the booklet for severe conditions and the tire rotation schedule for your wheel size.|火咀週期適用於銥合金火咀。請參閱手冊，核對嚴苛行車的保養要求及相應輪圈尺寸的輪胎換位週期。|火花塞周期适用于铱金火花塞。请参阅手册，核对严苛工况的保养要求和相应轮毂尺寸的轮胎换位周期。|표시된 교환 주기는 이리듐 점화 플러그에 적용됩니다. 정비 수첩에서 가혹 운행 조건과 휠 크기별 타이어 위치 교환 주기를 확인하세요.");
       }
     }
   }
@@ -252,9 +254,9 @@
        spec.cabin=[ca?48000:30000,24];
        spec.beltCheck=[ca?48000:30000,24];
       }
-      const advice=ca?"The manual directs Canadian owners to the severe schedule. Check the special instructions for dusty roads, extreme temperatures and towing.|手冊指示加拿大車主按嚴苛環境保養。經常行駛塵土路面、氣溫極端或拖車時，請參閱特別指示。|手册要求加拿大车主按严苛工况保养。经常行驶在多尘路面、气温极端或拖车时，请参阅特别说明。":
-       four?"Normal driving. For mainly severe use, change oil every 5,000 miles or 6 months and the oil filter every 10,000 miles or 12 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 5,000 英里或 6 個月換機油，每 10,000 英里或 12 個月換機油濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 5,000 英里或 6 个月换机油，每 10,000 英里或 12 个月换机油滤芯。其他提前保养项目请查阅手册。":
-       "Normal driving. For mainly severe use, change oil and filter every 3,750 miles or 6 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 3,750 英里或 6 個月更換機油及濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 3,750 英里或 6 个月更换机油及滤芯。其他提前保养项目请查阅手册。";
+      const advice=ca?"The manual directs Canadian owners to the severe schedule. Check the special instructions for dusty roads, extreme temperatures and towing.|手冊指示加拿大車主按嚴苛環境保養。經常行駛塵土路面、氣溫極端或拖車時，請參閱特別指示。|手册要求加拿大车主按严苛工况保养。经常行驶在多尘路面、气温极端或拖车时，请参阅特别说明。|사용 설명서는 캐나다 차량에 가혹 조건 정비표를 적용하도록 안내합니다. 먼지가 많은 도로, 극한 기온 및 견인에 관한 특별 지침을 확인하세요.":
+       four?"Normal driving. For mainly severe use, change oil every 5,000 miles or 6 months and the oil filter every 10,000 miles or 12 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 5,000 英里或 6 個月換機油，每 10,000 英里或 12 個月換機油濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 5,000 英里或 6 个月换机油，每 10,000 英里或 12 个月换机油滤芯。其他提前保养项目请查阅手册。|일반 운행 기준입니다. 주로 가혹 조건에서 운행한다면 엔진 오일은 5,000마일 또는 6개월마다, 오일 필터는 10,000마일 또는 12개월마다 교환하세요. 주기가 더 짧아지는 다른 항목은 가혹 조건 정비표에서 확인하세요.":
+       "Normal driving. For mainly severe use, change oil and filter every 3,750 miles or 6 months. Check the severe table for other earlier work.|這是一般行駛週期。主要在嚴苛環境行駛，每 3,750 英里或 6 個月更換機油及濾芯。其他提早保養項目請查閱手冊。|这是常规驾驶周期。主要在严苛工况行驶时，每 3,750 英里或 6 个月更换机油及滤芯。其他提前保养项目请查阅手册。|일반 운행 기준입니다. 주로 가혹 조건에서 운행한다면 엔진 오일과 필터를 3,750마일 또는 6개월마다 교환하세요. 주기가 더 짧아지는 다른 항목은 가혹 조건 정비표에서 확인하세요.";
       return found(spec,root+path,"specific",advice);
      }
     }else if(us){
@@ -291,7 +293,7 @@
       "CR-Z":{"2011":"OM/AH/AZT1111OM/enu/AZT1111OM.pdf","2012":"OM/ZT1212/ZT1212OM.pdf"},
       "CROSSTOUR":{"2013":"OM/P61313/P61313.pdf"}
      }[name]?.[y];
-     if(display)return found({},root+display,"monitor","Look for Maintenance Minder in the instrument panel. Check the oil life and match the displayed service codes with the manual. Lane has verified the reminder system for this edition. Check calendar limits in the manual.|請在儀錶板查看保養提示和機油剩餘壽命，按手冊核對保養代碼。Lane 已核實這款車配備提示系統。請查閱手冊確認保養時限。|请在仪表盘查看保养提示和机油剩余寿命，按手册核对保养代码。Lane 已核实这款车配备提示系统。请查阅手册确认保养时限。");
+     if(display)return found({},root+display,"monitor","Look for Maintenance Minder in the instrument panel. Check the oil life and match the displayed service codes with the manual. Lane has verified the reminder system for this edition. Check calendar limits in the manual.|請在儀錶板查看保養提示和機油剩餘壽命，按手冊核對保養代碼。Lane 已核實這款車配備提示系統。請查閱手冊確認保養時限。|请在仪表盘查看保养提示和机油剩余寿命，按手册核对保养代码。Lane 已核实这款车配备提示系统。请查阅手册确认保养时限。|계기판에서 Maintenance Minder를 찾아 오일 잔여 수명을 확인하고 표시된 정비 코드를 사용 설명서와 대조하세요. 이 차량 사양에 해당 알림 시스템이 적용됨을 Lane에서 확인했습니다. 기간 기준은 사용 설명서를 참고하세요.");
     }
    }
   }
@@ -300,7 +302,7 @@
    const spec={oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]};
    if(/^M\d/i.test(r.gear))spec.mt=[100000,60];
    if(/^A\d/i.test(r.gear))spec.at=[100000,60];
-   return general(spec,"https://www.subaru.ca/content/7907/media/general/webimage/500k/2012_maintenanceposter_en.pdf","Subaru Canada’s service D includes transmission and differential fluids. Confirm the fluid service for your gearbox and check your model year booklet for exceptions or earlier work.|加拿大 Subaru 的 D 級保養包括更換變速箱油和差速器油。請按變速箱類型及車款年份查閱手冊，核對適用項目及提早保養要求。|加拿大斯巴鲁的 D 级保养包括更换变速箱油和差速器油。请按变速箱类型及车型年份查阅手册，核对适用项目及提前保养要求。");
+   return general(spec,"https://www.subaru.ca/content/7907/media/general/webimage/500k/2012_maintenanceposter_en.pdf","Subaru Canada’s service D includes transmission and differential fluids. Confirm the fluid service for your gearbox and check your model year booklet for exceptions or earlier work.|加拿大 Subaru 的 D 級保養包括更換變速箱油和差速器油。請按變速箱類型及車款年份查閱手冊，核對適用項目及提早保養要求。|加拿大斯巴鲁的 D 级保养包括更换变速箱油和差速器油。请按变速箱类型及车型年份查阅手册，核对适用项目及提前保养要求。|스바루 캐나다의 서비스 D에는 변속기 오일과 디퍼렌셜 오일 정비가 포함됩니다. 변속기에 맞는 정비 내용을 확인하고 해당 연식의 정비 수첩에서 예외 사항과 조기 정비 항목을 확인하세요.");
   }
 
 
@@ -328,7 +330,7 @@
      if(y>2020||p.includes("r"))q.rotate=[q.oil[0],y>2020?6:0];
     }
     const link=(ca?"https://www.nissan.ca/content/dam/Nissan/Canada/":"https://www.nissanusa.com/content/dam/Nissan/us/")+path;
-    return found(q,link,"specific","Use the standard schedule unless the manual calls for more frequent service. Follow an earlier dashboard reminder. Check the severe-use table if you tow, drive on dusty roads or make frequent short trips.|一般行車按標準保養表安排，如儀錶提早提示，請提早保養。經常拖車、行駛多塵道路或短途行車時，請核對手冊的嚴苛使用保養表。|日常驾驶按标准保养表安排，如仪表提前提醒，请提前保养。经常拖车、在多尘道路行驶或频繁短途驾驶时，请核对手册中的严苛使用保养表。");
+    return found(q,link,"specific","Use the standard schedule unless the manual calls for more frequent service. Follow an earlier dashboard reminder. Check the severe-use table if you tow, drive on dusty roads or make frequent short trips.|一般行車按標準保養表安排，如儀錶提早提示，請提早保養。經常拖車、行駛多塵道路或短途行車時，請核對手冊的嚴苛使用保養表。|日常驾驶按标准保养表安排，如仪表提前提醒，请提前保养。经常拖车、在多尘道路行驶或频繁短途驾驶时，请核对手册中的严苛使用保养表。|사용 설명서에서 더 짧은 주기를 요구하지 않는 경우 일반 정비표를 따르세요. 계기판 정비 알림이 먼저 표시되면 그에 따르세요. 견인, 먼지 많은 도로 주행 또는 잦은 단거리 주행 시에는 가혹 조건 정비표를 확인하세요.");
    }
   }
 
@@ -341,7 +343,7 @@
    const ux=b==="Lexus"&&y===2025&&/^UX\s*300H\b/.test(s);
    if(ux){
     const q={visit:[8000,6],oil:[16000,0],rotate:[8000,0],brakeFluid:[48000,0]};
-    return found(q,"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-UXH.year-2025.model-UCJDHC.maintenance-id-2638.type-milage.count-90.average-1000.pdf","specific","This chart shows one limit for individual jobs. Check the other limit in the Canadian service menu. Rotate only matching wheel and tire sizes.|個別項目只列出時間或里程其中一項，請在加拿大原廠保養表核對另一項上限。前後輪胎及輪圈尺寸相同才可換位。|个别项目只列出时间或里程其中一项，请在加拿大原厂保养表核对另一项上限。前后轮胎和轮毂尺寸相同才可换位。");
+    return found(q,"https://www.lexus.ca/content/lexus/en/maintain-your-lexus/maintenance-schedule.generate.maintenance.series-UXH.year-2025.model-UCJDHC.maintenance-id-2638.type-milage.count-90.average-1000.pdf","specific","This chart shows one limit for individual jobs. Check the other limit in the Canadian service menu. Rotate only matching wheel and tire sizes.|個別項目只列出時間或里程其中一項，請在加拿大原廠保養表核對另一項上限。前後輪胎及輪圈尺寸相同才可換位。|个别项目只列出时间或里程其中一项，请在加拿大原厂保养表核对另一项上限。前后轮胎和轮毂尺寸相同才可换位。|이 표에는 항목별로 주행거리와 기간 중 한 가지 기준만 표시됩니다. 나머지 기준은 캐나다 정비표에서 확인하세요. 앞뒤 휠과 타이어의 크기가 같을 때만 위치를 교환하세요.");
    }
   }
   if(us&&b==="Lexus"&&!ev&&kind!=="PHEV"){
@@ -365,7 +367,7 @@
     if(v==="ISF")q.rearDiff=[60000,72];
     if(/^(GS430|SC430|LS430|ES330)$/.test(v))q.timingBelt=[90000,108];
     if(idx===4||idx===7)q.inverter=[150000,180,50000,60];
-    return found(q,link,"specific","Rotate tires only when front and rear wheel and tire sizes match. Follow the extra service steps in the guide if you regularly tow or drive on dirt roads.|前後輪胎及輪圈尺寸相同才可換位。經常拖車或行駛泥路時，請按手冊加做相應保養。|前后轮胎和轮毂尺寸相同才可换位。经常拖车或在土路行驶时，请按手册增加相应保养。");
+    return found(q,link,"specific","Rotate tires only when front and rear wheel and tire sizes match. Follow the extra service steps in the guide if you regularly tow or drive on dirt roads.|前後輪胎及輪圈尺寸相同才可換位。經常拖車或行駛泥路時，請按手冊加做相應保養。|前后轮胎和轮毂尺寸相同才可换位。经常拖车或在土路行驶时，请按手册增加相应保养。|앞뒤 휠과 타이어의 크기가 같을 때만 위치를 교환하세요. 견인이나 비포장도로 주행을 자주 한다면 정비 지침의 추가 정비 절차를 따르세요.");
    }
   }
   // Honda and Acura. Exact body, powertrain and year references, no inferred mileage.
@@ -425,7 +427,7 @@
    if(gas||hybrid){
     const spec={oil:[10000,12],brakeService:[10000,12]};
     if(!(gas&&name.startsWith("CIVIC")))spec.rotate=[10000,12];
-    return found(spec,"https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf","specific","Normal driving. Follow an earlier dashboard reminder. For severe use, Honda México lists an extra oil change every 5,000 km. The oil filter follows the regular service table.|這是一般行駛的保養周期。如儀錶提早提示，請按提示保養。墨西哥本田建議在嚴苛環境下每 5,000 公里換機油，機油濾芯則按正常保養表更換。|这是常规驾驶的保养周期。如仪表提前提示，请按提示保养。墨西哥本田建议在严苛工况下每 5,000 公里换机油，机油滤芯仍按常规保养表更换。");
+    return found(spec,"https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf","specific","Normal driving. Follow an earlier dashboard reminder. For severe use, Honda México lists an extra oil change every 5,000 km. The oil filter follows the regular service table.|這是一般行駛的保養周期。如儀錶提早提示，請按提示保養。墨西哥本田建議在嚴苛環境下每 5,000 公里換機油，機油濾芯則按正常保養表更換。|这是常规驾驶的保养周期。如仪表提前提示，请按提示保养。墨西哥本田建议在严苛工况下每 5,000 公里换机油，机油滤芯仍按常规保养表更换。|일반 운행 기준입니다. 계기판 알림이 먼저 표시되면 그에 따르세요. 혼다 멕시코는 가혹 운행 시 5,000km마다 엔진 오일을 추가로 교환하도록 안내합니다. 오일 필터는 일반 정비표를 따르세요.");
    }
   }
   if(b==="Subaru"&&/^(ASCENT|B9 TRIBECA|BAJA|BRZ|CROSSTREK|FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX|XV CROSSTREK)\b/.test(s)){
@@ -450,8 +452,8 @@
       }
      }
      const advice=y>=2015?
-       "For mountain driving or high humidity, change brake fluid every 15,000 miles or 15 months. Repeated short trips, extreme cold or frequent towing can shorten oil service to 3,000 miles or 3 months. Check the booklet for other severe-use items.|多山或高濕度地區每 15,000 英里或 15 個月換煞車油。經常短途行駛、極寒或經常拖車時，機油保養可縮短至 3,000 英里或 3 個月。其他嚴苛使用項目請參閱手冊。|多山或高湿度地区每 15,000 英里或 15 个月换刹车油。频繁短途行驶、极寒天气或经常拖车时，机油保养可缩短至 3,000 英里或 3 个月。其他严苛工况项目请查手册。":
-       "Selected items only. Check the booklet for earlier oil changes, tire rotation and engine-specific work. In mountainous or humid areas, change brake fluid every 15,000 miles or 15 months. Match the coolant type to the booklet.|只列部分項目。請按手冊核對較早到期的機油保養、輪胎換位及個別引擎項目。多山或潮濕地區每 15,000 英里或 15 個月更換煞車油。請按手冊核實冷卻液類型。|仅列部分项目。请按手册核对更早到期的机油保养、轮胎换位及不同发动机的保养项目。多山或潮湿地区每 15,000 英里或 15 个月更换刹车油。请按手册核实冷却液类型。";
+       "For mountain driving or high humidity, change brake fluid every 15,000 miles or 15 months. Repeated short trips, extreme cold or frequent towing can shorten oil service to 3,000 miles or 3 months. Check the booklet for other severe-use items.|多山或高濕度地區每 15,000 英里或 15 個月換煞車油。經常短途行駛、極寒或經常拖車時，機油保養可縮短至 3,000 英里或 3 個月。其他嚴苛使用項目請參閱手冊。|多山或高湿度地区每 15,000 英里或 15 个月换刹车油。频繁短途行驶、极寒天气或经常拖车时，机油保养可缩短至 3,000 英里或 3 个月。其他严苛工况项目请查手册。|산길을 주행하거나 습도가 높으면 15,000마일 또는 15개월마다 브레이크액을 교환하세요. 잦은 단거리 운행, 혹한 또는 잦은 견인 시 오일 교환 주기가 3,000마일 또는 3개월로 짧아질 수 있습니다. 그 밖의 가혹 조건 항목은 정비 수첩을 확인하세요.":
+       "Selected items only. Check the booklet for earlier oil changes, tire rotation and engine-specific work. In mountainous or humid areas, change brake fluid every 15,000 miles or 15 months. Match the coolant type to the booklet.|只列部分項目。請按手冊核對較早到期的機油保養、輪胎換位及個別引擎項目。多山或潮濕地區每 15,000 英里或 15 個月更換煞車油。請按手冊核實冷卻液類型。|仅列部分项目。请按手册核对更早到期的机油保养、轮胎换位及不同发动机的保养项目。多山或潮湿地区每 15,000 英里或 15 个月更换刹车油。请按手册核实冷却液类型。|일부 항목만 표시합니다. 오일 조기 교환, 타이어 위치 교환과 엔진별 정비 항목은 정비 수첩에서 확인하세요. 산악 지역이나 습도가 높은 곳에서는 15,000마일 또는 15개월마다 브레이크액을 교환하세요. 냉각수 종류가 정비 수첩의 규격에 맞는지도 확인하세요.";
      return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/"+book,"specific",advice);
     }
    }
@@ -463,7 +465,7 @@
      if(/^M/i.test(r.gear))spec.mt=[72000,72];
      else spec.at=spec.frontDiff=[72000,72];
     }
-    return general(spec,"https://www.subaru.ca/Content/7907/media/en-ca/download/MaintenaceGuide.pdf","Subaru Canada lists transmission and differential fluid changes at 48,000 km in severe use. Check the owner’s booklet for your exact transmission, coolant and spark plugs.|加拿大 Subaru 建議在嚴苛環境下於 48,000 公里更換變速箱及差速器油。請按車主手冊核對變速箱、冷卻液及火花塞規格。|加拿大斯巴鲁建议在严苛工况下于 48,000 公里更换变速箱和差速器油。请按车主手册核对变速箱、冷却液及火花塞规格。");
+    return general(spec,"https://www.subaru.ca/Content/7907/media/en-ca/download/MaintenaceGuide.pdf","Subaru Canada lists transmission and differential fluid changes at 48,000 km in severe use. Check the owner’s booklet for your exact transmission, coolant and spark plugs.|加拿大 Subaru 建議在嚴苛環境下於 48,000 公里更換變速箱及差速器油。請按車主手冊核對變速箱、冷卻液及火花塞規格。|加拿大斯巴鲁建议在严苛工况下于 48,000 公里更换变速箱和差速器油。请按车主手册核对变速箱、冷却液及火花塞规格。|스바루 캐나다는 가혹 운행 시 48,000km에 변속기 오일과 디퍼렌셜 오일을 교환하도록 안내합니다. 해당 차량의 변속기, 냉각수와 점화 플러그 사양은 사용 설명서에서 확인하세요.");
    }
    if(c==="MX"&&!kind&&(y===2025||y===2026)&&/^(CROSSTREK|FORESTER|OUTBACK|WRX|BRZ)\b/.test(s)){
     return general({visit:[12000,12]},"https://subaru.com.mx/ServicioMantenimiento/");
@@ -504,8 +506,8 @@
     if(/^(?:350Z|370Z|G37|Q50|Q60)/.test(s))delete rules.rotate;
     if(/^(?:370Z|G37|Q60)/.test(s))delete rules.plug;
     const note=y<2011?
-     "Standard schedule. Check the severe-use chart for earlier service. Cabin filters apply where fitted.|一般保養週期。嚴苛駕駛時請查閱原廠保養表，部分項目需提早處理。冷氣濾芯只適用於配備此零件的車款。|常规保养周期。严苛驾驶时请查阅厂家保养表，部分项目需提前处理。空调滤芯仅适用于配备该部件的车型。":
-     "Standard schedule. Coolant timing is for factory blue coolant. Cabin filters apply where fitted. Under severe use, change brake fluid every "+(newer?"10,000 miles or 12 months":"15,000 miles or 12 months")+". Check the guide for other changes.|一般週期。冷卻液週期適用於原廠藍色冷卻液。冷氣濾芯視乎配備。嚴苛駕駛時，每 "+(newer?"10,000":"15,000")+" 英里或 12 個月更換煞車油，並查看原廠保養表的其他要求。|常规周期。冷却液周期适用于原厂蓝色冷却液。空调滤芯视配置而定。严苛驾驶时，每 "+(newer?"10,000":"15,000")+" 英里或 12 个月更换制动液，并查看厂家保养表的其他要求。";
+     "Standard schedule. Check the severe-use chart for earlier service. Cabin filters apply where fitted.|一般保養週期。嚴苛駕駛時請查閱原廠保養表，部分項目需提早處理。冷氣濾芯只適用於配備此零件的車款。|常规保养周期。严苛驾驶时请查阅厂家保养表，部分项目需提前处理。空调滤芯仅适用于配备该部件的车型。|일반 정비표 기준입니다. 더 이른 정비가 필요하면 가혹 조건 정비표를 확인하세요. 에어컨 필터 정비는 장착 차량에만 적용됩니다.":
+     "Standard schedule. Coolant timing is for factory blue coolant. Cabin filters apply where fitted. Under severe use, change brake fluid every "+(newer?"10,000 miles or 12 months":"15,000 miles or 12 months")+". Check the guide for other changes.|一般週期。冷卻液週期適用於原廠藍色冷卻液。冷氣濾芯視乎配備。嚴苛駕駛時，每 "+(newer?"10,000":"15,000")+" 英里或 12 個月更換煞車油，並查看原廠保養表的其他要求。|常规周期。冷却液周期适用于原厂蓝色冷却液。空调滤芯视配置而定。严苛驾驶时，每 "+(newer?"10,000":"15,000")+" 英里或 12 个月更换制动液，并查看厂家保养表的其他要求。|일반 정비 기준입니다. 냉각수 교환 주기는 출고 시 주입된 파란색 냉각수 기준입니다. 에어컨 필터 정비는 장착 차량에만 적용됩니다. 가혹 운행 시에는 "+(newer?"10,000":"15,000")+"마일 또는 12개월마다 브레이크액을 교환하세요. 그 밖에 달라지는 항목은 안내서를 확인하세요.";
     return found(rules,book,"specific",note);
    }
   }
@@ -514,18 +516,18 @@
    if(ca&&!kind&&/^OUTLANDER\b/.test(s)&&!/PHEV|PLUG.IN|SPORT/.test(s)&&y>=2022&&y<=2026){
     const link="https://www.mitsubishi-motors.ca/en/owners/maintenance-service/service-schedules";
     if(y===2026)return found({oil:[8000,5],rotate:[8000,0],brakes:[8000,5],brakeLines:[8000,5],atCheck:[8000,5],boots:[8000,5],airCheck:[16000,10],brakeService:[24000,15],beltCheck:[24000,15],steering:[24000,15],suspension:[24000,15],fuelLines:[24000,15],exhaust:[24000,15],kit:[24000,15]},link,"specific",
-     "A seasonal tire swap can replace the rotation. Mitsubishi lists additional fluid and spark plug intervals by VIN. Check yours before booking.|換季更換輪胎可代替輪胎換位。三菱按車身號碼列出其他油液及火嘴的更換週期，預約前請核對。|季节性换胎可代替轮胎换位。三菱按车辆识别码列出其他油液和火花塞的更换周期，预约前请核对。");
+     "A seasonal tire swap can replace the rotation. Mitsubishi lists additional fluid and spark plug intervals by VIN. Check yours before booking.|換季更換輪胎可代替輪胎換位。三菱按車身號碼列出其他油液及火嘴的更換週期，預約前請核對。|季节性换胎可代替轮胎换位。三菱按车辆识别码列出其他油液和火花塞的更换周期，预约前请核对。|계절용 타이어 교체로 타이어 위치 교환을 대신할 수 있습니다. 미쓰비시는 차대번호별로 오일과 액류 및 점화 플러그의 추가 정비 주기를 안내합니다. 예약 전에 내 차량의 주기를 확인하세요.");
     return found({oil:[16000,10],rotate:[8000,0],air:[48000,30],brakeFluid:[48000,30],beltCheck:[48000,30],brakeService:[24000,0],cabin:[24000,0],brakes:[16000,10],brakeLines:[16000,10],atCheck:[16000,10],boots:[16000,10],kit:[16000,10],plug:[168000,105]},link,"specific",
-     "Mitsubishi also lists the first engine coolant change at 168,000 km or 105 months, whichever comes first. Check the service chart for the other items at each visit.|三菱亦列明首次更換引擎冷卻液為 168,000 公里或 105 個月，以先到者為準。每次保養的其他項目請參閱原廠保養表。|三菱还规定首次更换发动机冷却液为 168,000 公里或 105 个月，以先到者为准。每次保养的其他项目请参阅厂家保养表。");
+     "Mitsubishi also lists the first engine coolant change at 168,000 km or 105 months, whichever comes first. Check the service chart for the other items at each visit.|三菱亦列明首次更換引擎冷卻液為 168,000 公里或 105 個月，以先到者為準。每次保養的其他項目請參閱原廠保養表。|三菱还规定首次更换发动机冷却液为 168,000 公里或 105 个月，以先到者为准。每次保养的其他项目请参阅厂家保养表。|미쓰비시는 최초 엔진 냉각수 교환 시기를 168,000km 또는 105개월 중 먼저 도달하는 시점으로 안내합니다. 방문 시기별 기타 항목은 정비표에서 확인하세요.");
    }
    if(us&&y>=2014&&y<=2023){
     const book=i=>"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/"+["2015%20Warranty%20Non-Turbos%20Complete.pdf","2014-Mitsubishi-Warranty-iMiEV.pdf","2016MY%20Warranty%20Booklet-Non-Turbo%20Complete.pdf","2016MY%20Warranty%20Manual%20-%20IMIEV%20Complete.pdf","2017MY%20Warranty%20Non%20Turbo%20Complete.pdf","2017-Mitsubishi-Warranty-iMiEV.pdf","2018MY%20Waranty%20Manual%20Complete.pdf","2018-Mitsubishi-Warranty-Outlander%20PHEV.pdf","2019MY%20Waranty%20Manual%20Complete.pdf","20WM_GAS_Complete.pdf","20WM_PHEV_Complete.pdf","2021-Mitsubishi-Warranty-Outlander-PHEV.pdf","21WM_Warranty.pdf","22WM_Warranty.pdf","22WM_GAS_Eclipse%20Cross%2C%20Outlander%20Sport%2C%20Mirage%2C%20Mirage%20G4.pdf","2023%20Outlander%20PHEV.pdf","2023%20Outlander%20Sport_Eclipse%20Cross_Mirage_Mirage%20G4.pdf","2022-Mitsubishi-Warranty-Outlander.pdf"][i];
     const sport=/^OUTLANDER SPORT\b/.test(s),out=/^OUTLANDER\b/.test(s)&&!sport;
     const electricBook={2014:1,2016:3,2017:5}[y];
     if(kind==="BEV"&&/^I[- ]?MIEV\b/.test(s)&&electricBook)return found({coolEV:[0,240],brakeFluid:[45000,36]},book(electricBook),"specific",
-     "These are the brake fluid and motor coolant milestones. Check the guide for heater fluid and high-voltage battery inspections.|此處列出煞車油及摩打冷卻液的更換週期。暖氣系統液體及高壓電池檢查請參閱原廠保養表。|此处列出制动液和电机冷却液的更换周期。暖风系统液体和高压电池检查请参阅厂家保养表。");
+     "These are the brake fluid and motor coolant milestones. Check the guide for heater fluid and high-voltage battery inspections.|此處列出煞車油及摩打冷卻液的更換週期。暖氣系統液體及高壓電池檢查請參閱原廠保養表。|此处列出制动液和电机冷却液的更换周期。暖风系统液体和高压电池检查请参阅厂家保养表。|브레이크액과 모터 냉각수의 정비 시점입니다. 히터용 냉각수와 고전압 배터리 점검은 정비 지침을 확인하세요.");
     if(out&&y===2022&&!kind&&!/PHEV|PLUG.IN/.test(s))return found({oil:[10000,12],rotate:[7500,0],cool:[105000,84,75000,60],beltCheck:[40000,48,10000,12],brakes:[10000,12],brakeLines:[10000,12],boots:[10000,12],atCheck:[10000,12],kit:[0,12],fuelLines:[20000,24],exhaust:[20000,24]},book(17),"specific",
-     "If the oil reminder appears earlier, change the oil and filter within two weeks and before another 500 miles. Check the manual for towing and dusty conditions.|如換油提示提早亮起，請在兩星期內及再行駛 500 英里前更換機油和機油濾芯。拖車及多塵路況請參閱手冊。|如换油提醒提前亮起，请在两周内且再行驶 500 英里前更换机油和机油滤芯。拖车和多尘路况请参阅手册。");
+     "If the oil reminder appears earlier, change the oil and filter within two weeks and before another 500 miles. Check the manual for towing and dusty conditions.|如換油提示提早亮起，請在兩星期內及再行駛 500 英里前更換機油和機油濾芯。拖車及多塵路況請參閱手冊。|如换油提醒提前亮起，请在两周内且再行驶 500 英里前更换机油和机油滤芯。拖车和多尘路况请参阅手册。|오일 교환 알림이 먼저 표시되면 2주 이내에, 추가 주행거리가 500마일에 이르기 전에 오일과 필터를 교환하세요. 견인과 먼지가 많은 환경의 정비 기준은 사용 설명서를 확인하세요.");
     const phev=out&&kind==="PHEV";
     const lancer=/^LANCER\b/.test(s)&&y<=2017&&!/EVOLUTION|RALLIART|TURBO/i.test(s+" "+engine);
     const gas=!kind&&!/PHEV|PLUG.IN/.test(s)&&(lancer||sport||out&&y<=2021||/^MIRAGE\b/.test(s)||y>=2018&&/^ECLIPSE CROSS\b/.test(s));
@@ -534,7 +536,7 @@
      const rules={oil:[7500,6],oilSevere:[3750,3],air:[30000,24],beltCheck:[30000,24],plug:[105000,phev?0:84],cool:[120000,96,90000,72]};
      if(!lancer&&!sport)rules.brakeFluid=[phev&&y===2023?30000:45000,36];
      if(!lancer&&(!phev||y>=2021))rules.rotate=[7500,0];
-     return found(rules,book(i),"specific","The plug interval is for iridium plugs. Check the severe-use chart for earlier service, especially on dusty roads. Engine and electric motor coolant have separate schedules.|火嘴週期適用於銥金火嘴。多塵路況等嚴苛環境可能需提早保養，請查閱原廠保養表。引擎與電動摩打的冷卻液週期各異。|火花塞周期适用于铱金火花塞。多尘路况等严苛环境可能需要提前保养，请查阅厂家保养表。发动机与电机的冷却液周期各不相同。");
+     return found(rules,book(i),"specific","The plug interval is for iridium plugs. Check the severe-use chart for earlier service, especially on dusty roads. Engine and electric motor coolant have separate schedules.|火嘴週期適用於銥金火嘴。多塵路況等嚴苛環境可能需提早保養，請查閱原廠保養表。引擎與電動摩打的冷卻液週期各異。|火花塞周期适用于铱金火花塞。多尘路况等严苛环境可能需要提前保养，请查阅厂家保养表。发动机与电机的冷却液周期各不相同。|점화 플러그 교환 주기는 이리듐 플러그 기준입니다. 특히 먼지가 많은 도로를 주행한다면 가혹 조건 정비표에서 앞당겨지는 정비 항목을 확인하세요. 엔진 냉각수와 전기 모터 냉각수의 정비 주기는 서로 다릅니다.");
     }
    }
   }
@@ -544,14 +546,14 @@
     const rules={air:[50000,30],cabin:[50000,30],beltCheck:[50000,30],exhaust:[50000,30],fuelLines:[50000,30],brakeFluid:[100000,60],plug:[100000,60]};
     if(pdf==="Grand-Vitara"){rules.brakes=[25000,15];rules.brakeLines=[25000,15];rules.suspension=[25000,15]}
     return found(rules,"https://www.suzuki.ca/wp-content/uploads/"+pdf+".pdf","specific",
-     "For normal use, change engine oil and filter and rotate tires every 12,500 km or 7½ months, whichever comes first. Filter intervals assume paved roads and a fitted cabin filter. Use the severe schedule when applicable.|一般使用下，每 12,500 公里或 7 個半月更換機油及機油濾芯並將輪胎換位，以先到者為準。濾芯週期適用於鋪裝路面及配備冷氣濾芯的車款。嚴苛駕駛請參閱相應保養表。|常规使用时，每 12,500 公里或 7 个半月更换机油和机油滤芯并将轮胎换位，以先到者为准。滤芯周期适用于铺装路面和配有空调滤芯的车型。严苛驾驶请参阅相应保养表。");
+     "For normal use, change engine oil and filter and rotate tires every 12,500 km or 7½ months, whichever comes first. Filter intervals assume paved roads and a fitted cabin filter. Use the severe schedule when applicable.|一般使用下，每 12,500 公里或 7 個半月更換機油及機油濾芯並將輪胎換位，以先到者為準。濾芯週期適用於鋪裝路面及配備冷氣濾芯的車款。嚴苛駕駛請參閱相應保養表。|常规使用时，每 12,500 公里或 7 个半月更换机油和机油滤芯并将轮胎换位，以先到者为准。滤芯周期适用于铺装路面和配有空调滤芯的车型。严苛驾驶请参阅相应保养表。|일반 운행 시에는 12,500km 또는 7.5개월 중 먼저 도달하는 시점마다 엔진 오일과 필터를 교환하고 타이어 위치를 바꾸세요. 필터 주기는 포장도로 주행 및 에어컨 필터 장착 차량 기준입니다. 가혹 조건에 해당하면 해당 정비표를 따르세요.");
    }
   }
   if(c==="MX"&&[2025,2026].includes(y)&&!ev){
    if(b==="Nissan")return general({visit:[10000,6]},"https://www.nissan.com.mx/duenos-nissan.html");
    if(b==="Mitsubishi"&&/^(?:OUTLANDER|XPANDER|L200|MIRAGE G4)\b/.test(s))return general({visit:[10000,6]},"https://www.mitsubishi-motors.mx/propietarios/mantenimiento");
    if(b==="Infiniti"&&y===2025&&/^QX(50|55|60|80)\b/.test(s))return general({visit:/^QX5/.test(s)?[12000,6]:[15000,12]},"https://www.infiniti.mx/content/dam/Infiniti/infinitilatam/IME-Mx/Manuales/2025_manual_beneficios_IME.pdf#page=18",
-    "These are the service visits under the 2025 maintenance programme. Check your booklet for work at each visit and for service after the programme ends.|此週期適用於 2025 保養計劃。各次保養項目及計劃結束後的安排，請參閱車主手冊。|此周期适用于 2025 保养计划。各次保养项目和计划结束后的安排，请参阅车主手册。");
+    "These are the service visits under the 2025 maintenance programme. Check your booklet for work at each visit and for service after the programme ends.|此週期適用於 2025 保養計劃。各次保養項目及計劃結束後的安排，請參閱車主手冊。|此周期适用于 2025 保养计划。各次保养项目和计划结束后的安排，请参阅车主手册。|2025년 정비 프로그램의 방문 주기입니다. 각 방문에 필요한 작업과 프로그램 종료 후의 정비는 정비 수첩을 확인하세요.");
   }
 
   // Each entry represents a separate OEM model-year lookup. Never fill missing years from neighbours.
@@ -562,7 +564,7 @@
    else if(s.includes("NISMO"))q.plug=[96000,72];
    if(/^(ALTIMA|MAXIMA|SENTRA|MICRA|MURANO|PATHFINDER|ROGUE|QUEST)\b/.test(s))q.cabin=[24000,18];
    if(s.startsWith("FRONTIER")&&/^(M\d|Manual)/i.test(r.gear))q.mt=[64000,48];
-   return found(q,"https://www.nissan.ca/content/dam/Nissan/Canada/vehicle-brochures/nv-passenger/passenger_maintenance.pdf","specific","These are Nissan Canada’s standard service visits. Check the extra work for severe driving. Coolant timing assumes factory fill followed by the specified blue long-life coolant.|以上依據日產加拿大的標準保養表。嚴苛行車情況需核對額外項目。冷卻液週期以原裝及其後指定的藍色長效冷卻液為準。|以上依据日产加拿大的标准保养表。严苛行驶条件需核对额外项目。冷却液周期以原装及后续指定的蓝色长效冷却液为准。");
+   return found(q,"https://www.nissan.ca/content/dam/Nissan/Canada/vehicle-brochures/nv-passenger/passenger_maintenance.pdf","specific","These are Nissan Canada’s standard service visits. Check the extra work for severe driving. Coolant timing assumes factory fill followed by the specified blue long-life coolant.|以上依據日產加拿大的標準保養表。嚴苛行車情況需核對額外項目。冷卻液週期以原裝及其後指定的藍色長效冷卻液為準。|以上依据日产加拿大的标准保养表。严苛行驶条件需核对额外项目。冷却液周期以原装及后续指定的蓝色长效冷却液为准。|닛산 캐나다의 일반 정기 점검 일정입니다. 가혹 운행 시 추가 정비 항목을 확인하세요. 냉각수 주기는 출고 시 주입된 냉각수를 사용한 뒤 지정된 청색 장수명 냉각수로 교환하는 경우에 적용됩니다.");
   }
   if((ca||us)&&(b==="Nissan"||b==="Infiniti")&&(!kind||kind==="HEV"||kind==="PHEV")&&!/TAXI|FFV|FLEX|E85|DIESEL/i.test(s+" "+engine)){
    const origins=["https://maintenance-schedules.infiniti.ca","https://maintenance-schedules.infinitiusa.com","https://www.infinitiusa.com","https://maintenance-schedules.nissan.ca","https://www.nissanusa.com","https://maintenance-schedules.nissanusa.com"];
@@ -583,7 +585,7 @@
      else if(size===(slug==="rogue"?1.5:2))rules.oil=[ca?12000:7500,12];
      else return found({},null,"manual");
     }
-    return found(rules,link,"specific","This entry covers the engine oil and filter. Follow an earlier oil reminder and check the full schedule for other work.|此處列出機油及機油濾芯的更換週期。如車輛提早提示，請按提示保養。其他項目請參閱完整保養表。|此处列出机油和机油滤芯的更换周期。如车辆提前提醒，请按提示保养。其他项目请参阅完整保养表。");
+    return found(rules,link,"specific","This entry covers the engine oil and filter. Follow an earlier oil reminder and check the full schedule for other work.|此處列出機油及機油濾芯的更換週期。如車輛提早提示，請按提示保養。其他項目請參閱完整保養表。|此处列出机油和机油滤芯的更换周期。如车辆提前提醒，请按提示保养。其他项目请参阅完整保养表。|이 항목은 엔진 오일과 오일 필터에 해당합니다. 오일 교환 알림이 먼저 뜨면 그에 따르고, 그 밖의 작업은 전체 정비표를 확인하세요.");
    }
   }
 
@@ -607,7 +609,7 @@
      if(![2381].includes(id))q.rotate=[8000,0];
      if([2201,2381].includes(id))q.plug=[96000,0];
     }
-    return found(q,chart[id],"specific","Use the intervals in the Canadian chart. Its example dates are estimates. Check the other time or distance limit in the manufacturer’s planner. Rotate only compatible wheels and tires.|按加拿大保養表的週期安排，表內日期只屬示例。請在原廠保養計劃核對另一項時間或里數上限。只為規格相容的輪胎及輪圈換位。|按加拿大保养表的周期安排，表内日期仅为示例。请在原厂保养计划中核对另一项时间或里程上限。只对规格相容的轮胎和轮毂进行换位。");
+    return found(q,chart[id],"specific","Use the intervals in the Canadian chart. Its example dates are estimates. Check the other time or distance limit in the manufacturer’s planner. Rotate only compatible wheels and tires.|按加拿大保養表的週期安排，表內日期只屬示例。請在原廠保養計劃核對另一項時間或里數上限。只為規格相容的輪胎及輪圈換位。|按加拿大保养表的周期安排，表内日期仅为示例。请在原厂保养计划中核对另一项时间或里程上限。只对规格相容的轮胎和轮毂进行换位。|캐나다 정비표의 주기를 따르세요. 표의 예시 날짜는 예상치입니다. 주행거리와 기간 중 표시되지 않은 기준은 제조사의 정비 일정 조회에서 확인하세요. 휠과 타이어 규격이 서로 맞을 때만 위치를 교환하세요.");
    }
   }
   // Only editions individually checked against the US warranty and maintenance guides.
@@ -619,7 +621,7 @@
     const file=editions[k],alt=file!==1&&file.split("/"),dir=alt&&alt.length===2?alt[0]:k[0]+"-MMS-"+k.slice(1);
     if(emissions)delete q.plug;
     return found(q,"https://assets.sia.toyota.com/publications/en/omms-s/"+dir+"/pdf/"+(alt?alt.at(-1):dir+".pdf"),"specific",
-     "Use the US guide for your engine and equipment. Check its special driving conditions for extra work or shorter intervals. Only rotate tires if the wheels and tires can swap positions.|請按引擎和配備查閱美國版手冊，核對特殊行車情況所需的額外保養或較短週期。輪圈及輪胎規格容許才可換位。|请按发动机和配置查阅美国版手册，核对特殊行驶条件下的额外保养或较短周期。轮毂和轮胎规格允许时才可换位。",{emissions});
+     "Use the US guide for your engine and equipment. Check its special driving conditions for extra work or shorter intervals. Only rotate tires if the wheels and tires can swap positions.|請按引擎和配備查閱美國版手冊，核對特殊行車情況所需的額外保養或較短週期。輪圈及輪胎規格容許才可換位。|请按发动机和配置查阅美国版手册，核对特殊行驶条件下的额外保养或较短周期。轮毂和轮胎规格允许时才可换位。|엔진과 장착 사양에 맞는 미국용 정비 지침을 따르세요. 특수 운행 조건에 따른 추가 작업이나 주기 단축 여부를 확인하세요. 휠과 타이어를 서로 바꿔 장착할 수 있을 때만 위치를 교환하세요.",{emissions});
    };
    const standard=(short=false)=>({
     oil:short?[5000,6]:[10000,12],...(short?{}:{oilSevere:[5000,6]}),
@@ -945,10 +947,10 @@
      const flex=flexBooks[m+"-"+y];
      if(flex&&!kind&&/2\.5 L/.test(engine)){
       Object.assign(q,{oil:[7500,12],rotate:[7500,0],air:[22500,36],cabin:[15000,24],beltCheck:[22500,36]});
-      const info="US Schedule 1 applies to normal driving with flexible oil maintenance. Change the oil when prompted or by the limit shown. Check Schedule 2 for frequent short trips, prolonged cold, heavy idling or dusty roads. Canadian vehicles use the Canada table in Schedule 2.|美國一般行車及彈性換油使用保養表一。按儀錶提示或所列上限換油，以較早者為準。經常短途行駛、長期低溫、長時間怠速或多塵路段請查表二。加拿大車輛按表二的加拿大部分保養。|美国正常驾驶及灵活换油使用保养表一。按仪表提示或所列上限换油，以较早者为准。经常短途行驶、长期低温、长时间怠速或多尘路段请查表二。加拿大车辆按表二的加拿大部分保养。";
+      const info="US Schedule 1 applies to normal driving with flexible oil maintenance. Change the oil when prompted or by the limit shown. Check Schedule 2 for frequent short trips, prolonged cold, heavy idling or dusty roads. Canadian vehicles use the Canada table in Schedule 2.|美國一般行車及彈性換油使用保養表一。按儀錶提示或所列上限換油，以較早者為準。經常短途行駛、長期低溫、長時間怠速或多塵路段請查表二。加拿大車輛按表二的加拿大部分保養。|美国正常驾驶及灵活换油使用保养表一。按仪表提示或所列上限换油，以较早者为准。经常短途行驶、长期低温、长时间怠速或多尘路段请查表二。加拿大车辆按表二的加拿大部分保养。|미국 정비표 1은 오일 교환 시기가 운행 상태에 따라 달라지는 일반 운행 차량에 적용됩니다. 알림이 표시되면 오일을 교환하고, 알림이 없어도 표시된 한도를 넘기지 마세요. 잦은 단거리 주행, 장기간의 추위, 잦은 공회전이나 먼지가 많은 도로 주행 시에는 정비표 2를 확인하세요. 캐나다 차량은 정비표 2의 캐나다 항목을 따르세요.";
       return found(q,flex,"specific",info,{flexible:true,sources:[...new Set([flex,ref[1],guide].filter(Boolean))]});
      }
-     const notes="Use the U.S. normal driving table. Follow earlier maintenance reminders and check the severe-use table for short trips, cold weather or heavy loads. Confirm coolant type before using its interval.|請參閱美國一般行車保養表。如儀錶提早提示，請按提示保養。經常短途、寒冷或重負荷行車請核對嚴苛條件保養表。先確認冷卻液種類。|请参照美国正常行驶保养表。仪表提前提示时请按提示保养。经常短途、寒冷或重负荷行驶请核对严苛条件保养表。先确认冷却液类型。";
+     const notes="Use the U.S. normal driving table. Follow earlier maintenance reminders and check the severe-use table for short trips, cold weather or heavy loads. Confirm coolant type before using its interval.|請參閱美國一般行車保養表。如儀錶提早提示，請按提示保養。經常短途、寒冷或重負荷行車請核對嚴苛條件保養表。先確認冷卻液種類。|请参照美国正常行驶保养表。仪表提前提示时请按提示保养。经常短途、寒冷或重负荷行驶请核对严苛条件保养表。先确认冷却液类型。|미국 일반 운행 정비표를 따르세요. 정비 알림이 먼저 표시되면 그에 따르고 단거리 운행, 추운 날씨 또는 무거운 짐을 싣는 경우 가혹 조건 정비표를 확인하세요. 냉각수 주기를 적용하기 전에 냉각수 종류를 확인하세요.";
      return found(q,ref[1],"specific",notes,q.oilSevere&&spec!=="-H"?{visits:{air:3}}:{});
     }
    }
@@ -967,9 +969,9 @@
    if(b==="Build Your Dreams"||b==="BYD"){
     const name=s.replace(/^BYD /,""),book="https://www.byd.com/content/dam/byd-site/mx/support/Tablas_Mtt_Jan_2026_RGB.pdf";
     if(kind==="BEV"&&/^(HAN|DOLPHIN(?: MINI)?|SEAL|SEALION 7|TANG|YUAN PLUS|YUAN PRO)\b/.test(name))
-     return found({visit:[5000,3,20000,12]},book,"specific","BYD Mexico lists an early first visit, then regular visits up to 165,000 km or 99 months. Check the table for fluid changes at individual visits and the service book for later work.|比亞迪墨西哥保養表列出首次及其後至 165,000 公里或 99 個月的保養。請按表核對各次換油及換液項目，往後請參閱保養手冊。|比亚迪墨西哥保养表列出首次及其后至 165,000 公里或 99 个月的保养。请按表核对各次油液更换项目，之后请参阅保养手册。");
+     return found({visit:[5000,3,20000,12]},book,"specific","BYD Mexico lists an early first visit, then regular visits up to 165,000 km or 99 months. Check the table for fluid changes at individual visits and the service book for later work.|比亞迪墨西哥保養表列出首次及其後至 165,000 公里或 99 個月的保養。請按表核對各次換油及換液項目，往後請參閱保養手冊。|比亚迪墨西哥保养表列出首次及其后至 165,000 公里或 99 个月的保养。请按表核对各次油液更换项目，之后请参阅保养手册。|BYD 멕시코는 초기에 한 차례 점검한 뒤 165,000km 또는 99개월까지 정기적으로 점검하도록 안내합니다. 방문별 오일과 액류 교환은 정비표에서, 그 이후의 정비는 정비 수첩에서 확인하세요.");
     if(!ev&&/^(SONG (?:PRO|PLUS) DM-?I|KING|M9|SHARK|ATTO 8)\b/.test(name))
-     return found({visit:[15000,12],brakeFluid:[30000,24]},book,"specific","Selected items from BYD Mexico’s hybrid service table through 120,000 km or 96 months. Check the booklet for later work.|所列混能車保養項目摘自比亞迪墨西哥保養表，涵蓋至 120,000 公里或 96 個月。往後請參閱保養手冊。|所列混动车保养项目摘自比亚迪墨西哥保养表，涵盖至 120,000 公里或 96 个月。之后请参阅保养手册。");
+     return found({visit:[15000,12],brakeFluid:[30000,24]},book,"specific","Selected items from BYD Mexico’s hybrid service table through 120,000 km or 96 months. Check the booklet for later work.|所列混能車保養項目摘自比亞迪墨西哥保養表，涵蓋至 120,000 公里或 96 個月。往後請參閱保養手冊。|所列混动车保养项目摘自比亚迪墨西哥保养表，涵盖至 120,000 公里或 96 个月。之后请参阅保养手册。|BYD 멕시코 하이브리드 정비표에서 120,000km 또는 96개월까지의 일부 항목을 표시합니다. 이후 정비는 정비 수첩에서 확인하세요.");
    }
   }
 
@@ -984,7 +986,7 @@
     const plug=kind==="PHEV"||/PLUG[ -]?IN/.test(s);
     const hybrid=kind==="HEV"||/\bHYBRID\b/.test(s);
     const name=f+(plug?" PLUG-IN HYBRID":hybrid&&!["INSIGHT","NSX","CR-Z"].includes(f)?(/^(MDX|RLX)$/.test(f)?" SPORT HYBRID":" HYBRID"):coupe?" COUPE":hatch?" HATCHBACK":"");
-    const archive="See the archived owner’s manual for this model year. The manufacturer’s lookup is also linked.|請查閱此年份的車主手冊存檔，也可使用原廠手冊查詢連結。|请查阅此年份的车主手册存档，也可通过链接查询原厂手册。";
+    const archive="See the archived owner’s manual for this model year. The manufacturer’s lookup is also linked.|請查閱此年份的車主手冊存檔，也可使用原廠手冊查詢連結。|请查阅此年份的车主手册存档，也可通过链接查询原厂手册。|해당 연식의 보관된 사용 설명서를 참고하세요. 제조사의 차량 조회 링크도 함께 제공합니다.";
     const annotated=msg=>msg.split("|").map((line,i)=>line+" "+archive.split("|")[i]).join("|");
     const early={"ACCORD 2005":"https://www.manualslib.com/manual/848447/Honda-2005-Accord.html","INSIGHT 2005":"https://www.carmanualsonline.info/honda-insight-2005-1-g-owners-manual/?srch=oil","INSIGHT 2006":"https://www.carmanualsonline.info/honda-insight-2006-1-g-owners-manual/?srch=service+schedule","MDX 2005":"https://www.carmanualsonline.info/acura-mdx-2005-owner-s-manual/24","MDX 2006":"https://www.carmanualsonline.info/acura-mdx-2006-owner-s-manual/24","S2000 2005":"https://www.carmanualsonline.info/honda-s2000-2005-2-g-owners-manual/?srch=manual+transmission","CIVIC HYBRID 2005":"https://www.carmanualsonline.info/honda-civic-hybrid-2005-7-g-owners-manual/15","ELEMENT 2006":"https://www.manualslib.com/manual/1373529/Honda-Element-2006.html?page=196","CR-V 2005":"https://techinfo.honda.com/rjanisis/pubs/om/ah/a9b0505om/enu/9b0505om.pdf#page=190","CR-V 2006":"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A9B0606OM/enu/9B0606OM.pdf#page=190","ELEMENT 2005":"https://techinfo.honda.com/rjanisis/pubs/om/ah/ael0505om/enu/el0505om.pdf#page=167"}[name+" "+y];
     if(early&&!(ca&&name==="CR-V"&&y===2005)&&(name!=="ACCORD"||/\b[46] cyl\b/i.test(engine))){
@@ -998,8 +1000,8 @@
       if(["AWD","4WD"].includes(r.drive))spec.rearDiff=ca?[96000,48]:[90000,60];
      }
      const mi=short?"3,750":"5,000";
-     const note=ca?"The Canadian schedule uses the severe driving table. Check that table for additional work and the oil filter interval.|加拿大採用嚴苛行駛保養表。請按該表核對其他項目及機油濾芯週期。|加拿大采用严苛工况保养表。请按该表核对其他项目及机油滤芯周期。":
-      "Selected items for normal driving. For mainly severe use, change engine oil every "+mi+" miles or six months, whichever comes first. Check the table for filter changes and other work.|以下為一般行駛的部分項目。主要在嚴苛環境行駛，每 "+mi+" 英里或六個月換機油，以先到者為準。請查閱保養表核對濾芯及其他項目。|以下为常规驾驶的部分项目。主要在严苛工况下行驶，每 "+mi+" 英里或六个月换机油，以先到者为准。请查阅保养表核对滤芯及其他项目。";
+     const note=ca?"The Canadian schedule uses the severe driving table. Check that table for additional work and the oil filter interval.|加拿大採用嚴苛行駛保養表。請按該表核對其他項目及機油濾芯週期。|加拿大采用严苛工况保养表。请按该表核对其他项目及机油滤芯周期。|캐나다에서는 가혹 조건 정비표를 적용합니다. 이 표에서 추가 정비 항목과 오일 필터 교환 주기를 확인하세요.":
+      "Selected items for normal driving. For mainly severe use, change engine oil every "+mi+" miles or six months, whichever comes first. Check the table for filter changes and other work.|以下為一般行駛的部分項目。主要在嚴苛環境行駛，每 "+mi+" 英里或六個月換機油，以先到者為準。請查閱保養表核對濾芯及其他項目。|以下为常规驾驶的部分项目。主要在严苛工况下行驶，每 "+mi+" 英里或六个月换机油，以先到者为准。请查阅保养表核对滤芯及其他项目。|일반 운행 시의 주요 정비 항목입니다. 주로 가혹 조건에서 운행한다면 "+mi+"마일 또는 6개월 중 먼저 도래하는 시점마다 엔진 오일을 교환하세요. 필터 교환과 그 밖의 작업은 정비표를 확인하세요.";
      return found(spec,early,"specific",early.includes("techinfo.honda.com")?note:annotated(note));
     }
     if(us||f==="TL"||f==="NSX"||f==="CLARITY"||f==="TSX"&&y===2014||f==="ELEMENT"&&y===2011||f==="RL"&&y===2012||f==="RIDGELINE"&&y===2024){
@@ -1048,10 +1050,10 @@
    const turbo=/\bXT\b|\bWRX\b|2\.5GT|\bTURBO\b/.test(s+" "+engine.toUpperCase());
    const book=turbo?"Turbo_2002-2011":/\b6 cyl\b/.test(engine)?"NA_2000-2009_H6":"NA_1990-2009_H4";
    const spec={oil:[6000,0],rotate:[turbo?12000:24000,0],brakeService:[24000,0]};
-   return found(spec,"https://www.subaru.ca/content/7907/Media/General/webimage/500k/500K_"+book+"_MaintGuide_EN.pdf","specific","Distance milestones from Subaru Canada’s extended chart through 504,000 km. Follow any earlier time limit in the warranty booklet. Check the chart for belt, fluid and spark plug work.|里程取自加拿大 Subaru 延長保養表，列至 504,000 公里。保養手冊的時間期限如較早到達，請以該期限為準。請按表核對皮帶、油液和火花塞。|里程取自加拿大斯巴鲁延长保养表，列至 504,000 公里。保养手册的时间期限如较早到达，请以该期限为准。请按表核对皮带、油液和火花塞。");
+   return found(spec,"https://www.subaru.ca/content/7907/Media/General/webimage/500k/500K_"+book+"_MaintGuide_EN.pdf","specific","Distance milestones from Subaru Canada’s extended chart through 504,000 km. Follow any earlier time limit in the warranty booklet. Check the chart for belt, fluid and spark plug work.|里程取自加拿大 Subaru 延長保養表，列至 504,000 公里。保養手冊的時間期限如較早到達，請以該期限為準。請按表核對皮帶、油液和火花塞。|里程取自加拿大斯巴鲁延长保养表，列至 504,000 公里。保养手册的时间期限如较早到达，请以该期限为准。请按表核对皮带、油液和火花塞。|스바루 캐나다의 장기 정비표에 나온 504,000km까지의 주행거리 기준입니다. 보증 수첩의 기간 기준이 더 빠르면 그에 따르세요. 벨트, 각종 오일과 액류, 점화 플러그 정비는 정비표를 확인하세요.");
   }
   if(c==="MX"&&b==="Acura"&&y===2026&&!kind&&/^(ADX|INTEGRA|RDX|MDX)\b/.test(s))
-   return general({visit:[10000,6]},"https://rp.honda.mx/wp-content/documentos/Acura_incluye_mantenimiento_sin_costo_por_dos_aos_en_sus_modelos_2026.pdf","Acura México specifies this visit interval for these 2026 models. The included maintenance programme covers the first 40,000 km or two years. Check the service booklet for the work at each visit and later intervals.|墨西哥 Acura 為這些 2026 年車款訂明此保養週期。隨車保養計劃涵蓋首 40,000 公里或兩年。請查閱手冊核對每次項目和其後週期。|墨西哥讴歌为这些 2026 年款规定此保养周期。随车保养计划涵盖前 40,000 公里或两年。请查阅手册核对每次项目和后续周期。");
+   return general({visit:[10000,6]},"https://rp.honda.mx/wp-content/documentos/Acura_incluye_mantenimiento_sin_costo_por_dos_aos_en_sus_modelos_2026.pdf","Acura México specifies this visit interval for these 2026 models. The included maintenance programme covers the first 40,000 km or two years. Check the service booklet for the work at each visit and later intervals.|墨西哥 Acura 為這些 2026 年車款訂明此保養週期。隨車保養計劃涵蓋首 40,000 公里或兩年。請查閱手冊核對每次項目和其後週期。|墨西哥讴歌为这些 2026 年款规定此保养周期。随车保养计划涵盖前 40,000 公里或两年。请查阅手册核对每次项目和后续周期。|아큐라 멕시코가 해당 2026년식 모델에 지정한 방문 주기입니다. 기본 제공 정비 프로그램은 최초 40,000km 또는 2년까지 적용됩니다. 방문별 작업과 이후 주기는 정비 수첩에서 확인하세요.");
 
 
   // Nissan / INFINITI North American component tables. An exact catalogue
@@ -1428,17 +1430,19 @@
      [{"air":[30000,36],"beltCheck":[40000,48,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[10000,12],"cool":[105000,126,75000,60],"oil":[10000,12],"plug":[105000,126],"rotate":[10000,12]},[10000,12]],
      [{"air":[30000,36],"beltCheck":[60000,72,10000,12],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[10000,12],"cool":[105000,84,75000,60],"oil":[10000,12],"plug":[60000,72],"rotate":[10000,12]},[10000,12]]][i];
     const link=["https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&MakeID=67&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&ModelID=892&RegionID=2&YearID=2005","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.nissan.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=67&ModelID=891&RegionID=2&YearID=2022","https://www.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&RegionID=1","https://www.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=68&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&RegionID=1","https://maintenance-schedules.infinitiusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=68&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&RegionID=1","https://www.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&ModelID=6807&RegionID=1&YearID=2019","https://maintenance-schedules.nissanusa.com/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_US&MakeID=67&RegionID=1"][j].replace("{year}",y).replace("{slug}",slug);
-    const note=["These are selected service intervals. Check the full schedule for your trim, equipment and driving conditions. Follow any earlier reminder.","以下列出部分保養週期。請依車型、配備及行車情況查閱完整保養表，並遵從較早出現的保養提示。","以下列出部分保养周期。请按车型、配置及驾驶情况查阅完整保养表，并遵循较早出现的保养提示。"];
+    const note=["These are selected service intervals. Check the full schedule for your trim, equipment and driving conditions. Follow any earlier reminder.","以下列出部分保養週期。請依車型、配備及行車情況查閱完整保養表，並遵從較早出現的保養提示。","以下列出部分保养周期。请按车型、配置及驾驶情况查阅完整保养表，并遵循较早出现的保养提示。","일부 정비 주기만 표시됩니다. 트림, 장착 사양 및 운행 조건에 맞는 전체 정비표를 확인하세요. 정비 알림이 먼저 뜨면 그에 따르세요."];
     if(severe){
      const d=severe[0].toLocaleString("en-US")+(ca?" km":" mi"),m=severe[1];
      note[0]+=" Under severe use, change brake fluid every "+d+" or "+m+" months, whichever comes first.";
      note[1]+=" 嚴苛使用時，每 "+d+" 或 "+m+" 個月更換煞車油，以先到者為準。";
      note[2]+=" 严苛使用时，每 "+d+" 或 "+m+" 个月更换制动液，以先到者为准。";
+     note[3]+=" 가혹 운행 시에는 "+d+" 또는 "+m+"개월 중 먼저 도래하는 시점마다 브레이크액을 교환하세요.";
     }
     if(slug==="gt-r"){
      note[0]+=" Track use and high fluid temperatures can require extra service. See the GT-R performance instructions.";
      note[1]+=" 賽道駕駛或油液溫度過高時，請參考 GT-R 高性能駕駛的額外保養要求。";
      note[2]+=" 赛道驾驶或油液温度过高时，请参考 GT-R 高性能驾驶的额外保养要求。";
+     note[3]+=" 서킷을 주행하거나 오일·소모액의 온도가 높아지면 추가 정비가 필요할 수 있습니다. GT-R 고성능 주행 지침을 확인하세요.";
     }
     return found(q,link,"specific",note.join("|"));
    }
@@ -1453,19 +1457,19 @@
     const rules={oil:[8000,5],rotate:[8000,5],brakeFluid:y<2023?[56000,35]:[48000,30]};
     if(y>=2023)Object.assign(rules,{cabin:[16000,10],air:[32000,20],brakes:[16000,10],brakeLines:[16000,10],boots:[16000,10],kit:[16000,10],beltCheck:[32000,20],exhaust:[32000,20],suspension:[32000,20],steering:[32000,20],fuelLines:[32000,20]});
     const note=y<2023?
-     "Service 3 includes both air filters and brake service. Use the chart’s individual distances, including 74,000 km at 45 months.|第 3 項保養包括更換引擎及車廂空氣濾芯和保養煞車。請按表中各次里數安排，包括 45 個月或 74,000 公里。|第 3 项保养包括更换发动机及车厢空气滤芯和保养制动系统。请按表中各次里程安排，包括 45 个月或 74,000 公里。":
-     "Replace the keyless remote battery every 24,000 km or 15 months. The longer inspection includes the high-voltage wiring.|每 24,000 公里或 15 個月更換遙控鑰匙電池。詳細檢查包括高壓電線。|每 24,000 公里或 15 个月更换遥控钥匙电池。详细检查包括高压电线。";
-    const first=["First engine coolant change at 192,000 km or 96 months. Iridium plugs at 168,000 km or 105 months. Use the earlier limit for each.","首次更換引擎冷卻液為 192,000 公里或 96 個月，銥金火嘴為 168,000 公里或 105 個月，各以先到者為準。","首次更换发动机冷却液为 192,000 公里或 96 个月，铱金火花塞为 168,000 公里或 105 个月，各以先到者为准。"];
+     "Service 3 includes both air filters and brake service. Use the chart’s individual distances, including 74,000 km at 45 months.|第 3 項保養包括更換引擎及車廂空氣濾芯和保養煞車。請按表中各次里數安排，包括 45 個月或 74,000 公里。|第 3 项保养包括更换发动机及车厢空气滤芯和保养制动系统。请按表中各次里程安排，包括 45 个月或 74,000 公里。|서비스 3에는 엔진 에어 필터와 에어컨 필터, 브레이크 정비가 포함됩니다. 45개월의 74,000km 기준을 비롯해 정비표에 명시된 각 주행거리를 따르세요.":
+     "Replace the keyless remote battery every 24,000 km or 15 months. The longer inspection includes the high-voltage wiring.|每 24,000 公里或 15 個月更換遙控鑰匙電池。詳細檢查包括高壓電線。|每 24,000 公里或 15 个月更换遥控钥匙电池。详细检查包括高压电线。|24,000km 또는 15개월마다 리모컨 키의 배터리를 교환하세요. 주기가 더 긴 점검에는 고전압 배선도 포함됩니다.";
+    const first=["First engine coolant change at 192,000 km or 96 months. Iridium plugs at 168,000 km or 105 months. Use the earlier limit for each.","首次更換引擎冷卻液為 192,000 公里或 96 個月，銥金火嘴為 168,000 公里或 105 個月，各以先到者為準。","首次更换发动机冷却液为 192,000 公里或 96 个月，铱金火花塞为 168,000 公里或 105 个月，各以先到者为准。","엔진 냉각수는 192,000km 또는 96개월에 처음 교환하세요. 이리듐 점화 플러그는 168,000km 또는 105개월에 교환하세요. 각 항목은 주행거리와 기간 중 먼저 도래하는 시점을 따르세요."];
     return found(rules,book(y<2023?5:6),"specific",note.split("|").map((v,i)=>v+" "+first[i]).join("|"));
    }
    if(!kind&&!/PHEV|PLUG.IN|HYBRID/.test(s)){
     const lancer=/^LANCER\b/.test(s),sport=/\b(?:EVO(?:LUTION)?|RALLIART|TURBO)\b/i.test(s+" "+engine);
     if(lancer&&sport&&y>=2008&&y<=2015&&/^2(?:\.0)?\s*L\b/i.test(engine))
-     return found({oil:[5000,3],brakeService:[25000,15]},book(3),"specific","Mitsubishi uses a separate schedule for the turbocharged Evolution and Ralliart. Check the B, C and D packages for inspections, including the twin-clutch gearbox if fitted.|三菱為渦輪增壓 Evolution 和 Ralliart 另訂保養表。請查閱 B、C、D 套餐的檢查項目，包括雙離合器變速箱（如有）。|三菱为涡轮增压 Evolution 和 Ralliart 另订保养表。请查阅 B、C、D 套餐的检查项目，包括双离合变速箱（如有）。");
+     return found({oil:[5000,3],brakeService:[25000,15]},book(3),"specific","Mitsubishi uses a separate schedule for the turbocharged Evolution and Ralliart. Check the B, C and D packages for inspections, including the twin-clutch gearbox if fitted.|三菱為渦輪增壓 Evolution 和 Ralliart 另訂保養表。請查閱 B、C、D 套餐的檢查項目，包括雙離合器變速箱（如有）。|三菱为涡轮增压 Evolution 和 Ralliart 另订保养表。请查阅 B、C、D 套餐的检查项目，包括双离合变速箱（如有）。|미쓰비시는 터보 엔진을 장착한 Evolution과 Ralliart에 별도의 정비표를 적용합니다. B, C, D 패키지의 점검 항목을 확인하고 듀얼 클러치 변속기가 장착돼 있다면 해당 점검도 확인하세요.");
     const page=(out&&y>=2010&&y<=2020||lancer&&!sport&&y>=2010&&y<=2017&&/^(?:M5|AV6?)$/.test(r.gear))?1:
       (/^RVR\b/.test(s)&&y>=2011||/^MIRAGE$/.test(s)&&y>=2014||/^ECLIPSE CROSS\b/.test(s)&&y>=2018)?2:0;
     if(page)return found({oil:[8000,5],brakes:[8000,5],brakeLines:[8000,5],boots:[8000,5],beltCheck:[8000,5],airCheck:[16000,10],brakeService:[24000,15],steering:[24000,15],suspension:[24000,15],cooling:[24000,15],exhaust:[24000,15],valveCheck:[24000,15]},book(page),"specific",
-      "Packages B and D also include a cabin filter check. Fluid changes, spark plugs and belt replacement depend on your vehicle’s identification number. Check the service booklet for those items.|B 及 D 套餐亦包括檢查車廂空氣濾芯。油液、火嘴及皮帶的更換週期視車身號碼而定，請核對保養手冊。|B 及 D 套餐也包括检查车厢空气滤芯。油液、火花塞及皮带的更换周期视车辆识别码而定，请核对保养手册。");
+      "Packages B and D also include a cabin filter check. Fluid changes, spark plugs and belt replacement depend on your vehicle’s identification number. Check the service booklet for those items.|B 及 D 套餐亦包括檢查車廂空氣濾芯。油液、火嘴及皮帶的更換週期視車身號碼而定，請核對保養手冊。|B 及 D 套餐也包括检查车厢空气滤芯。油液、火花塞及皮带的更换周期视车辆识别码而定，请核对保养手册。|B와 D 패키지에는 에어컨 필터 점검도 포함됩니다. 오일과 액류, 점화 플러그 및 벨트의 교환 시기는 차대번호에 따라 다릅니다. 해당 항목은 정비 수첩에서 확인하세요.");
    }
   }
   // Preserve Suzuki’s fractional month limits in the service clock.
@@ -1478,13 +1482,13 @@
     const rules={oil:[7500,6],oilSevere:[3750,3],rotate:[7500,0],air:[30000,24],beltCheck:[7500,6]};
     if(y===2008)rules.cool=[150000,60];
     return found(rules,archive(path+"-owners-manual/21/"),"specific",
-     "Follow section 6 for the timing belt and transmission. Check the coolant type before service. Short trips and heavy use can require earlier oil changes.|正時皮帶和變速箱保養請參閱第 6 節。請先核對冷卻液規格。經常短途或高負荷行駛可能需要提早換油。|正时皮带和变速箱保养请参阅第 6 节。请先核对冷却液规格。经常短途或高负荷行驶可能需要提前换油。");
+     "Follow section 6 for the timing belt and transmission. Check the coolant type before service. Short trips and heavy use can require earlier oil changes.|正時皮帶和變速箱保養請參閱第 6 節。請先核對冷卻液規格。經常短途或高負荷行駛可能需要提早換油。|正时皮带和变速箱保养请参阅第 6 节。请先核对冷却液规格。经常短途或高负荷行驶可能需要提前换油。|타이밍 벨트와 변속기는 6장의 지침을 따르세요. 정비 전에 냉각수 종류를 확인하세요. 단거리 주행과 가혹 운행 시에는 오일을 더 일찍 교환해야 할 수 있습니다.");
    }
    if((y===2007||y===2008)&&/^XL-?7\b/.test(s)&&/^3\.6 L/.test(engine)){
     const url=y===2007?archive("xl7-2007-2-g-owners-manual/25/"):"https://www.manualowl.com/am/Suzuki/2008-XL7/Manual/1246?page="+(ca?233:228);
     return found({oil:[0,ca?10:12],fuelLines:[ca?40000:25000,0],exhaust:[ca?40000:25000,0]},url,"monitor",ca?
-     "Follow the oil reminder if earlier. Rotate tires every 8,000 to 13,000 km. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 8,000 至 13,000 公里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 8,000 至 13,000 公里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。":
-     "Follow the oil reminder if earlier. Rotate tires every 5,000 to 8,000 miles. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 5,000 至 8,000 英里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 5,000 至 8,000 英里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。");
+     "Follow the oil reminder if earlier. Rotate tires every 8,000 to 13,000 km. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 8,000 至 13,000 公里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 8,000 至 13,000 公里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。|오일 교환 알림이 먼저 뜨면 그에 따르세요. 8,000~13,000km마다 타이어 위치를 교환하세요. 표시된 각 거리를 지난 후 처음으로 정비를 받을 때 연료 및 배기 계통을 점검하세요.":
+     "Follow the oil reminder if earlier. Rotate tires every 5,000 to 8,000 miles. Check fuel and exhaust systems at the first service after each listed distance.|如換油提示提早亮起，請依提示保養。每 5,000 至 8,000 英里將輪胎換位。每次達到所列里數後，於首次保養時檢查燃油和排氣系統。|如换油提示提前亮起，请按提示保养。每 5,000 至 8,000 英里将轮胎换位。每次达到所列里程后，在首次保养时检查燃油和排气系统。|오일 교환 알림이 먼저 뜨면 그에 따르세요. 5,000~8,000마일마다 타이어 위치를 교환하세요. 표시된 각 거리를 지난 후 처음으로 정비를 받을 때 연료 및 배기 계통을 점검하세요.");
    }
    const aerio=y===2007&&/^AERIO\b/.test(s)&&/^2\.3 L/.test(engine);
    const vitara=/^GRAND VITARA(?: 4WD| AWD| 4X4)?$/.test(s);
@@ -1492,7 +1496,7 @@
    if(us&&vitara&&y===2009&&/^(2\.4|3\.2) L/.test(engine)){
     const rules={oil:[7500,7.5],air:[30000,30],beltCheck:[30000,30],cooling:[30000,30],exhaust:[30000,30],fuelLines:[30000,30],plug:[60000,60]};
     if(auto)rules.at=[105000,0];
-    return found(rules,"https://www.manualowl.com/am/Suzuki/2009-Grand%20Vitara/Manual/1247?page=224","specific","Normal use. Change oil and filter every 7,500 miles or 7½ months, whichever comes first. Check the coolant type and severe driving table for other work.|一般使用時每 7,500 英里或 7 個半月更換機油及機油濾芯，以先到者為準。其他保養請按冷卻液規格及嚴苛行車保養表核對。|一般使用时每 7,500 英里或 7 个半月更换机油及机油滤芯，以先到者为准。其他保养请按冷却液规格及严苛工况保养表核对。");
+    return found(rules,"https://www.manualowl.com/am/Suzuki/2009-Grand%20Vitara/Manual/1247?page=224","specific","Normal use. Change oil and filter every 7,500 miles or 7½ months, whichever comes first. Check the coolant type and severe driving table for other work.|一般使用時每 7,500 英里或 7 個半月更換機油及機油濾芯，以先到者為準。其他保養請按冷卻液規格及嚴苛行車保養表核對。|一般使用时每 7,500 英里或 7 个半月更换机油及机油滤芯，以先到者为准。其他保养请按冷却液规格及严苛工况保养表核对。|일반 운행 기준입니다. 7,500마일 또는 7.5개월 중 먼저 도달하는 시점마다 오일과 필터를 교환하세요. 기타 작업은 냉각수 종류와 가혹 조건 정비표를 확인하세요.");
    }
    const sx=/^SX-?4\b/.test(s)&&/^2\.0 L/.test(engine)&&(y===2008||y===2009||us&&y===2010);
    const kiz=us&&y===2010&&/^KIZASHI\b/.test(s)&&/^2\.4 L/.test(engine);
@@ -1513,12 +1517,13 @@
     if(gv)rules.belt=[d*2,60];
     if((gv||aerio)&&manualBox)rules.mt=[d,30];
     if(auto&&y<=2009)rules.at=[ca?175000:105000,0];
-    const unit=ca?["12,500 km","12,500 公里","12,500 公里"]:["7,500 miles","7,500 英里","7,500 英里"];
-    const note=["Normal use on paved roads. Change engine oil and filter every "+unit[0]+" or 7½ months, whichever comes first. Check the severe-use table for shorter intervals.","一般鋪裝道路行駛時，每 "+unit[1]+" 或 7 個半月更換機油和濾芯，以先到者為準。嚴苛行駛請查閱手冊中的較短週期。","一般铺装道路行驶时，每 "+unit[2]+" 或 7 个半月更换机油和滤芯，以先到者为准。严苛工况请查阅手册中的较短周期。"];
+    const unit=ca?["12,500 km","12,500 公里","12,500 公里","12,500km"]:["7,500 miles","7,500 英里","7,500 英里","7,500마일"];
+    const note=["Normal use on paved roads. Change engine oil and filter every "+unit[0]+" or 7½ months, whichever comes first. Check the severe-use table for shorter intervals.","一般鋪裝道路行駛時，每 "+unit[1]+" 或 7 個半月更換機油和濾芯，以先到者為準。嚴苛行駛請查閱手冊中的較短週期。","一般铺装道路行驶时，每 "+unit[2]+" 或 7 个半月更换机油和滤芯，以先到者为准。严苛工况请查阅手册中的较短周期。","포장도로에서 일반 운행 시 "+unit[3]+" 또는 7.5개월 중 먼저 도래하는 시점마다 엔진 오일과 필터를 교환하세요. 단축된 정비 주기는 가혹 운행 정비표를 확인하세요."];
     if(y>=2009){
      note[0]+=" Check Suzuki’s blue and green coolant schedules separately.";
      note[1]+="請按鈴木藍色或綠色冷卻液的相應週期保養。";
      note[2]+="请按铃木蓝色或绿色冷却液的相应周期保养。";
+     note[3]+=" 스즈키의 파란색 냉각수와 녹색 냉각수는 교환 주기를 각각 확인하세요.";
     }
     return found(rules,source,"specific",note.join("|"));
    }
@@ -1545,7 +1550,7 @@
 
   if((ca||us)&&b==="Mazda"&&y===2026&&/^CX-50 4WD$|^CX-50 (?:TURBO|HYBRID) 4WD$/.test(s)&&/^2\.5 L · 4 cyl/.test(engine)){
    const k=ca?16000:10000;
-   const note="Follow the wrench if it comes on sooner. The shorter oil interval applies to extended idling or low speeds, driving mainly on unpaved roads or frequent mountain driving.|扳手提示較早出現時，請提前保養。經常長時間怠速、低速行駛，或主要行駛於未鋪裝道路或山路，應採用較短的換油週期。|扳手提示较早出现时，请提前保养。经常长时间怠速、低速行驶，或主要行驶于未铺装道路或山路，应采用较短的换油周期。";
+   const note="Follow the wrench if it comes on sooner. The shorter oil interval applies to extended idling or low speeds, driving mainly on unpaved roads or frequent mountain driving.|扳手提示較早出現時，請提前保養。經常長時間怠速、低速行駛，或主要行駛於未鋪裝道路或山路，應採用較短的換油週期。|扳手提示较早出现时，请提前保养。经常长时间怠速、低速行驶，或主要行驶于未铺装道路或山路，应采用较短的换油周期。|렌치 모양의 정비 표시등이 먼저 켜지면 그에 따르세요. 장시간 공회전이나 저속 주행, 주로 비포장도로를 달리거나 산길 운행이 잦은 경우에는 더 짧은 오일 교환 주기를 적용하세요.";
    if(!kind&&/^(?:AS6|Automatic \(S6\))$/.test(r.gear)){
     const turbo=/TURBO/i.test(s+" "+engine);
     return found({oil:[k,12],oilSevere:[k/2,6],plug:turbo?[4*k,0]:[ca?120000:75000,0],cool:[12*k,120,6*k,60],cabin:[3*k,24],rotate:[k,0]},
@@ -1554,19 +1559,19 @@
   }
   if(us&&b==="Mazda"&&s==="SPEED 3"&&!kind&&/^2\.3 L/.test(engine)&&/^Manual 6/.test(r.gear)&&[2008,2012].includes(y)){
    const path=y===2008?"2008/mazdaspeed3/2008-mazdaspeed3-maintenance-schedule.pdf":"2012/mazdaspeed3/2012-mazda-speed-3-owners-manual.pdf#page=376";
-   return found({oil:[7500,6],oilSevere:[5000,4]},"https://www.mazdausa.com/siteassets/pdf/owners-optimized/"+path,"specific","Use Schedule 2 for repeated short trips, extended idling and the other conditions in the manual. Check the turbo engine row in the applicable schedule for spark plugs.|經常短程行駛、長時間怠速或符合手冊其他條件時請用保養表 2。火花塞請查閱適用保養表的渦輪引擎一欄。|经常短途行驶、长时间怠速或符合手册其他条件时请用保养表 2。火花塞请查阅适用保养表的涡轮发动机一栏。");
+   return found({oil:[7500,6],oilSevere:[5000,4]},"https://www.mazdausa.com/siteassets/pdf/owners-optimized/"+path,"specific","Use Schedule 2 for repeated short trips, extended idling and the other conditions in the manual. Check the turbo engine row in the applicable schedule for spark plugs.|經常短程行駛、長時間怠速或符合手冊其他條件時請用保養表 2。火花塞請查閱適用保養表的渦輪引擎一欄。|经常短途行驶、长时间怠速或符合手册其他条件时请用保养表 2。火花塞请查阅适用保养表的涡轮发动机一栏。|단거리 주행이 반복되거나 장시간 공회전하는 경우, 또는 설명서의 다른 가혹 조건에 해당하면 정비표 2를 따르세요. 점화 플러그는 해당 정비표에서 터보 엔진 항목을 확인하세요.");
   }
   if(us&&b==="Mazda"&&y===2019&&/^CX-5 [24]WD$/.test(s)&&kind==="Diesel"&&/^2\.2 L/.test(engine))
    return found({oil:[7500,12],oilSevere:[5000,6],cool:[120000,120,60000,60],rotate:[7500,0]},
-    "https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2019/cx-5d/2019-cx-5-diesel-scheduled-maintenance.pdf","specific","Follow the wrench if it appears earlier. Use the fixed schedule for dusty conditions or extended idling or low-speed driving. The diesel engine also has fuel filter and exhaust fluid requirements.|扳手提示較早出現時，請提前保養。多塵環境、長時間怠速或低速行駛請用固定週期。柴油引擎另有燃油濾芯及排氣處理液要求。|扳手提示较早出现时，请提前保养。多尘环境、长时间怠速或低速行驶请用固定周期。柴油发动机另有燃油滤芯及尾气处理液要求。",{flexible:true});
+    "https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2019/cx-5d/2019-cx-5-diesel-scheduled-maintenance.pdf","specific","Follow the wrench if it appears earlier. Use the fixed schedule for dusty conditions or extended idling or low-speed driving. The diesel engine also has fuel filter and exhaust fluid requirements.|扳手提示較早出現時，請提前保養。多塵環境、長時間怠速或低速行駛請用固定週期。柴油引擎另有燃油濾芯及排氣處理液要求。|扳手提示较早出现时，请提前保养。多尘环境、长时间怠速或低速行驶请用固定周期。柴油发动机另有燃油滤芯及尾气处理液要求。|렌치 모양의 정비 표시등이 먼저 켜지면 그에 따르세요. 먼지가 많거나 장시간 공회전 또는 저속 주행을 하는 경우 고정 주기 정비표를 적용하세요. 디젤 엔진에는 연료 필터와 요소수 관련 정비 기준도 있습니다.",{flexible:true});
   if(us&&!kind&&(b==="Toyota"||b==="Scion")){
    const guideFor=id=>"https://assets.sia.toyota.com/publications/en/omms-s/"+id+"/pdf/"+id+".pdf";
    if(b==="Toyota"&&s==="GR SUPRA"&&y>=2020&&y<=2024&&(/^3\.0 L · 6 cyl/.test(engine)||y>=2021&&/^2\.0 L · 4 cyl/.test(engine))&&(/^Automatic \(S8\)/.test(r.gear)||y>=2023&&/^3\.0 L/.test(engine)&&/^Manual 6/.test(r.gear)))
     return found({oil:[10000,12],cabin:[20000,24],air:[40000,48],plug:[40000,48],brakeFluid:[30000,36,20000,24]},
      y===2024?"https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/T-MMS-24Supra.pdf":guideFor("T-MMS-"+(y%100)+"Supra"),"specific",
-     "The oil reminder can call for service sooner. The first brake fluid change has a longer interval than the ones that follow. Check the log for additional work and the separate track-use guidance.|請依較早出現的換油提示保養。首次更換煞車油的週期較長。其他項目和賽道使用要求請查閱手冊。|请依较早出现的换油提示保养。首次更换制动液的周期较长。其他项目和赛道使用要求请查阅手册。",{flexible:true});
+     "The oil reminder can call for service sooner. The first brake fluid change has a longer interval than the ones that follow. Check the log for additional work and the separate track-use guidance.|請依較早出現的換油提示保養。首次更換煞車油的週期較長。其他項目和賽道使用要求請查閱手冊。|请依较早出现的换油提示保养。首次更换制动液的周期较长。其他项目和赛道使用要求请查阅手册。|오일 교환 알림에 따라 정비 시기가 앞당겨질 수 있습니다. 브레이크액은 최초 교환 주기가 이후 주기보다 깁니다. 추가 작업은 정비 기록표를 확인하고 서킷 주행 전용 지침도 확인하세요.",{flexible:true});
    if(b==="Toyota"&&s==="YARIS IA"&&/^1\.5 L/.test(engine)&&[2017,2018].includes(y))
-    return found({oil:[7500,6],rotate:[7500,6],...(y===2018?{oilSevere:[5000,4]}:{})},guideFor("T-MMS-"+(y%100)+"iA"),"specific","The oil and tire intervals follow the maintenance log. Check the special operating conditions in the guide for earlier service.|換油及輪胎換位週期按保養記錄表列出。特殊行車條件下可能要提前保養，請參閱手冊。|换油及轮胎换位周期按保养记录表列出。特殊行车条件下可能要提前保养，请参阅手册。");
+    return found({oil:[7500,6],rotate:[7500,6],...(y===2018?{oilSevere:[5000,4]}:{})},guideFor("T-MMS-"+(y%100)+"iA"),"specific","The oil and tire intervals follow the maintenance log. Check the special operating conditions in the guide for earlier service.|換油及輪胎換位週期按保養記錄表列出。特殊行車條件下可能要提前保養，請參閱手冊。|换油及轮胎换位周期按保养记录表列出。特殊行车条件下可能要提前保养，请参阅手册。|엔진 오일 교환 및 타이어 정비 주기는 정비 기록표를 따릅니다. 안내서의 특수 운행 조건에 해당하면 정비 시기가 앞당겨질 수 있습니다.");
    const fr=b==="Scion"&&s==="FR-S"&&/^2\.0 L/.test(engine)&&[2014,2015,2016].includes(y);
    const gt=b==="Toyota"&&(s==="86"&&/^2\.0 L/.test(engine)&&[2017,2018,2019,2020].includes(y)||s==="GR 86"&&/^2\.4 L/.test(engine)&&[2022,2023,2027].includes(y));
    if((fr||gt)&&r.drive==="RWD"&&/^(Manual 6|Automatic \(S6\))/.test(r.gear)){
@@ -1576,11 +1581,12 @@
     if(y===2027)jobs.plug=[60000,60];
     if([2014,2015,2016,2017,2018,2019].includes(y))Object.assign(jobs,{brakeFluid:[30000,30],brakeFluidSevere:[15000,15]});
     if(y===2019)Object.assign(jobs,{cabin:[15000,15],air:[30000,30],fuelFilter:[75000,75],plug:[60000,60],rotate:[7500,7.5],brakes:[15000,15],brakeLines:[15000,15],steering:[15000,15],suspension:[15000,15],rearDiffCheck:[15000,15]});
-    const note=["Frequent short trips or extreme cold can shorten the oil interval. Check the guide for the exact conditions and time limit.","經常短途行車或嚴寒天氣可能縮短換油週期。適用條件及期限請查閱手冊。","经常短途行车或严寒天气可能缩短换油周期。适用条件及期限请查阅手册。"];
+    const note=["Frequent short trips or extreme cold can shorten the oil interval. Check the guide for the exact conditions and time limit.","經常短途行車或嚴寒天氣可能縮短換油週期。適用條件及期限請查閱手冊。","经常短途行车或严寒天气可能缩短换油周期。适用条件及期限请查阅手册。","단거리 주행을 반복하거나 혹한에서 운행하면 엔진 오일 교환 주기가 짧아질 수 있습니다. 정확한 조건과 기한은 안내서를 확인하세요."];
     if(jobs.brakeFluidSevere){
      note[0]+=" The shorter brake fluid interval applies in high humidity or mountain areas.";
      note[1]+=" 高濕度或山區行車請用較短的煞車油週期。";
      note[2]+=" 高湿度或山区行车请用较短的制动液周期。";
+     note[3]+=" 습도가 높은 환경이나 산악 지역에서는 단축된 브레이크액 교환 주기를 따르세요.";
     }
     return found(jobs,links[y]||guideFor("T-MMS-"+(y%100)+"86"),"specific",note.join("|"),{brakeHumidity:true});
    }
@@ -1591,12 +1597,12 @@
   if(us&&b==="Mitsubishi"&&!kind&&y>=2005&&y<=2011){
     if(/^RAIDER PICKUP (2WD|4WD)$/.test(s)&&[2007,2009].includes(y)){
       if(y===2007)return found({oil:[6000,6],oilSevere:[3000,3],rotate:[6000,6]},"https://manuals.plus/m/0333950ccf3bdb1fa43bc45c2a0aa7604bd64fb1ca682bc3180fb202b7407320.pdf#page=35","specific",
-        "Raider has its own schedule. Check the severe-use list before choosing an oil interval.|Raider 有獨立的保養表，請先核對嚴苛使用條件，再選擇換油週期。|Raider 有独立的保养表，请先核对严苛使用条件，再选择换油周期。");
+        "Raider has its own schedule. Check the severe-use list before choosing an oil interval.|Raider 有獨立的保養表，請先核對嚴苛使用條件，再選擇換油週期。|Raider 有独立的保养表，请先核对严苛使用条件，再选择换油周期。|Raider에는 별도 정비 일정이 있습니다. 엔진 오일 교환 주기를 정하기 전에 가혹 운행 조건 목록을 확인하세요.");
       return found({oil:[6000,6],rotate:[6000,6],air:[30000,30],...(/^3\.7/.test(engine)?{plug:[30000,30]}:{})},"https://manuals.plus/m/e8044821ab74a5a382cce6cbcb125b094512f6925d7cba58d91b2a4ec8a9dfb0","specific",
-        "Change oil and filter sooner if the oil reminder comes on. The 4.7 L engine uses two different spark plug schedules.|如換油提示提早亮起，請提早更換機油和濾芯。4.7 公升引擎有兩組火花塞，各有不同更換週期。|如换油提示提前亮起，请提前更换机油和滤芯。4.7 升发动机有两组火花塞，各有不同更换周期。");
+        "Change oil and filter sooner if the oil reminder comes on. The 4.7 L engine uses two different spark plug schedules.|如換油提示提早亮起，請提早更換機油和濾芯。4.7 公升引擎有兩組火花塞，各有不同更換週期。|如换油提示提前亮起，请提前更换机油和滤芯。4.7 升发动机有两组火花塞，各有不同更换周期。|엔진 오일 교환 알림이 먼저 뜨면 오일과 필터를 일찍 교환하세요. 4.7 L 엔진은 점화 플러그 종류에 따라 두 가지 교환 주기를 적용합니다.");
     }
     if(y===2006&&s==="LANCER EVOLUTION"&&/^2\.0/.test(engine))return found({oil:[5000,5],oilSevere:[3750,4],air:[15000,15],cool:[30000,30],transfer:[30000,30],mt:[30000,30]},"https://manuals.plus/m/c18725b7eb55b8048099a6e81e6cd96e629bbc7dbdad53bcf839099f75a1af45.pdf#page=41","specific",
-      "Evolution has its own schedule. For severe use, check the separate fluid and filter table starting on page 51.|Evolution 採用獨立保養表。嚴苛使用時，請查閱第 51 頁起的油液及濾芯週期。|Evolution 采用独立保养表。严苛使用时，请查阅第 51 页起的油液及滤芯周期。");
+      "Evolution has its own schedule. For severe use, check the separate fluid and filter table starting on page 51.|Evolution 採用獨立保養表。嚴苛使用時，請查閱第 51 頁起的油液及濾芯週期。|Evolution 采用独立保养表。严苛使用时，请查阅第 51 页起的油液及滤芯周期。|Evolution에는 별도 정비 일정이 있습니다. 가혹 운행 시에는 51쪽부터 나오는 오일·소모액 및 필터 전용 정비표를 확인하세요.");
     if(/^(ECLIPSE( SPYDER)?|ENDEAVOR (2WD|4WD|AWD)|GALANT|LANCER( SPORTBACK)?|MONTERO|OUTLANDER( SPORT)? (2WD|4WD))$/.test(s)&&!/TURBO/i.test(engine)&&!(y>=2009&&s.startsWith("LANCER")&&r.drive==="AWD")){
       const books={
           "2005": "https://manuals.plus/m/e84b1997b8454c8e354466a5d06a04572f1b822d5d81cd2005ba26e19d9ae9d4.pdf#page=41",
@@ -1610,7 +1616,7 @@
       const data={oil:[7500,6],oilSevere:[3750,3],air:[30000,24],beltCheck:[30000,24]};
       if(y!==2008)data.cool=y===2011&&/^(LANCER|OUTLANDER)/.test(s)?[120000,96,90000,72]:[60000,48,30000,24];
       if(y>=2009)data.plug=[105000,84];
-      return found(data,books[y],"specific","These are the regular non-turbo intervals. Plug timing, where shown, is for iridium plugs. Severe use brings the engine air filter forward to 15,000 miles or 12 months. Check the severe schedule for additional work.|這是非渦輪車型的一般保養週期。若列有火花塞週期，僅適用於銥合金火花塞。嚴苛使用時，引擎空氣濾芯需提早至每 15,000 英里或 12 個月更換，其他項目見嚴苛使用保養表。|这是非涡轮车型的一般保养周期。若列有火花塞周期，仅适用于铱合金火花塞。严苛使用时，发动机空气滤芯需提前至每 15,000 英里或 12 个月更换，其他项目见严苛使用保养表。");
+      return found(data,books[y],"specific","These are the regular non-turbo intervals. Plug timing, where shown, is for iridium plugs. Severe use brings the engine air filter forward to 15,000 miles or 12 months. Check the severe schedule for additional work.|這是非渦輪車型的一般保養週期。若列有火花塞週期，僅適用於銥合金火花塞。嚴苛使用時，引擎空氣濾芯需提早至每 15,000 英里或 12 個月更換，其他項目見嚴苛使用保養表。|这是非涡轮车型的一般保养周期。若列有火花塞周期，仅适用于铱合金火花塞。严苛使用时，发动机空气滤芯需提前至每 15,000 英里或 12 个月更换，其他项目见严苛使用保养表。|비터보 모델의 일반 운행 기준입니다. 점화 플러그 교환 주기가 표시된 경우 이리듐 플러그 기준입니다. 가혹 운행 시에는 엔진 에어 필터를 15,000마일 또는 12개월마다 교환하세요. 추가 작업은 가혹 운행 정비표를 확인하세요.");
     }
   }
 
@@ -1666,22 +1672,25 @@
      [{"air":[48000,36],"brakeFluid":[32000,24],"cabin":[24000,18],"cool":[168000,84,120000,60],"oil":[16000,12],"plug":[168000,0]},[16000,12]],
      [{"oil":[5000,6],"air":[30000,36],"plug":[105000,0],"rotate":[5000,0],"cool":[105000,84,75000,60],"inverter":[125000,180,75000,60],"brakeFluid":[20000,24],"brakes":[10000,12],"cabin":[15000,18],"beltCheck":[40000,48,10000,12]},[10000,12]]][i];
     const link=["https://www.nicoclub.com/service-manual?fsm_download=FX%2F2005+FX45-35%2Fma.pdf","https://www.nicoclub.com/service-manual?fsm_download=FX%2F2007+FX45-35%2Fma.pdf","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&MakeID=68&RegionID=2","https://www.nicoclub.com/service-manual?fsm_download=Q45%2F2005%2Fma.pdf","https://www.nicoclub.com/service-manual?fsm_download=Armada%2F2005%2Fma.pdf","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/engine-oil-and-filter/?LocaleID=en_CA&RegionID=2","https://www.nicoclub.com/service-manual?fsm_download=M35+M37+M45+M56%2F2007+M45-M35%2Fma.pdf","https://www.nicoclub.com/service-manual?fsm_download=M35+M37+M45+M56%2F2009%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=G35+G37+Q40%2FG37%2FSedan%2F2013%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=370Z%2FCoupe%2F2013%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=Armada%2F2010%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=M35+M37+M45+M56%2F2012%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=M35+M37+M45+M56%2F2013%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=QX56%2F2013%2FMA.pdf","https://www.nicoclub.com/service-manual?fsm_download=Leaf%2F2012%2Fma.pdf","https://www.nicoclub.com/service-manual?fsm_download=Quest%2F2015%2Fma.pdf","https://www.nicoclub.com/service-manual?fsm_download=Q70%2F2014%2FMA.pdf","https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/q70_hybrid/2017/2017-infiniti-q70-hybrid-owner-manual.pdf","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&RegionID=2","https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx60_hybrid/2017/2017-infiniti-qx60-hybrid-owner-manual.pdf","https://maintenance-schedules.infiniti.ca/maintenance-schedules/{year}/{slug}/components/?LocaleID=en_CA&MakeID=68&RegionID=2"][j].replace("{year}",y).replace("{slug}",slug);
-    const note=["These are selected service intervals. Check the full schedule for your trim, equipment and driving conditions. Follow any earlier reminder.","以下列出部分保養週期。請依車型、配備及行車情況查閱完整保養表，並遵從較早出現的保養提示。","以下列出部分保养周期。请按车型、配置及驾驶情况查阅完整保养表，并遵循较早出现的保养提示。"];
+    const note=["These are selected service intervals. Check the full schedule for your trim, equipment and driving conditions. Follow any earlier reminder.","以下列出部分保養週期。請依車型、配備及行車情況查閱完整保養表，並遵從較早出現的保養提示。","以下列出部分保养周期。请按车型、配置及驾驶情况查阅完整保养表，并遵循较早出现的保养提示。","일부 정비 주기만 표시됩니다. 트림, 장착 사양 및 운행 조건에 맞는 전체 정비표를 확인하세요. 정비 알림이 먼저 뜨면 그에 따르세요."];
     if(severe){
      const d=severe[0].toLocaleString("en-US")+(ca?" km":" mi"),m=severe[1];
      note[0]+=" Under severe use, change brake fluid every "+d+" or "+m+" months, whichever comes first.";
      note[1]+=" 嚴苛使用時，每 "+d+" 或 "+m+" 個月更換煞車油，以先到者為準。";
      note[2]+=" 严苛使用时，每 "+d+" 或 "+m+" 个月更换制动液，以先到者为准。";
+     note[3]+=" 가혹 운행 시에는 "+d+" 또는 "+m+"개월 중 먼저 도래하는 시점마다 브레이크액을 교환하세요.";
     }
     if(ca&&(slug==="qx60-hybrid"||slug==="q70-hybrid")){
      note[0]+=" The Canadian schedule includes the severe-use brake checks and fluid interval.";
      note[1]+=" 加拿大保養表已包括嚴苛使用時的煞車檢查及煞車油更換週期。";
      note[2]+=" 加拿大保养表已包括严苛使用时的制动检查及制动液更换周期。";
+     note[3]+=" 캐나다 정비표에는 가혹 운행 시의 브레이크 점검 및 브레이크액 교환 주기가 포함되어 있습니다.";
     }
     if(slug==="gt-r"){
      note[0]+=" Track use and high fluid temperatures can require extra service. See the GT-R performance instructions.";
      note[1]+=" 賽道駕駛或油液溫度過高時，請參考 GT-R 高性能駕駛的額外保養要求。";
      note[2]+=" 赛道驾驶或油液温度过高时，请参考 GT-R 高性能驾驶的额外保养要求。";
+     note[3]+=" 서킷을 주행하거나 오일·소모액의 온도가 높아지면 추가 정비가 필요할 수 있습니다. GT-R 고성능 주행 지침을 확인하세요.";
     }
     return found(q,link,"specific",note.join("|"));
    }
@@ -1689,10 +1698,10 @@
 
 
   if((ca||us)&&(b==="Acura"||b==="Honda")){
-   const archive=note=>note.split("|").map((t,i)=>t+" "+["Source includes an archived owner’s manual.","資料包括車主手冊存檔。","资料包括车主手册存档。"][i]).join("|");
+   const archive=note=>note.split("|").map((t,i)=>t+" "+["Source includes an archived owner’s manual.","資料包括車主手冊存檔。","资料包括车主手册存档。","출처에는 보관된 차량 사용 설명서가 포함되어 있습니다."][i]).join("|");
    if(kind==="BEV"){
     const document=b==="Acura"&&/^ZDX\b/.test(s)&&y===2024?"https://carmanuals2.com/acura/zdx-2024-owner-s-manual-125370/page-315/":b==="Honda"&&/^PROLOGUE\b/.test(s)?{"2024":"https://www.manual.nz/honda/prologue-2024/manual?p=290","2025":"https://carmanuals2.com/honda/prologue-2025-owner-s-manual-133113/page-293/","2026":"https://www.hmanuals.com/wp-content/uploads/pdf/2026-prologue.pdf#page=292"}[y]:null;
-    if(document)return found({rotate:[ca?12000:7500,0],cabin:[ca?36000:22500,24],coolEV:[ca?240000:150000,60],brakeFluid:[0,60]},document,"specific",archive("In severe use, such as frequent towing or mostly driving in the mountains, the electric drive unit needs fresh fluid every 72,000 km (45,000 mi). See the manual for all conditions.|如經常拖載或主要在山區行駛，電動驅動單元油液每 72,000 公里（45,000 英里）更換一次。其他嚴苛條件請參閱手冊。|如经常拖载或主要在山区行驶，电动驱动单元油液每 72,000 公里（45,000 英里）更换一次。其他严苛条件请参阅手册。"));
+    if(document)return found({rotate:[ca?12000:7500,0],cabin:[ca?36000:22500,24],coolEV:[ca?240000:150000,60],brakeFluid:[0,60]},document,"specific",archive("In severe use, such as frequent towing or mostly driving in the mountains, the electric drive unit needs fresh fluid every 72,000 km (45,000 mi). See the manual for all conditions.|如經常拖載或主要在山區行駛，電動驅動單元油液每 72,000 公里（45,000 英里）更換一次。其他嚴苛條件請參閱手冊。|如经常拖载或主要在山区行驶，电动驱动单元油液每 72,000 公里（45,000 英里）更换一次。其他严苛条件请参阅手册。|견인을 자주 하거나 주로 산악 지역을 주행하는 등 가혹 운행 조건에서는 전기 구동 장치 오일을 72,000km(45,000마일)마다 교환해야 합니다. 전체 조건은 사용 설명서를 확인하세요."));
    }
    // Canada describes these A/0 model families with an open-ended “Current” range.
    if(ca&&y===2027&&(!kind||kind==="HEV")&&(b==="Honda"?/^(CIVIC|CR-V|PILOT|PASSPORT|HR-V|ODYSSEY)\b/:/^INTEGRA\b/).test(s))
@@ -1705,7 +1714,7 @@
    if(b==="Acura"){
     if(us&&s==="RLX HYBRID"&&kind==="HEV"){
      const ref={2016:"https://www.notice-facile.com/en/manual/1532686/acura%2Brlx-sport-hybrid-2016",2017:"https://www.manualslib.com/manual/3183883/Acura-Rlx-Sport-Hybrid-2017.html",2020:"https://www.manualslib.com/manual/1638775/Acura-Rlx-Sport-Hybrid-2020.html?page=70"}[y];
-     if(ref)return found({brakeFluid:[0,36]},ref,"monitor",archive("Follow the dashboard for oil and other services. The interval below applies to brake fluid only.|機油及其他保養請按儀錶提示。以下期限只適用於煞車油。|机油及其他保养请按仪表提示。以下期限只适用于刹车油。"));
+     if(ref)return found({brakeFluid:[0,36]},ref,"monitor",archive("Follow the dashboard for oil and other services. The interval below applies to brake fluid only.|機油及其他保養請按儀錶提示。以下期限只適用於煞車油。|机油及其他保养请按仪表提示。以下期限只适用于刹车油。|엔진 오일 교환을 비롯한 정비는 계기판 알림을 따르세요. 아래 주기는 브레이크액에만 적용됩니다."));
     }
     if(!kind&&((s==="NSX"&&y===2005&&/^3\.[02] L/.test(engine))||(s==="RSX"&&[2005,2006].includes(y)&&/^2\.0 L/.test(engine)))){
      const nsx=s==="NSX",ref=nsx?"https://techinfo.honda.com/rjanisis/pubs/OM/AH/BNS0505OM/enu/NS0505OM.pdf#page=145":y===2005?"https://techinfo.honda.com/rjanisis/pubs/OM/AH/BRS0505OM/enu/RS0505OM.pdf#page=158":"https://owners.honda.com/assets/ownerlink/model/own_man/acura/2006_RSX.pdf#page=173";
@@ -1713,16 +1722,16 @@
      if(!nsx)spec.rotate=[ca?16000:10000,0];
      if(/^M/.test(r.gear))spec.mt=ca?[96000,36]:[120000,72];
      if(/^A/.test(r.gear))spec.at=ca?[96000,36,48000,24]:[120000,72,90000,60];
-     return found(spec,ref,"specific",ca?"Canada uses the severe schedule. See the manual for filter changes and special operating conditions.|加拿大採用嚴苛使用保養表。濾芯和特殊用車條件請參閱手冊。|加拿大采用严苛使用保养表。滤芯和特殊用车条件请参阅手册。":"These are normal U.S. intervals. Use the severe schedule for frequent short trips or other demanding conditions.|以下為美國正常使用週期。經常短途行車或其他嚴苛情況請按嚴苛使用表。|以下为美国正常使用周期。经常短途行车或其他严苛情况请按严苛使用表。");
+     return found(spec,ref,"specific",ca?"Canada uses the severe schedule. See the manual for filter changes and special operating conditions.|加拿大採用嚴苛使用保養表。濾芯和特殊用車條件請參閱手冊。|加拿大采用严苛使用保养表。滤芯和特殊用车条件请参阅手册。|캐나다에서는 가혹 운행 정비표를 적용합니다. 필터 교환 및 특수 운행 조건은 사용 설명서를 확인하세요.":"These are normal U.S. intervals. Use the severe schedule for frequent short trips or other demanding conditions.|以下為美國正常使用週期。經常短途行車或其他嚴苛情況請按嚴苛使用表。|以下为美国正常使用周期。经常短途行车或其他严苛情况请按严苛使用表。|미국의 일반 운행 기준입니다. 단거리 주행을 자주 하거나 그 밖의 가혹 운행 조건에 해당하면 가혹 운행 정비표를 따르세요.");
     }
-    if(ca&&y===2005&&s==="1.7EL"&&!kind)return found({oilLimit:[8000,6],rotate:[16000,0]},"https://www.manualzz.com/doc/38817301/acura-el-2005-car-owner%E2%80%99s-manual?lang=pt","specific",archive("Canadian service schedule. Check your booklet for the separate filter and fluid limits.|加拿大保養表。其他濾芯及油液週期請查看手冊。|加拿大保养表。其他滤芯及油液周期请查看手册。"));
+    if(ca&&y===2005&&s==="1.7EL"&&!kind)return found({oilLimit:[8000,6],rotate:[16000,0]},"https://www.manualzz.com/doc/38817301/acura-el-2005-car-owner%E2%80%99s-manual?lang=pt","specific",archive("Canadian service schedule. Check your booklet for the separate filter and fluid limits.|加拿大保養表。其他濾芯及油液週期請查看手冊。|加拿大保养表。其他滤芯及油液周期请查看手册。|캐나다 정비 일정입니다. 필터와 각종 오일·소모액의 개별 교환 기준은 정비 수첩을 확인하세요."));
    }
   }
   if(b==="Subaru"){
    if(ca){
     const ref=y===2022&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)&&(!kind||kind==="PHEV")?"https://viewer.joomag.com/2022-warranty-maintenance-roadside-assistance/0711234001636407405/p25":y===2026&&!kind&&/^(BRZ|ASCENT|CROSSTREK)\b/.test(s)?"https://viewer.joomag.com/2026-subaru-warranty-maintenance-roadside-assistance/0253326001761239794/p26":y===2025&&s==="FORESTER E-BOXER HYBRID AWD"&&kind==="HEV"?"https://viewer.joomag.com/2025-subaru-hybrid-warranty-maintenance-roadside-assistance/0579410001761233453/p26":y===2024&&s==="SOLTERRA AWD"&&kind==="BEV"?"https://viewer.joomag.com/2024-solterra-warranty-maintenance-warranty-maintenance-roadside-assistance/0613080001712947337/p24":null;
     if(ref){
-     const note="Subaru Canada’s warranty booklet sets this visit schedule. The work varies by visit. Check the booklet for extra work in severe use.|加拿大 Subaru 保養手冊訂明此週期。每次項目不同，嚴苛使用時請查看額外要求。|加拿大斯巴鲁保养手册规定此周期。每次项目不同，严苛使用时请查看额外要求。";
+     const note="Subaru Canada’s warranty booklet sets this visit schedule. The work varies by visit. Check the booklet for extra work in severe use.|加拿大 Subaru 保養手冊訂明此週期。每次項目不同，嚴苛使用時請查看額外要求。|加拿大斯巴鲁保养手册规定此周期。每次项目不同，严苛使用时请查看额外要求。|스바루 캐나다 보증 수첩에 따른 방문 일정입니다. 방문 시기마다 작업이 다릅니다. 가혹 운행 시 추가 작업은 수첩을 확인하세요.";
      if(y===2026){
       const spec={visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],air:[50000,30],brakeFluid:[50000,30],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72],brakes:[20000,12],rotate:[10000,6]};
       const sources=[ref,ref.replace(/p26$/,"p27"),ref.replace(/p26$/,"p28"),guide];
@@ -1732,20 +1741,20 @@
        if(/^A/.test(r.gear))spec.at=[110000,66];
        sources.push("https://www.subaru.ca/WebPage.aspx?WebPageID=23036&WebSiteID=282");
       }
-      return found(spec,ref,"specific","For mountain driving or high humidity, change brake fluid every 20,000 km or 15 months, whichever comes first. See the booklet for other severe conditions.|在山區或高濕度地區行駛，每 20,000 公里或 15 個月更換煞車油，以先到者為準。其他嚴苛條件請參閱手冊。|在山区或高湿度地区行驶，每 20,000 公里或 15 个月更换制动液，以先到者为准。其他严苛条件请参阅手册。",{sources});
+      return found(spec,ref,"specific","For mountain driving or high humidity, change brake fluid every 20,000 km or 15 months, whichever comes first. See the booklet for other severe conditions.|在山區或高濕度地區行駛，每 20,000 公里或 15 個月更換煞車油，以先到者為準。其他嚴苛條件請參閱手冊。|在山区或高湿度地区行驶，每 20,000 公里或 15 个月更换制动液，以先到者为准。其他严苛条件请参阅手册。|산악 지역을 주행하거나 습도가 높은 환경에서는 20,000km 또는 15개월 중 먼저 도래하는 시점마다 브레이크액을 교환하세요. 그 밖의 가혹 운행 조건은 정비 수첩을 확인하세요.",{sources});
      }
 
      if(y===2022){
       const sources=[ref,ref.replace(/p25$/,"p26"),ref.replace(/p25$/,"p27"),ref.replace(/p25$/,"p28"),guide];
-      return found({visit:[10000,6],oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]},ref,"specific","Subaru Canada includes injector service at visit C and transmission and differential fluids at visit D. Check the vehicle guide for severe conditions, drivetrain details and visits after 100,000 km or 60 months.|加拿大 Subaru 的 C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。嚴苛使用、傳動系統差異及 100,000 公里或 60 個月後的保養請查閱車型手冊。|加拿大 Subaru 的 C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。严苛使用、传动系统差异及 100,000 公里或 60 个月后的保养请查阅车型手册。",{sources});
+      return found({visit:[10000,6],oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]},ref,"specific","Subaru Canada includes injector service at visit C and transmission and differential fluids at visit D. Check the vehicle guide for severe conditions, drivetrain details and visits after 100,000 km or 60 months.|加拿大 Subaru 的 C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。嚴苛使用、傳動系統差異及 100,000 公里或 60 個月後的保養請查閱車型手冊。|加拿大 Subaru 的 C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。严苛使用、传动系统差异及 100,000 公里或 60 个月后的保养请查阅车型手册。|스바루 캐나다는 C 정비에 인젝터 정비를, D 정비에 변속기 오일과 디퍼렌셜 오일 정비를 포함합니다. 가혹 운행 조건, 구동 방식별 세부 사항, 100,000km 또는 60개월 이후의 방문 일정은 차량 안내서를 확인하세요.",{sources});
      }
      if(y===2024){
       const table=ref.replace(/p24$/,"p25");
-      return found({visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0],coolEV:[192000,0,80000,0]},table,"specific","The Solterra EV table calls for tire rotation and a visual brake check at 8,000 km or 6 months, ahead of the general 10,000 km visit. Measure disc thickness and runout every 48,000 km.|Solterra 電動車保養表列明每 8,000 公里或 6 個月輪換輪胎並目視檢查煞車，早於一般的 10,000 公里保養。每 48,000 公里量度煞車碟厚度及偏擺。|Solterra 电动车保养表列明每 8,000 公里或 6 个月轮换轮胎并目视检查制动系统，早于一般的 10,000 公里保养。每 48,000 公里测量制动盘厚度及跳动。",{sources:[table,ref,guide]});
+      return found({visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0],coolEV:[192000,0,80000,0]},table,"specific","The Solterra EV table calls for tire rotation and a visual brake check at 8,000 km or 6 months, ahead of the general 10,000 km visit. Measure disc thickness and runout every 48,000 km.|Solterra 電動車保養表列明每 8,000 公里或 6 個月輪換輪胎並目視檢查煞車，早於一般的 10,000 公里保養。每 48,000 公里量度煞車碟厚度及偏擺。|Solterra 电动车保养表列明每 8,000 公里或 6 个月轮换轮胎并目视检查制动系统，早于一般的 10,000 公里保养。每 48,000 公里测量制动盘厚度及跳动。|Solterra 전기차 정비표에 따르면 일반 정비 시점인 10,000km보다 이른 8,000km 또는 6개월에 타이어 위치 교환과 브레이크 육안 점검이 필요합니다. 48,000km마다 브레이크 디스크 두께와 흔들림을 측정하세요.",{sources:[table,ref,guide]});
      }
      if(y===2025){
       const sources=[ref,ref.replace(/p26$/,"p27"),ref.replace(/p26$/,"p28"),ref.replace(/p26$/,"p29"),guide];
-      return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6],brakes:[20000,12],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72]},ref,"specific","The Forester hybrid guide shortens oil changes for frequent short trips, extreme cold or repeated towing. Check its notes for other severe conditions.|Forester 混能版手冊列明經常短途、嚴寒行車或經常拖曳時應提早換機油。其他嚴苛情況請查閱手冊註解。|Forester 混动版手册列明经常短途、严寒行驶或经常拖曳时应提前换机油。其他严苛情况请查阅手册注释。",{sources});
+      return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6],brakes:[20000,12],cabin:[20000,12],plug:[100000,60],cool:[220000,132,120000,72]},ref,"specific","The Forester hybrid guide shortens oil changes for frequent short trips, extreme cold or repeated towing. Check its notes for other severe conditions.|Forester 混能版手冊列明經常短途、嚴寒行車或經常拖曳時應提早換機油。其他嚴苛情況請查閱手冊註解。|Forester 混动版手册列明经常短途、严寒行驶或经常拖曳时应提前换机油。其他严苛情况请查阅手册注释。|Forester 하이브리드 안내서는 단거리 주행이나 견인을 자주 하거나 혹한에서 운행할 때 엔진 오일 교환 주기를 단축합니다. 그 밖의 가혹 운행 조건은 주의 사항을 확인하세요.",{sources});
      }
 
        return found({visit:[10000,6]},ref,"specific",note);
@@ -1754,18 +1763,18 @@
    if(us&&/^SOLTERRA\b/.test(s)&&kind==="BEV"&&(y===2023||y===2024)){
     const spec={rotate:[5000,6],brakes:[5000,6],cabin:[30000,36]};
     if(y===2023)spec.coolEV=[120000,0,50000,0];
-    return found(spec,y===2023?"https://techinfo.subaru.com/stis/doc/warrantyBooklet/5125115-Subaru_MSA5M2301M-text.PDF#page=17":"https://manuals.plus/m/da0ad45097f7faa02c54fca428f3617ec32408beb165887ad94d46f1e3c63f2a","specific","Subaru’s U.S. battery electric service chart shows routine visits through 60,000 miles. Check the booklet for dusty roads and heavy loads.|美國 Subaru 純電車保養表列出首 60,000 英里定期項目。多塵路面或重載請查閱手冊。|美国斯巴鲁纯电车保养表列出前 60,000 英里定期项目。多尘路面或重载请查阅手册。");
+    return found(spec,y===2023?"https://techinfo.subaru.com/stis/doc/warrantyBooklet/5125115-Subaru_MSA5M2301M-text.PDF#page=17":"https://manuals.plus/m/da0ad45097f7faa02c54fca428f3617ec32408beb165887ad94d46f1e3c63f2a","specific","Subaru’s U.S. battery electric service chart shows routine visits through 60,000 miles. Check the booklet for dusty roads and heavy loads.|美國 Subaru 純電車保養表列出首 60,000 英里定期項目。多塵路面或重載請查閱手冊。|美国斯巴鲁纯电车保养表列出前 60,000 英里定期项目。多尘路面或重载请查阅手册。|스바루 미국 전기차 정비표에는 60,000마일까지의 정기 방문 일정이 나와 있습니다. 먼지가 많은 도로를 달리거나 무거운 짐을 싣고 운행하는 경우 정비 수첩을 확인하세요.");
    }
    if(us&&((s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&[2015,2016].includes(y))||(s==="CROSSTREK HYBRID AWD"&&kind==="PHEV"&&[2019,2020,2021,2023].includes(y)))){
     const ref={"2015":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2015_war_and_maint.pdf","2016":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2016_war_and_maint_101915.pdf","2019":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2019_war_and_maint_032019_S209_wHybridSup-2.pdf","2020":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2020_war_and_maint__020720.pdf","2021":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2021_war_and_maint__081120.pdf","2023":"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2023_war_and_maint_060822.PDF"};
-    return found({oil:[6000,6],oilSevere:[3000,3],rotate:[6000,6],brakes:[12000,12],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],cabin:[12000,12],fuelFilter:[72000,72],cool:[137500,132,75000,72],beltCheck:[30000,30]},ref[y],"specific","For mountain driving or high humidity, Subaru shortens the brake fluid interval to 15,000 miles or 15 months. See the notes on severe use and transmission fluid.|山區行駛或濕度高時，煞車油週期縮短至 15,000 英里或 15 個月。請參閱手冊的嚴苛使用及變速箱油註釋。|山区行驶或湿度高时，刹车油周期缩短至 15,000 英里或 15 个月。请参阅手册的严苛使用及变速箱油注释。");
+    return found({oil:[6000,6],oilSevere:[3000,3],rotate:[6000,6],brakes:[12000,12],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],cabin:[12000,12],fuelFilter:[72000,72],cool:[137500,132,75000,72],beltCheck:[30000,30]},ref[y],"specific","For mountain driving or high humidity, Subaru shortens the brake fluid interval to 15,000 miles or 15 months. See the notes on severe use and transmission fluid.|山區行駛或濕度高時，煞車油週期縮短至 15,000 英里或 15 個月。請參閱手冊的嚴苛使用及變速箱油註釋。|山区行驶或湿度高时，刹车油周期缩短至 15,000 英里或 15 个月。请参阅手册的严苛使用及变速箱油注释。|산악 지역을 주행하거나 습도가 높은 환경에서는 스바루의 브레이크액 교환 주기가 15,000마일 또는 15개월로 단축됩니다. 가혹 운행 및 변속기 오일 관련 주의 사항을 확인하세요.");
    }
   }
 
   if(us&&b==="Mazda"&&/^TRIBUTE HYBRID (?:2WD|4WD)$/.test(s)&&kind==="HEV"&&
      ((y===2008&&/^2\.3 L/.test(engine))||(y===2009&&/^2\.5 L/.test(engine)))){
     const book=y===2008?"https://www.mazdausa.com/siteassets/pdf/owners-optimized/2008/tribute-hev/2008-tribute-hybrid-owners-manual.pdf":"https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2009/tribute-hev/2009-tribute-hybrid-owners-manual.pdf";
-    return found({oilLimit:[10000,12]},book,"monitor","These are approximate limits for the standard oil life setting. Follow the display if it calls for service sooner. Check the shorter schedule for towing and other special conditions.|此為標準機油壽命設定的約略上限。若儀錶提前提示，請儘早保養。拖曳及其他特殊行駛情況請查看較短的保養周期。|这是标准机油寿命设置的大致上限。如仪表提前提示，请及时保养。拖曳及其他特殊工况请查看较短的保养周期。");
+    return found({oilLimit:[10000,12]},book,"monitor","These are approximate limits for the standard oil life setting. Follow the display if it calls for service sooner. Check the shorter schedule for towing and other special conditions.|此為標準機油壽命設定的約略上限。若儀錶提前提示，請儘早保養。拖曳及其他特殊行駛情況請查看較短的保養周期。|这是标准机油寿命设置的大致上限。如仪表提前提示，请及时保养。拖曳及其他特殊工况请查看较短的保养周期。|오일 수명을 표준으로 설정한 경우의 대략적인 기준입니다. 차량에 정비 알림이 먼저 뜨면 그에 따르세요. 견인 등 특수 운행 조건에서는 단축된 정비 주기를 확인하세요.");
   }
   if(ca&&b==="Scion"&&y===2016&&!kind&&((s==="FR-S"&&/^2\.0 L/.test(engine))||(s==="TC"&&/^2\.5 L/.test(engine))||(s==="IM"&&/^1\.8 L/.test(engine)))){
    const spec={visit:[8000,6],oil:[16000,12],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:s==="FR-S"?[96000,72]:[192000,144]};
@@ -1773,7 +1782,7 @@
     spec.fuelFilter=[96000,72];
     if(/^A/.test(r.gear))spec.at=[96000,72];
    }
-   return found(spec,"https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/2016_scion_manual_fr.pdf?ck=01272017115158","specific","The first visit includes an inspection. Oil and filter changes start with Service 2 under normal conditions. See pages 24–26 of the Canadian guide in French for the full list.|首次保養包括檢查。一般情況下，從第 2 級保養起更換機油和濾芯。詳見加拿大法文手冊第 24 至 26 頁。|首次保养包括检查。一般情况下，从第 2 级保养起更换机油和滤芯。详见加拿大法文手册第 24 至 26 页。");
+   return found(spec,"https://s3.amazonaws.com/toyota.site.toyota-v5/tci-prod/toyota/media/pdf/2016_scion_manual_fr.pdf?ck=01272017115158","specific","The first visit includes an inspection. Oil and filter changes start with Service 2 under normal conditions. See pages 24–26 of the Canadian guide in French for the full list.|首次保養包括檢查。一般情況下，從第 2 級保養起更換機油和濾芯。詳見加拿大法文手冊第 24 至 26 頁。|首次保养包括检查。一般情况下，从第 2 级保养起更换机油和滤芯。详见加拿大法文手册第 24 至 26 页。|첫 방문에는 점검이 포함됩니다. 일반 운행 시 엔진 오일과 필터 교환은 서비스 2부터 시작합니다. 전체 항목은 프랑스어판 캐나다 안내서 24~26쪽을 확인하세요.");
   }
   // CONUEE sometimes lists only the trim. Match a published combination of trim,
   // engine and CVT. Return only the common schedule if names overlap.
@@ -1785,7 +1794,7 @@
    const brochure={"CITY2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CITY_2025.pdf","CITY2026":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CITY_2026.pdf","BR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_BRV_2025.pdf","HR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_HRV_2025.pdf","HR-V2026":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_HRV_2026.pdf","CR-V2025":"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CRV_2025.pdf","CR-V2026":"https://rp.honda.mx/wp-content/documentos/531C_Honda_CR-V_2026_llega_con_mayor_seguridad.pdf"}[family+y];
    if(brochure){
     const link="https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf";
-    const note="The vehicle list shows a trim only. Confirm "+family+" in Honda México’s guide. Follow an earlier service message. Severe use adds an oil change at each 5,000 km.|車輛清單只列出版本名稱。請在墨西哥本田手冊核對 "+family+"。若較早收到保養提示，請依提示保養。嚴苛使用時每 5,000 公里加換機油。|车辆清单只列出版本名称。请在墨西哥本田手册核对 "+family+"。如提前收到保养提示，请按提示保养。严苛使用时每 5,000 公里加换机油。";
+    const note="The vehicle list shows a trim only. Confirm "+family+" in Honda México’s guide. Follow an earlier service message. Severe use adds an oil change at each 5,000 km.|車輛清單只列出版本名稱。請在墨西哥本田手冊核對 "+family+"。若較早收到保養提示，請依提示保養。嚴苛使用時每 5,000 公里加換機油。|车辆清单只列出版本名称。请在墨西哥本田手册核对 "+family+"。如提前收到保养提示，请按提示保养。严苛使用时每 5,000 公里加换机油。|차량 목록에는 트림명만 나와 있습니다. 혼다 멕시코 안내서에서 "+family+" 모델을 확인하세요. 정비 알림이 먼저 뜨면 그에 따르세요. 가혹 운행 시에는 5,000km마다 엔진 오일을 추가로 교환하세요.";
     return found({visit:[10000,12],oil:[10000,12]},link,"specific",note,{sources:[link,brochure]});
    }
   }
@@ -1796,7 +1805,7 @@
   if((ca||us)&&b==="Suzuki"&&y===2010&&!kind&&/^EQUATOR (2WD|4WD|4X4)$/.test(s)&&[2.5,4].includes(parseFloat(engine))){
    const book=parseFloat(engine)===4?"https://charm.li/Suzuki/2010/Equator%202WD%20V6-4.0L/Repair%20and%20Diagnosis/Maintenance/Description%20and%20Operation/Periodic%20Maintenance/":"https://charm.li/Suzuki/2010/Equator%202WD%20L4-2.5L/Repair%20and%20Diagnosis/Maintenance/Description%20and%20Operation/Periodic%20Maintenance/";
    const annual=[us?15000:24000,12],half=[us?7500:12000,6];
-   return found({oil:half,oilSevere:[us?3750:6000,3],plug:[us?105000:169000,0],air:[us?30000:48000,0],cool:[us?60000:96000,48,us?30000:48000,24],beltCheck:[us?60000:96000,48,...annual],cabin:annual,brakes:annual,brakeLines:annual},book,"specific","The North American chart covers both engines and includes 4WD. Use Schedule 1 for frequent short trips, prolonged idling, towing or dusty, muddy or salted roads. Check the severe-use chassis table as well. Service the cabin filter if fitted.|北美保養表涵蓋兩款引擎及四輪驅動。經常短途、長時間怠速、拖車或行駛於多塵、泥濘或撒鹽道路，請按保養表 1 並核對嚴苛環境下的底盤保養項目。冷氣濾芯項目只適用於配備該濾芯的車輛。|北美保养表涵盖两款发动机及四轮驱动。经常短途、长时间怠速、拖车或在多尘、泥泞或撒盐路面行驶，请按保养表 1 并核对严苛环境下的底盘保养项目。空调滤芯项目仅适用于配备该滤芯的车辆。");
+   return found({oil:half,oilSevere:[us?3750:6000,3],plug:[us?105000:169000,0],air:[us?30000:48000,0],cool:[us?60000:96000,48,us?30000:48000,24],beltCheck:[us?60000:96000,48,...annual],cabin:annual,brakes:annual,brakeLines:annual},book,"specific","The North American chart covers both engines and includes 4WD. Use Schedule 1 for frequent short trips, prolonged idling, towing or dusty, muddy or salted roads. Check the severe-use chassis table as well. Service the cabin filter if fitted.|北美保養表涵蓋兩款引擎及四輪驅動。經常短途、長時間怠速、拖車或行駛於多塵、泥濘或撒鹽道路，請按保養表 1 並核對嚴苛環境下的底盤保養項目。冷氣濾芯項目只適用於配備該濾芯的車輛。|北美保养表涵盖两款发动机及四轮驱动。经常短途、长时间怠速、拖车或在多尘、泥泞或撒盐路面行驶，请按保养表 1 并核对严苛环境下的底盘保养项目。空调滤芯项目仅适用于配备该滤芯的车辆。|북미 정비표는 두 엔진 모두에 적용되며 4WD도 포함합니다. 잦은 단거리 주행, 장시간 공회전, 견인 또는 먼지나 진흙이 많거나 제설용 소금이 뿌려진 도로에서 운행할 때는 정비표 1을 따르세요. 가혹 운행용 섀시 정비표도 확인하세요. 실내 공기 필터가 장착된 차량은 해당 필터도 정비하세요.");
   }
   if(us&&!kind&&y<=2013&&["Mitsubishi","Suzuki","Isuzu","Subaru"].includes(b)){
    const sheet={
@@ -1862,7 +1871,7 @@
     const miles=(rules.oil||rules.oilLimit)[0];
     const base="https://charm.li/"+b+"/"+y+"/"+encodeURIComponent(car)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
     const url=base+miles+"%20MI%20or%20"+(miles*1.6)+"%20KM/";
-    const note="These normal-use items come from the U.S. workshop schedule archived by Operation CHARM. Follow earlier limits in your owner’s booklet or oil reminder. Severe use can shorten the interval.|以上為 Operation CHARM 收錄的美國維修手冊中一般行駛狀況的部分項目。車主手冊或機油提示如有更早期限，請以較早者為準。嚴苛行駛可能需提前保養。|以上为 Operation CHARM 收录的美国维修手册中一般行驶状况的部分项目。车主手册或机油提示如有更早期限，请以较早者为准。严苛行驶可能需提前保养。";
+    const note="These normal-use items come from the U.S. workshop schedule archived by Operation CHARM. Follow earlier limits in your owner’s booklet or oil reminder. Severe use can shorten the interval.|以上為 Operation CHARM 收錄的美國維修手冊中一般行駛狀況的部分項目。車主手冊或機油提示如有更早期限，請以較早者為準。嚴苛行駛可能需提前保養。|以上为 Operation CHARM 收录的美国维修手册中一般行驶状况的部分项目。车主手册或机油提示如有更早期限，请以较早者为准。严苛行驶可能需提前保养。|일반 운행 항목은 Operation CHARM에 보관된 미국 정비소용 정비표에서 가져왔습니다. 차량 정비 수첩이나 오일 교환 알림이 더 이른 시점을 안내하면 그에 따르세요. 가혹 운행 시 주기가 짧아질 수 있습니다.";
     return found(rules,url,rules.oilLimit?"monitor":"specific",note);
    }
   }
@@ -1873,7 +1882,7 @@
   if(c==="MX"&&(y===2025||y===2026)&&!ev){
     if(b==="Suzuki"&&/^(BALENO|ERTIGA|FRONX|GRAND VITARA|JIMNY|SWIFT|DZIRE)\b/.test(s)){
       const link="https://autos.suzuki.com.mx/pages/pasos-para-el-mantenimiento-y-la-revision-periodica-de-los-automoviles-suzuki";
-      return found({brakes:[10000,0],rotate:[20000,0]},link,"brand","Suzuki México’s general care guide recommends brake checks and tire rotation at the distances shown. Your service booklet may call for earlier care. Main service visits vary between 5,000 and 10,000 km by model and use. Confirm the exact interval in the booklet.|墨西哥 Suzuki 的一般保養指南按所示里程建議檢查煞車和輪胎換位。請以保養手冊所列較早期限為準。定期保養依車型及用途而異，可能是每 5,000 或 10,000 公里。請查閱手冊確認。|墨西哥 Suzuki 的日常保养指南按所示里程建议检查刹车和轮胎换位。请以保养手册所列较早期限为准。定期保养依车型及用途而异，可能是每 5,000 或 10,000 公里。请查阅手册确认。",{sources:[link,"https://www.suzuki.com.mx/autos/costos-de-mantenimiento"]});
+      return found({brakes:[10000,0],rotate:[20000,0]},link,"brand","Suzuki México’s general care guide recommends brake checks and tire rotation at the distances shown. Your service booklet may call for earlier care. Main service visits vary between 5,000 and 10,000 km by model and use. Confirm the exact interval in the booklet.|墨西哥 Suzuki 的一般保養指南按所示里程建議檢查煞車和輪胎換位。請以保養手冊所列較早期限為準。定期保養依車型及用途而異，可能是每 5,000 或 10,000 公里。請查閱手冊確認。|墨西哥 Suzuki 的日常保养指南按所示里程建议检查刹车和轮胎换位。请以保养手册所列较早期限为准。定期保养依车型及用途而异，可能是每 5,000 或 10,000 公里。请查阅手册确认。|스즈키 멕시코 일반 관리 안내서는 표시된 주행거리에서 브레이크 점검과 타이어 위치 교환을 권장합니다. 정비 수첩에 더 이른 시점이 명시돼 있을 수 있습니다. 주요 정비 방문 주기는 모델과 운행 조건에 따라 5,000~10,000km입니다. 정확한 주기는 수첩을 확인하세요.",{sources:[link,"https://www.suzuki.com.mx/autos/costos-de-mantenimiento"]});
     }
     if(b==="Mitsubishi"&&!kind){
       const montero=y===2025&&s.startsWith("MONTERO SPORT ")&&parseFloat(engine)===3;
@@ -1881,7 +1890,7 @@
       if(montero||trim){
         const link="https://www.mitsubishi-motors.mx/propietarios/mantenimiento";
         const spec=trim?"https://mitsubishi-motors.mx/assets/Ficha-Tecnica-Mitsubishi-Outlander-2026_3375_sBIEZGDcrF.pdf#page=2":"https://mitsubishi-motors.mx/assets/MMDM-Manteleta-Precios-Mantenimiento-abril-2026_2357_u9ut6dfk36.pdf#page=1";
-        const note=trim?"Confirm the Outlander 2.5 CVT trim in the attached specifications. This is Mitsubishi México’s current-range service visit, with individual tasks in the service booklet.|請用規格表核對 Outlander 2.5 CVT 車型。這是墨西哥 Mitsubishi 現售車款的保養週期，個別項目請查閱保養手冊。|请用规格表核对 Outlander 2.5 CVT 车型。这是墨西哥 Mitsubishi 在售车型的保养周期，个别项目请查阅保养手册。":"Applies to Mitsubishi México’s seven-year service programme. If your booklet lists the separate FCA programme, follow its own schedule instead.|適用於墨西哥 Mitsubishi 七年保養計劃。若您的手冊列明 FCA 計劃，請依該計劃的保養表。|适用于墨西哥 Mitsubishi 七年保养计划。若您的手册列明 FCA 计划，请依该计划的保养表。";
+        const note=trim?"Confirm the Outlander 2.5 CVT trim in the attached specifications. This is Mitsubishi México’s current-range service visit, with individual tasks in the service booklet.|請用規格表核對 Outlander 2.5 CVT 車型。這是墨西哥 Mitsubishi 現售車款的保養週期，個別項目請查閱保養手冊。|请用规格表核对 Outlander 2.5 CVT 车型。这是墨西哥 Mitsubishi 在售车型的保养周期，个别项目请查阅保养手册。|첨부된 제원표에서 Outlander 2.5 CVT 트림을 확인하세요. 미쓰비시 멕시코의 현행 판매 모델에 적용되는 정비 방문 일정이며 개별 작업은 정비 수첩에 나와 있습니다.":"Applies to Mitsubishi México’s seven-year service programme. If your booklet lists the separate FCA programme, follow its own schedule instead.|適用於墨西哥 Mitsubishi 七年保養計劃。若您的手冊列明 FCA 計劃，請依該計劃的保養表。|适用于墨西哥 Mitsubishi 七年保养计划。若您的手册列明 FCA 计划，请依该计划的保养表。|미쓰비시 멕시코의 7년 정비 프로그램에 적용됩니다. 정비 수첩에 별도의 FCA 프로그램이 명시된 경우 해당 프로그램의 일정을 따르세요.";
         return found({visit:[10000,6]},link,"brand",note,{sources:[link,spec]});
       }
     }
@@ -1893,44 +1902,44 @@
       if(gas||hybrid||van){
         const link="https://www.honda.mx/web/pdf/maintenance/MenuServicioHonda.pdf";
         const spec=van?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_ODYSSEY_2025.pdf#page=8":hybrid?(s==="SPORT HEV"?(y===2025?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_HYB_2025.pdf#page=8":"https://admatnclte.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_Hybrid_2026.pdf#page=8"):s==="SPORT TOURING HEV"&&y===2026?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CRV_Hybrid_2026.pdf#page=8":null):L===2?"https://www.honda.mx/web/pdf/brochure/honda/Brochure_CIVIC_"+y+".pdf#page=8":"https://www.honda.mx/autos/br-v";
-        return found({visit:[10000,12]},link,"brand","The catalogue supplies a trim name. This is the normal service visit shared by the matching Honda México schedules. Use the exact model page for each task and follow any earlier reminder or severe-use requirement.|目錄只提供版本名稱。此為墨西哥 Honda 相符車型共用的一般保養週期。請依車型查閱各項目，並遵守較早的提醒或嚴苛使用要求。|目录只提供版本名称。此为墨西哥 Honda 相符车型共用的一般保养周期。请按车型查阅各项目，并遵守较早的提醒或严苛使用要求。",{sources:[link,spec].filter(Boolean)});
+        return found({visit:[10000,12]},link,"brand","The catalogue supplies a trim name. This is the normal service visit shared by the matching Honda México schedules. Use the exact model page for each task and follow any earlier reminder or severe-use requirement.|目錄只提供版本名稱。此為墨西哥 Honda 相符車型共用的一般保養週期。請依車型查閱各項目，並遵守較早的提醒或嚴苛使用要求。|目录只提供版本名称。此为墨西哥 Honda 相符车型共用的一般保养周期。请按车型查阅各项目，并遵守较早的提醒或严苛使用要求。|카탈로그에 트림명이 나와 있습니다. 해당 혼다 멕시코 정비표에 공통으로 적용되는 일반 정비 방문 일정입니다. 개별 작업은 해당 모델 페이지를 확인하고, 정비 알림이나 가혹 운행 기준이 더 이른 시점을 안내하면 그에 따르세요.",{sources:[link,spec].filter(Boolean)});
       }
     }
   }
 
 
   if(us&&b==="Honda"){
-   if(y===2014&&s==="FIT EV"&&kind==="BEV")return found({rotate:[7500,0],cabin:[30000,24],brakeFluid:[0,36],brakes:[15000,12]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AX91414OM/enu/X91414OM.PDF","specific","In severe conditions, have the brakes inspected every 7,500 miles or 6 months. The filter may also need attention sooner.|嚴苛行駛時，每 7,500 英里或 6 個月檢查煞車，濾網也可能要提早更換。|严苛行驶时，每 7,500 英里或 6 个月检查制动系统，滤芯也可能要提早更换。");
+   if(y===2014&&s==="FIT EV"&&kind==="BEV")return found({rotate:[7500,0],cabin:[30000,24],brakeFluid:[0,36],brakes:[15000,12]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AX91414OM/enu/X91414OM.PDF","specific","In severe conditions, have the brakes inspected every 7,500 miles or 6 months. The filter may also need attention sooner.|嚴苛行駛時，每 7,500 英里或 6 個月檢查煞車，濾網也可能要提早更換。|严苛行驶时，每 7,500 英里或 6 个月检查制动系统，滤芯也可能要提早更换。|가혹 운행 시에는 7,500마일 또는 6개월마다 브레이크를 점검받으세요. 필터 정비도 더 일찍 필요할 수 있습니다.");
    if((s==="CLARITY EV"&&kind==="BEV")||(s==="CLARITY FCV"&&kind==="FCEV")){
     const ref={"E2017":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2017%2FClarity+Electric%2F2017_Clarity_BEV_Maintenance_Minder_System.pdf","E2018":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FClarity+Electric%2F2018_Clarity_BEV_Maintenance_Minder_System.pdf","E2019":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FClarity+Electric%2F2019_Clarity_BEV_Maintenance_Minder_System.pdf","F2017":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2017%2FClarity+Fuel+Cell%2F2017_Clarity_FCEV_Maintenance_Minder_System.pdf","F2018":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FClarity+Fuel+Cell%2F2018_Clarity_FCEV_Maintenance_Minder_System.pdf","F2019":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FClarity+Fuel+Cell%2F2019_Clarity_FCEV_Maintenance_Minder_System.pdf","F2020":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2020%2FClarity+Fuel+Cell%2F2020_Clarity_FCEV_Maintenance_Minder_System.pdf","F2021":"https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2021%2FClarity+Fuel+Cell%2F2021_Clarity_FCEV_Maintenance_Minder_System.pdf"}[(kind==="BEV"?"E":"F")+y];
     if(ref){
-     if(y===2017&&kind==="FCEV")return found({},ref,"monitor","Use the service codes on the driver display. Check the fuel cell insulating fluid at each visit. Honda specifies a 15-year replacement for the hydrogen tank, ventilation drain and duct. Check the tank’s expiry label with a qualified technician.|依儀錶保養代碼安排保養。每次檢查燃料電池絕緣液。Honda 指定每 15 年更換儲氫罐、通風排水管和導管。請技師確認罐上的有效日期。|依仪表保养代码安排保养。每次检查燃料电池绝缘液。Honda 指定每 15 年更换储氢罐、通风排水管和导管。请技师确认罐上的有效日期。");
-     return found({brakeFluid:[0,36]},ref,"monitor","Follow the Maintenance Minder. If code 7 has not appeared three years after its last reset, the brake fluid is due. Check the manual for the other items under that code.|請依保養提示安排保養。若上次重設代碼 7 已滿三年仍未出現提示，請更換煞車油。此代碼的其他項目請查閱手冊。|请依保养提示安排保养。若上次重置代码 7 已满三年仍未出现提示，请更换制动液。此代码的其他项目请查阅手册。");
+     if(y===2017&&kind==="FCEV")return found({},ref,"monitor","Use the service codes on the driver display. Check the fuel cell insulating fluid at each visit. Honda specifies a 15-year replacement for the hydrogen tank, ventilation drain and duct. Check the tank’s expiry label with a qualified technician.|依儀錶保養代碼安排保養。每次檢查燃料電池絕緣液。Honda 指定每 15 年更換儲氫罐、通風排水管和導管。請技師確認罐上的有效日期。|依仪表保养代码安排保养。每次检查燃料电池绝缘液。Honda 指定每 15 年更换储氢罐、通风排水管和导管。请技师确认罐上的有效日期。|계기판에 표시되는 정비 코드를 따르세요. 방문할 때마다 연료전지 절연액을 점검하세요. 혼다는 수소 탱크, 환기용 배수관 및 덕트의 교환 주기를 15년으로 정했습니다. 자격을 갖춘 정비사와 함께 탱크의 사용 기한 라벨을 확인하세요.");
+     return found({brakeFluid:[0,36]},ref,"monitor","Follow the Maintenance Minder. If code 7 has not appeared three years after its last reset, the brake fluid is due. Check the manual for the other items under that code.|請依保養提示安排保養。若上次重設代碼 7 已滿三年仍未出現提示，請更換煞車油。此代碼的其他項目請查閱手冊。|请依保养提示安排保养。若上次重置代码 7 已满三年仍未出现提示，请更换制动液。此代码的其他项目请查阅手册。|Maintenance Minder 알림을 따르세요. 마지막 초기화 후 3년이 지나도 코드 7이 표시되지 않았다면 브레이크액을 교환할 때입니다. 이 코드에 해당하는 다른 항목은 사용 설명서를 확인하세요.");
     }
    }
-   if(s==="CIVIC NATURAL GAS"&&y===2015&&engine.startsWith("1.8 L"))return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/QS/AH/ATR01515OG/enu/ATR01515OG.PDF","monitor","Follow the Maintenance Minder first. Check the separate expiration date on the natural gas tank. Honda bases its 15-year limit on the tank’s manufacture date.|以保養提示為先。請另外核對天然氣罐的有效日期，15 年期限自製造日起算。|以保养提示为先。请另外核对天然气罐的有效日期，15 年期限自制造日起算。");
+   if(s==="CIVIC NATURAL GAS"&&y===2015&&engine.startsWith("1.8 L"))return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/QS/AH/ATR01515OG/enu/ATR01515OG.PDF","monitor","Follow the Maintenance Minder first. Check the separate expiration date on the natural gas tank. Honda bases its 15-year limit on the tank’s manufacture date.|以保養提示為先。請另外核對天然氣罐的有效日期，15 年期限自製造日起算。|以保养提示为先。请另外核对天然气罐的有效日期，15 年期限自制造日起算。|Maintenance Minder 알림을 우선 따르세요. 천연가스 탱크에 별도로 표시된 사용 기한도 확인하세요. 혼다의 15년 사용 기한은 탱크 제조일을 기준으로 합니다.");
   }
   if(us&&b==="Acura"&&s==="RLX HYBRID"&&kind==="HEV"&&(y===2018||y===2019)){
    if(y===2018)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2018%2FRLX%2F2018_RLX_Hybrid_Maintenance_Minder.pdf","monitor",minder);
-   return found({brakeFluid:[0,36]},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FRLX%2F2019_RLX_Hybrid_Maintenance_Minder.pdf","monitor","Use the Maintenance Minder for engine oil. Change brake fluid every three years even if you haven’t seen a reminder.|機油保養請依儀錶提示。即使沒有提示，也要每三年更換煞車油。|机油保养请依仪表提示。即使没有提示，也要每三年更换制动液。");
+   return found({brakeFluid:[0,36]},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2019%2FRLX%2F2019_RLX_Hybrid_Maintenance_Minder.pdf","monitor","Use the Maintenance Minder for engine oil. Change brake fluid every three years even if you haven’t seen a reminder.|機油保養請依儀錶提示。即使沒有提示，也要每三年更換煞車油。|机油保养请依仪表提示。即使没有提示，也要每三年更换制动液。|엔진 오일은 Maintenance Minder 알림을 따르세요. 브레이크액은 알림이 없어도 3년마다 교환하세요.");
   }
   if(us&&b==="Toyota"&&y===2024&&s==="GR 86"&&engine.startsWith("2.4 L")&&r.drive==="RWD"){
-   return found({oil:[7500,7.5],oilSevere:[3750,3.75],air:[30000,30],cabin:[7500,7.5,15000,15],cool:[135000,132,75000,72],brakeFluid:[30000,30],brakeFluidSevere:[15000,15]},"https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/T-MMS-24_86.pdf#page=37","specific","Repeated short trips or extreme cold shorten the oil interval. In high humidity or mountain driving, change brake fluid every 15,000 miles or 15 months.|經常短途行駛或極寒天氣需提早換機油。高濕度或山區行駛每 15,000 英里或 15 個月更換煞車油。|经常短途行驶或极寒天气需提早换机油。高湿度或山区行驶每 15,000 英里或 15 个月更换制动液。");
+   return found({oil:[7500,7.5],oilSevere:[3750,3.75],air:[30000,30],cabin:[7500,7.5,15000,15],cool:[135000,132,75000,72],brakeFluid:[30000,30],brakeFluidSevere:[15000,15]},"https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/T-MMS-24_86.pdf#page=37","specific","Repeated short trips or extreme cold shorten the oil interval. In high humidity or mountain driving, change brake fluid every 15,000 miles or 15 months.|經常短途行駛或極寒天氣需提早換機油。高濕度或山區行駛每 15,000 英里或 15 個月更換煞車油。|经常短途行驶或极寒天气需提早换机油。高湿度或山区行驶每 15,000 英里或 15 个月更换制动液。|잦은 단거리 주행이나 혹한에서는 엔진 오일 교환 주기가 짧아집니다. 습도가 높은 환경이나 산악 지역에서 운행할 때는 15,000마일 또는 15개월마다 브레이크액을 교환하세요.");
   }
 
   if(ca&&(b==="Nissan"||b==="Infiniti"||b==="Acura")){
    const book=(rules,ref,note,extra=[])=>found(rules,ref,"specific",note,extra.length?{sources:[ref,...extra]}:{});
-   const item="The Canadian maintenance chart gives these limits for the selected items. Check the service booklet for other work and shorter intervals under severe conditions.|以下為加拿大保養表所列項目的週期。其他項目及嚴苛使用下較短的週期請查閱保養手冊。|以下为加拿大保养表所列项目的周期。其他项目及严苛使用下较短的周期请查阅保养手册。";
-   const both="The North American manual calls for both standard and severe maintenance in Canada. These intervals use the earlier limit, including a brake fluid change every 16,000 km or 12 months.|北美手冊要求在加拿大同時執行一般及嚴苛使用的保養。此處採用較早的上限，包括每 16,000 公里或 12 個月更換煞車油。|北美手册要求在加拿大同时执行常规及严苛使用的保养。此处采用较早的上限，包括每 16,000 公里或 12 个月更换刹车油。";
+   const item="The Canadian maintenance chart gives these limits for the selected items. Check the service booklet for other work and shorter intervals under severe conditions.|以下為加拿大保養表所列項目的週期。其他項目及嚴苛使用下較短的週期請查閱保養手冊。|以下为加拿大保养表所列项目的周期。其他项目及严苛使用下较短的周期请查阅保养手册。|선택한 항목에 대한 캐나다 정비표 기준입니다. 그 밖의 작업과 가혹 운행 시 단축되는 주기는 정비 수첩을 확인하세요.";
+   const both="The North American manual calls for both standard and severe maintenance in Canada. These intervals use the earlier limit, including a brake fluid change every 16,000 km or 12 months.|北美手冊要求在加拿大同時執行一般及嚴苛使用的保養。此處採用較早的上限，包括每 16,000 公里或 12 個月更換煞車油。|北美手册要求在加拿大同时执行常规及严苛使用的保养。此处采用较早的上限，包括每 16,000 公里或 12 个月更换刹车油。|북미 사용 설명서는 캐나다에서 일반 운행과 가혹 운행 정비 기준을 모두 적용하도록 안내합니다. 여기에 표시된 주기는 두 기준 중 더 이른 시점을 적용하며, 브레이크액은 16,000km 또는 12개월마다 교환합니다.";
    const north={oil:[8000,6],brakeFluid:[16000,12],brakes:[8000,6],plug:[168000,0],cool:[168000,84,120000,60]};
    if(b==="Acura"&&!kind){
     if(y===2006&&s==="CSX"&&/^2\.0 L · 4 cyl/.test(engine))return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://jelloslug.com/stuff/civic/service%20manual/Manual_Shop_Acura_CSX_06-09.pdf#page=46","monitor",minder);
-    if(y===2005&&s==="TL"&&/^3\.2 L · 6 cyl/.test(engine))return found({},"https://hondanews.ca/en-CA/releases/release-519a23469582d80780152ae42314fbaf-2005-tl-press-kit","monitor","Acura Canada lists Maintenance Minder for this TL. Follow the service codes shown in the car and check the maintenance section of your booklet for additional time limits.|Acura 加拿大列明此款 TL 配備保養提示系統。請按儀錶上的保養代碼安排服務，並查閱手冊中另列的時間限制。|Acura 加拿大列明此款 TL 配备保养提示系统。请按仪表上的保养代码安排服务，并查阅手册中另列的时间限制。");
+    if(y===2005&&s==="TL"&&/^3\.2 L · 6 cyl/.test(engine))return found({},"https://hondanews.ca/en-CA/releases/release-519a23469582d80780152ae42314fbaf-2005-tl-press-kit","monitor","Acura Canada lists Maintenance Minder for this TL. Follow the service codes shown in the car and check the maintenance section of your booklet for additional time limits.|Acura 加拿大列明此款 TL 配備保養提示系統。請按儀錶上的保養代碼安排服務，並查閱手冊中另列的時間限制。|Acura 加拿大列明此款 TL 配备保养提示系统。请按仪表上的保养代码安排服务，并查阅手册中另列的时间限制。|아큐라 캐나다는 이 TL에 Maintenance Minder를 적용합니다. 차량에 표시되는 정비 코드를 따르고, 별도 기한은 수첩의 정비 항목을 확인하세요.");
    }
    if(b==="Infiniti"){
-    if(y===2013&&s==="G37X COUPE"&&/^3\.7 L · 6 cyl/.test(engine)&&r.gear==="AS7")return book({plug:[168000,84],cool:[168000,84,120000,60],brakeFluid:[48000,24]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/spark-plugs/?LocaleID=en_CA&MakeID=68&RegionID=2","These are standard-use limits for the AWD automatic. For severe use, brake fluid is due every 24,000 km or 12 months. Check the Canadian chart for your driving conditions.|以下為四輪驅動自排車的一般保養週期。嚴苛使用下，需每 24,000 公里或 12 個月更換煞車油。請按行車情況核對加拿大保養表。|以下为四轮驱动自动挡车的常规保养周期。严苛使用下，需每 24,000 公里或 12 个月更换刹车油。请按行车情况核对加拿大保养表。",["https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/engine-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/brake-fluid/?LocaleID=en_CA&MakeID=68&RegionID=2"]);
+    if(y===2013&&s==="G37X COUPE"&&/^3\.7 L · 6 cyl/.test(engine)&&r.gear==="AS7")return book({plug:[168000,84],cool:[168000,84,120000,60],brakeFluid:[48000,24]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/spark-plugs/?LocaleID=en_CA&MakeID=68&RegionID=2","These are standard-use limits for the AWD automatic. For severe use, brake fluid is due every 24,000 km or 12 months. Check the Canadian chart for your driving conditions.|以下為四輪驅動自排車的一般保養週期。嚴苛使用下，需每 24,000 公里或 12 個月更換煞車油。請按行車情況核對加拿大保養表。|以下为四轮驱动自动挡车的常规保养周期。严苛使用下，需每 24,000 公里或 12 个月更换刹车油。请按行车情况核对加拿大保养表。|AWD 자동변속기 모델의 일반 운행 기준입니다. 가혹 운행 시 브레이크액은 24,000km 또는 12개월마다 교환하세요. 운행 조건별 기준은 캐나다 정비표를 확인하세요.",["https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/engine-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","https://maintenance-schedules.infiniti.ca/maintenance-schedules/2013/g37/components/brake-fluid/?LocaleID=en_CA&MakeID=68&RegionID=2"]);
     if(kind==="HEV"&&s==="QX60 HYBRID AWD"&&/^2\.5 L · 4 cyl/.test(engine)){
-     if(y===2014)return book({coolEV:[200000,180,120000,60]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2014/qx60/components/inverter-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","This interval covers coolant for the hybrid inverter. The engine uses a separate cooling circuit with its own service limits.|此週期適用於混合動力系統的逆變器冷卻液。引擎有獨立冷卻迴路及保養週期。|此周期适用于混合动力系统的逆变器冷却液。发动机有独立冷却回路及保养周期。");
+     if(y===2014)return book({coolEV:[200000,180,120000,60]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2014/qx60/components/inverter-coolant/?LocaleID=en_CA&MakeID=68&RegionID=2","This interval covers coolant for the hybrid inverter. The engine uses a separate cooling circuit with its own service limits.|此週期適用於混合動力系統的逆變器冷卻液。引擎有獨立冷卻迴路及保養週期。|此周期适用于混合动力系统的逆变器冷却液。发动机有独立冷却回路及保养周期。|이 주기는 하이브리드 인버터 냉각수에 적용됩니다. 엔진은 별도 냉각 회로를 사용하며 정비 주기도 다릅니다.");
      if(y===2016)return book({plug:[168000,126],cabin:[24000,18]},"https://maintenance-schedules.infiniti.ca/maintenance-schedules/2016/qx60/components/spark-plugs/?LocaleID=en_CA&MakeID=68&RegionID=2",item,["https://maintenance-schedules.infiniti.ca/maintenance-schedules/2016/qx60/components/in-cabin-microfilter/?LocaleID=en_CA&MakeID=68&RegionID=2"]);
     }
     if(y===2018&&!kind){
@@ -1943,7 +1952,7 @@
     if(/^GT-R(?: TURBO)?$/.test(s)&&/^3\.8 L · 6 cyl/.test(engine)){
      if(y===2014)return book({plug:[100000,0]},"https://maintenance-schedules.nissan.ca/maintenance-schedules/2014/gt-r/components/spark-plugs/?LocaleID=en_CA&MakeID=67&RegionID=2",item);
      const perf={2009:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/GTR/2009/2009-GTR-owner-manual.pdf",2010:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/GTR/2010/2010-GTR-owner-manual.pdf",2012:"https://manualzz.com/doc/37280980/nissan-gt-r-car-owner-s-manual"}[y];
-     if(perf)return book({visit:[0,12]},perf,"This visit covers GT-R alignment, airflow and transmission checks in addition to regular maintenance. Nissan lists a first inspection at 1,000 miles (about 1,610 km), then at 12, 24 and 36 months. After that, use 12 months or 12,000 miles (about 19,300 km), whichever comes first.|此保養為 GT-R 定期保養以外的車輪定位、進氣平衡和變速箱檢查。首次於 1,000 英里（約 1,610 公里），其後為第 12、24 及 36 個月。之後每 12 個月或 12,000 英里（約 19,300 公里），以先到者為準。|此保养为 GT-R 定期保养以外的车轮定位、进气平衡和变速箱检查。首次于 1,000 英里（约 1,610 公里），其后为第 12、24 及 36 个月。之后每 12 个月或 12,000 英里（约 19,300 公里），以先到者为准。");
+     if(perf)return book({visit:[0,12]},perf,"This visit covers GT-R alignment, airflow and transmission checks in addition to regular maintenance. Nissan lists a first inspection at 1,000 miles (about 1,610 km), then at 12, 24 and 36 months. After that, use 12 months or 12,000 miles (about 19,300 km), whichever comes first.|此保養為 GT-R 定期保養以外的車輪定位、進氣平衡和變速箱檢查。首次於 1,000 英里（約 1,610 公里），其後為第 12、24 及 36 個月。之後每 12 個月或 12,000 英里（約 19,300 公里），以先到者為準。|此保养为 GT-R 定期保养以外的车轮定位、进气平衡和变速箱检查。首次于 1,000 英里（约 1,610 公里），其后为第 12、24 及 36 个月。之后每 12 个月或 12,000 英里（约 19,300 公里），以先到者为准。|이번 방문에는 정기 정비 외에 GT-R의 휠 얼라인먼트, 흡기량 및 변속기 점검이 포함됩니다. 닛산은 1,000마일(약 1,610km)에 첫 점검을 하고 이후 12개월, 24개월, 36개월에 점검하도록 안내합니다. 그다음부터는 12개월 또는 12,000마일(약 19,300km) 중 먼저 도래하는 시점마다 점검하세요.");
     }
     if(s==="VERSA"&&/^1\.6 L · 4 cyl/.test(engine)&&y>=2017&&y<=2020){
      const src={2017:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/VersaSedan/2017/2017-VersaSedan-owner-manual.pdf",2018:"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/versasedan/2018/2018-Nissan-VersaSedan-owner-manual.pdf",2019:"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/VersaSedan/2019/2019-VersaSedan-owner-manual.pdf",2020:"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/versasedan/2020/2020-nissan-VersaSedan-owner-manual.pdf"}[y];
@@ -1953,14 +1962,14 @@
     if(y===2020&&/^FRONTIER(?: 4WD)?$/.test(s)&&/^3\.8 L · 6 cyl/.test(engine)&&r.gear==="AS9")return book({...north,rotate:[12000,0]},"https://manuals.plus/m/1660c4821e60c0d2a59382bcfea9a7187d6e8cccc06293cc527b9cd591383676",both);
    }
    if(b==="Nissan"&&y===2026&&kind==="PHEV"&&s==="ROGUE PLUG-IN HYBRID"&&/^2\.4 L · 4 cyl/.test(engine)){
-    return book({oil:[12000,6],oilSevere:[6000,3],rotate:[12000,6],air:[48000,24],cabin:[24000,12],brakeFluid:[48000,24],cool:[192000,96,144000,72]},"https://device.report/m/03a34d47968d5979084bb5a587de4b41d0deb21b41fb147daf9172b8bda945a5","These are normal-use intervals. For severe use, change oil and rotate tires every 6,000 km or 3 months. Replace the cabin filter every 12,000 km or 6 months and the engine air filter every 24,000 km or 12 months. Check the manual for transaxle service.|此為一般使用週期。嚴苛使用時，每 6,000 公里或 3 個月換機油並調換輪胎。每 12,000 公里或 6 個月換冷氣濾芯，每 24,000 公里或 12 個月換引擎空氣濾芯。驅動橋保養請查閱手冊。|此为常规使用周期。严苛使用时，每 6,000 公里或 3 个月换机油并调换轮胎。每 12,000 公里或 6 个月换空调滤芯，每 24,000 公里或 12 个月换发动机空气滤芯。驱动桥保养请查阅手册。",["https://maintenance-schedules.nissan.ca/maintenance-schedules/2026/rogue-plug-in-hybrid/components/liquide-de-refroidissement-moteur/?LocaleID=fr_CA&MakeID=67&RegionID=2"]);
+    return book({oil:[12000,6],oilSevere:[6000,3],rotate:[12000,6],air:[48000,24],cabin:[24000,12],brakeFluid:[48000,24],cool:[192000,96,144000,72]},"https://device.report/m/03a34d47968d5979084bb5a587de4b41d0deb21b41fb147daf9172b8bda945a5","These are normal-use intervals. For severe use, change oil and rotate tires every 6,000 km or 3 months. Replace the cabin filter every 12,000 km or 6 months and the engine air filter every 24,000 km or 12 months. Check the manual for transaxle service.|此為一般使用週期。嚴苛使用時，每 6,000 公里或 3 個月換機油並調換輪胎。每 12,000 公里或 6 個月換冷氣濾芯，每 24,000 公里或 12 個月換引擎空氣濾芯。驅動橋保養請查閱手冊。|此为常规使用周期。严苛使用时，每 6,000 公里或 3 个月换机油并调换轮胎。每 12,000 公里或 6 个月换空调滤芯，每 24,000 公里或 12 个月换发动机空气滤芯。驱动桥保养请查阅手册。|일반 운행 기준입니다. 가혹 운행 시에는 6,000km 또는 3개월마다 엔진 오일을 교환하고 타이어 위치를 바꾸세요. 실내 공기 필터는 12,000km 또는 6개월마다, 엔진 에어 필터는 24,000km 또는 12개월마다 교환하세요. 트랜스액슬 정비는 사용 설명서를 확인하세요.",["https://maintenance-schedules.nissan.ca/maintenance-schedules/2026/rogue-plug-in-hybrid/components/liquide-de-refroidissement-moteur/?LocaleID=fr_CA&MakeID=67&RegionID=2"]);
    }
   }
   if(ca&&b==="Honda"&&y===2026&&!kind&&/^RIDGELINE AWD(?: TRAILSPORT)?$/.test(s)&&/^3\.5 L · 6 cyl/.test(engine)&&r.gear==="AS9"){
-   return found({},"https://serra-honda-grandville.s3.amazonaws.com/brochures/2026/2026_honda_ridgeline_owners_manual.pdf#page=467","monitor","Open the Maintenance Minder screen to see oil life and service codes. The Canadian service code table in the manual lists what each code covers.|打開保養提示畫面即可查看機油壽命和保養代碼。手冊中的加拿大保養代碼表列明各代碼對應的工作。|打开保养提示画面即可查看机油寿命和保养代码。手册中的加拿大保养代码表列明各代码对应的工作。");
+   return found({},"https://serra-honda-grandville.s3.amazonaws.com/brochures/2026/2026_honda_ridgeline_owners_manual.pdf#page=467","monitor","Open the Maintenance Minder screen to see oil life and service codes. The Canadian service code table in the manual lists what each code covers.|打開保養提示畫面即可查看機油壽命和保養代碼。手冊中的加拿大保養代碼表列明各代碼對應的工作。|打开保养提示画面即可查看机油寿命和保养代码。手册中的加拿大保养代码表列明各代码对应的工作。|Maintenance Minder 화면에서 엔진 오일 잔여 수명과 정비 코드를 확인하세요. 코드별 작업은 사용 설명서의 캐나다 정비 코드표에 나와 있습니다.");
   }
   if(ca&&(b==="Nissan"||b==="Infiniti")){
-   const tire=(distance,src,warranty)=>found({rotate:[distance,0]},src,"specific","This item applies to matching tire sizes front and rear. Follow the rotation pattern in your manual. Uneven wear needs an earlier inspection. See the service booklet for other intervals.|此項適用於前後輪胎尺寸相同的車輛。請按手冊指定方向調換輪胎。磨耗不均需提早檢查。其他週期請查閱保養手冊。|此项适用于前后轮胎尺寸相同的车辆。请按手册指定方向调换轮胎。磨损不均需提前检查。其他周期请查阅保养手册。",warranty?{sources:[src,warranty]}:{});
+   const tire=(distance,src,warranty)=>found({rotate:[distance,0]},src,"specific","This item applies to matching tire sizes front and rear. Follow the rotation pattern in your manual. Uneven wear needs an earlier inspection. See the service booklet for other intervals.|此項適用於前後輪胎尺寸相同的車輛。請按手冊指定方向調換輪胎。磨耗不均需提早檢查。其他週期請查閱保養手冊。|此项适用于前后轮胎尺寸相同的车辆。请按手册指定方向调换轮胎。磨损不均需提前检查。其他周期请查阅保养手册。|앞뒤 타이어 규격이 같은 차량에 적용됩니다. 사용 설명서의 타이어 위치 교환 순서를 따르세요. 편마모가 있으면 더 일찍 점검해야 합니다. 다른 정비 주기는 정비 수첩을 확인하세요.",warranty?{sources:[src,warranty]}:{});
    if(b==="Nissan"&&!kind){
     if(y===2005&&s==="QUEST"&&/^3\.5 L · 6 cyl/.test(engine))return tire(12000,"https://media.manuals.plus/m/714eb98813502c80751b47e201ae75f39b55d47c4b5dff3ae3d5d751e6fb585c");
     if(y===2008&&s==="ARMADA 4X4"&&/^5\.6 L · 8 cyl/.test(engine))return tire(12000,"https://owners.nissanusa.com/content/techpub/ManualsAndGuides/Armada/2008/2008-Armada-owner-manual.pdf#page=371","https://www.nissan.ca/content/dam/Nissan/Canada/owners/warranties/2008.pdf");
@@ -1977,18 +1986,18 @@
    }
   }
   if(us&&b==="Acura"&&!kind&&(s==="TL"&&y===2005&&engine.startsWith("3.2 L")||s==="TSX WAGON"&&y===2011&&engine.startsWith("2.4 L"))){
-    return found({oilLimit:[7500,12]},y===2005?"https://charm.li/Acura/2005/TL%20V6-3.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/":"https://charm.li/Acura/2011/TSX%20Sport%20Wagon%20L4-2.4L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/","monitor","Acura’s normal service chart lists oil at 7,500 miles or 12 months. Follow an earlier Maintenance Minder message and its codes for other work.|Acura 一般保養表列明每 7,500 英里或 12 個月更換機油。如保養提示較早出現，請按提示及代碼安排其他項目。|Acura 常规保养表列明每 7,500 英里或 12 个月更换机油。如保养提示较早出现，请按提示及代码安排其他项目。");
+    return found({oilLimit:[7500,12]},y===2005?"https://charm.li/Acura/2005/TL%20V6-3.2L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/":"https://charm.li/Acura/2011/TSX%20Sport%20Wagon%20L4-2.4L/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/7500%20MI%20or%2012000%20KM/","monitor","Acura’s normal service chart lists oil at 7,500 miles or 12 months. Follow an earlier Maintenance Minder message and its codes for other work.|Acura 一般保養表列明每 7,500 英里或 12 個月更換機油。如保養提示較早出現，請按提示及代碼安排其他項目。|Acura 常规保养表列明每 7,500 英里或 12 个月更换机油。如保养提示较早出现，请按提示及代码安排其他项目。|아큐라 일반 정비표에 따르면 엔진 오일 교환 주기는 7,500마일 또는 12개월입니다. Maintenance Minder 알림이 먼저 뜨면 그에 따르고, 다른 작업은 표시된 정비 코드를 따르세요.");
   }
-  if(us&&b==="Honda"&&y===2014&&kind==="PHEV"&&s==="ACCORD PLUG-IN HYBRID")return found({},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V1414OM/enu/3V1414OM.PDF#page=370","monitor","Use the Maintenance Minder menu to check remaining oil life and the service codes for your plug-in hybrid. The maintenance section starts on page 369.|打開保養提示選單，查看插電式混合動力車的機油剩餘壽命和保養代碼。詳見手冊第 369 頁。|打开保养提示菜单，查看插电式混合动力车的机油剩余寿命和保养代码。详见手册第 369 页。");
+  if(us&&b==="Honda"&&y===2014&&kind==="PHEV"&&s==="ACCORD PLUG-IN HYBRID")return found({},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V1414OM/enu/3V1414OM.PDF#page=370","monitor","Use the Maintenance Minder menu to check remaining oil life and the service codes for your plug-in hybrid. The maintenance section starts on page 369.|打開保養提示選單，查看插電式混合動力車的機油剩餘壽命和保養代碼。詳見手冊第 369 頁。|打开保养提示菜单，查看插电式混合动力车的机油剩余寿命和保养代码。详见手册第 369 页。|Maintenance Minder 메뉴에서 플러그인 하이브리드의 엔진 오일 잔여 수명과 정비 코드를 확인하세요. 정비 안내는 369쪽부터 시작합니다.");
   if(us&&b==="Honda"&&kind==="HEV"&&s==="CIVIC 5DR"&&y===2027)return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT502727IOM/enu/details/131272047-12935.html","monitor",minder);
   if(us&&b==="Toyota"&&s==="GR 86"&&y===2025&&!kind&&engine.startsWith("2.4 L")&&r.drive==="RWD"){
-   return found({oil:[7500,7.5],oilSevere:[3750,3],cabin:[15000,15],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],brakes:[15000,15],cool:[135000,132,75000,72]},"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-25_86/pdf/T-MMS-25_86.pdf#page=38","specific","The shorter oil interval applies to repeated short trips below freezing and the special conditions in the guide. Follow the earlier of the mileage or time shown.|低溫結冰時頻繁短程行駛，或符合手冊列出的特殊工況，請使用較短的換油週期。以里程或時間先到者為準。|气温低于冰点时频繁短途行驶，或符合手册列出的特殊工况，请使用较短的换油周期。以里程或时间先到者为准。");
+   return found({oil:[7500,7.5],oilSevere:[3750,3],cabin:[15000,15],air:[30000,30],brakeFluid:[30000,30],plug:[60000,60],brakes:[15000,15],cool:[135000,132,75000,72]},"https://assets.sipb.toyota.com/publications/en/omms-s/T-MMS-25_86/pdf/T-MMS-25_86.pdf#page=38","specific","The shorter oil interval applies to repeated short trips below freezing and the special conditions in the guide. Follow the earlier of the mileage or time shown.|低溫結冰時頻繁短程行駛，或符合手冊列出的特殊工況，請使用較短的換油週期。以里程或時間先到者為準。|气温低于冰点时频繁短途行驶，或符合手册列出的特殊工况，请使用较短的换油周期。以里程或时间先到者为准。|영하에서 단거리 주행을 반복하거나 안내서의 특수 운행 조건에 해당하면 엔진 오일 교환 주기가 짧아집니다. 표시된 주행거리와 기간 중 먼저 도래하는 시점을 따르세요.");
   }
   if(us&&b==="Toyota"&&s==="GR SUPRA"&&y===2026&&r.drive==="RWD"&&engine.startsWith("3.0 L")&&!kind){
-   return found({oilLimit:[10000,12],oilSevere:[5000,6],brakeFluid:[0,36,0,24]},"https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","monitor","Use the oil reminder if earlier. Dirt or dusty roads and repeated trips under five miles in freezing weather shorten the oil interval. Brake fluid is due after three years, then every two.|如換油提示較早出現，請提前更換。泥路、多塵道路，或在冰點以下頻繁行駛少於五英里，均須縮短換油週期。煞車油首次於三年更換，之後每兩年更換。|如换油提示较早出现，请提前更换。土路、多尘道路，或在冰点以下频繁行驶少于五英里，均须缩短换油周期。制动液首次于三年更换，之后每两年更换。",{sources:["https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","https://www.toyota.com/owners/warranty-owners-manuals/vehicle/supra/2026"]});
+   return found({oilLimit:[10000,12],oilSevere:[5000,6],brakeFluid:[0,36,0,24]},"https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","monitor","Use the oil reminder if earlier. Dirt or dusty roads and repeated trips under five miles in freezing weather shorten the oil interval. Brake fluid is due after three years, then every two.|如換油提示較早出現，請提前更換。泥路、多塵道路，或在冰點以下頻繁行駛少於五英里，均須縮短換油週期。煞車油首次於三年更換，之後每兩年更換。|如换油提示较早出现，请提前更换。土路、多尘道路，或在冰点以下频繁行驶少于五英里，均须缩短换油周期。制动液首次于三年更换，之后每两年更换。|엔진 오일 교환 알림이 먼저 뜨면 그에 따르세요. 비포장도로나 먼지가 많은 도로에서 운행하거나 영하에서 5마일 미만의 주행을 반복하면 교환 주기가 짧아집니다. 브레이크액은 처음 3년 후에 교환하고 이후 2년마다 교환하세요.",{sources:["https://manuals.plus/m/acebe69ed9844de9c357ebb38293af5939eea5b0f75511dcf477a3981cc9038d","https://www.toyota.com/owners/warranty-owners-manuals/vehicle/supra/2026"]});
   }
   if(ca&&b==="Subaru"&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&y===2014){
-   return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2014-xv-crosstrek-hybrid-warranty-maintenance-book/0144789001389210518/p26","specific","The Canadian hybrid booklet lists these visits through 100,000 km or 60 months. Check the A, B, C and D service lists and the booklet for later visits.|加拿大混合動力車保養簿列出首 100,000 公里或 60 個月的保養時間。請查看 A、B、C、D 項目及後續保養規定。|加拿大混合动力车保养手册列出前 100,000 公里或 60 个月的保养时间。请查看 A、B、C、D 项目和后续保养规定。");
+   return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2014-xv-crosstrek-hybrid-warranty-maintenance-book/0144789001389210518/p26","specific","The Canadian hybrid booklet lists these visits through 100,000 km or 60 months. Check the A, B, C and D service lists and the booklet for later visits.|加拿大混合動力車保養簿列出首 100,000 公里或 60 個月的保養時間。請查看 A、B、C、D 項目及後續保養規定。|加拿大混合动力车保养手册列出前 100,000 公里或 60 个月的保养时间。请查看 A、B、C、D 项目和后续保养规定。|캐나다 하이브리드 정비 수첩에는 100,000km 또는 60개월까지의 방문 일정이 나와 있습니다. 이후 방문 일정과 A, B, C, D별 정비 항목은 수첩을 확인하세요.");
   }
 
   // North American handbook service displays count down to the inspection, not oil life.
@@ -1998,22 +2007,22 @@
       y===2026&&!kind&&(ca?/^RVR\b/:/^OUTLANDER SPORT\b/).test(s)&&[2,2.4].includes(parseFloat(engine))?1:
       ca&&s==="MIRAGE G4"&&!kind&&parseFloat(engine)===1.2&&y>=2017&&y<=2019?y-2015:
       ca&&s==="I-MIEV"&&ev&&(y===2016||y===2017)?y-2011:-1;
-    if(idx>=0)return found({},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/"+path[idx],"monitor","Look for the wrench in the instrument display. It shows how much distance or time is left until your next inspection. Dashes mean it’s time to arrange service. Check the service booklet for the work due and any shorter intervals for your driving conditions. Reset the reminder only after service.|儀錶板的扳手圖示會顯示距離下次檢查尚餘的里數或時間。若出現橫線，請安排保養。請參閱保養手冊，確認應做的項目及駕駛環境是否需要縮短週期。完成保養後才重設提示。|仪表盘的扳手图标会显示距离下次检查还剩多少里程或时间。出现横线时请安排保养。请查看保养手册，确认应做的项目以及驾驶环境是否需要缩短周期。完成保养后再重置提醒。");
+    if(idx>=0)return found({},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/"+path[idx],"monitor","Look for the wrench in the instrument display. It shows how much distance or time is left until your next inspection. Dashes mean it’s time to arrange service. Check the service booklet for the work due and any shorter intervals for your driving conditions. Reset the reminder only after service.|儀錶板的扳手圖示會顯示距離下次檢查尚餘的里數或時間。若出現橫線，請安排保養。請參閱保養手冊，確認應做的項目及駕駛環境是否需要縮短週期。完成保養後才重設提示。|仪表盘的扳手图标会显示距离下次检查还剩多少里程或时间。出现横线时请安排保养。请查看保养手册，确认应做的项目以及驾驶环境是否需要缩短周期。完成保养后再重置提醒。|계기판에서 스패너 모양 아이콘을 찾으세요. 다음 점검까지 남은 거리나 기간이 표시됩니다. 대시 기호가 보이면 정비를 예약할 때입니다. 필요한 작업과 운행 조건에 따라 단축되는 주기는 정비 수첩을 확인하세요. 알림은 정비를 마친 후에만 초기화하세요.");
   }
 
   if(us&&b==="Mitsubishi"&&y===2025&&!kind&&/^OUTLANDER (2WD|4WD)$/.test(s)&&parseFloat(engine)===2.5){
-   return found({oilLimit:[10000,12]},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/25_Outlander_English.pdf","monitor","The 2.5 L handbook sets an upper limit. If equipped, the Oil Control System can call for an earlier change based on driving conditions. When it says service is due, change the oil within two weeks and before driving another 500 miles. A manually set reminder cannot calculate oil life.|2.5 公升車款手冊列有換油上限。若配備機油監測系統，系統會按行車狀況提早提示。提示到期時，請於兩週內並在再行駛 500 英里前換油。手動設定的提示不能計算機油壽命。|2.5 升车型手册列有换油上限。如配备机油监测系统，系统会根据驾驶情况提前提醒。提示到期时，请在两周内并在再行驶 500 英里前换油。手动设置的提醒不能计算机油寿命。");
+   return found({oilLimit:[10000,12]},"https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/25_Outlander_English.pdf","monitor","The 2.5 L handbook sets an upper limit. If equipped, the Oil Control System can call for an earlier change based on driving conditions. When it says service is due, change the oil within two weeks and before driving another 500 miles. A manually set reminder cannot calculate oil life.|2.5 公升車款手冊列有換油上限。若配備機油監測系統，系統會按行車狀況提早提示。提示到期時，請於兩週內並在再行駛 500 英里前換油。手動設定的提示不能計算機油壽命。|2.5 升车型手册列有换油上限。如配备机油监测系统，系统会根据驾驶情况提前提醒。提示到期时，请在两周内并在再行驶 500 英里前换油。手动设置的提醒不能计算机油寿命。|2.5 L 모델 안내서에는 최대 교환 주기가 나와 있습니다. 오일 관리 시스템(Oil Control System)이 장착된 경우 운행 조건에 따라 더 일찍 교환 알림이 뜰 수 있습니다. 정비 시기 알림이 뜨면 2주 이내이면서 추가로 500마일을 주행하기 전에 엔진 오일을 교환하세요. 수동으로 설정한 알림은 오일 수명을 계산할 수 없습니다.");
   }
 
   if(ca&&b==="Mitsubishi"&&y===2007&&!kind&&/^OUTLANDER( 4X4)?$/.test(s)&&/^3\.0 L/.test(engine)&&r.gear==="AS6"){
-   return found({oil:[12000,6],oilSevere:[6000,3],plug:[168000,84]},"https://manualzilla.com/doc/6023788/p.00-15---outlander-forum?page=5","specific","The North American workshop manual lists Canadian 3.0 L models on page 00-20. The shorter oil interval applies to use such as salted roads, towing, prolonged idling or frequent short trips in freezing weather. The plug interval is for iridium plugs. Follow an earlier requirement in your Canadian service booklet.|北美維修手冊第 00-20 頁列出加拿大 3.0 公升車款。經常行駛於撒鹽道路、拖車、長時間怠速或在冰點以下頻繁短途行駛等情況，請採用較短的換油週期。火嘴週期適用於銥金火嘴。若加拿大保養手冊列明更早的期限，請以較早者為準。|北美维修手册第 00-20 页列出加拿大 3.0 升车型。经常在撒盐路面行驶、拖车、长时间怠速或在冰点以下频繁短途行驶等情况，请采用较短的换油周期。火花塞周期适用于铱金火花塞。若加拿大保养手册列明更早的期限，请以较早者为准。");
+   return found({oil:[12000,6],oilSevere:[6000,3],plug:[168000,84]},"https://manualzilla.com/doc/6023788/p.00-15---outlander-forum?page=5","specific","The North American workshop manual lists Canadian 3.0 L models on page 00-20. The shorter oil interval applies to use such as salted roads, towing, prolonged idling or frequent short trips in freezing weather. The plug interval is for iridium plugs. Follow an earlier requirement in your Canadian service booklet.|北美維修手冊第 00-20 頁列出加拿大 3.0 公升車款。經常行駛於撒鹽道路、拖車、長時間怠速或在冰點以下頻繁短途行駛等情況，請採用較短的換油週期。火嘴週期適用於銥金火嘴。若加拿大保養手冊列明更早的期限，請以較早者為準。|北美维修手册第 00-20 页列出加拿大 3.0 升车型。经常在撒盐路面行驶、拖车、长时间怠速或在冰点以下频繁短途行驶等情况，请采用较短的换油周期。火花塞周期适用于铱金火花塞。若加拿大保养手册列明更早的期限，请以较早者为准。|북미 정비 지침서 00-20쪽에 캐나다 3.0 L 모델이 나와 있습니다. 제설용 소금이 뿌려진 도로 주행, 견인, 장시간 공회전, 영하에서의 잦은 단거리 운행 등에는 단축된 엔진 오일 교환 주기가 적용됩니다. 점화 플러그 교환 주기는 이리듐 플러그 기준입니다. 캐나다 정비 수첩에 더 이른 시점이 명시돼 있다면 그에 따르세요.");
   }
 
   if(b==="Subaru"&&!kind){
    // The tire section specifies the rotation itself. No oil or warranty-book interval is inferred.
    const usa=us&&y===2009?{"FORESTER":"https://manuals.plus/m/097e705bad1e287a5a312362199a7d5e5d0cff56d30c78f11e1a224984624e81","IMPREZA":"https://www.manualowl.com/am/Subaru/2009-Impreza/Manual/1220?page=352","LEGACY":"https://www.manualowl.com/am/Subaru/2009-Legacy/Manual/1221?page=389","OUTBACK":"https://www.manualowl.com/am/Subaru/2009-Outback/Manual/1222?page=387","TRIBECA":"https://www.manualowl.com/am/Subaru/2009-Tribeca/Manual/1223?page=353"}[s.split(" ")[0]]:null;
    const can=ca&&/^(XV )?CROSSTREK\b/.test(s)?{"2015":"https://viewer.joomag.com/subaru-crosstrek-manuals-2015-xv-crosstrek-owners-manual/0407216001417557006/p580","2017":"https://viewer.joomag.com/subaru-crosstrek-manuals-2017-crosstrek-owners-manual/0437156001476992594/p548","2023":"https://viewer.joomag.com/subaru-crosstrek-manuals-2023-crosstrek-owners-manual/0780296001658240658/p486"}[y]:null;
-   if(usa||can)return found({rotate:[us?7500:y===2023?10000:12000,0]},usa||can,"specific","Only the tire rotation interval has been verified here. Rotating the tires helps them wear evenly. Check the warranty and maintenance booklet for the other services, including oil changes. Follow the rotation pattern for your tires.|這裡只核實了輪胎換位週期。定期換位有助輪胎均勻磨損。請按輪胎規格選用換位方式，並查閱保固及保養手冊，確認更換機油等其他項目。|这里只核实了轮胎换位周期。定期换位有助轮胎均匀磨损。请按轮胎规格选用换位方式，并查看保修及保养手册，确认更换机油等其他项目。");
+   if(usa||can)return found({rotate:[us?7500:y===2023?10000:12000,0]},usa||can,"specific","Only the tire rotation interval has been verified here. Rotating the tires helps them wear evenly. Check the warranty and maintenance booklet for the other services, including oil changes. Follow the rotation pattern for your tires.|這裡只核實了輪胎換位週期。定期換位有助輪胎均勻磨損。請按輪胎規格選用換位方式，並查閱保固及保養手冊，確認更換機油等其他項目。|这里只核实了轮胎换位周期。定期换位有助轮胎均匀磨损。请按轮胎规格选用换位方式，并查看保修及保养手册，确认更换机油等其他项目。|여기서는 타이어 위치 교환 주기만 확인했습니다. 위치를 교환하면 타이어가 고르게 마모되는 데 도움이 됩니다. 엔진 오일 교환 등 다른 작업은 보증 및 정비 수첩을 확인하세요. 장착한 타이어에 맞는 위치 교환 순서를 따르세요.");
   }
 
   if(us&&b==="Honda"){
@@ -2023,32 +2032,32 @@
       [2026,2027].includes(y)&&kind==="HEV"&&s==="PRELUDE"&&parseFloat(engine)===2?"Prelude":null;
     if(page){
       const ref="https://www.hondainfocenter.com/"+y+"/"+page+"/Feature-Guide/Feature-Highlights/";
-      return found({},ref,"monitor","Check the Maintenance Minder on your dash. It uses your driving conditions to time service and can call for work sooner in demanding use. Match its codes to your owner’s manual and follow any earlier calendar limits.|請查看儀錶板的 Maintenance Minder。系統會按行車狀況提示保養時間，嚴苛使用下可能提早提示。請按車主手冊核對代碼，並遵守任何較早的時間上限。|请查看仪表盘上的 Maintenance Minder。系统会根据驾驶情况提示保养时间，严苛使用时可能提前提醒。请按车主手册核对代码，并遵守任何更早的时间上限。",{sources:[ref,"https://www.hondainfocenter.com/Shared-Technologies/Comfort-and-Convenience/Maintenance-Minder-System-All/"]});
+      return found({},ref,"monitor","Check the Maintenance Minder on your dash. It uses your driving conditions to time service and can call for work sooner in demanding use. Match its codes to your owner’s manual and follow any earlier calendar limits.|請查看儀錶板的 Maintenance Minder。系統會按行車狀況提示保養時間，嚴苛使用下可能提早提示。請按車主手冊核對代碼，並遵守任何較早的時間上限。|请查看仪表盘上的 Maintenance Minder。系统会根据驾驶情况提示保养时间，严苛使用时可能提前提醒。请按车主手册核对代码，并遵守任何更早的时间上限。|계기판의 Maintenance Minder를 확인하세요. 운행 조건에 따라 정비 시기를 계산하며 가혹 운행 시 더 일찍 정비를 안내할 수 있습니다. 사용 설명서에서 코드별 작업을 확인하고, 기간 기준으로 정비 시기가 더 이르다면 그에 따르세요.",{sources:[ref,"https://www.hondainfocenter.com/Shared-Technologies/Comfort-and-Convenience/Maintenance-Minder-System-All/"]});
     }
   }
   if(us&&b==="Acura"){
     if(y===2015&&s==="RLX"&&!kind&&parseFloat(engine)===3.5)
       return found({oilLimit:[0,12],brakeFluid:[0,36]},"https://www.manualslib.com/manual/933267/Acura-2015-Rlx.html?page=417","monitor",minder);
     if(y===2019&&s==="MDX HYBRID AWD"&&kind==="HEV"&&parseFloat(engine)===3)
-      return found({brakeFluid:[0,36]},"https://www.manualslib.com/manual/1551452/Acura-Mdx-Sport-Hybrid-2019.html?page=67","monitor","Follow the Maintenance Minder for the oil change and other service codes. Change the brake fluid every three years even if there’s no message.|請按 Maintenance Minder 的提示更換機油及進行其他保養。即使沒有提示，也應每三年更換煞車油。|请按 Maintenance Minder 的提示更换机油及进行其他保养。即使没有提示，也应每三年更换制动液。");
+      return found({brakeFluid:[0,36]},"https://www.manualslib.com/manual/1551452/Acura-Mdx-Sport-Hybrid-2019.html?page=67","monitor","Follow the Maintenance Minder for the oil change and other service codes. Change the brake fluid every three years even if there’s no message.|請按 Maintenance Minder 的提示更換機油及進行其他保養。即使沒有提示，也應每三年更換煞車油。|请按 Maintenance Minder 的提示更换机油及进行其他保养。即使没有提示，也应每三年更换制动液。|엔진 오일 교환과 그 밖의 정비는 Maintenance Minder에 표시되는 코드를 따르세요. 브레이크액은 알림이 없어도 3년마다 교환하세요.");
     if(y===2014&&s==="RLX HYBRID"&&kind==="HEV"&&parseFloat(engine)===3.5)
-      return found({},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2014%2FRLX%2F2014_RLX_Hybrid_AcuraLink.pdf","monitor","The U.S. RLX Hybrid guide lists Maintenance Minder messages. Check the service codes in the car and use your hybrid owner’s manual for the work and time limits that apply.|美國版 RLX Hybrid 指南列有 Maintenance Minder 提示。請查看車內保養代碼，按混能版車主手冊確認所需項目及時間上限。|美国版 RLX Hybrid 指南列有 Maintenance Minder 提示。请查看车内保养代码，按混动版车主手册确认所需项目和时间上限。");
+      return found({},"https://owners.acura.com/utility/download?path=%2Fstatic%2Fpdfs%2F2014%2FRLX%2F2014_RLX_Hybrid_AcuraLink.pdf","monitor","The U.S. RLX Hybrid guide lists Maintenance Minder messages. Check the service codes in the car and use your hybrid owner’s manual for the work and time limits that apply.|美國版 RLX Hybrid 指南列有 Maintenance Minder 提示。請查看車內保養代碼，按混能版車主手冊確認所需項目及時間上限。|美国版 RLX Hybrid 指南列有 Maintenance Minder 提示。请查看车内保养代码，按混动版车主手册确认所需项目和时间上限。|미국 RLX 하이브리드 안내서에는 Maintenance Minder 알림이 나와 있습니다. 차량의 정비 코드를 확인하고, 해당 작업과 기한은 하이브리드 차량 사용 설명서를 참조하세요.");
   }
   // The Mexican distributor publishes one manual per model. EU5 display resets are configurable.
   if(c==="MX"&&b==="Baic"&&[2025,2026].includes(y)){
    const hub="https://motornation.com.mx/manuales-de-propietario";
    if(s==="EU5"&&kind==="BEV"){
     const book="https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manual_del_propietario_BAIC_EU5_compressed.pdf";
-    return found({},book,"monitor","On the EU5, select vehicle maintenance on the driver display to see the distance to the next visit. The counter can be set by the workshop. Check the service booklet for time limits and the work due.|在 EU5 儀錶選擇車輛保養，查看距下次保養的里程。維修廠可設定倒數里程，請查閱手冊確認時間期限和保養項目。|在 EU5 仪表选择车辆保养，查看距下次保养的里程。维修厂可设置倒数里程，请查阅手册确认时间期限和保养项目。",{sources:[book,hub]});
+    return found({},book,"monitor","On the EU5, select vehicle maintenance on the driver display to see the distance to the next visit. The counter can be set by the workshop. Check the service booklet for time limits and the work due.|在 EU5 儀錶選擇車輛保養，查看距下次保養的里程。維修廠可設定倒數里程，請查閱手冊確認時間期限和保養項目。|在 EU5 仪表选择车辆保养，查看距下次保养的里程。维修厂可设置倒数里程，请查阅手册确认时间期限和保养项目。|EU5는 계기판에서 차량 정비 메뉴를 선택하면 다음 방문까지 남은 거리를 확인할 수 있습니다. 이 거리는 정비소에서 설정할 수 있습니다. 정비 기한과 필요한 작업은 정비 수첩을 확인하세요.",{sources:[book,hub]});
    }
    if(s==="X55"&&engine==="1.5 L"&&r.gear==="Dct"&&!kind&&y===2025){
     const book="https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manuel_propietario_X55.pdf";
-    return found({visit:[5000,0,10000,0]},book,"specific","For the X55 with the A156T2H engine, the dashboard counts down to 5,000 km for the first visit, then 10,000 km between visits. Check the Mexican service booklet for earlier dates or severe use.|搭載 A156T2H 引擎的 X55 首次保養提示為 5,000 公里，之後每隔 10,000 公里保養。請查閱墨西哥保養手冊確認較早的日期或嚴苛使用要求。|搭载 A156T2H 发动机的 X55 首次保养提示为 5,000 公里，之后每隔 10,000 公里保养。请查阅墨西哥保养手册确认较早的日期或严苛使用要求。",{sources:[book,"https://www.baicmexico.com/static/agency-go-virtual/Motornation/Baic/X55/2025/Ficha_Tecnica_X55_2025.pdf",hub]});
+    return found({visit:[5000,0,10000,0]},book,"specific","For the X55 with the A156T2H engine, the dashboard counts down to 5,000 km for the first visit, then 10,000 km between visits. Check the Mexican service booklet for earlier dates or severe use.|搭載 A156T2H 引擎的 X55 首次保養提示為 5,000 公里，之後每隔 10,000 公里保養。請查閱墨西哥保養手冊確認較早的日期或嚴苛使用要求。|搭载 A156T2H 发动机的 X55 首次保养提示为 5,000 公里，之后每隔 10,000 公里保养。请查阅墨西哥保养手册确认较早的日期或严苛使用要求。|A156T2H 엔진을 장착한 X55는 계기판에 첫 방문까지 5,000km, 이후에는 방문 주기 10,000km를 기준으로 남은 거리가 표시됩니다. 더 이른 정비 기한이나 가혹 운행 기준은 멕시코 정비 수첩을 확인하세요.",{sources:[book,"https://www.baicmexico.com/static/agency-go-virtual/Motornation/Baic/X55/2025/Ficha_Tecnica_X55_2025.pdf",hub]});
    }
   }
   if(ca&&b==="Subaru"&&y===2026&&kind==="HEV"&&engine.startsWith("2.5 ")&&r.gear==="AV6"&&/^(CROSSTREK|FORESTER) HYBRID AWD$/.test(s)){
    const booklet="https://viewer.joomag.com/2026-subaru-hybride-livret-de-garantie/0226668001761240872/p";
-   return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6]},booklet+"27","specific","Canadian e-Boxer models. For severe use the oil and filter interval drops to 5,000 km or three months. In very humid or mountainous regions, replace brake fluid every 20,000 km or 15 months. See notes 1 and 5 in the French hybrid booklet.|加拿大 e-Boxer 車型在嚴苛條件下，每 5,000 公里或三個月更換機油及濾芯。在高濕度或山區，每 20,000 公里或 15 個月更換煞車油。請參閱法文油電版手冊註 1、5。|加拿大 e-Boxer 车型在严苛条件下，每 5,000 公里或三个月更换机油及滤芯。在高湿度或山区，每 20,000 公里或 15 个月更换制动液。请参阅法文混动版手册注 1、5。",{sources:[booklet+"26",booklet+"27",booklet+"28",guide].filter(Boolean)});
+   return found({visit:[10000,6],oil:[10000,6],oilSevere:[5000,3],rotate:[10000,6]},booklet+"27","specific","Canadian e-Boxer models. For severe use the oil and filter interval drops to 5,000 km or three months. In very humid or mountainous regions, replace brake fluid every 20,000 km or 15 months. See notes 1 and 5 in the French hybrid booklet.|加拿大 e-Boxer 車型在嚴苛條件下，每 5,000 公里或三個月更換機油及濾芯。在高濕度或山區，每 20,000 公里或 15 個月更換煞車油。請參閱法文油電版手冊註 1、5。|加拿大 e-Boxer 车型在严苛条件下，每 5,000 公里或三个月更换机油及滤芯。在高湿度或山区，每 20,000 公里或 15 个月更换制动液。请参阅法文混动版手册注 1、5。|캐나다 e-Boxer 모델에 적용됩니다. 가혹 운행 시 엔진 오일과 필터 교환 주기는 5,000km 또는 3개월로 짧아집니다. 습도가 매우 높은 지역이나 산악 지역에서는 20,000km 또는 15개월마다 브레이크액을 교환하세요. 프랑스어판 하이브리드 정비 수첩의 주석 1과 5를 확인하세요.",{sources:[booklet+"26",booklet+"27",booklet+"28",guide].filter(Boolean)});
   }
   // North American handbooks, Mobility > Maintenance system. Use CBS only
   // for the covered engine years. Do not import US warranty limits to Canada.
@@ -2067,7 +2076,7 @@
      "https://manualzz.com/doc/79638231/toyota-supra-2025-owner-manual",
      "https://manuals.plus/m/48e8e40962bae16ebdfd9558485743725b5ccd62d5bcbc139ad6714b3ceee095"
 ][y-2020];
-    return found({},book,"monitor","GR Supra uses Condition Based Service (CBS). Open Vehicle status in Toyota Supra Command and check each service due. CBS accounts for how you drive. Check the maintenance booklet for time limits and other work that the display may omit.|GR Supra 的 CBS 系統會依行車狀況計算保養需求。在 Toyota Supra Command 的「車輛狀態」查看各項保養期限。另請查看保養冊中的時間上限和螢幕未列出的項目。|GR Supra 的 CBS 系统会按行驶状况计算保养需求。在 Toyota Supra Command 的“车辆状态”查看各项保养期限。另请查看保养册中的时间上限和屏幕未列出的项目。",{sources:[book,guide].filter(Boolean)});
+    return found({},book,"monitor","GR Supra uses Condition Based Service (CBS). Open Vehicle status in Toyota Supra Command and check each service due. CBS accounts for how you drive. Check the maintenance booklet for time limits and other work that the display may omit.|GR Supra 的 CBS 系統會依行車狀況計算保養需求。在 Toyota Supra Command 的「車輛狀態」查看各項保養期限。另請查看保養冊中的時間上限和螢幕未列出的項目。|GR Supra 的 CBS 系统会按行驶状况计算保养需求。在 Toyota Supra Command 的“车辆状态”查看各项保养期限。另请查看保养册中的时间上限和屏幕未列出的项目。|GR Supra는 차량 상태 기반 정비 시스템(CBS)을 사용합니다. Toyota Supra Command에서 차량 상태(Vehicle status)를 열어 항목별 정비 시기를 확인하세요. CBS는 운전 습관을 반영합니다. 화면에 표시되지 않을 수 있는 기한과 다른 작업은 정비 수첩을 확인하세요.",{sources:[book,guide].filter(Boolean)});
    }
   }
   // MMNA Warranty & Maintenance Manuals. Schedule 1 covers severe operation.
@@ -2075,19 +2084,19 @@
    const size=parseFloat(engine);
    if(kind==="PHEV"&&s==="OUTLANDER PHEV"&&(y===2019&&size===2||y===2022&&size===2.4)&&r.drive==="AWD"){
     const link=y===2019?"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/road-assistance/2019MY%20Waranty%20Manual%20Complete%20PHEV%20only.pdf#page=38":"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2022-Mitsubishi-Warranty-Outlander-PHEV.pdf#page=37";
-    return found({oil:[7500,6],oilSevere:[3750,3],air:[30000,24],cabin:[15000,12],rotate:[7500,0],brakes:[15000,12],brakeLines:[15000,12],brakeFluid:[45000,36],boots:[15000,12],beltCheck:[30000,24],suspension:[30000,24],exhaust:[30000,24],kit:[0,12],plug:[105000,0],cool:[120000,96,90000,72],coolEV:[0,240]},link,"specific","Schedule 2 covers normal use. Use Schedule 1 for frequent driving on salted roads, winter short trips, towing or extended idling. It shortens the oil and filter interval and changes other checks. The electric drive coolant interval applies to the rear motor.|表二適用於一般行駛。經常在撒鹽路面行駛、冬季短途行車、拖車或長時間怠速時請用表一，機油和濾芯的週期較短，其他檢查也有變化。電驅冷卻液週期適用於後馬達。|表二适用于一般行驶。经常在撒盐路面行驶、冬季短途行车、拖车或长时间怠速时请用表一，机油和滤芯的周期较短，其他检查也有变化。电驱冷却液周期适用于后电机。");
+    return found({oil:[7500,6],oilSevere:[3750,3],air:[30000,24],cabin:[15000,12],rotate:[7500,0],brakes:[15000,12],brakeLines:[15000,12],brakeFluid:[45000,36],boots:[15000,12],beltCheck:[30000,24],suspension:[30000,24],exhaust:[30000,24],kit:[0,12],plug:[105000,0],cool:[120000,96,90000,72],coolEV:[0,240]},link,"specific","Schedule 2 covers normal use. Use Schedule 1 for frequent driving on salted roads, winter short trips, towing or extended idling. It shortens the oil and filter interval and changes other checks. The electric drive coolant interval applies to the rear motor.|表二適用於一般行駛。經常在撒鹽路面行駛、冬季短途行車、拖車或長時間怠速時請用表一，機油和濾芯的週期較短，其他檢查也有變化。電驅冷卻液週期適用於後馬達。|表二适用于一般行驶。经常在撒盐路面行驶、冬季短途行车、拖车或长时间怠速时请用表一，机油和滤芯的周期较短，其他检查也有变化。电驱冷却液周期适用于后电机。|일반 운행은 정비표 2를 따르세요. 제설용 소금이 뿌려진 도로를 자주 달리거나 겨울철 단거리 주행, 견인, 장시간 공회전을 하는 경우 정비표 1을 따르세요. 엔진 오일과 필터 교환 주기가 짧아지며 다른 점검 항목도 달라집니다. 전기 구동 장치 냉각수 교환 주기는 후륜 모터에 적용됩니다.");
    }
    if(y===2013&&!kind&&/^LANCER( EVOLUTION)?$/.test(s)&&size===2&&/Turbo/i.test(engine)&&r.drive==="AWD"&&/^(Manual 5-spd|Automatic \(AM6\))$/.test(r.gear)){
     const sst=r.gear.startsWith("Automatic");
-    return found({oilLimit:[3000,6],oilFilter:[9000,18],rotate:[6000,12],air:[15000,30],cabin:[15000,30],brakes:[15000,30],brakeLines:[15000,30],suspension:[15000,30],boots:[15000,30],transfer:[30000,60],rearDiff:[30000,60],belt:[30000,60],plug:[60000,120],...(sst?{at:[60000,120]}:{mt:[30000,60]})},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2013-Mitsubishi-Warranty-Turbo%20.pdf","specific","The US Evolution and Ralliart booklet lists separate oil and filter intervals. With frequent salted roads, extended idling or short trips in freezing weather, use its severe schedule, starting with oil every 3,000 miles or 3 months. For the twin-clutch gearbox, replace the filter with the fluid.|美規 Evolution 和 Ralliart 手冊列出不同的機油和濾芯週期。常在撒鹽路面行駛、長時間怠速或冰點以下短途行車時，請參閱嚴苛行駛保養表，每 3,000 英里或 3 個月換機油。雙離合器變速箱換油時一併換濾芯。|美规 Evolution 和 Ralliart 手册列出不同的机油和滤芯周期。常在撒盐路面行驶、长时间怠速或冰点以下短途行车时，请参阅严苛行驶保养表，每 3,000 英里或 3 个月换机油。双离合器变速箱换油时一并换滤芯。");
+    return found({oilLimit:[3000,6],oilFilter:[9000,18],rotate:[6000,12],air:[15000,30],cabin:[15000,30],brakes:[15000,30],brakeLines:[15000,30],suspension:[15000,30],boots:[15000,30],transfer:[30000,60],rearDiff:[30000,60],belt:[30000,60],plug:[60000,120],...(sst?{at:[60000,120]}:{mt:[30000,60]})},"https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2013-Mitsubishi-Warranty-Turbo%20.pdf","specific","The US Evolution and Ralliart booklet lists separate oil and filter intervals. With frequent salted roads, extended idling or short trips in freezing weather, use its severe schedule, starting with oil every 3,000 miles or 3 months. For the twin-clutch gearbox, replace the filter with the fluid.|美規 Evolution 和 Ralliart 手冊列出不同的機油和濾芯週期。常在撒鹽路面行駛、長時間怠速或冰點以下短途行車時，請參閱嚴苛行駛保養表，每 3,000 英里或 3 個月換機油。雙離合器變速箱換油時一併換濾芯。|美规 Evolution 和 Ralliart 手册列出不同的机油和滤芯周期。常在撒盐路面行驶、长时间怠速或冰点以下短途行车时，请参阅严苛行驶保养表，每 3,000 英里或 3 个月换机油。双离合器变速箱换油时一并换滤芯。|미국 Evolution 및 Ralliart 정비 수첩은 엔진 오일과 필터의 교환 주기를 각각 안내합니다. 제설용 소금이 뿌려진 도로를 자주 달리거나 장시간 공회전, 영하에서 단거리 주행을 하는 경우 가혹 운행 정비표에 따라 엔진 오일을 3,000마일 또는 3개월마다 교환하세요. 듀얼 클러치 변속기의 오일을 교환할 때는 필터도 함께 교환하세요.");
    }
    if(y===2024&&!kind&&/^OUTLANDER (2WD|4WD)$/.test(s)&&size===2.5){
     const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/23_Outlander_English.pdf#page=120";
-    return found({oilLimit:[10000,12],rotate:[7500,0]},doc,"specific","The 2024 US 2.5 L oil change limit is one year or 10,000 miles, whichever comes first. If equipped, the oil monitor may call for service earlier. When the display says service is due, have it done within two weeks and before driving another 500 miles.|美規 2024 年款 2.5 公升引擎最遲每年或每 10,000 英里換機油，以較早者為準。若配備機油監測系統，提示可能提前。顯示到期時請於兩週內及再行駛 500 英里前完成。|美规 2024 年款 2.5 升发动机最迟每年或每 10,000 英里换机油，以较早者为准。若配备机油监测系统，提示可能提前。显示到期时请于两周内及再行驶 500 英里前完成。",{sources:[doc,doc.replace("#page=120","#page=507"),"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
+    return found({oilLimit:[10000,12],rotate:[7500,0]},doc,"specific","The 2024 US 2.5 L oil change limit is one year or 10,000 miles, whichever comes first. If equipped, the oil monitor may call for service earlier. When the display says service is due, have it done within two weeks and before driving another 500 miles.|美規 2024 年款 2.5 公升引擎最遲每年或每 10,000 英里換機油，以較早者為準。若配備機油監測系統，提示可能提前。顯示到期時請於兩週內及再行駛 500 英里前完成。|美规 2024 年款 2.5 升发动机最迟每年或每 10,000 英里换机油，以较早者为准。若配备机油监测系统，提示可能提前。显示到期时请于两周内及再行驶 500 英里前完成。|2024년형 미국 2.5 L 모델은 1년 또는 10,000마일 중 먼저 도래하는 시점까지 엔진 오일을 교환해야 합니다. 오일 모니터가 장착된 경우 알림이 더 일찍 뜰 수 있습니다. 정비 시기 알림이 뜨면 2주 이내이면서 추가로 500마일을 주행하기 전에 정비를 받으세요.",{sources:[doc,doc.replace("#page=120","#page=507"),"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
    }
    if(y===2027&&ev&&s==="ECLIPSE SPORTBACK"&&/160 kW/.test(engine)){
     const doc="https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/eclipse-sportback/27-Eclipse-Sportback-EN.pdf#page=514";
-    return found({rotate:[7500,6],brakeFluid:[30000,24],brakeFluidSevere:[15000,12],cabin:[15000,12],coolEV:[125000,180,75000,60],brakes:[15000,12],brakeLines:[15000,12],boots:[15000,12],cooling:[15000,12],steering:[30000,24],suspension:[30000,24]},doc,"specific","For the YM52 electric motor, inspect the charge port and rubber cap at each tire rotation. Under severe use such as frequent short trips, salt or rough roads, follow the shorter brake fluid interval and inspect brakes, suspension, steering and axle boots at each rotation. The key battery is a 24-month recommendation.|YM52 電動車每次輪胎換位時請檢查充電口和橡膠蓋。經常短途行車、在撒鹽或崎嶇路面行駛，應依較短週期換煞車油，每次輪胎換位時檢查煞車、懸掛、轉向及傳動軸防塵套。建議每 24 個月換遙控鑰匙電池。|YM52 电动车每次轮胎换位时请检查充电口和橡胶盖。经常短途行车、在撒盐或崎岖路面行驶，应依较短周期换制动液，每次轮胎换位时检查制动、悬架、转向及传动轴防尘套。建议每 24 个月换遥控钥匙电池。",{sources:[doc,"https://www.mitsubishicars.com/cars-and-suvs/eclipse-sportback-ev/specs",guide].filter(Boolean)});
+    return found({rotate:[7500,6],brakeFluid:[30000,24],brakeFluidSevere:[15000,12],cabin:[15000,12],coolEV:[125000,180,75000,60],brakes:[15000,12],brakeLines:[15000,12],boots:[15000,12],cooling:[15000,12],steering:[30000,24],suspension:[30000,24]},doc,"specific","For the YM52 electric motor, inspect the charge port and rubber cap at each tire rotation. Under severe use such as frequent short trips, salt or rough roads, follow the shorter brake fluid interval and inspect brakes, suspension, steering and axle boots at each rotation. The key battery is a 24-month recommendation.|YM52 電動車每次輪胎換位時請檢查充電口和橡膠蓋。經常短途行車、在撒鹽或崎嶇路面行駛，應依較短週期換煞車油，每次輪胎換位時檢查煞車、懸掛、轉向及傳動軸防塵套。建議每 24 個月換遙控鑰匙電池。|YM52 电动车每次轮胎换位时请检查充电口和橡胶盖。经常短途行车、在撒盐或崎岖路面行驶，应依较短周期换制动液，每次轮胎换位时检查制动、悬架、转向及传动轴防尘套。建议每 24 个月换遥控钥匙电池。|YM52 전기 모터 모델은 타이어 위치를 교환할 때마다 충전구와 고무 캡을 점검하세요. 잦은 단거리 주행, 제설용 소금이 뿌려진 도로나 험로 주행 등 가혹 운행 시에는 브레이크액 교환 주기를 단축하고 타이어 위치를 교환할 때마다 브레이크, 서스펜션, 조향 장치와 차축 부트를 점검하세요. 차량 키 배터리의 권장 교환 주기는 24개월입니다.",{sources:[doc,"https://www.mitsubishicars.com/cars-and-suvs/eclipse-sportback-ev/specs",guide].filter(Boolean)});
    }
   }
 
@@ -2099,7 +2108,7 @@
     spec.fuelFilter=[96000,72];
     if(r.gear==="AS6")spec.at=[96000,72];
    }
-   const note=s==="IQ"?"Clean the cabin filter mesh every 16,000 km or 12 months. Scion Canada includes oil and filter changes in both types of visit. See pages 25–26 for special driving conditions.|每 16,000 公里或 12 個月清潔車廂濾網。加拿大 Scion 的兩種保養均包括更換機油和濾芯。特殊駕駛情況請參閱第 25 至 26 頁。|每 16,000 公里或 12 个月清洁座舱滤网。加拿大 Scion 的两种保养均包括更换机油和滤芯。特殊驾驶情况请参阅第 25 至 26 页。":"Scion Canada includes oil and filter changes in both types of visit. The more extensive service starts at 32,000 km or 24 months and repeats every 16,000 km or 12 months. See pages 25–26 for special driving conditions.|加拿大 Scion 的兩種保養均包括更換機油和濾芯。較全面的保養從 32,000 公里或 24 個月開始，之後每 16,000 公里或 12 個月一次。特殊駕駛情況請參閱第 25 至 26 頁。|加拿大 Scion 的两种保养均包括更换机油和滤芯。较全面的保养从 32,000 公里或 24 个月开始，之后每 16,000 公里或 12 个月一次。特殊驾驶情况请参阅第 25 至 26 页。";
+   const note=s==="IQ"?"Clean the cabin filter mesh every 16,000 km or 12 months. Scion Canada includes oil and filter changes in both types of visit. See pages 25–26 for special driving conditions.|每 16,000 公里或 12 個月清潔車廂濾網。加拿大 Scion 的兩種保養均包括更換機油和濾芯。特殊駕駛情況請參閱第 25 至 26 頁。|每 16,000 公里或 12 个月清洁座舱滤网。加拿大 Scion 的两种保养均包括更换机油和滤芯。特殊驾驶情况请参阅第 25 至 26 页。|16,000km 또는 12개월마다 실내 공기 필터의 망을 청소하세요. 사이언 캐나다는 두 가지 정비 방문 모두에 엔진 오일과 필터 교환을 포함합니다. 특수 운행 조건은 25~26쪽을 확인하세요.":"Scion Canada includes oil and filter changes in both types of visit. The more extensive service starts at 32,000 km or 24 months and repeats every 16,000 km or 12 months. See pages 25–26 for special driving conditions.|加拿大 Scion 的兩種保養均包括更換機油和濾芯。較全面的保養從 32,000 公里或 24 個月開始，之後每 16,000 公里或 12 個月一次。特殊駕駛情況請參閱第 25 至 26 頁。|加拿大 Scion 的两种保养均包括更换机油和滤芯。较全面的保养从 32,000 公里或 24 个月开始，之后每 16,000 公里或 12 个月一次。特殊驾驶情况请参阅第 25 至 26 页。|사이언 캐나다는 두 가지 정비 방문 모두에 엔진 오일과 필터 교환을 포함합니다. 종합 정비는 32,000km 또는 24개월에 시작하고 이후 16,000km 또는 12개월마다 반복합니다. 특수 운행 조건은 25~26쪽을 확인하세요.";
    return found(spec,"https://s3.amazonaws.com/toyota.site.p01/toyota/manuals/OMS3013U/OMS3013U.pdf#page=27","specific",note);
   }
 
@@ -2117,7 +2126,7 @@
      links.push(root+"Severe%20Service/3000%20MI%20or%204800%20KM/");
      Object.assign(schedule,{oilSevere:[3000,0],airCheck:[30000,0],suspension:[6000,0],brakeLines:[6000,0],cooling:[6000,0],boots:[6000,0],exhaust:[6000,0]});
     }else schedule.air=[30000,0];
-    return found(schedule,first,"specific","These are mileage checkpoints from the "+y+" Raider service tables. Follow any earlier calendar limit or oil warning in your booklet. Check the severe-use schedule for extra inspections and fluid changes.|以下為 "+y+" 年款 Raider 保養表的里程節點。若手冊列出的時間限制或換油提示較早，請以較早者為準。嚴苛行駛的額外檢查及換油項目請查閱手冊。|以下为 "+y+" 年款 Raider 保养表的里程节点。若手册列出的时间限制或换油提示较早，请以较早者为准。严苛行驶的额外检查及换油项目请查阅手册。",{sources:links});
+    return found(schedule,first,"specific","These are mileage checkpoints from the "+y+" Raider service tables. Follow any earlier calendar limit or oil warning in your booklet. Check the severe-use schedule for extra inspections and fluid changes.|以下為 "+y+" 年款 Raider 保養表的里程節點。若手冊列出的時間限制或換油提示較早，請以較早者為準。嚴苛行駛的額外檢查及換油項目請查閱手冊。|以下为 "+y+" 年款 Raider 保养表的里程节点。若手册列出的时间限制或换油提示较早，请以较早者为准。严苛行驶的额外检查及换油项目请查阅手册。|"+y+"년형 Raider 정비표의 주행거리별 정비 시점입니다. 정비 수첩의 기한이나 오일 교환 알림이 더 이르면 그에 따르세요. 추가 점검과 오일·소모액 교환 항목은 가혹 운행 정비표를 확인하세요.",{sources:links});
    }
   }
   // Acura's service-plan expiry is a benefit limit, not an oil change interval.
@@ -2127,18 +2136,18 @@
    if(mdx||rdx){
     const page=mdx?"https://acuranews.com/en-US/releases/release-db2492147c55da663fd32edfea1c288a-award-winning-acura-mdx-adds-complimentary-services-for-2023-model-year":"https://www.acurainfocenter.com/2026/RDX/Feature-Guide/Acura-Maintenance-Program/";
     const book=mdx?"https://www.manua.ls/acura/mdx-2023/manual?p=601":"https://www.usermanuals.au/acura/rdx-2026/manual?p=584";
-    return found({},page,"monitor","Use the Maintenance Minder codes to plan your visit. They identify which jobs are due based on how you drive. Check time limits in your manual separately. Acura’s complimentary service period only tells you how long the plan covers eligible work.|請按儀錶板上的 Maintenance Minder 代碼安排保養。系統會根據行駛情況提示到期項目，另請核對手冊中的時間上限。Acura 免費保養期只代表合資格項目的保障期限。|请按仪表上的 Maintenance Minder 代码安排保养。系统会根据行驶情况提示到期项目，另请核对手册中的时间上限。Acura 免费保养期仅代表符合条件项目的保障期限。",{sources:[page,book,guide].filter(Boolean)});
+    return found({},page,"monitor","Use the Maintenance Minder codes to plan your visit. They identify which jobs are due based on how you drive. Check time limits in your manual separately. Acura’s complimentary service period only tells you how long the plan covers eligible work.|請按儀錶板上的 Maintenance Minder 代碼安排保養。系統會根據行駛情況提示到期項目，另請核對手冊中的時間上限。Acura 免費保養期只代表合資格項目的保障期限。|请按仪表上的 Maintenance Minder 代码安排保养。系统会根据行驶情况提示到期项目，另请核对手册中的时间上限。Acura 免费保养期仅代表符合条件项目的保障期限。|Maintenance Minder 코드로 정비 방문을 계획하세요. 운전 습관에 따라 필요한 작업이 코드로 표시됩니다. 기간 기준은 사용 설명서를 별도로 확인하세요. 아큐라의 무상 정비 기간은 대상 작업을 무상으로 받을 수 있는 기간만을 의미합니다.",{sources:[page,book,guide].filter(Boolean)});
    }
   }
   if(ca&&b==="Honda"&&y===2027&&s==="PRELUDE"&&engine.startsWith("2.0 L")&&(!kind||kind==="HEV")&&r.gear==="AV"){
    const page="https://www.manuals.co.uk/honda/prelude-2027/manual?p=326";
-   return found({},page,"monitor","The Prelude hybrid displays a Maintenance Minder message when the estimated oil life falls below 15%. Check its codes for the work due and use the Canadian section of the manual for calendar limits.|Prelude 油電車估計的機油壽命低於 15% 時，儀錶會顯示 Maintenance Minder 提示。請按代碼核對到期項目，另查手冊加拿大版的時間上限。|Prelude 混动车估计的机油寿命低于 15% 时，仪表会显示 Maintenance Minder 提示。请按代码核对到期项目，另查手册加拿大版的时间上限。",{sources:[page,"https://www.honda.ca/en/prelude/2027","https://www.honda.ca/en/service-parts/maintenance-schedules"]});
+   return found({},page,"monitor","The Prelude hybrid displays a Maintenance Minder message when the estimated oil life falls below 15%. Check its codes for the work due and use the Canadian section of the manual for calendar limits.|Prelude 油電車估計的機油壽命低於 15% 時，儀錶會顯示 Maintenance Minder 提示。請按代碼核對到期項目，另查手冊加拿大版的時間上限。|Prelude 混动车估计的机油寿命低于 15% 时，仪表会显示 Maintenance Minder 提示。请按代码核对到期项目，另查手册加拿大版的时间上限。|Prelude 하이브리드는 엔진 오일 예상 잔여 수명이 15% 미만으로 떨어지면 Maintenance Minder 알림이 뜹니다. 코드로 필요한 작업을 확인하고 기간 기준은 사용 설명서의 캐나다 항목을 확인하세요.",{sources:[page,"https://www.honda.ca/en/prelude/2027","https://www.honda.ca/en/service-parts/maintenance-schedules"]});
   }
 
   if(us&&b==="Subaru"&&y===2014&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&/^2\.0 L/.test(engine)&&/variable/i.test(r.gear)){
    // The 2014 U.S. booklet covers the HEV on pp. 10, 12 and 16. The XV schedule on p. 36 is shared.
    const spec={oil:[7500,7.5],oilSevere:[3750,3.75],plug:[60000,60],air:[30000,30],rotate:[7500,7.5],fuelFilter:[75000,75],brakeFluid:[30000,30],brakeFluidSevere:[15000,15],cabin:[7500,12],brakes:[15000,15],cool:[137500,132,75000,72]};
-   return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2014_war_and_maint.pdf#page=36","specific","The U.S. XV Crosstrek chart covers both powertrains. Repeated short trips or extreme cold shorten oil service. High humidity or mountain driving shortens the brake fluid interval. See pages 36–37 for severe-use CVT and differential fluid requirements.|美國 XV Crosstrek 保養表涵蓋兩種動力。經常短途或嚴寒行車須提早換機油。高濕度或山區行車須提早換煞車油。嚴苛使用時的無段變速箱油及差速器油要求請參閱第 36 至 37 頁。|美国 XV Crosstrek 保养表涵盖两种动力。经常短途或严寒行车须提早换机油。高湿度或山区行车须提早换制动液。严苛使用时的无级变速箱油及差速器油要求请参阅第 36 至 37 页。");
+   return found(spec,"https://techinfo.subaru.com/stis/doc/warrantyBooklet/2014_war_and_maint.pdf#page=36","specific","The U.S. XV Crosstrek chart covers both powertrains. Repeated short trips or extreme cold shorten oil service. High humidity or mountain driving shortens the brake fluid interval. See pages 36–37 for severe-use CVT and differential fluid requirements.|美國 XV Crosstrek 保養表涵蓋兩種動力。經常短途或嚴寒行車須提早換機油。高濕度或山區行車須提早換煞車油。嚴苛使用時的無段變速箱油及差速器油要求請參閱第 36 至 37 頁。|美国 XV Crosstrek 保养表涵盖两种动力。经常短途或严寒行车须提早换机油。高湿度或山区行车须提早换制动液。严苛使用时的无级变速箱油及差速器油要求请参阅第 36 至 37 页。|미국 XV Crosstrek 정비표는 두 가지 파워트레인에 모두 적용됩니다. 단거리 주행을 반복하거나 혹한에서 운행하면 엔진 오일 교환 주기가 짧아집니다. 습도가 높은 환경이나 산악 지역에서는 브레이크액 교환 주기가 짧아집니다. 가혹 운행 시 CVT 및 디퍼렌셜 오일 정비 기준은 36~37쪽을 확인하세요.");
   }
 
   if(ca&&b==="Subaru"){
@@ -2147,15 +2156,15 @@
     const sources=Array.from({length:4},(_,i)=>ref.replace(/\d+$/,String((y===2024?25:26)+i)));
     sources.push(guide);
     const spec={visit:[10000,6],oil:[10000,6],rotate:[20000,12],brakeService:[20000,12],brakeFluid:[60000,36],plug:[100000,60]};
-    return found(spec,ref,"specific","Subaru Canada’s chart covers the first 100,000 km or 60 months. Service C includes injector service. Service D includes transmission and differential fluids. Check the model-specific guide for fluid exceptions, severe use and later visits.|加拿大 Subaru 保養表涵蓋首 100,000 公里或 60 個月。C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。請按車款核對油液例外、嚴苛使用及其後的週期。|加拿大 Subaru 保养表涵盖首 100,000 公里或 60 个月。C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。请按车型核对油液例外、严苛使用及其后的周期。",{sources});
+    return found(spec,ref,"specific","Subaru Canada’s chart covers the first 100,000 km or 60 months. Service C includes injector service. Service D includes transmission and differential fluids. Check the model-specific guide for fluid exceptions, severe use and later visits.|加拿大 Subaru 保養表涵蓋首 100,000 公里或 60 個月。C 級保養包括噴油嘴保養，D 級包括變速箱油及差速器油。請按車款核對油液例外、嚴苛使用及其後的週期。|加拿大 Subaru 保养表涵盖首 100,000 公里或 60 个月。C 级保养包括喷油嘴保养，D 级包括变速箱油及差速器油。请按车型核对油液例外、严苛使用及其后的周期。|스바루 캐나다 정비표는 최초 100,000km 또는 60개월까지 적용됩니다. C 정비에는 인젝터 정비가, D 정비에는 변속기 오일과 디퍼렌셜 오일 정비가 포함됩니다. 오일·소모액 관련 예외 사항, 가혹 운행 조건 및 이후 방문 일정은 해당 모델 안내서를 확인하세요.",{sources});
    }
    if(y===2016&&s==="XV CROSSTREK HYBRID AWD"&&kind==="HEV"&&/^2\.0 L/.test(engine)&&r.gear==="AV6")
-    return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2016-crosstrek-hybrid-warranty-maintenance-booklet/0427655001444139037/p25","specific","Subaru Canada’s 2016 Crosstrek Hybrid booklet confirms the visit interval. Check the booklet for the work at each visit.|加拿大 Subaru 2016 Crosstrek Hybrid 手冊確認保養週期。每次工作請參閱手冊。|加拿大 Subaru 2016 Crosstrek Hybrid 手册确认保养周期。每次工作请参阅手册。");
+    return found({visit:[10000,6]},"https://viewer.joomag.com/subaru-crosstrek-manuals-2016-crosstrek-hybrid-warranty-maintenance-booklet/0427655001444139037/p25","specific","Subaru Canada’s 2016 Crosstrek Hybrid booklet confirms the visit interval. Check the booklet for the work at each visit.|加拿大 Subaru 2016 Crosstrek Hybrid 手冊確認保養週期。每次工作請參閱手冊。|加拿大 Subaru 2016 Crosstrek Hybrid 手册确认保养周期。每次工作请参阅手册。|스바루 캐나다의 2016년형 Crosstrek 하이브리드 정비 수첩에서 방문 주기를 확인했습니다. 방문 시기별 작업은 수첩을 확인하세요.");
    if(kind==="BEV"&&r.gear==="A1"&&(y===2023&&s==="SOLTERRA AWD"||y===2026&&/^(SOLTERRA AWD|TRAILSEEKER AWD|UNCHARTED(?: AWD| LONG RANGE)?)$/.test(s))){
     const ref=y===2023?"https://viewer.joomag.com/livret-garantie-et-entretien-solterra-2023/0551210001668795671/p25":"https://viewer.joomag.com/2026-subaru-ev-warranty-maintenance-warranty-maintenance-roadside-assistance/0221677001765289388/p26";
     const spec={visit:[10000,6],rotate:[8000,6],brakes:[8000,6],cabin:[48000,0]};
     if(y===2026)spec.coolEV=[192000,0,80000,0];
-    return found(spec,ref,"specific","The booklet lists a general visit at 10,000 km or 6 months. Its EV table calls for earlier tire rotation and a visual brake check at 8,000 km or 6 months. Measure disc thickness and runout every 48,000 km.|手冊列出一般保養週期為 10,000 公里或 6 個月。電動車表格要求較早在 8,000 公里或 6 個月輪換輪胎及目視檢查煞車。每 48,000 公里量度煞車碟厚度及偏擺。|手册列出一般保养周期为 10,000 公里或 6 个月。电动车表格要求较早在 8,000 公里或 6 个月轮换轮胎及目视检查制动系统。每 48,000 公里测量制动盘厚度及偏摆。",{sources:[ref,ref.replace(/\d+$/,y===2023?"24":"25"),guide]});
+    return found(spec,ref,"specific","The booklet lists a general visit at 10,000 km or 6 months. Its EV table calls for earlier tire rotation and a visual brake check at 8,000 km or 6 months. Measure disc thickness and runout every 48,000 km.|手冊列出一般保養週期為 10,000 公里或 6 個月。電動車表格要求較早在 8,000 公里或 6 個月輪換輪胎及目視檢查煞車。每 48,000 公里量度煞車碟厚度及偏擺。|手册列出一般保养周期为 10,000 公里或 6 个月。电动车表格要求较早在 8,000 公里或 6 个月轮换轮胎及目视检查制动系统。每 48,000 公里测量制动盘厚度及偏摆。|정비 수첩의 일반 방문 기준은 10,000km 또는 6개월입니다. 전기차 정비표에는 이보다 이른 8,000km 또는 6개월에 타이어 위치 교환과 브레이크 육안 점검을 하도록 나와 있습니다. 48,000km마다 브레이크 디스크 두께와 흔들림을 측정하세요.",{sources:[ref,ref.replace(/\d+$/,y===2023?"24":"25"),guide]});
    }
   }
 
@@ -2163,7 +2172,7 @@
     const plug=kind==="PHEV" && parseFloat(engine)===2.4 && (us ? s==="OUTLANDER PHEV" : s==="OUTLANDER PHEV AWD");
     if (plug || (us && /^OUTLANDER [24]WD$/.test(s) && kind==="HEV" && parseFloat(engine)===1.5 && /turbo/i.test(engine))) {
       const doc=plug ? "https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander-phev/26_Outlander_PHEV_T00UMW793P-A_English.pdf#page=517" : "https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/26_Outlander_Owner_Manual.pdf#page=451";
-      return found({rotate:[us?7500:12000,0]},doc,"specific","The 2026 owner’s manual lists this tire rotation under General maintenance. Use the Warranty and Maintenance Manual for the other service intervals. The distance you can set on the dash is a reminder you choose.|2026 年款車主手冊在一般保養中列出此輪胎換位週期。其他項目請依保固及保養手冊。儀表板上可自行設定的里程只是個人提醒。|2026 年款车主手册在一般保养中列出此轮胎换位周期。其他项目请依保修及保养手册。仪表板上可自行设置的里程只是个人提醒。",{sources:[doc,"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
+      return found({rotate:[us?7500:12000,0]},doc,"specific","The 2026 owner’s manual lists this tire rotation under General maintenance. Use the Warranty and Maintenance Manual for the other service intervals. The distance you can set on the dash is a reminder you choose.|2026 年款車主手冊在一般保養中列出此輪胎換位週期。其他項目請依保固及保養手冊。儀表板上可自行設定的里程只是個人提醒。|2026 年款车主手册在一般保养中列出此轮胎换位周期。其他项目请依保修及保养手册。仪表板上可自行设置的里程只是个人提醒。|2026년형 사용 설명서의 일반 정비 항목에 이 타이어 위치 교환 주기가 나와 있습니다. 다른 정비 주기는 보증 및 정비 설명서를 확인하세요. 계기판에서 설정할 수 있는 주행거리는 운전자가 정하는 알림 기준입니다.",{sources:[doc,"https://www.mitsubishi-motors.ca/en/owners/know-your-mitsubishi/owners-manuals",guide].filter(Boolean)});
     }
   }
   if (us && b==="Mitsubishi" && parseFloat(engine)===2 && /Turbo/i.test(engine)) {
@@ -2175,7 +2184,7 @@
       "2011 LANCER":"https://charm.li/Mitsubishi/2011/Lancer%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/",
       "2011 LANCER SPORTBACK":"https://charm.li/Mitsubishi/2011/Lancer%20Sportback%20L4-2.0L%20Turbo%20%284B11T%29/Repair%20and%20Diagnosis/"
     }[y+" "+s];
-    if(spec)return found({visit:[5000,0]},spec,"specific","The US turbo service schedule lists normal visits every 5,000 miles. Under severe use the visits come every 3,000 miles instead. Check the Warranty and Maintenance Manual for time limits and the work at each visit. Use an earlier deadline if one applies.|美規渦輪車款一般每 5,000 英里保養一次。嚴苛用車時改為每 3,000 英里一次。請查閱保固及保養手冊，核對時間限制及每次保養項目，以較早到期者為準。|美规涡轮车型一般每 5,000 英里保养一次。严苛用车时改为每 3,000 英里一次。请查阅保修及保养手册，核对时间限制及每次保养项目，以较早到期者为准。",{sources:[spec,guide].filter(Boolean)});
+    if(spec)return found({visit:[5000,0]},spec,"specific","The US turbo service schedule lists normal visits every 5,000 miles. Under severe use the visits come every 3,000 miles instead. Check the Warranty and Maintenance Manual for time limits and the work at each visit. Use an earlier deadline if one applies.|美規渦輪車款一般每 5,000 英里保養一次。嚴苛用車時改為每 3,000 英里一次。請查閱保固及保養手冊，核對時間限制及每次保養項目，以較早到期者為準。|美规涡轮车型一般每 5,000 英里保养一次。严苛用车时改为每 3,000 英里一次。请查阅保修及保养手册，核对时间限制及每次保养项目，以较早到期者为准。|미국 터보 모델 정비표에 따르면 일반 운행 시 5,000마일마다, 가혹 운행 시 3,000마일마다 정비를 받습니다. 정비 기한과 방문 시기별 작업은 보증 및 정비 설명서를 확인하세요. 더 이른 기한이 적용된다면 그에 따르세요.",{sources:[spec,guide].filter(Boolean)});
   }
 
   // U.S. Scion schedule booklets. Archive hosts carry the original Scion editions.
@@ -2194,16 +2203,16 @@
     if(s==="FR-S"){
      const spec={oil:[7500,7.5],oilSevere:[3750,3.75],rotate:[7500,7.5],air:[30000,30],cabin:[15000,15],plug:[60000,60],brakeFluid:[30000,30],brakeFluidSevere:[15000,15],fuelFilter:[75000,75],cool:[137500,132,75000,72]};
      if(/^Automatic/.test(r.gear))spec.at=[60000,60];
-     return found(spec,source,"specific","Scion’s US guide lists shorter oil intervals for repeated short trips or extreme cold. Use the shorter brake fluid interval in high humidity or mountainous areas. See pages 36–40.|Scion 美國版手冊列明，經常短途行駛或在嚴寒下用車應提早換機油。潮濕或山區行駛應縮短煞車油更換週期。詳見第 36 至 40 頁。|Scion 美国版手册说明，经常短途行驶或在严寒下用车应提前换机油。在高湿度或山区行驶应缩短制动液更换周期。详见第 36 至 40 页。",copy);
+     return found(spec,source,"specific","Scion’s US guide lists shorter oil intervals for repeated short trips or extreme cold. Use the shorter brake fluid interval in high humidity or mountainous areas. See pages 36–40.|Scion 美國版手冊列明，經常短途行駛或在嚴寒下用車應提早換機油。潮濕或山區行駛應縮短煞車油更換週期。詳見第 36 至 40 頁。|Scion 美国版手册说明，经常短途行驶或在严寒下用车应提前换机油。在高湿度或山区行驶应缩短制动液更换周期。详见第 36 至 40 页。|사이언 미국 안내서에 따르면 단거리 주행을 반복하거나 혹한에서 운행하면 엔진 오일 교환 주기가 짧아집니다. 습도가 높은 환경이나 산악 지역에서는 단축된 브레이크액 교환 주기를 따르세요. 36~40쪽을 확인하세요.",copy);
     }
     if(s==="IA"){
      // The flexible oil monitor has a separate ceiling. The tire log uses uneven month steps.
-     return found({oilLimit:[10000,12],rotate:[7500,0],air:[30000,36],cabin:[30000,36],plug:[75000,90],cool:[120000,120,60000,72]},source,"specific","Follow the flexible oil monitor if it calls for service sooner. With monitoring off, change oil and filter every 7,500 miles or 6 months. The first tire rotation is at 7,500 miles or 6 months. Check the log for later dates. Coolant timing uses the earlier limit in footnote 3 on page 51.|若機油監測系統提早提示，請按提示保養。關閉監測時，每 7,500 英里或 6 個月更換機油和濾芯。首次輪胎換位為 7,500 英里或 6 個月，之後的日期請查保養表。冷卻液按第 51 頁註 3 的較早期限。|若机油监测系统提前提示，请按提示保养。关闭监测时，每 7,500 英里或 6 个月更换机油和滤芯。首次轮胎换位为 7,500 英里或 6 个月，之后的日期请查保养表。冷却液按第 51 页注 3 的较早期限。",copy);
+     return found({oilLimit:[10000,12],rotate:[7500,0],air:[30000,36],cabin:[30000,36],plug:[75000,90],cool:[120000,120,60000,72]},source,"specific","Follow the flexible oil monitor if it calls for service sooner. With monitoring off, change oil and filter every 7,500 miles or 6 months. The first tire rotation is at 7,500 miles or 6 months. Check the log for later dates. Coolant timing uses the earlier limit in footnote 3 on page 51.|若機油監測系統提早提示，請按提示保養。關閉監測時，每 7,500 英里或 6 個月更換機油和濾芯。首次輪胎換位為 7,500 英里或 6 個月，之後的日期請查保養表。冷卻液按第 51 頁註 3 的較早期限。|若机油监测系统提前提示，请按提示保养。关闭监测时，每 7,500 英里或 6 个月更换机油和滤芯。首次轮胎换位为 7,500 英里或 6 个月，之后的日期请查保养表。冷却液按第 51 页注 3 的较早期限。|운행 조건을 반영한 오일 모니터에 더 이른 정비 알림이 뜨면 그에 따르세요. 모니터를 끈 경우에는 7,500마일 또는 6개월마다 엔진 오일과 필터를 교환하세요. 첫 타이어 위치 교환은 7,500마일 또는 6개월에 하세요. 이후 일정은 정비 기록표를 확인하세요. 냉각수 교환 시기는 51쪽 주석 3의 기준 중 더 이른 시점을 적용합니다.",copy);
     }
     const spec={oil:y<2010?[5000,6]:[10000,12],rotate:[5000,6],air:[30000,36],plug:[120000,144],cool:[100000,120,50000,60]};
     if(s==="XB")spec.cabin=[30000,36];
     if(y>=2010)spec.oilSevere=[5000,6];
-    const note=y<2010?"Use the Scion US maintenance log for inspections and extra service in dusty conditions.|在多塵環境行駛，請按 Scion 美國版保養表檢查和進行額外保養。|在多尘环境行驶，请按 Scion 美国版保养表检查和进行额外保养。":"The longer oil interval requires 0W-20. Use 5,000 miles or 6 months if another oil was used or the driving conditions listed in the US guide apply.|較長的機油週期須使用 0W-20。若上次使用其他機油，或符合美國版手冊所列的特殊行車條件，請每 5,000 英里或 6 個月更換。|较长的机油周期须使用 0W-20。若上次使用其他机油，或符合美国版手册所列的特殊行驶条件，请每 5,000 英里或 6 个月更换。";
+    const note=y<2010?"Use the Scion US maintenance log for inspections and extra service in dusty conditions.|在多塵環境行駛，請按 Scion 美國版保養表檢查和進行額外保養。|在多尘环境行驶，请按 Scion 美国版保养表检查和进行额外保养。|점검 항목과 먼지가 많은 환경에서 필요한 추가 정비는 사이언 미국 정비 기록표를 확인하세요.":"The longer oil interval requires 0W-20. Use 5,000 miles or 6 months if another oil was used or the driving conditions listed in the US guide apply.|較長的機油週期須使用 0W-20。若上次使用其他機油，或符合美國版手冊所列的特殊行車條件，請每 5,000 英里或 6 個月更換。|较长的机油周期须使用 0W-20。若上次使用其他机油，或符合美国版手册所列的特殊行驶条件，请每 5,000 英里或 6 个月更换。|더 긴 엔진 오일 교환 주기를 적용하려면 0W-20을 사용해야 합니다. 다른 오일을 사용했거나 미국 안내서에 명시된 운행 조건에 해당하면 5,000마일 또는 6개월마다 교환하세요.";
     return found(spec,source,"specific",note,copy);
    }
   }
@@ -2223,6 +2232,6 @@
       "2010 GRAND VITARA 2.4":"https://charm.li/Suzuki/2010/Grand%20Vitara%202WD%20L4-2.4L/Repair%20and%20Diagnosis/",
       "2010 GRAND VITARA 4WD 2.4":"https://charm.li/Suzuki/2010/Grand%20Vitara%204WD%20L4-2.4L/Repair%20and%20Diagnosis/"
     }[y+" "+s+" "+parseFloat(engine)];
-    if (doc) return found({visit:[7500,0]},doc,"specific","The US normal service table lists a visit every 7,500 miles. Items vary from visit to visit. Severe use can bring work forward. Check the maintenance booklet for calendar limits and the tasks at each visit.|美規一般保養表列出每 7,500 英里保養一次。每次項目不同，嚴苛用車時可能要提早保養。請查閱保養手冊，核對時間限制及各次保養項目。|美规常规保养表列出每 7,500 英里保养一次。每次项目不同，严苛用车时可能要提前保养。请查阅保养手册，核对时间限制及各次保养项目。",{sources:[doc,guide].filter(Boolean)});
+    if (doc) return found({visit:[7500,0]},doc,"specific","The US normal service table lists a visit every 7,500 miles. Items vary from visit to visit. Severe use can bring work forward. Check the maintenance booklet for calendar limits and the tasks at each visit.|美規一般保養表列出每 7,500 英里保養一次。每次項目不同，嚴苛用車時可能要提早保養。請查閱保養手冊，核對時間限制及各次保養項目。|美规常规保养表列出每 7,500 英里保养一次。每次项目不同，严苛用车时可能要提前保养。请查阅保养手册，核对时间限制及各次保养项目。|미국 일반 정비표에 따르면 7,500마일마다 정비를 받으며 방문 시기별로 작업이 다릅니다. 가혹 운행 시 정비 시기가 앞당겨질 수 있습니다. 정비 기한과 방문 시기별 작업은 정비 수첩을 확인하세요.",{sources:[doc,guide].filter(Boolean)});
   }
 });

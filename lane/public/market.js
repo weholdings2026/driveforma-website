@@ -147,8 +147,8 @@ window.LaneMarket=(()=>{
   Honda:{"CIVIC":[2006,2016],"PILOT":[2006,2019],"CR-V":[2007,2017],"ACCORD":[2006,2018],"RIDGELINE":[2006,2023,2022],"ODYSSEY":[2005,2018],"FIT":[2007,2021,2020],"HR-V":[2016,2023],"ELEMENT":[2007,2011,2010],"INSIGHT":[2010,2019,2021],"CR-Z":[2011,2017,2016],"CROSSTOUR":[2012,2016,2015],"S2000":[2006,2010,2009],"PASSPORT":[2019,2019],"PRELUDE":[2026,2026]},
   Acura:{TSX:[2006,2014,2013],CSX:[2007,2012,2011],ILX:[2013,2023,2022],TLX:[2015,2021,2025],MDX:[2007,2022],RDX:[2007,2019],RLX:[2014,2021,2020],RL:[2005,2012,2011],ZDX:[2010,2014,2013],INTEGRA:[2023,2023],ADX:[2025,2025]}
  };
- const minder="Follow the codes on the dashboard first. The car tracks how you drive. Change the oil at least once a year and the brake fluid at least every three years. The numbers below are time limits. Your car may call for service sooner.|請先遵從儀錶提示，系統會按駕駛情況計算。機油最少每年更換一次，煞車油最少每三年更換一次。以下為時間上限，車輛可能提早提示。|请优先遵循仪表提示，系统会根据驾驶情况计算。机油至少每年更换一次，刹车油至少每三年更换一次。以下是时间上限，车辆可能提前提示。";
- const basic="Use this as a reminder to check the service list for your exact model. Each visit can include different work. Follow the manual and any earlier dashboard reminder.|這是查看該車型保養清單的提示。每次保養內容或有不同，請以手冊和較早出現的儀錶提示為準。|这是查看该车型保养清单的提醒。每次保养内容可能不同，请以手册和较早出现的仪表提示为准。";
+ const minder="Follow the codes on the dashboard first. The car tracks how you drive. Change the oil at least once a year and the brake fluid at least every three years. The numbers below are time limits. Your car may call for service sooner.|請先遵從儀錶提示，系統會按駕駛情況計算。機油最少每年更換一次，煞車油最少每三年更換一次。以下為時間上限，車輛可能提早提示。|请优先遵循仪表提示，系统会根据驾驶情况计算。机油至少每年更换一次，刹车油至少每三年更换一次。以下是时间上限，车辆可能提前提示。|계기판 코드를 먼저 확인하세요. 차가 운전 패턴에 따라 정비 시기를 알려 줍니다. 엔진 오일은 적어도 1년에 한 번, 브레이크액은 3년에 한 번 교환하세요. 아래는 최대 기간이며 차량이 더 일찍 정비를 요청할 수 있습니다.";
+ const basic="Use this as a reminder to check the service list for your exact model. Each visit can include different work. Follow the manual and any earlier dashboard reminder.|這是查看該車型保養清單的提示。每次保養內容或有不同，請以手冊和較早出現的儀錶提示為準。|这是查看该车型保养清单的提醒。每次保养内容可能不同，请以手册和较早出现的仪表提示为准。|내 차의 정확한 정비 목록을 확인하기 위한 참고용입니다. 방문할 때마다 작업이 다를 수 있습니다. 사용 설명서를 따르고 계기판에 더 이른 알림이 뜨면 그에 맞춰 정비하세요.";
  function match(r){
   const {market:c,year:y,make:b,model,engine,kind}=r;
   const us=c==="US",ca=c==="CA",s=model.toUpperCase(),ev=kind==="BEV"||kind==="FCEV";
@@ -189,7 +189,7 @@ window.LaneMarket=(()=>{
     spec.cabin=[0,24];
     if(id!=="model3")spec.hepa=[0,36];
    }
-   const note="Rotate earlier if the tread differs by 1.5 mm (2/32 in). Check that the wheels can swap positions. With salted winter roads, service the brake calipers every year or "+(us?"12,500 mi":"20,000 km")+", whichever comes first. Test the brake fluid sooner under heavy braking.|胎紋深度相差 1.5 毫米便提早換位，先確認輪胎能否互換。冬季常在灑鹽路上行車，每年或 "+(us?"12,500 mi":"20,000 km")+" 保養煞車卡鉗，以先到者為準。經常重煞須提早測試煞車油。|胎纹深度相差 1.5 毫米时需提前换位，先确认轮胎能否互换。冬季常在撒盐路面行车，每年或 "+(us?"12,500 mi":"20,000 km")+" 保养制动卡钳，以先到者为准。经常重刹应提前检测刹车油。";
+   const note="Rotate earlier if the tread differs by 1.5 mm (2/32 in). Check that the wheels can swap positions. With salted winter roads, service the brake calipers every year or "+(us?"12,500 mi":"20,000 km")+", whichever comes first. Test the brake fluid sooner under heavy braking.|胎紋深度相差 1.5 毫米便提早換位，先確認輪胎能否互換。冬季常在灑鹽路上行車，每年或 "+(us?"12,500 mi":"20,000 km")+" 保養煞車卡鉗，以先到者為準。經常重煞須提早測試煞車油。|胎纹深度相差 1.5 毫米时需提前换位，先确认轮胎能否互换。冬季常在撒盐路面行车，每年或 "+(us?"12,500 mi":"20,000 km")+" 保养制动卡钳，以先到者为准。经常重刹应提前检测刹车油。|트레드 깊이 차이가 1.5mm(2/32인치)이면 위치 교환을 앞당기세요. 휠 호환성을 먼저 확인하세요. 겨울철 제설제 살포 도로를 주행하면 1년 또는 "+(us?"12,500 mi":"20,000 km")+" 중 먼저 도달할 때 브레이크 캘리퍼를 정비하세요. 급제동이 잦으면 브레이크액을 더 일찍 검사하세요.";
    return found(spec,"https://www.tesla.com/ownersmanual/"+folder+"/en_"+(us||id==="modelx"?"us":"ca")+"/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html","specific",note,{tesla:id});
   }
   if(ca&&b==="Subaru"&&y>=2012&&y<=2026&&!ev&&!kind&&(/^(FORESTER|IMPREZA|LEGACY|OUTBACK|TRIBECA|WRX)\b/.test(s)||y===2018&&/^(BRZ|CROSSTREK)\b/.test(s))){
@@ -210,7 +210,7 @@ window.LaneMarket=(()=>{
     const emissions=m==="Camry"&&y>=2012&&y<=2014&&/4 cyl/.test(engine);
     if(emissions)delete spec.plug;
     if(hybrid)spec.inverter=[150000,180,50000,60];
-    return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。",{emissions});
+    return found(spec,"https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-"+key+"/pdf/"+file+".pdf","specific","Use the specified oil. Check the guide for special driving conditions and extra inspections. Some trips call for earlier oil service.|請用指定機油，依手冊核對特殊行車條件及額外檢查，部分情況需提早換油。|请使用指定机油，按手册核对特殊驾驶条件及额外检查，部分情况需提前换油。|지정된 오일을 사용하세요. 특수 운행 조건과 추가 점검은 안내서를 확인하세요. 운행 방식에 따라 오일 교환을 앞당겨야 할 수 있습니다.",{emissions});
    }
   }
   // Only after year-specific US maintenance guides. T-TT-0262-13 Rev 3,
@@ -241,10 +241,10 @@ window.LaneMarket=(()=>{
     if(/^VENZA\b/.test(s)&&(six&&l===3.5||four&&l===2.7))miles=y<(six?2012:2013)?5000:10000;
     if(/^YARIS\b/.test(s)&&four&&l===1.5)miles=5000;
     if(miles)return found({oil:[miles,0]},"https://static.nhtsa.gov/odi/tsbs/2015/MC-10111400-9999.pdf#page=2","specific",
-     "Toyota’s historical U.S. bulletin covers normal-use oil mileage with the specified oil. Verify time limits, severe use and other work in the model-year guide.|此美國 Toyota 舊版通告僅列正常行車使用指定機油的換油里數。請從當年手冊核對時間上限、嚴苛用車和其他項目。|此美国 Toyota 旧版通告仅列正常行驶使用指定机油的换油里程。请在该年款手册中核对时间上限、严苛用车和其他项目。");
+     "Toyota’s historical U.S. bulletin covers normal-use oil mileage with the specified oil. Verify time limits, severe use and other work in the model-year guide.|此美國 Toyota 舊版通告僅列正常行車使用指定機油的換油里數。請從當年手冊核對時間上限、嚴苛用車和其他項目。|此美国 Toyota 旧版通告仅列正常行驶使用指定机油的换油里程。请在该年款手册中核对时间上限、严苛用车和其他项目。|미국 Toyota의 과거 공지는 지정 오일을 사용한 일반 운행의 교환 거리를 다룹니다. 기간 한도와 가혹 조건, 그 외 작업은 해당 연식 안내서를 확인하세요.");
    }
    return general({visit:[5000,6],rotate:[5000,6]},link,
-    "Many U.S. Toyotas have inspections and tire rotation at these visits. Confirm wheel compatibility and look up the oil interval separately. Lane has not verified your exact model’s schedule.|不少美國 Toyota 會於此週期檢查及輪胎換位。請確認輪胎相容，另查換油週期。尚未核實此型號的完整保養表。|不少美国 Toyota 在该周期检查及轮胎换位。请确认轮胎相容，另查换油周期。尚未核实该车型的完整保养表。");
+    "Many U.S. Toyotas have inspections and tire rotation at these visits. Confirm wheel compatibility and look up the oil interval separately. Lane has not verified your exact model’s schedule.|不少美國 Toyota 會於此週期檢查及輪胎換位。請確認輪胎相容，另查換油週期。尚未核實此型號的完整保養表。|不少美国 Toyota 在该周期检查及轮胎换位。请确认轮胎相容，另查换油周期。尚未核实该车型的完整保养表。|미국 사양 Toyota 차량은 이 시기에 점검과 타이어 위치 교환을 하는 경우가 많습니다. 휠 호환성과 오일 교환 주기는 따로 확인하세요. Lane에서 이 모델의 정확한 일정을 확인하지 못했습니다.");
   }
   if(["Toyota","Lexus"].includes(b)&&!/SUPRA|\b(?:GR\s*)?86\b|FR-S|YARIS IA/.test(s)){
    const url=b==="Toyota"?(ca?"https://www.toyota.ca/en/connect/2026/simple-ways-to-keep-your-car-feeling-new/":"https://www.toyota.com/owners/maintenance-schedule"):(ca?"https://www.lexus.ca/en/electrified/electric-vehicle-ownership/":"https://www.lexus.com/maintenance");

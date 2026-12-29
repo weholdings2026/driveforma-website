@@ -105,7 +105,7 @@ window.LaneToyotaCA=(()=>{
   if(hatchback)marks.brakeMaintenance=[1456,1457,1559,1561,1715,1826,1829].includes(id)?[[32000,0]]:[[32000,0],[64000,0]];
   const label=sedan?"Yaris Sedan":hatchback?"Yaris Hatchback "+r.grade:"Yaris Hatchback";
   return found(q,url,"specific",
-   label+" · Toyota Canada lists oil and filter at each visit. Check time limits and any additional work for your trim.|"+label+" · 加拿大 Toyota 每次保養均列出更換機油和濾芯，請另核對時間上限和各版本的額外項目。|"+label+" · 加拿大 Toyota 每次保养均列出更换机油和机滤，请另核对时间上限和各配置的额外项目。",
+   label+" · Toyota Canada lists oil and filter at each visit. Check time limits and any additional work for your trim.|"+label+" · 加拿大 Toyota 每次保養均列出更換機油和濾芯，請另核對時間上限和各版本的額外項目。|"+label+" · 加拿大 Toyota 每次保养均列出更换机油和机滤，请另核对时间上限和各配置的额外项目。|"+label+" · Toyota Canada는 방문할 때마다 오일과 필터 교환을 지정합니다. 기간 한도와 트림별 추가 작업은 따로 확인하세요.",
    {toyotaCycle:six?"yaris20":"yaris",toyotaMenu:id,toyotaEnd:80000,marks});
  }
  // NRCan may group trims under a transmission, drive, or drive-mode count.
@@ -220,7 +220,7 @@ window.LaneToyotaCA=(()=>{
   }
   if(guide)sources.push(guide);
   return found(q,path,"specific",
-   "Selected RAV4 service items by mileage. Check Toyota’s chart for the full list of fluid changes, equipment-specific work and time limits.|以下列出 RAV4 部分里數保養項目。請查閱 Toyota 保養表，核對換油液、配備相關項目和時間上限。|以下列出 RAV4 部分里程保养项目。请查阅 Toyota 保养表，核对油液更换、配置相关项目和时间上限。",
+   "Selected RAV4 service items by mileage. Check Toyota’s chart for the full list of fluid changes, equipment-specific work and time limits.|以下列出 RAV4 部分里數保養項目。請查閱 Toyota 保養表，核對換油液、配備相關項目和時間上限。|以下列出 RAV4 部分里程保养项目。请查阅 Toyota 保养表，核对油液更换、配置相关项目和时间上限。|RAV4의 주행거리별 주요 정비 항목입니다. 전체 오일·액류 교환 항목, 장비별 작업 및 기간 한도는 Toyota 정비표를 확인하세요.",
    {toyotaCycle:"menu",toyotaMenu:id,toyotaEnd:end,marks,sources,chartNames,rav:true});
  }
  function menu(r){
@@ -304,7 +304,7 @@ window.LaneToyotaCA=(()=>{
   }
   if(v8||v6&&!truck)q.timingBelt=[144000,72];
   return found(q,"https://toyotaspace.com/wp-content/uploads/2025/06/2004-05-Schedule-E.pdf","specific",
-   "Archived Toyota Service Advantage+ chart for 2005. Both visit types include oil and filter. Check the supplement for severe driving.|2005 年 Toyota Service Advantage+ 存檔保養表。兩類保養均包括換機油和濾芯。嚴苛行車請核對手冊附錄。|2005 年 Toyota Service Advantage+ 存档保养表。两类保养均包括更换机油和机滤。严苛行驶请核对手册附录。",
+   "Archived Toyota Service Advantage+ chart for 2005. Both visit types include oil and filter. Check the supplement for severe driving.|2005 年 Toyota Service Advantage+ 存檔保養表。兩類保養均包括換機油和濾芯。嚴苛行車請核對手冊附錄。|2005 年 Toyota Service Advantage+ 存档保养表。两类保养均包括更换机油和机滤。严苛行驶请核对手册附录。|2005년 Toyota Service Advantage+ 정비표입니다. 두 종류의 정비 모두 오일과 필터 교환을 포함합니다. 가혹 조건은 추가 안내서를 확인하세요.",
    {toyotaCycle:"classic"});
  }
  function corollaCE(r,id,found,guide){
@@ -314,7 +314,7 @@ window.LaneToyotaCA=(()=>{
   if(auto)q.at=[96000,0,0,0];else q.mt=[64000,0,0,0];
   const marks={cabin:Array.from({length:9},(_,i)=>[(i+1)*16000,0])};
   return found(q,sources[0],"specific",
-   "Corolla CE sedan. Both visits include oil and filter. Check the Canadian menu for age limits and the full inspection list.|Corolla CE 房車。兩類保養均包括換機油和濾芯。請查加拿大原廠保養表的時間上限及完整檢查項目。|Corolla CE 轿车。两类保养均包括更换机油和机滤。请查加拿大原厂保养表的时间上限及完整检查项目。",
+   "Corolla CE sedan. Both visits include oil and filter. Check the Canadian menu for age limits and the full inspection list.|Corolla CE 房車。兩類保養均包括換機油和濾芯。請查加拿大原廠保養表的時間上限及完整檢查項目。|Corolla CE 轿车。两类保养均包括更换机油和机滤。请查加拿大原厂保养表的时间上限及完整检查项目。|Corolla CE 세단 기준입니다. 두 종류의 정비 모두 오일과 필터 교환을 포함합니다. 기간 한도와 전체 점검 항목은 캐나다 정비표를 확인하세요.",
    {toyotaCycle:"ce",toyotaEnd:144000,toyotaMenu:id,marks,sources:[...sources,guide].filter(Boolean)});
  }
  function classic(r,found){
@@ -371,7 +371,7 @@ window.LaneToyotaCA=(()=>{
   }
   const book=supplements[y]+(y===2011?"":early?"#page=25":"#page=27");
   return found(q,book,"specific",
-   "Oil and filter changes are included at both types of visit. Check the supplement for towing, short trips, dust or mountain driving.|兩類保養都包括換機油和濾芯。拖車、短途、多塵或山路行車另有要求，請核對保養手冊。|两类保养都包括换机油和机滤。拖车、短途、多尘或山区行驶另有要求，请核对保养手册。",
+   "Oil and filter changes are included at both types of visit. Check the supplement for towing, short trips, dust or mountain driving.|兩類保養都包括換機油和濾芯。拖車、短途、多塵或山路行車另有要求，請核對保養手冊。|两类保养都包括换机油和机滤。拖车、短途、多尘或山区行驶另有要求，请核对保养手册。|두 종류의 정비 모두 오일과 필터 교환을 포함합니다. 견인, 단거리, 먼지 또는 산악 주행 시 추가 안내서를 확인하세요.",
    {toyotaCycle:"classic",pumpCheck:y>=2014&&/^COROLLA(?!MATRIX)/.test(v)&&e.startsWith("1.8 L")});
  }
 
@@ -432,7 +432,7 @@ window.LaneToyotaCA=(()=>{
   }
   const label=y+" "+edition;
   return found(q,sources[0],"specific",
-   "Toyota Canada chart for "+label+". Confirm your trim and any time limits with Toyota. Rotate only matching tires.|依據加拿大 Toyota "+label+" 保養表。請向原廠確認車型和時間上限，只為規格相容的輪胎換位。|依据加拿大 Toyota "+label+" 保养表。请向原厂确认车型和时间上限，仅为规格相容的轮胎换位。",
+   "Toyota Canada chart for "+label+". Confirm your trim and any time limits with Toyota. Rotate only matching tires.|依據加拿大 Toyota "+label+" 保養表。請向原廠確認車型和時間上限，只為規格相容的輪胎換位。|依据加拿大 Toyota "+label+" 保养表。请向原厂确认车型和时间上限，仅为规格相容的轮胎换位。|Toyota Canada의 "+label+" 정비표입니다. 트림과 기간 한도를 Toyota에 확인하고 호환되는 타이어끼리만 위치를 바꾸세요.",
    {toyotaCycle:gr?"gr86":cor?"grCorolla":"coupe",toyotaMenu:id,toyotaEnd:end,marks,sources:[...sources,guide].filter(Boolean)});
  }
 
@@ -461,7 +461,7 @@ window.LaneToyotaCA=(()=>{
     }
    }
    return found(q,charts[0].sources[0],"specific",
-    "Items shared by the listed trims. Choose your trim for its chart. Check time limits separately.|列出各版本共有的項目。選擇版本可查閱相應保養表，另請核對時間上限。|列出各配置共有的项目。选择配置可查阅相应保养表，另请核对时间上限。",
+    "Items shared by the listed trims. Choose your trim for its chart. Check time limits separately.|列出各版本共有的項目。選擇版本可查閱相應保養表，另請核對時間上限。|列出各配置共有的项目。选择配置可查阅相应保养表，另请核对时间上限。|표시된 트림에 공통으로 적용되는 항목입니다. 내 차의 트림을 선택해 해당 정비표를 확인하세요. 기간 한도는 따로 확인하세요.",
     {toyotaCycle:yaris?"yaris":rav?"menu":"electric",toyotaEnd:end,marks,rav:!!rav,chartNames:Object.keys(m),sources:[...charts.map(x=>x.sources[0]),guide].filter(Boolean)});
   }
   if([389,390,480,481].includes(id))return corollaCE(r,id,found,guide);
@@ -497,8 +497,8 @@ window.LaneToyotaCA=(()=>{
     marks[key]=Array.from({length:Math.floor(end/step)},(_,i)=>byAge?[0,(i+1)*step]:[(i+1)*step,0]);
    }
    return found(q,menuBase+menus[id],"specific",byAge?
-    "This Toyota menu lists jobs by age. Add the first month on the road for dates. Check the distance limits separately.|這份 Toyota 保養表按車齡列出項目。請填寫首次上路年月，另核對里數上限。|这份 Toyota 保养表按车龄列出项目。请填写首次上路年月，另核对里程上限。":
-    "These jobs follow Toyota’s distance chart. Check time limits separately. Rotate only compatible tires.|項目依 Toyota 里數表列出，請另核對時間上限。只為規格相容的輪胎換位。|项目按 Toyota 里程表列出，请另核对时间上限。仅为规格相容的轮胎换位。",
+    "This Toyota menu lists jobs by age. Add the first month on the road for dates. Check the distance limits separately.|這份 Toyota 保養表按車齡列出項目。請填寫首次上路年月，另核對里數上限。|这份 Toyota 保养表按车龄列出项目。请填写首次上路年月，另核对里程上限。|차령에 따른 Toyota 정비표입니다. 날짜를 보려면 처음 운행한 연월을 입력하세요. 주행거리 한도는 따로 확인하세요.":
+    "These jobs follow Toyota’s distance chart. Check time limits separately. Rotate only compatible tires.|項目依 Toyota 里數表列出，請另核對時間上限。只為規格相容的輪胎換位。|项目按 Toyota 里程表列出，请另核对时间上限。仅为规格相容的轮胎换位。|Toyota의 주행거리별 정비표입니다. 기간 한도는 따로 확인하세요. 호환되는 타이어끼리만 위치를 바꾸세요.",
     {toyotaCycle:byAge?"age":ev?"electric":"menu",toyotaMenu:id,toyotaEnd:end,marks});
   }
   if(!ev&&y>=2016&&y<=2027&&(!k||k==="HEV"||k==="PHEV")&&/^(?:4RUNNER|AVALON|C-HR|CAMRY|COROLLA|CROWN|(?:GRAND )?HIGHLANDER|LAND CRUISER|PRIUS|RAV4|SEQUOIA|SIENNA|TACOMA|TUNDRA|VENZA)\b/.test(name)){
@@ -507,13 +507,13 @@ window.LaneToyotaCA=(()=>{
     airCheck:[8000,6],cabinCheck:[8000,6],oil:[16000,12],brakeMeasure:[32000,24],
     batteryCheck:[32000,24],valveCheck:[32000,24],steering:[32000,24],suspension:[32000,24],brakeFluid:[48000,0]};
    return found(q,cycle,"brand",
-    "Typical Toyota Canada cycle for normal use. Lane hasn’t verified this exact configuration. Confirm the oil specification, brake fluid timing and any extra work for towing, dust or short trips in Toyota’s menu.|加拿大 Toyota 一般行車週期，尚未核實此具體配置。請查原廠保養表，確認機油規格、煞車油週期及拖車、多塵或短程行駛的額外要求。|加拿大 Toyota 一般行驶周期，尚未核实此具体配置。请查原厂保养表，确认机油规格、制动液周期及拖车、多尘或短途行驶的额外要求。",
+    "Typical Toyota Canada cycle for normal use. Lane hasn’t verified this exact configuration. Confirm the oil specification, brake fluid timing and any extra work for towing, dust or short trips in Toyota’s menu.|加拿大 Toyota 一般行車週期，尚未核實此具體配置。請查原廠保養表，確認機油規格、煞車油週期及拖車、多塵或短程行駛的額外要求。|加拿大 Toyota 一般行驶周期，尚未核实此具体配置。请查原厂保养表，确认机油规格、制动液周期及拖车、多尘或短途行驶的额外要求。|캐나다 Toyota의 일반 운행 기준입니다. Lane에서 이 차량 사양의 정확한 주기는 확인하지 못했습니다. 오일 규격과 브레이크액 교환 시기, 견인·먼지·단거리 운행 시 추가 작업은 Toyota 정비표를 확인하세요.",
     {toyotaCycle:"general",sources:[cycle,fluids,guide]});
   }
   if(!ev&&y>=2006&&y<=2007){
    const dealer="https://www.newmarkettoyota.ca/oil-changes/",service="https://www.toyota.ca/en/owners/service/";
    return found({visit:[8000,6],oil:[8000,6],tires:[8000,6],airCheck:[8000,0],cabinIfFitted:[16000,12]},dealer,"brand",
-    "Oil timing comes from a Canadian dealer. Tire and filter guidance is from Toyota Canada. Lane hasn’t verified the complete factory menu for this vehicle.|換油週期來自加拿大經銷商。輪胎及濾芯指引來自加拿大 Toyota，尚未核實此車的完整原廠保養表。|换油周期来自加拿大经销商。轮胎及滤芯指引来自加拿大 Toyota，尚未核实此车的完整原厂保养表。",
+    "Oil timing comes from a Canadian dealer. Tire and filter guidance is from Toyota Canada. Lane hasn’t verified the complete factory menu for this vehicle.|換油週期來自加拿大經銷商。輪胎及濾芯指引來自加拿大 Toyota，尚未核實此車的完整原廠保養表。|换油周期来自加拿大经销商。轮胎及滤芯指引来自加拿大 Toyota，尚未核实此车的完整原厂保养表。|오일 교환 시기는 캐나다 딜러, 타이어와 필터 안내는 Toyota Canada 자료를 따랐습니다. Lane에서 이 차량의 전체 제조사 정비표를 확인하지 못했습니다.",
     {dealerGuide:true,sources:[dealer,service,guide].filter(Boolean)});
   }
  }

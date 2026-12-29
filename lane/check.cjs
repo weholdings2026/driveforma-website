@@ -2184,6 +2184,11 @@ async function tests(files,origin="https://preview.example"){
  const eight05=canadianToyota(2005,"4Runner 4X4","4.7 L · 8 cyl","A5","4WD");
  ok(!six05.rules.timingBelt&&six05.rules.plug[0]===48000&&!six05.rules.cabin&&six05.rules.transfer[0]===64000,"2005 4Runner V6");
  ok(eight05.rules.timingBelt[1]===72&&eight05.rules.plug[0]===192000,"2005 4Runner V8");
+ const languageChoice=(select,i)=>{
+   const value=["en","tc","sc","ko"][i];
+   ok(select.children[i]?.value===value,"available language "+value);
+   select.value=value;select.onchange();
+ };
  class El{
   constructor(n){this.name=n;this.children=[];this.attrs={};this.textContent="";this.value="";this.hidden=false;this.disabled=false}
   append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n}
@@ -2220,7 +2225,7 @@ async function tests(files,origin="https://preview.example"){
  const active=()=>serviceButtons().find(b=>b.attrs["aria-current"]==="true")?.value;
  const filter=q=>{h("search").value=q;h("search").oninput();return serviceButtons().map(b=>b.value).join(",")};
  const apiNames=new Function(files["catalogue.js"]+";return new Map(catalog.map(s=>[s.key,s.names]))")();
- ok(!files["index.html"].includes("<select"),"readers use search instead of a dropdown");
+ ok(!files["index.html"].replace(/<select id="ln-langs"[^>]*>/,"").includes("<select")&&files["index.html"].includes('<select id="ln-langs"'),"native language control, service directory stays searchable");
  ok(!h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"bare link opens landing");
  ok(h("tagline").textContent==="Car service, explained.","Lane footer tagline");
  const links=[...files["index.html"].matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map(m=>m[1]);
@@ -2243,7 +2248,7 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-demo-motion");
  const stories=[["Catch wear early","及早發現磨損","及早发现磨损"],["Keep grit out","隔走油中雜質","滤掉油中杂质"],["Go the distance","讓愛車走得更遠","让爱车跑得更远"]];
  for(let l=0;l<3;l++){
-  h("langs").children[l].onclick();
+  languageChoice(h("langs"),l);
   const cn=["Know what you’re","保養費，","保养费，"][l];
   ok(h("title-start").textContent.includes(cn),"localised headline");
   ok(h("try").textContent===["Browse services","查看保養項目","查看保养项目"][l]&&h("browse").textContent===h("try").textContent,"CTA");
@@ -2274,12 +2279,12 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-wl-motion");
  const cards=()=>h("wl-grid").children;
  const lightSearch=q=>{h("wl-query").value=q;h("wl-query").oninput();return cards().map(c=>c.attrs["data-light"])};
- for(const [l,suffix] of ["","-tc","-sc"].entries()){
+ for(const [l,suffix] of ["","-tc","-sc","-ko"].entries()){
   go("#lights"+suffix);
   ok(!h("lights").hidden&&!h("wl-body").hidden&&h("home").hidden&&h("client").hidden&&h("incomplete").hidden,"dashboard route");
-  ok(h("langs").children[l].attrs["aria-pressed"]==="true"&&h("browse").href==="#services"+suffix,"dashboard locale");
-  const symbolHeading=["Dashboard symbols","儀錶板符號","仪表盘符号"][l];
-  for(const key of ["quick-lights","lights-link","lights-cta","wl-kicker"])ok(h(key).textContent===symbolHeading,"symbol navigation "+key);
+  ok(h("langs").value===["en","tc","sc","ko"][l]&&h("browse").href==="#services"+suffix,"dashboard locale");
+  const symbolHeading=["Dashboard symbols","儀錶板符號","仪表盘符号","계기판 경고등"][l];
+  for(const key of ["quick-lights","lights-link","lights-cta","wl-kicker"])ok(h(key).textContent===(key==="quick-lights"?["Dashboard lights","儀錶板燈號","仪表盘灯号","계기판 경고등"][l]:symbolHeading),"symbol navigation "+key);
   ok(h("wl-query").attrs["aria-label"].includes(l?symbolHeading:"dashboard symbols"),"symbol search in each language");
   const all=[...cards()];
   ok(all.length===51&&new Set(all.map(c=>c.attrs["data-light"])).size===51,"distinct dashboard symbols");
@@ -2291,11 +2296,11 @@ async function tests(files,origin="https://preview.example"){
    artwork.add(svg);
    const title=face.children[1].children[0].textContent;
    ok(title.length>1&&action.textContent.length>=10&&detail.children[1].textContent.length>=12,"action and meaning "+id);
-   ok(l===0||[title,action.textContent,detail.children[1].textContent].every(t=>/[\u3400-\u9fff]/.test(t)),"locale "+id);
+   ok(l===0||[title,action.textContent,detail.children[1].textContent].every(t=>(l===3?/[가-힣]/:/[\u3400-\u9fff]/).test(t)),"locale "+id);
    if(["cruise","adaptive","distance","steering"].includes(id)){
     const pair=detail.children[2].children;
     ok(pair.length===2&&pair[0].children[0].innerHTML!==pair[1].children[0].innerHTML,"distinct examples "+id);
-    ok(pair.every(c=>!c.children[0].innerHTML.includes("undefined")&&(l===0||/[\u3400-\u9fff]/.test(c.children[2].textContent))),"translated examples "+id);
+    ok(pair.every(c=>!c.children[0].innerHTML.includes("undefined")&&(l===0||(l===3?/[가-힣]/:/[\u3400-\u9fff]/).test(c.children[2].textContent))),"translated examples "+id);
    }
    await detail.children[detail.children.length-2].onclick();
    const route="#lights-"+id+suffix;
@@ -2321,13 +2326,13 @@ async function tests(files,origin="https://preview.example"){
  ok(!lightSearch("qqzz").length&&!h("wl-empty").hidden,"dashboard empty state");
  home.click("ln-wl-clear");ok(cards().length===51,"restore lamps");
  h("wl-filters").children[1].onclick();ok(cards().length<51&&cards().every(c=>c.children[0].children[0].innerHTML.includes("wl-red")),"colour filter");
- lightSearch("triangle");h("langs").children[1].onclick();
+ lightSearch("triangle");languageChoice(h("langs"),1);
  ok(cards().length===1&&cards()[0].attrs["data-light"]==="master"&&h("wl-query").value==="triangle","retain search and colour on translation");
  go("#lights");
  home.click("ln-wl-mode");
  ok(cards().length===51&&cards()[0].href==="#lights-cel","shape gallery");
  lightSearch("tpm");ok(cards().length===1&&cards()[0].href==="#lights-tpms","filter symbols by shape");
- h("langs").children[1].onclick();
+ languageChoice(h("langs"),1);
  ok(cards()[0].href==="#lights-tpms-tc","localized shape link");
  go(cards()[0].href);ok(cards()[0].attrs["data-light"]==="tpms"&&cards()[0].children[2].open,"shape opens detail");
  go(h("wl-all").href);ok(cards().length===51&&cards()[0].href==="#lights-cel-tc","back to all symbols");
@@ -2379,7 +2384,7 @@ async function tests(files,origin="https://preview.example"){
  ok(h("art").innerHTML.includes(apiNames.get("bf")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
- h("langs").children[1].onclick();ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
+ languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
  ok(serviceButtons().length===34,"escape clears search");
  for(const code of apiNames.keys()){
@@ -2453,15 +2458,15 @@ async function tests(files,origin="https://preview.example"){
  c.click("ln-next");ok(el("art").innerHTML.includes("Rear differential"),"next");
  ok(el("shell").attrs["data-paused"]==="true","respect pause on next topic");
  c.click("ln-replay");ok(el("shell").attrs["data-paused"]==="false"&&el("replay").textContent==="Pause","resume");
- el("langs").children[1].onclick();ok(el("art").innerHTML.includes("後差速器"),"TC");
- el("langs").children[2].onclick();ok(el("art").innerHTML.includes("后差速器"),"SC");
+ languageChoice(el("langs"),1);ok(el("art").innerHTML.includes("後差速器"),"TC");
+ languageChoice(el("langs"),2);ok(el("art").innerHTML.includes("后差速器"),"SC");
  c.click("ln-continue");ok(el("art").innerHTML.includes("空调滤芯"),"next3");
  c.window.location.hash="#2E25M9FRK";c.window.hashchange();ok(el("client").hidden&&!el("incomplete").hidden,"truncated");
  click("new");ok(g("name").value===""&&g("year").value===""&&!g("text").value&&g("copy").disabled,"reset");
  check("db");check("bt");ok(g("total").textContent==="1"&&g("preview").href.endsWith("XXT1"),"conflicting belts");
  g("name").value="陳小明";g("name").oninput();
  ok(g("name").value==="陳小明","CJK names");g("name").value="陳小明789";g("name").oninput();ok(g("name").value==="陳小明","invalid name edit");
- g("name").value="Alan";g("name").oninput();sel("model","M5");sel("year","2023");check("cf");g("langs").children[1].onclick();await click("link");ok(nav.text===guideURL+"#2T23M5KT2",nav.text);await click("copy");ok(nav.text.startsWith("Alan")&&nav.text.endsWith("M5KT2"),"greeting");
+ g("name").value="Alan";g("name").oninput();sel("model","M5");sel("year","2023");check("cf");languageChoice(g("langs"),1);await click("link");ok(nav.text===guideURL+"#2T23M5KT2",nav.text);await click("copy");ok(nav.text.startsWith("Alan")&&nav.text.endsWith("M5KT2"),"greeting");
  click("paste-open");click("two");click("import");ok(!g("review").hidden&&g("copy").disabled&&g("preview").href===live,"review first");
  sel("status","ready");await click("link");ok(nav.text===live,"first");
  g("rows").children.at(-1).onclick();ok(g("copy").disabled&&g("name").value==="Alex","batch");
@@ -2503,12 +2508,15 @@ async function tests(files,origin="https://preview.example"){
  rejectInvalid(g("cca-rated"),4);rejectInvalid(g("cca-tested"),4);
   fillCCA("rated","600");ok(g("copy").disabled&&g("preview").hidden&&!g("text").value,"partial battery test");
  fillCCA("tested","400");ok(!g("copy").disabled&&g("preview").href===guideURL+"#2EXXXXV1c06000400"&&g("cca-summary").textContent.includes("66.67%"),"advisor CCA preview");
+ languageChoice(g("langs"),3);
+ ok(g("preview").href===guideURL+"#2KXXXXV1c06000400"&&g("text").value.includes("안녕하세요"),"Korean advisor message and link");
+ languageChoice(g("langs"),0);
  const batteryHash="#2E25M5V1c06000400",reader=run("index.html",batteryHash),result=reader.get("ln-battery");
  ok(!result.hidden&&reader.get("ln-person").textContent==="Your 2025 CX-5"&&result.children[2].textContent.includes("replacement review"),"test results with vehicle");
- for(const l of [0,1,2]){
-  reader.get("ln-langs").children[l].onclick();
+ for(const l of [0,1,2,3]){
+  languageChoice(reader.get("ln-langs"),l);
   ok(result.children[0].children.map(c=>c.children[1].textContent).join()==="600,400,66.67%"&&result.children[1].textContent.includes("200 CCA"),"translated readings "+l);
-  const hash=batteryHash.replace("#2E","#2"+"ETS"[l]);
+  const hash=batteryHash.replace("#2E","#2"+"ETSK"[l]);
   ok(api.encodeGuide(api.decodeGuide(hash))===hash,"CCA link translation "+l);
  }
  for(const bad of [batteryHash.slice(0,-1),batteryHash+"1","#2E25M5V1c00000400","#2E25M5K1c06000400"])ok(!api.decodeGuide(bad),"bad readings "+bad);
@@ -2561,7 +2569,7 @@ async function tests(files,origin="https://preview.example"){
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"single-axle text is not silently expanded");
  const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
  ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===30,"full guide including extra brake service");
- let n=0;for(const lang of [0,1,2])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
+ let n=0;for(const lang of [0,1,2,3])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);
    const output=api.decodeGuide(hash);
@@ -2571,23 +2579,23 @@ async function tests(files,origin="https://preview.example"){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
      const text=id=>test.get("ln-"+id).textContent;
      ok(!test.get("ln-signs").open&&!text("symptoms-title").includes("What you might notice"),"symptoms are secondary "+c.key);
-     if(["al","bf","oc","of","co","ti","wb"].includes(c.key))ok(/stop safely|pull over|停車|停车/i.test(text("wait")),"visible safety "+c.key+" "+lang);
+     if(["al","bf","oc","of","co","ti","wb"].includes(c.key))ok(/stop safely|pull over|停車|停车|정차|멈추|세우/i.test(text("wait")),"visible safety "+c.key+" "+lang);
      ok(text("symptoms").length>=(lang?20:60)&&!text("symptoms").includes("undefined"),"symptoms "+c.key+" "+lang);
      ok(test.get("ln-shift").hidden===!["at","mt"].includes(c.key),"shift advice only on transmissions");
-     if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯"][lang]:["synchronizer","同步環","同步环"][lang]),"what a fluid service can fix");
+     if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗","세척"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯","필터"][lang]:["synchronizer","同步環","同步环","동기화 링"][lang]),"what a fluid service can fix");
      ok(test.get("ln-damper").hidden===(c.key!=="bt"),"hydraulic damper only for tensioner");
-     if(c.key==="bt")ok(text("damper-text").includes(["seal","油封","油封"][lang]),"explain tensioner oil seal");
-     if(["fm","fr","rm","rr","bs"].includes(c.key))ok(/vibrat|震動|振动/.test(text("symptoms")),"brake vibration "+c.key);
-     ok(text("why-title").endsWith(lang?"？":"?")&&text("why-title").length>5,"customer question "+c.key);
+     if(c.key==="bt")ok(text("damper-text").includes(["seal","油封","油封","밀봉"][lang]),"explain tensioner oil seal");
+     if(["fm","fr","rm","rr","bs"].includes(c.key))ok(/vibrat|震動|振动|진동|떨/.test(text("symptoms")),"brake vibration "+c.key);
+     ok(text("why-title").endsWith(lang===1||lang===2?"？":"?")&&text("why-title").length>5,"customer question "+c.key);
      for(const id of ["why","benefit","wait"])ok(text(id).length>=(lang?24:105)&&!text(id).includes("undefined"),"detail "+c.key+" "+lang+" "+id);
      if(["fr","rr"].includes(c.key)){
-      ok(text("why").includes(["surface rust","浮鏽","浮锈"][lang])&&text("why").includes(["minimum thickness after machining","車削後最低厚度","车削后最低厚度"][lang]),"machining and rust limits "+c.key);
-      ok(text("benefit").includes(["discard limit","報廢極限","报废极限"][lang]),"discard limit "+c.key);
+      ok(text("why").includes(["surface rust","浮鏽","浮锈","생긴 녹"][lang])&&text("why").includes(["minimum thickness after machining","車削後最低厚度","车削后最低厚度","연마 후 최소 두께"][lang]),"machining and rust limits "+c.key);
+      ok(text("benefit").includes(["discard limit","報廢極限","报废极限","사용 한계 두께"][lang]),"discard limit "+c.key);
      }
      ok(art.includes(c.names[lang]),"single art");
      if(c.key==="me"){
       ok(art.includes("PFI")&&art.includes("GDI")&&(art.match(/<svg /g)||[]).length===2,"compare both injectors");
-      ok(art.includes("ln-mist")&&art.includes(["Carbon","積碳","积碳"][lang])&&!/undefined|NaN/.test(art),"show fuel path and deposits");
+      ok(art.includes("ln-mist")&&art.includes(["Carbon","積碳","积碳","탄소 퇴적물"][lang])&&!/undefined|NaN/.test(art),"show fuel path and deposits");
      }
      if(c.key==="ma"&&!lang)ok(text("what").includes("too little fuel")&&text("wait").includes("fill-up"),"MAF correction and cost");
      const actors=[...art.matchAll(/class="(ln-[a-z]+)"/g)].map(m=>m[1]).filter(k=>k!=="ln-mechanism"&&k!=="ln-bob");
@@ -2737,14 +2745,14 @@ async function tests(files,origin="https://preview.example"){
  recInput[0].value="60,000";recInput[0].oninput();recInput[1].value="2025-04";
  walk(record).find(n=>n.textContent==="Apply").onclick();
  ok(tree().some(n=>n.textContent.includes("124,000")),"record adjusts timeline");
- planner.get("ln-langs").children[1].onclick();
+ languageChoice(planner.get("ln-langs"),1);
  ok(tree().some(n=>n.textContent==="更換火花塞")&&query(n=>n.textContent==="保養包括哪些項目"),"TC plan");
  mw.location.hash="#services-sp-sc";mw.hashchange();
  ok(planner.get("ln-timing").children.some(n=>n.textContent.includes("64,000")),"linked plug interval");
  mw.location.hash="#maintenance-sc";mw.hashchange();
  ok(tree().some(n=>n.textContent==="更换火花塞")&&query(n=>n.textContent==="保养包含哪些项目"),"SC plan");
  ok(tree().every(n=>!String(n.textContent).includes("undefined")),"defined labels");
- planner.get("ln-langs").children[0].onclick();
+ languageChoice(planner.get("ln-langs"),0);
  const hasText=s=>walk(query(n=>n.id==="mx-results")).some(n=>n.textContent.includes(s));
  for(const c of api.catalog)for(const langSuffix of ["","-tc","-sc"]){
   const detail=run("index.html","#services-"+c.key+langSuffix);
@@ -2780,10 +2788,27 @@ async function tests(files,origin="https://preview.example"){
  mw.fetch=async()=>reply({...cx,Model:"CX-50",ModelYear:"2022"});
  await look("JM3KFBCD4S0000000");
  ok(control("model").value==="CX-5"&&query(n=>n.textContent.includes("No match")),"reject conflicting model year");
- mw.fetch=async()=>reply({...sample,ErrorCode:"6,14"});
+ mw.fetch=async()=>reply({...sample,ErrorCode:"6,11,14"});
  await look("4S3GKAB69J3000000");ok(control("make").value==="Mazda","reject decoder errors");
  mw.fetch=async()=>{throw Error("offline")};
  await look("4S3GKAB69J3000000");ok(query(n=>n.textContent.includes("lookup is unavailable"))&&control("make").value==="Mazda","manual fallback");
+ query(n=>n.textContent==="Reset").onclick();
+ await look("4S3GKAB69J3000000");
+ ok(control("year").value==="2018"&&!control("make").value&&query(n=>n.textContent.includes("Model year only")),"offline year from a validated VIN");
+ mw.fetch=async()=>reply({...sample,ErrorCode:"6,14",Model:"",Trim:"N/A"});
+ await look("4S3GKAB69J3000000");
+ ok(control("year").value==="2018"&&control("make").value==="Subaru"&&!control("model").value&&control("gear").value==="manual"&&control("drive").value==="AWD","partial VIN with known make and transmission");
+ ok(query(n=>n.className?.includes("mx-needed")&&n.textContent==="Model"),"highlight missing model");
+ choose("model","Impreza 4-Door AWD");
+ ok(control("gear").value==="manual"&&control("engine").value==="2.0 L · 4 cyl","keep decoded gear when driver fills model");
+ choose("gear","auto");languageChoice(planner.get("ln-langs"),3);
+ ok(control("gear").value==="auto"&&control("model").value==="Impreza 4-Door AWD","manual override survives a language switch");
+ languageChoice(planner.get("ln-langs"),0);
+ mw.fetch=async()=>reply({...sample,ModelYear:"",Make:"",TransmissionStyle:""});
+ await look("4S3GKAB69J3000000");
+ ok(control("year").value==="2018"&&!control("make").value,"retain validated model year");
+ choose("make","Subaru");
+ ok(control("model").value==="Impreza 4-Door AWD"&&!control("gear").value&&query(n=>n.className?.includes("mx-needed")&&n.textContent==="Transmission"),"complete only unknown transmission");
  let release;
  mw.fetch=()=>new Promise(r=>{release=r});
  const delayed=look("4S3GKAB69J3000000");choose("year","2024");release(reply(sample));await delayed;
@@ -2800,6 +2825,16 @@ async function tests(files,origin="https://preview.example"){
  await look("2T3P1RFV6PC000000");
  ok(control("model").value==="RAV4 AWD"&&control("grade").value==="XLE","VIN resolves matching trim across stop/start versions");
  delete mw.fetch;
+ }
+ {
+  const ko=run("index.html","#ko"),getKo=id=>ko.get("ln-"+id);
+  ok(getKo("shell").lang==="ko-KR"&&getKo("language-code").textContent==="KO"&&getKo("langs").children.length===4,"Korean landing menu");
+  ok(getKo("quick-plan").href==="#maintenance-ko"&&getKo("quick-plan").textContent==="내 차 정비 일정","Korean schedule link");
+  ko.window.location.hash="#services-sp-ko";ko.window.hashchange();
+  getKo("search").value="점화";getKo("search").oninput();
+  ok(getKo("list").children.length>0&&getKo("what").textContent.match(/[가-힣]/),"Korean search and article");
+  ko.window.location.hash="#lights-ko";ko.window.hashchange();getKo("wl-query").value="공기압";getKo("wl-query").oninput();
+  ok(getKo("wl-grid").children.some(card=>card.attrs["data-light"]==="tpms"),"Korean dashboard search");
  }
  const startPlan=(market,year,brand,model)=>{
   query(n=>n.textContent==="Reset").onclick();
@@ -2822,6 +2857,9 @@ async function tests(files,origin="https://preview.example"){
  }
  ok(at(31247)[1].includes("Measure brake wear"),"Next service beyond a random odometer");
  startPlan("CA","2021","Toyota","RAV4 AWD");choose("grade","XLE");
+ setOdo("98327");schedule();languageChoice(planner.get("ln-langs"),3);
+ ok(hasText("참고용 안내")&&hasText("최초 운행 연월")&&hasText("98,327 km")&&!tree().some(n=>String(n.textContent).includes("undefined")),"Korean schedule retains inputs");
+ languageChoice(planner.get("ln-langs"),0);
  ok(at(159700)[1].includes("coolant")&&hasText("160,000 km"),"XLE coolant milestone");
  ok(at(192000)[0].includes("Replace spark plugs")&&milestones()[0].includes("Change transfer case oil")&&milestones()[1].includes("vacuum pump"),"XLE 192k and 200k");
  ok(at(240000).length===2&&hasText("Typical visits beyond this chart")&&!milestones()[0].includes("transfer case"),"General reminders after final chart, no unverified additions");

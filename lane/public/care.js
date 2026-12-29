@@ -2,15 +2,15 @@
 // The landing stories explain the benefit of maintenance. Customer guides retain their own cutaways.
 const laneCare = (() => {
  const stories=[
-  {title:["Catch wear early","及早發現磨損","及早发现磨损"],
-   text:["A routine inspection can spot a worn belt or an uneven tire before it interrupts your trip.","定期檢查可及早發現皮帶老化或輪胎磨損不均，減少旅程中途受阻的機會。","定期检查可及早发现皮带老化或轮胎磨损不均，减少旅程中断的风险。"],
-   alt:["A car rises on a workshop lift as a magnifying glass checks a tire.","升降台升起汽車，放大鏡檢視輪胎。","举升机升起汽车，放大镜检查轮胎。"]},
-  {title:["Keep grit out","隔走油中雜質","滤掉油中杂质"],
-   text:["As oil circulates, the filter traps tiny particles that could scratch moving engine parts.","機油循環時，濾芯截留細小雜質，減少引擎活動零件被刮傷的機會。","机油循环时，滤芯截留细小杂质，降低发动机活动部件被划伤的风险。"],
-   alt:["In a cutaway oil filter, grit stays in the pleats while clean oil travels to a piston.","機油濾芯剖面顯示雜質被隔紙截留，清潔的機油流向活塞。","机油滤芯剖面显示杂质被滤纸截留，清洁的机油流向活塞。"]},
-  {title:["Go the distance","讓愛車走得更遠","让爱车跑得更远"],
-   text:["Keeping up with scheduled care helps parts last longer and reduces the chance of a roadside breakdown.","按時保養有助延長零件壽命，減少愛車在路上拋錨的機會。","按时保养有助于延长零件寿命，降低车辆半路抛锚的风险。"],
-   alt:["A smiling car passes a service stop and heads into the mountains.","微笑的小車駛過保養站，向山區進發。","微笑的小车驶过保养站，向山区进发。"]}
+  {title:["Catch wear early","及早發現磨損","及早发现磨损","마모를 미리 발견해요"],
+   text:["A routine inspection can spot a worn belt or an uneven tire before it interrupts your trip.","定期檢查可及早發現皮帶老化或輪胎磨損不均，減少旅程中途受阻的機會。","定期检查可及早发现皮带老化或轮胎磨损不均，减少旅程中断的风险。","정기 점검을 받으면 벨트 마모나 타이어 편마모를 주행 중 문제가 생기기 전에 발견할 수 있어요."],
+   alt:["A car rises on a workshop lift as a magnifying glass checks a tire.","升降台升起汽車，放大鏡檢視輪胎。","举升机升起汽车，放大镜检查轮胎。","정비용 리프트가 자동차를 들어 올리고 돋보기로 타이어를 확인합니다."]},
+  {title:["Keep grit out","隔走油中雜質","滤掉油中杂质","불순물을 걸러 내요"],
+   text:["As oil circulates, the filter traps tiny particles that could scratch moving engine parts.","機油循環時，濾芯截留細小雜質，減少引擎活動零件被刮傷的機會。","机油循环时，滤芯截留细小杂质，降低发动机活动部件被划伤的风险。","엔진 오일이 순환하는 동안 필터가 움직이는 부품에 흠집을 낼 수 있는 작은 입자를 걸러 줍니다."],
+   alt:["In a cutaway oil filter, grit stays in the pleats while clean oil travels to a piston.","機油濾芯剖面顯示雜質被隔紙截留，清潔的機油流向活塞。","机油滤芯剖面显示杂质被滤纸截留，清洁的机油流向活塞。","오일 필터 단면에서 불순물은 여과지 주름에 남고 깨끗한 오일은 피스톤으로 흐릅니다."]},
+  {title:["Go the distance","讓愛車走得更遠","让爱车跑得更远","더 오래, 더 멀리 달려요"],
+   text:["Keeping up with scheduled care helps parts last longer and reduces the chance of a roadside breakdown.","按時保養有助延長零件壽命，減少愛車在路上拋錨的機會。","按时保养有助于延长零件寿命，降低车辆半路抛锚的风险。","정비 일정을 지키면 부품을 더 오래 쓰고 주행 중 고장 위험을 줄일 수 있어요."],
+   alt:["A smiling car passes a service stop and heads into the mountains.","微笑的小車駛過保養站，向山區進發。","微笑的小车驶过保养站，向山区进发。","미소 짓는 자동차가 정비소를 지나 산으로 향합니다."]}
  ];
  const defs='<defs>'+[
   ["paint","#fff","#e4e9ff","#aaa6ff","#6462d1"],["glass","#455f86","#253a5b","#0e192f"],["rim","#fff","#c8ddf2","#6881a2"],

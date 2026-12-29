@@ -197,12 +197,12 @@
       if(ambiguous||!engineKnown)delete rules.plug;
       else if(alt)rules.plug=turboPlug;
      }
-     let note="Selected items for normal use. A dashboard reminder may call for service sooner. Check Kia’s severe-use table for the conditions that apply to each item.|以下為一般行駛的部分保養項目。儀錶可能會提早提示保養。請查閱 Kia 的嚴苛使用保養表，核對各項目的適用條件。|以下为常规驾驶的部分保养项目。仪表可能会提前提示保养。请查阅起亚的严苛工况保养表，核对各项目的适用条件。";
+     let note="Selected items for normal use. A dashboard reminder may call for service sooner. Check Kia’s severe-use table for the conditions that apply to each item.|以下為一般行駛的部分保養項目。儀錶可能會提早提示保養。請查閱 Kia 的嚴苛使用保養表，核對各項目的適用條件。|以下为常规驾驶的部分保养项目。仪表可能会提前提示保养。请查阅起亚的严苛工况保养表，核对各项目的适用条件。|일반 주행 기준의 일부 정비 항목입니다. 계기판에 정비 알림이 더 일찍 뜰 수 있습니다. 각 항목에 해당하는 조건은 기아의 가혹 조건 정비표를 확인하세요.";
      if(conditional){
       const n=conditional.toLocaleString("en-US");
-      note=note.split("|").map((v,i)=>v+[" Where Kia’s severe oil conditions apply, change oil and filter at "+n+(us?" miles":" km")+" or six months, whichever comes first."," 如符合機油一欄的嚴苛使用條件，請每 "+n+(us?" 英里":" 公里")+" 或六個月更換機油及油隔，以先到者為準。"," 如符合机油一栏的严苛工况条件，请每 "+n+(us?" 英里":" 公里")+" 或六个月更换机油和机滤，以先到者为准。"][i]).join("|");
+      note=note.split("|").map((v,i)=>v+[" Where Kia’s severe oil conditions apply, change oil and filter at "+n+(us?" miles":" km")+" or six months, whichever comes first."," 如符合機油一欄的嚴苛使用條件，請每 "+n+(us?" 英里":" 公里")+" 或六個月更換機油及油隔，以先到者為準。"," 如符合机油一栏的严苛工况条件，请每 "+n+(us?" 英里":" 公里")+" 或六个月更换机油和机滤，以先到者为准。"," 기아 정비표의 엔진 오일 항목에 명시된 가혹 조건에 해당하면 "+n+(us?"마일":" km")+" 또는 6개월 중 먼저 도달하는 시점마다 엔진 오일과 필터를 교환하세요."][i]).join("|");
      }
-     if(ambiguous&&turboPlug)note=note.split("|").map((v,i)=>v+[" Check the turbo designation in the manual before setting a spark plug interval."," 火咀更換周期視乎有否配備渦輪增壓，請核對手冊。"," 火花塞更换周期取决于是否配备涡轮增压，请核对手册。"][i]).join("|");
+     if(ambiguous&&turboPlug)note=note.split("|").map((v,i)=>v+[" Check the turbo designation in the manual before setting a spark plug interval."," 火咀更換周期視乎有否配備渦輪增壓，請核對手冊。"," 火花塞更换周期取决于是否配备涡轮增压，请核对手册。"," 점화 플러그 교환 주기를 정하기 전에 사용설명서에서 터보 장착 여부를 확인하세요."][i]).join("|");
      return found(rules,path.startsWith("https:")?path:"https://ownersmanual.kia.com/full_webhelp/"+path,"specific",note);
     }
    }
@@ -213,16 +213,16 @@
     const L=parseFloat(engine),gas=!kind,hy=kind==="HEV";
     const has=(m)=>s===m||s.startsWith(m+" ");
     const turbo=/TURBO|2\.5T\b|1\.6T\b/i.test(engine+" "+s);
-    const standard="Use the earlier time or distance and follow any earlier oil alert. Check the full Hyundai schedule for severe use and the oil grade for your engine.|以時間或里數先到者為準。如機油提示提早亮起，請提前保養。嚴苛使用的週期及機油規格請參閱現代的完整保養表。|以时间或里程先到者为准。如机油提示提前亮起，请提前保养。严苛使用的周期和机油规格请参阅现代的完整保养表。";
+    const standard="Use the earlier time or distance and follow any earlier oil alert. Check the full Hyundai schedule for severe use and the oil grade for your engine.|以時間或里數先到者為準。如機油提示提早亮起，請提前保養。嚴苛使用的週期及機油規格請參閱現代的完整保養表。|以时间或里程先到者为准。如机油提示提前亮起，请提前保养。严苛使用的周期和机油规格请参阅现代的完整保养表。|기간과 주행거리 중 먼저 도달하는 기준을 적용하고 엔진 오일 알림이 더 일찍 뜨면 그에 따르세요. 현대자동차 정비표에서 가혹 조건과 해당 엔진에 맞는 오일 등급을 확인하세요.";
     const makePlan=(i,rules,advice=standard)=>found(rules,hh[i],"specific",advice);
     if(ca){
       const oil={oil:[8000,6]},cool=[192000,120,40000,24],early=[192000,120,48000,24],long=[200000,120,40000,24];
       if(has("IONIQ 5")&&kind==="BEV"&&(y===2022||y===2023)){
-        return makePlan(y===2022?28:27,{visit:[12000,12],coolEV:long},"The coolant interval shown is for standard coolant. Hyundai lists a separate low-conductivity coolant change every 60,000 km or 36 months, whichever comes first.|表內週期適用於普通冷卻液。低導電性冷卻液另須每 60,000 公里或 36 個月更換，以先到者為準。|表内周期适用于普通冷却液。低电导率冷却液另须每 60,000 公里或 36 个月更换，以先到者为准。");
+        return makePlan(y===2022?28:27,{visit:[12000,12],coolEV:long},"The coolant interval shown is for standard coolant. Hyundai lists a separate low-conductivity coolant change every 60,000 km or 36 months, whichever comes first.|表內週期適用於普通冷卻液。低導電性冷卻液另須每 60,000 公里或 36 個月更換，以先到者為準。|表内周期适用于普通冷却液。低电导率冷却液另须每 60,000 公里或 36 个月更换，以先到者为准。|표시된 주기는 일반 냉각수 기준입니다. 현대자동차는 별도의 저전도 냉각수를 60,000 km 또는 36개월 중 먼저 도달하는 시점마다 교환하도록 안내합니다.");
       }
       if(has("TUCSON")){
         if(hy&&y===2024)return makePlan(1,{...oil,cool:long,cabin:[16000,12]});
-        if(kind==="PHEV"&&y===2025)return makePlan(22,{...oil,cool:long,cabin:[16000,12],air:[32000,24],plug:[80000,0],brakeFluid:[48000,36]},"The engine coolant and inverter coolant have separate schedules. Change the inverter coolant at 56,000 km or 36 months, whichever comes first.|引擎和逆變器的冷卻液週期不同。逆變器冷卻液每 56,000 公里或 36 個月更換，以先到者為準。|发动机和逆变器的冷却液周期不同。逆变器冷却液每 56,000 公里或 36 个月更换，以先到者为准。");
+        if(kind==="PHEV"&&y===2025)return makePlan(22,{...oil,cool:long,cabin:[16000,12],air:[32000,24],plug:[80000,0],brakeFluid:[48000,36]},"The engine coolant and inverter coolant have separate schedules. Change the inverter coolant at 56,000 km or 36 months, whichever comes first.|引擎和逆變器的冷卻液週期不同。逆變器冷卻液每 56,000 公里或 36 個月更換，以先到者為準。|发动机和逆变器的冷却液周期不同。逆变器冷却液每 56,000 公里或 36 个月更换，以先到者为准。|엔진 냉각수와 인버터 냉각수의 정비 주기가 다릅니다. 인버터 냉각수는 56,000 km 또는 36개월 중 먼저 도달하는 시점에 교환하세요.");
         if(gas&&y===2024&&L===2.5)return makePlan(11,{...oil,cool,plug:[160000,0],cabin:[16000,12],brakeService:[32000,24],rotate:[16000,12]});
       }
       if(has("ELANTRA")){
@@ -250,7 +250,7 @@
         }
       }
       if(gas&&y>=2017&&y<=2020){
-        return found({oil:[6000,6]},hh[[37,39,42,46][y-2017]],"brand","Hyundai Canada’s Service Passport uses this oil and filter interval in its maintenance log. Check the engine-specific manual for differences, especially on turbo models.|此機油和濾芯週期來自加拿大現代保養手冊的記錄表。請按引擎型號核對車主手冊，尤其是渦輪增壓型號。|此机油和滤芯周期来自加拿大现代保养手册的记录表。请按发动机型号核对车主手册，尤其是涡轮增压车型。");
+        return found({oil:[6000,6]},hh[[37,39,42,46][y-2017]],"brand","Hyundai Canada’s Service Passport uses this oil and filter interval in its maintenance log. Check the engine-specific manual for differences, especially on turbo models.|此機油和濾芯週期來自加拿大現代保養手冊的記錄表。請按引擎型號核對車主手冊，尤其是渦輪增壓型號。|此机油和滤芯周期来自加拿大现代保养手册的记录表。请按发动机型号核对车主手册，尤其是涡轮增压车型。|현대자동차 캐나다의 정비 수첩(Service Passport)에 기재된 엔진 오일과 필터 교환 주기입니다. 특히 터보 모델은 엔진별 사용설명서에서 주기가 다른지 확인하세요.");
       }
     }
     if(us){
@@ -259,7 +259,7 @@
         const base={oil:[8000,12],air:[24000,36],rotate:[8000,12]};
         if(has("SONATA")&&(gas||hy))return makePlan(hy?20:18,{...base,cool:newer,brakeFluid:[48000,48],plug:[hy?100000:turbo?48000:96000,0]});
         if(has("PALISADE")&&gas)return makePlan(19,{...base,plug:[96000,0]});
-        if(has("IONIQ 6")&&kind==="BEV")return makePlan(21,{visit:[8000,12]},"This visit covers checks on the cooling system, brakes, steering and other components.|這次保養包括檢查冷卻系統、煞車和轉向等部件。|这次保养包括检查冷却系统、制动和转向等部件。");
+        if(has("IONIQ 6")&&kind==="BEV")return makePlan(21,{visit:[8000,12]},"This visit covers checks on the cooling system, brakes, steering and other components.|這次保養包括檢查冷卻系統、煞車和轉向等部件。|这次保养包括检查冷却系统、制动和转向等部件。|이번 정비에는 냉각 계통, 브레이크, 조향 장치 등의 점검이 포함됩니다.");
       }
       const quick=(i,oil,plug,rotate,air,extra={})=>found({oil,rotate:[rotate,0],...(plug&&{plug}),...(air&&{air}),...extra},q[i],"specific",standard);
       const normal=[7500,12],severe=[3750,6],a30=[30000,0],a24=[24000,0],a22=[22500,36],a48=[30000,48],std={cool:classic,oilSevere:severe};
@@ -322,9 +322,9 @@
      if(!ev&&page!==9&&page!==10)spec.cabin=[10000,12];
      if(g90){spec.cool=[200000,120,40000,24];spec.brakeFluid=[40000,48]}
      if(ev&&!g80)spec.coolEV=[200000,120,40000,24];
-     const note=["Genesis Canada's chart groups vehicles by model and engine. Its service package covers the first five years or 100,000 km. Check the manual for your year and driving conditions, especially beyond that period.","Genesis 加拿大的保養表按車型和引擎分類。保養計劃涵蓋首五年或 100,000 公里。請按年份及行車情況查閱車主手冊，尤其在計劃期滿後。","Genesis 加拿大的保养表按车型和发动机分类。保养计划涵盖前五年或 100,000 公里。请按年份和驾驶情况查阅车主手册，尤其在计划期满后。"];
-     if(page===3){note[0]+=" Check low-conductivity coolant separately, due every 60,000 km or 36 months.";note[1]+=" 低導電度冷卻液須另計，每 60,000 公里或 36 個月更換。";note[2]+=" 低电导率冷却液需另算，每 60,000 公里或 36 个月更换。"}
-     if(g70){note[0]+=" Only cars with the limited-slip differential have the specified 60,000 km or 72-month differential oil change.";note[1]+=" 只有配備限滑差速器的車輛才需每 60,000 公里或 72 個月更換該差速器油。";note[2]+=" 只有配备限滑差速器的车辆才需每 60,000 公里或 72 个月更换该差速器油。"}
+     const note=["Genesis Canada's chart groups vehicles by model and engine. Its service package covers the first five years or 100,000 km. Check the manual for your year and driving conditions, especially beyond that period.","Genesis 加拿大的保養表按車型和引擎分類。保養計劃涵蓋首五年或 100,000 公里。請按年份及行車情況查閱車主手冊，尤其在計劃期滿後。","Genesis 加拿大的保养表按车型和发动机分类。保养计划涵盖前五年或 100,000 公里。请按年份和驾驶情况查阅车主手册，尤其在计划期满后。","제네시스 캐나다 정비표는 차종과 엔진에 따라 구분됩니다. 정비 패키지는 최초 5년 또는 100,000 km까지 적용됩니다. 특히 이 기간이 지난 뒤에는 차량 연식과 주행 조건에 맞는 정비 기준을 사용설명서에서 확인하세요."];
+     if(page===3){note[0]+=" Check low-conductivity coolant separately, due every 60,000 km or 36 months.";note[1]+=" 低導電度冷卻液須另計，每 60,000 公里或 36 個月更換。";note[2]+=" 低电导率冷却液需另算，每 60,000 公里或 36 个月更换。";note[3]+=" 저전도 냉각수는 별도로 확인하고 60,000 km 또는 36개월마다 교환하세요."}
+     if(g70){note[0]+=" Only cars with the limited-slip differential have the specified 60,000 km or 72-month differential oil change.";note[1]+=" 只有配備限滑差速器的車輛才需每 60,000 公里或 72 個月更換該差速器油。";note[2]+=" 只有配备限滑差速器的车辆才需每 60,000 公里或 72 个月更换该差速器油。";note[3]+=" 60,000 km 또는 72개월마다 디퍼렌셜 오일을 교환하는 주기는 차동 제한 장치(LSD)가 장착된 차량에만 적용됩니다."}
      return found(spec,sheet+page,"brand",note.join("|"),{sources:[sheet+page,"https://www.genesis.com/ca/en/owners/owners-resources/vehicle-manuals.html"]});
     }
    }
@@ -338,7 +338,7 @@
       const path=docs[id];
       return (path[0]==="w"?"https://ownersmanual.genesis.com/full_webhelp/":"https://"+(path[0]==="s"?"sweb-":"")+"owners.genesis.com/genesis/us/mygenesis/manuals/glovebox-manual/")+path.slice(1);
      });
-     const note=ev&&g80?"Standard coolant and low-conductivity coolant have separate schedules. Change low-conductivity coolant every 35,000 miles or 36 months.|標準冷卻液及低導電度冷卻液的更換週期不同。低導電度冷卻液每 35,000 英里或 36 個月更換。|标准冷却液和低电导率冷却液的更换周期不同。低电导率冷却液每 35,000 英里或 36 个月更换。":ev?"":"Use the severe oil interval only when the manual lists your driving conditions for engine oil. The conditions can differ for other parts.|只有在手冊的機油一欄列明你的行車情況時，才使用嚴苛條件下的換油週期。其他零件適用的條件可能不同。|仅当手册的机油一栏列出你的驾驶情况时，才使用严苛条件下的换油周期。其他零件适用的条件可能不同。";
+     const note=ev&&g80?"Standard coolant and low-conductivity coolant have separate schedules. Change low-conductivity coolant every 35,000 miles or 36 months.|標準冷卻液及低導電度冷卻液的更換週期不同。低導電度冷卻液每 35,000 英里或 36 個月更換。|标准冷却液和低电导率冷却液的更换周期不同。低电导率冷却液每 35,000 英里或 36 个月更换。|일반 냉각수와 저전도 냉각수의 정비 주기가 다릅니다. 저전도 냉각수는 35,000마일 또는 36개월마다 교환하세요.":ev?"":"Use the severe oil interval only when the manual lists your driving conditions for engine oil. The conditions can differ for other parts.|只有在手冊的機油一欄列明你的行車情況時，才使用嚴苛條件下的換油週期。其他零件適用的條件可能不同。|仅当手册的机油一栏列出你的驾驶情况时，才使用严苛条件下的换油周期。其他零件适用的条件可能不同。|사용설명서의 엔진 오일 항목에 명시된 가혹 조건에 해당할 때만 단축 주기를 적용하세요. 다른 부품은 적용 조건이 다를 수 있습니다.";
      return found(plan[1],links[0],"specific",note,{sources:links.concat(guide||[])});
     }
    }
@@ -825,7 +825,7 @@
      "m/hyundai-veracruz-2009-owners-manual/35"];
     const source=refs[item[2]],mirror=source.startsWith("m/");
     const url=source.replace(/^k\//,"https://www.kia.ca/content/dam/marketing/documents/en/owners/").replace(/^h\//,"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/").replace(/^m\//,"https://www.carmanualsonline.info/");
-    const note=mirror?"Selected items from a third-party archive of the manufacturer’s guide. Check the original for your engine and driving conditions. Severe use may require earlier service.|以下部分保養項目來自第三方存檔的原廠手冊。請核對原廠手冊中適用於您引擎及行車環境的保養表。嚴苛環境下可能需要提早保養。|以下部分保养项目来自第三方存档的原厂手册。请核对原厂手册中适用于您发动机及行车环境的保养表。严苛工况下可能需要提前保养。":"Selected services for normal use. Check your manual for severe driving, engine-specific exceptions and additional inspections.|這裡列出一般行車的部分保養項目。嚴苛行車環境、特定引擎的例外情況及其他檢查項目請查閱原廠手冊。|这里列出正常驾驶的部分保养项目。严苛工况、特定发动机的例外情况及其他检查项目请查阅原厂手册。";
+    const note=mirror?"Selected items from a third-party archive of the manufacturer’s guide. Check the original for your engine and driving conditions. Severe use may require earlier service.|以下部分保養項目來自第三方存檔的原廠手冊。請核對原廠手冊中適用於您引擎及行車環境的保養表。嚴苛環境下可能需要提早保養。|以下部分保养项目来自第三方存档的原厂手册。请核对原厂手册中适用于您发动机及行车环境的保养表。严苛工况下可能需要提前保养。|외부 자료실에 보관된 제조사 안내서에서 일부 항목을 발췌했습니다. 원본에서 해당 엔진과 주행 조건을 확인하세요. 가혹 조건에서는 정비 시기가 앞당겨질 수 있습니다.":"Selected services for normal use. Check your manual for severe driving, engine-specific exceptions and additional inspections.|這裡列出一般行車的部分保養項目。嚴苛行車環境、特定引擎的例外情況及其他檢查項目請查閱原廠手冊。|这里列出正常驾驶的部分保养项目。严苛工况、特定发动机的例外情况及其他检查项目请查阅原厂手册。|일반 주행 기준의 일부 정비 항목입니다. 가혹 조건, 엔진별 예외 사항과 추가 점검 항목은 사용설명서를 확인하세요.";
     return found(profiles[item[1]],url,"specific",note);
    }
   }
@@ -903,7 +903,7 @@
      {"oil":[7500,12],"oilSevere":[3750,6],"cool":[120000,120,30000,24],"air":[22500,36],"plug":[97500,0]},
      {"oil":[12000,12],"oilSevere":[8000,6],"plug":[156000,0],"rotate":[12000,0],"cool":[192000,120,48000,24]}
     ];
-    const note="Selected services from an archived copy of the manufacturer’s manual. Follow the specified oil grade. Use the shorter oil interval when your driving matches the severe conditions for engine oil in the manual.|以下保養項目來自第三方存檔的原廠手冊。請使用指定等級的機油。如行車情況符合手冊機油一欄列出的嚴苛條件，請按較短週期換油。|以下保养项目来自第三方存档的原厂手册。请使用指定等级的机油。如驾驶情况符合手册机油一栏列出的严苛条件，请按较短周期换油。";
+    const note="Selected services from an archived copy of the manufacturer’s manual. Follow the specified oil grade. Use the shorter oil interval when your driving matches the severe conditions for engine oil in the manual.|以下保養項目來自第三方存檔的原廠手冊。請使用指定等級的機油。如行車情況符合手冊機油一欄列出的嚴苛條件，請按較短週期換油。|以下保养项目来自第三方存档的原厂手册。请使用指定等级的机油。如驾驶情况符合手册机油一栏列出的严苛条件，请按较短周期换油。|제조사 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 지정된 등급의 오일을 사용하세요. 사용설명서의 엔진 오일 항목에 나온 가혹 조건에 해당하면 단축 교환 주기를 적용하세요.";
     return found(schedules[id],book[0],"specific",note);
    }
   }
@@ -981,7 +981,7 @@
      {"oil":[12000,12],"oilSevere":[6000,6],"cool":[192000,120,48000,24],"plug":[156000,0]}];
     const alternate=family==="Forte"?/^1\.6 /.test(engine):family==="Soul"?/Turbo/i.test(engine):/^2\.0 /.test(engine);
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     return found(profiles[id],book[0],"specific",note);
    }
   }
@@ -1325,17 +1325,17 @@
     "https://device.report/m/e14c972b60b67a898decff466d44dd832034c63c3c6cc064a2a64df82dcfbb8c.pdf#page=64",
     "https://device.report/m/9085217c205a6ddb330782bbf452c69e0de53a1eb7405f05773b970857ffb808"
     ];
-    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。");
+    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。|정기 정비 항목 중 일부입니다. 사용설명서에서 냉각수 종류와 타이어 규격 및 배치를 확인하세요.":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。|사용설명서 또는 간편 안내서에서 일부 정비 주기를 발췌했습니다. 알림이 더 일찍 뜨면 그에 따르고 지정된 오일 등급을 사용하세요. 가혹 조건에 해당하면 해당 정비표를 따르세요. 간편 안내서에 없는 기간 기준은 사용설명서에서 확인하세요.");
    }
    if(ca&&b==="Hyundai"&&!ev){
     const log={"2011":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2011/servicepassport/2011hev-service-passport-eng_text.pdf","2012":"https://www.scribd.com/document/869595985/2012-Service-Passport-En","2015":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2015/servicepassport/2015-service-passport-en.pdf","2018":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2018/service-passport/2018-service-passport-en-ev.pdf","2019":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2019/servicepassport/hyundai-canada-all-19.pdf","2020":"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2020/servicepassport/hyundai-canada-all-20myengmain-190319.pdf"}[y];
     const hybrid=kind==="HEV"||kind==="PHEV"||/HYBRID/.test(s);
     if(log&&(y===2011?hybrid:y<2018?!hybrid:true))
-     return found({oil:[6000,6]},log,"brand","Hyundai Canada’s Service Passport lists this interval in its oil and filter change log. Use the schedule in your owner’s manual if your engine or driving conditions have different requirements.|加拿大現代保養手冊的機油及濾芯更換紀錄列出此週期。若引擎或行車情況另有規定，以車主手冊為準。|加拿大现代保养手册的机油及滤芯更换记录列出此周期。若发动机或驾驶情况另有规定，以车主手册为准。");
+     return found({oil:[6000,6]},log,"brand","Hyundai Canada’s Service Passport lists this interval in its oil and filter change log. Use the schedule in your owner’s manual if your engine or driving conditions have different requirements.|加拿大現代保養手冊的機油及濾芯更換紀錄列出此週期。若引擎或行車情況另有規定，以車主手冊為準。|加拿大现代保养手册的机油及滤芯更换记录列出此周期。若发动机或驾驶情况另有规定，以车主手册为准。|현대자동차 캐나다 정비 수첩(Service Passport)의 엔진 오일 및 필터 교환 기록표에 기재된 주기입니다. 엔진 또는 주행 조건에 따라 기준이 다르면 해당 차량의 사용설명서에 있는 정비표를 따르세요.");
    }
   }
   if(c==="MX"&&y===2025&&b==="Hyundai"&&!ev&&/^(?:CRETA|ELANTRA|GRAND I10|HB20|HYUNDAI PALISADE|SANTA FE|TUCSON)\b/.test(s))
-   return found({visit:[10000,6]},"https://www.hyundai.com.mx/blog/myhyundaicare-servicio-beneficios","brand","Hyundai Mexico’s general maintenance visit. Your vehicle manual specifies which work applies and any shorter intervals.|墨西哥現代的一般保養週期。實際項目及較短週期請依車主手冊。|墨西哥现代的一般保养周期。实际项目及较短周期请依车主手册。");
+   return found({visit:[10000,6]},"https://www.hyundai.com.mx/blog/myhyundaicare-servicio-beneficios","brand","Hyundai Mexico’s general maintenance visit. Your vehicle manual specifies which work applies and any shorter intervals.|墨西哥現代的一般保養週期。實際項目及較短週期請依車主手冊。|墨西哥现代的一般保养周期。实际项目及较短周期请依车主手册。|현대자동차 멕시코의 일반 정기 점검 주기입니다. 해당 정비 항목과 더 짧은 주기가 적용되는 경우는 차량 사용설명서를 확인하세요.");
 
   // Kia owner manuals, additional U.S. editions. Distinguish market, powertrain and model year.
   if((ca||us)&&b==="Kia"&&kind!=="Diesel"&&kind!=="FCEV"){
@@ -1411,7 +1411,7 @@
      {"oil":[6000,12],"cool":[120000,120,30000,24]}];
     const alternate=/Turbo/i.test(engine);
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     return found(profiles[id],book[0],"specific",note);
    }
   }
@@ -1602,7 +1602,7 @@
     "https://manualzz.com/doc/86736490/hyundai-santa-fe-2026-owner-manual",
     "https://device.report/m/8a49053de9ae1f0d05c12b3c7911c7bafd8550669bdd3f1f8d2227fe88422b01"
     ];
-    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。");
+    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。|정기 정비 항목 중 일부입니다. 사용설명서에서 냉각수 종류와 타이어 규격 및 배치를 확인하세요.":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。|사용설명서 또는 간편 안내서에서 일부 정비 주기를 발췌했습니다. 알림이 더 일찍 뜨면 그에 따르고 지정된 오일 등급을 사용하세요. 가혹 조건에 해당하면 해당 정비표를 따르세요. 간편 안내서에 없는 기간 기준은 사용설명서에서 확인하세요.");
    }
   }
 
@@ -1649,7 +1649,7 @@
     if(cabin){rules.cabin=[15000,12];sources.push(link(15000,24000));}
     if(severe){rules.oilSevere=[3750,6];sources.push(link(3750,6000,"Severe"));}
     sources.push(guide);
-    const note="Selected U.S. workshop schedule entries from the Operation CHARM archive. Check the original owner’s manual for severe driving and equipment differences.|資料節錄自 Operation CHARM 存檔的美國維修手冊。請查閱原廠車主手冊，核對嚴苛駕駛條件和配備差異。|资料节录自 Operation CHARM 存档的美国维修手册。请查阅原厂车主手册，核对严苛驾驶条件和配备差异。";
+    const note="Selected U.S. workshop schedule entries from the Operation CHARM archive. Check the original owner’s manual for severe driving and equipment differences.|資料節錄自 Operation CHARM 存檔的美國維修手冊。請查閱原廠車主手冊，核對嚴苛駕駛條件和配備差異。|资料节录自 Operation CHARM 存档的美国维修手册。请查阅原厂车主手册，核对严苛驾驶条件和配备差异。|Operation CHARM 자료실의 미국 정비 지침서에서 일부 항목을 발췌했습니다. 가혹 조건 및 장비별 차이는 차량 사용설명서 원본을 확인하세요.";
     return found(rules,sources[0],"specific",note,{sources});
    }
   }
@@ -1717,13 +1717,13 @@
      {"rotate":[10000,12],"cool":[192000,120,48000,24]}];
     const alternate=family==="Soul"?r.gear==="AM7"||/Turbo/i.test(engine):family==="Optima"?[1.6,2].includes(parseFloat(engine)):parseFloat(engine)===2;
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     return found(profiles[id],book[0],"specific",note);
    }
   }
 
   if(us&&b==="Kia"&&ev&&/^EV3 /.test(model)&&y===2027)
-   return found({rotate:[8000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_ev3_ffg.pdf#page=145","specific","Kia’s US EV3 quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 EV3 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 EV3 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+   return found({rotate:[8000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_ev3_ffg.pdf#page=145","specific","Kia’s US EV3 quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 EV3 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 EV3 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。|기아 미국 EV3 간편 안내서에 나온 64,000마일까지의 일반 주행 정비 항목입니다. 이후 정비는 사용설명서를 따르세요.");
 
   // Additional manufacturer tables. Resolve the exact catalogue model and engine.
   if((b==="Hyundai"||b==="Genesis")&&(us||ca)&&kind!=="Diesel"){
@@ -1795,24 +1795,24 @@
     "https://carmanuals2.com/hyundai/kona-2026-owner-s-manual-134818",
     "https://manuals.plus/m/0146413a2c2092d3904ede83e922087fe5ce722c56a126dce1b051b4ff4cb43a"
     ];
-    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。");
+    return found(plans[id],sources[book[0]],"specific",ev?"Selected scheduled items. Check the manual for your coolant type and tire configuration.|以下僅列部分保養項目。請按手冊核對冷卻液種類與輪胎配置。|以下仅列部分保养项目。请按手册核对冷却液种类与轮胎配置。|정기 정비 항목 중 일부입니다. 사용설명서에서 냉각수 종류와 타이어 규격 및 배치를 확인하세요.":"Selected intervals from the owner’s manual or quick reference guide. Follow earlier reminders, the specified oil grade and the severe-use schedule when applicable. Check the manual for any time limit omitted in the quick guide.|以下週期摘自車主手冊或快速指南。請依較早的提示、指定機油等級及適用的嚴苛使用週期保養。若快速指南未列時間限制，請查閱手冊。|以下周期摘自车主手册或快速指南。请依较早的提示、指定机油等级及适用的严苛使用周期保养。若快速指南未列时间限制，请查阅手册。|사용설명서 또는 간편 안내서에서 일부 정비 주기를 발췌했습니다. 알림이 더 일찍 뜨면 그에 따르고 지정된 오일 등급을 사용하세요. 가혹 조건에 해당하면 해당 정비표를 따르세요. 간편 안내서에 없는 기간 기준은 사용설명서에서 확인하세요.");
    }
   }
   if(c==="MX"&&y===2025&&b==="Hyundai"&&kind==="BEV"&&/^IONIQ 5(?: |$)/.test(s)){
    const n=/^IONIQ 5 N\b/.test(s);
-   return found(n?{visit:[15000,12]}:{visit:[15000,12],cool:[195000,120,30000,24]},n?"https://www.hyundai.com.mx/resources/images/manual-de-propietario/ioniq5n/manual-de-usuario-ioniq5n.pdf#page=546":"https://www.hyundai.com.mx/resources/images/manual-de-propietario/IONIQ5.pdf#page=620","specific","Selected items from the Mexican EV schedule. Confirm the coolant type in your manual.|以下為墨西哥版電動車的部分保養項目。冷卻液種類請參閱車主手冊。|以下为墨西哥版电动车的部分保养项目。冷却液种类请参阅车主手册。");
+   return found(n?{visit:[15000,12]}:{visit:[15000,12],cool:[195000,120,30000,24]},n?"https://www.hyundai.com.mx/resources/images/manual-de-propietario/ioniq5n/manual-de-usuario-ioniq5n.pdf#page=546":"https://www.hyundai.com.mx/resources/images/manual-de-propietario/IONIQ5.pdf#page=620","specific","Selected items from the Mexican EV schedule. Confirm the coolant type in your manual.|以下為墨西哥版電動車的部分保養項目。冷卻液種類請參閱車主手冊。|以下为墨西哥版电动车的部分保养项目。冷却液种类请参阅车主手册。|멕시코 전기차 정비표에서 일부 항목을 발췌했습니다. 사용설명서에서 냉각수 종류를 확인하세요.");
   }
 
   if(ca&&b==="Hyundai"&&!ev&&!kind){
     const litre=parseFloat(engine);
-    if(y===2011&&/^(ACCENT|ELANTRA|TUCSON|GENESIS|VERACRUZ|SANTA FE|EQUUS)\b/.test(s))return found({oil:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2011/servicepassport/2011-service-passport-fr.pdf"+"#page=18","brand","The 2011 Hyundai Canada Service Passport gives this oil and filter interval in its service log. Check the engine-specific manual for your driving conditions.|此機油和濾芯週期來自加拿大現代 2011 年保養手冊的紀錄表。請依引擎及用車條件核對車主手冊。|此机油和滤芯周期来自加拿大现代 2011 年保养手册的记录表。请依发动机及用车条件核对车主手册。");
+    if(y===2011&&/^(ACCENT|ELANTRA|TUCSON|GENESIS|VERACRUZ|SANTA FE|EQUUS)\b/.test(s))return found({oil:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2011/servicepassport/2011-service-passport-fr.pdf"+"#page=18","brand","The 2011 Hyundai Canada Service Passport gives this oil and filter interval in its service log. Check the engine-specific manual for your driving conditions.|此機油和濾芯週期來自加拿大現代 2011 年保養手冊的紀錄表。請依引擎及用車條件核對車主手冊。|此机油和滤芯周期来自加拿大现代 2011 年保养手册的记录表。请依发动机及用车条件核对车主手册。|현대자동차 캐나다의 2011년 정비 수첩(Service Passport)에 기재된 엔진 오일과 필터 교환 주기입니다. 엔진별 사용설명서에서 해당 주행 조건을 확인하세요.");
     if(/^TUCSON\b/.test(s)){
-      if(y===2013&&[2,2.4].includes(litre))return found({visit:[12000,6],rotate:[12000,6],oilSevere:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2013/tuscon/lm-can-fre-7.pdf"+"#page=8","specific","The scheduled inspections and tire rotation have their own timing. The shorter oil interval is for severe use only.|定期檢查和輪胎換位有各自的保養時限。較短的換油週期只適用於嚴苛使用條件。|定期检查和轮胎换位有各自的保养时限。较短的换油周期只适用于严苛使用条件。");
+      if(y===2013&&[2,2.4].includes(litre))return found({visit:[12000,6],rotate:[12000,6],oilSevere:[6000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2013/tuscon/lm-can-fre-7.pdf"+"#page=8","specific","The scheduled inspections and tire rotation have their own timing. The shorter oil interval is for severe use only.|定期檢查和輪胎換位有各自的保養時限。較短的換油週期只適用於嚴苛使用條件。|定期检查和轮胎换位有各自的保养时限。较短的换油周期只适用于严苛使用条件。|정기 점검과 타이어 위치 교환에는 각각 별도 주기가 있습니다. 엔진 오일 단축 교환 주기는 가혹 조건에만 적용됩니다.");
       if(y===2016&&[1.6,2].includes(litre))return found(litre===1.6?{oil:[5000,6,8000,6],oilSevere:[5000,6],rotate:[12000,6]}:{oil:[12000,6],oilSevere:[6000,6],rotate:[12000,6]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2016/tuscon/tl-can-f-7.pdf"+"#page=10","specific",basic);
       if(y===2021&&[2,2.4].includes(litre))return found({oil:[12000,12],oilSevere:[6000,6],beltCheck:[96000,72,24000,24]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2021/tuscon/tl-can-f-7.pdf"+"#page=8","specific",basic);
       if(y===2025&&litre===2.5)return found({oil:[8000,6],plug:[160000,0],beltCheck:[96000,72,32000,24]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/ca/2025-tucson.pdf"+"#page=530","specific",basic);
     }
-    if(y===2016&&/^SANTA FE(?: ULTIMATE)?(?: AWD)?$/.test(s)&&litre===3.3)return found({oil:[12000,12],oilSevere:[6000,6],plug:[160000,120]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2016/santa-fe-xl/nc-can-eng-7.pdf"+"#page=8","specific","This is the Canadian 3.3 L Santa Fe XL schedule. The Santa Fe Sport has a separate manual.|適用於加拿大版 3.3 公升 Santa Fe XL。Santa Fe Sport 使用另一本手冊。|适用于加拿大版 3.3 升 Santa Fe XL。Santa Fe Sport 使用另一本手册。");
+    if(y===2016&&/^SANTA FE(?: ULTIMATE)?(?: AWD)?$/.test(s)&&litre===3.3)return found({oil:[12000,12],oilSevere:[6000,6],plug:[160000,120]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/2016/santa-fe-xl/nc-can-eng-7.pdf"+"#page=8","specific","This is the Canadian 3.3 L Santa Fe XL schedule. The Santa Fe Sport has a separate manual.|適用於加拿大版 3.3 公升 Santa Fe XL。Santa Fe Sport 使用另一本手冊。|适用于加拿大版 3.3 升 Santa Fe XL。Santa Fe Sport 使用另一本手册。|캐나다 사양 3.3 L 싼타페 XL의 정비표입니다. 싼타페 스포츠는 별도의 사용설명서를 확인하세요.");
   }
 
 
@@ -1844,12 +1844,12 @@
      {"oil":[6000,12],"cabin":[6000,12],"rotate":[6000,0],"plug":[42000,0]}];
     const alternate=/Turbo/i.test(engine);
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     return found(profiles[id],book[0],"specific",note);
    }
   }
   if(us&&b==="Kia"&&!kind&&/^Sportage /.test(model)&&y===2026)
-   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/nq13/2026/2026_sportage_ffg.pdf#page=119","specific","Kia’s US Sportage quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Sportage 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Sportage 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0]},"https://dealervideos.kia.com/ffg/nq13/2026/2026_sportage_ffg.pdf#page=119","specific","Kia’s US Sportage quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Sportage 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Sportage 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。|기아 미국 스포티지 간편 안내서에 나온 64,000마일까지의 일반 주행 정비 항목입니다. 이후 정비는 사용설명서를 따르세요.");
 
 
   if(b==="Hyundai"&&(ca||us)){
@@ -1858,11 +1858,11 @@
      const annualCA={visit:[12000,12],brakeFluid:[48000,48],cabin:[24000,24]},initialCA=[200000,120,40000,24];
      if(y===2019&&s==="IONIQ ELECTRIC")return found({...annualCA,cool:initialCA},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2019/ioniq-ev/ae-ev-canf-7-19myrev-apr-2023.pdf"+"#page=8","specific",basic);
      if(s==="KONA ELECTRIC"){
-      const note="Use the coolant specified for the electric drive system. Check the reservoir label before service.|請用電動驅動系統指定的冷卻液。保養前請核對儲液罐上的標籤。|请用电动驱动系统指定的冷却液。保养前请核对储液罐上的标签。";
+      const note="Use the coolant specified for the electric drive system. Check the reservoir label before service.|請用電動驅動系統指定的冷卻液。保養前請核對儲液罐上的標籤。|请用电动驱动系统指定的冷却液。保养前请核对储液罐上的标签。|전기 구동 계통에 지정된 냉각수를 사용하세요. 정비 전에 냉각수 보조 탱크의 라벨을 확인하세요.";
       if(y===2020)return found({rotate:[8000,0],cool:[60000,36]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2020/kona-ev/os-ev-can-f-7.pdf"+"#page=8","specific",note);
       if(y===2021)return found({...annualCA,cool:[60000,36]},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2021/kona-ev/os-ev-can-f-7_rev-april-2023.pdf"+"#page=8","specific",note);
      }
-     if(y===2024&&/^IONIQ 5 LONG RANGE\b/.test(s))return found({visit:[12000,12],cool:initialCA},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2024/ioniq5/009-entretien.pdf"+"#page=7","specific","The interval shown is for standard coolant. The separate low-conductivity coolant is due at 60,000 km or 36 months, whichever comes first.|表內為一般冷卻液的週期。另一套低導電度冷卻液每 60,000 公里或 36 個月更換，以先到者為準。|表内为一般冷却液的周期。另一套低电导率冷却液每 60,000 公里或 36 个月更换，以先到者为准。");
+     if(y===2024&&/^IONIQ 5 LONG RANGE\b/.test(s))return found({visit:[12000,12],cool:initialCA},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2024/ioniq5/009-entretien.pdf"+"#page=7","specific","The interval shown is for standard coolant. The separate low-conductivity coolant is due at 60,000 km or 36 months, whichever comes first.|表內為一般冷卻液的週期。另一套低導電度冷卻液每 60,000 公里或 36 個月更換，以先到者為準。|表内为一般冷却液的周期。另一套低电导率冷却液每 60,000 公里或 36 个月更换，以先到者为准。|표시된 주기는 일반 냉각수 기준입니다. 별도의 저전도 냉각수는 60,000 km 또는 36개월 중 먼저 도달하는 시점에 교환하세요.");
     }
     if(ca&&y===2025&&/^KONA(?: AWD)?(?: \(STOP\/START\))?$/.test(s)&&!kind&&[1.6,2].includes(L)){
      return found({oil:[8000,6],beltCheck:[96000,72,32000,24],cabin:[16000,12],plug:[L===1.6?72000:160000,0],...(L===1.6?{at:[96000,0]}:{})},"https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/french/2025/kona/009-entretien.pdf"+"#page=10","specific",basic);
@@ -2002,8 +2002,8 @@
     const root="https://charm.li/Kia/"+y+"/"+encodeURIComponent(name)+"/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
     const sources=marks.map(mi=>root+mi+"%20MI%20or%20"+Math.round(mi*1.6)+"%20KM/");
     sources.push(guide);
-    const note="Selected U.S. Kia service intervals from the Operation CHARM workshop manual archive. Check your owner’s manual for severe use, earlier limits and equipment differences.|資料節錄自 Operation CHARM 存檔的美國 Kia 維修手冊。請查閱原廠車主手冊，核對嚴苛使用條件、較早的保養期限和配備差異。|资料节录自 Operation CHARM 存档的美国 Kia 维修手册。请查阅原厂车主手册，核对严苛使用条件、较早的保养期限和配备差异。";
-    const limits=half==="both"?["Change oil and rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油及調換輪胎。","即使里程较低，也应在 7 个半月内更换机油及调换轮胎。"]:half==="oil"?["Change oil by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油。","即使里程较低，也应在 7 个半月内更换机油。"]:half==="rotate"?["Rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內調換輪胎。","即使里程较低，也应在 7 个半月内调换轮胎。"]:null;
+    const note="Selected U.S. Kia service intervals from the Operation CHARM workshop manual archive. Check your owner’s manual for severe use, earlier limits and equipment differences.|資料節錄自 Operation CHARM 存檔的美國 Kia 維修手冊。請查閱原廠車主手冊，核對嚴苛使用條件、較早的保養期限和配備差異。|资料节录自 Operation CHARM 存档的美国 Kia 维修手册。请查阅原厂车主手册，核对严苛使用条件、较早的保养期限和配备差异。|Operation CHARM 정비 지침서 자료실에서 미국 사양 기아 차량의 정비 주기 일부를 발췌했습니다. 가혹 조건, 더 이른 정비 시점과 장비별 차이는 차량 사용설명서를 확인하세요.";
+    const limits=half==="both"?["Change oil and rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油及調換輪胎。","即使里程较低，也应在 7 个半月内更换机油及调换轮胎。","주행거리가 짧아도 7개월 반 이내에 엔진 오일을 교환하고 타이어 위치를 바꾸세요."]:half==="oil"?["Change oil by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內更換機油。","即使里程较低，也应在 7 个半月内更换机油。","주행거리가 짧아도 7개월 반 이내에 엔진 오일을 교환하세요."]:half==="rotate"?["Rotate tires by 7½ months even at low mileage.","即使里程較低，也應在 7 個半月內調換輪胎。","即使里程较低，也应在 7 个半月内调换轮胎。","주행거리가 짧아도 7개월 반 이내에 타이어 위치를 바꾸세요."]:null;
     const intervals=profiles[id];
     if(half==="both"||half==="oil")intervals.oil[1]=7.5;
     if(half==="both"||half==="rotate")intervals.rotate[1]=7.5;
@@ -2011,17 +2011,17 @@
    }
   }
   if(us&&b==="Kia"&&kind==="HEV"&&/^Seltos Hybrid /.test(model)&&y===2027)
-   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0],plug:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_seltoshev_ffg.pdf#page=115","specific","Kia’s US Seltos Hybrid quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Seltos Hybrid 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Seltos Hybrid 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。");
+   return found({rotate:[8000,0],air:[24000,0],cabin:[16000,0],brakeFluid:[48000,0],plug:[48000,0]},"https://dealervideos.kia.com/ffg/guide/2027/2027_seltoshev_ffg.pdf#page=115","specific","Kia’s US Seltos Hybrid quick guide lists these normal-use services through 64,000 miles. For later visits, follow the owner’s manual.|Kia 美國 Seltos Hybrid 快速指南列出 64,000 英里內的正常使用保養項目。之後請按車主手冊保養。|Kia 美国 Seltos Hybrid 快速指南列出 64,000 英里内的正常使用保养项目。之后请按车主手册保养。|기아 미국 셀토스 하이브리드 간편 안내서에 나온 64,000마일까지의 일반 주행 정비 항목입니다. 이후 정비는 사용설명서를 따르세요.");
 
 
   if(us&&b==="Hyundai"){
     const litre=parseFloat(engine);
     if(y===2011&&s==="SONATA"&&litre===2&&/Turbo/i.test(engine))return found({oil:[3000,6,4800,6]},"https://manuals.plus/m/4f28748548a579da684c708c90f00a36809dd11f17794e70f7054ff39528d8c3","specific",basic);
     if(y===2022&&s==="SONATA"&&litre===2.5&&/Turbo/i.test(engine))return found({oil:[8000,12],air:[24000,36],rotate:[8000,0],plug:[96000,0],cool:[120000,120,30000,24],beltCheck:[48000,72,8000,12]},"https://manuals.plus/m/105891293384ad3d6f22cdc49a5319f855ba14a61eaf645ada40cde779c341eb","specific",basic);
-    if(y===2023&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&litre===1.6)return found({oil:[8000,12],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:[120000,120,24000,24],cabin:[16000,24]},"https://manuals.plus/m/f2e17fdea7e225449418d9998b8aef5d91dc227fdfcc1845e517dcfafb4b0cd4","specific","The coolant row covers the engine. The plug-in hybrid’s separate inverter coolant needs replacement every 35,000 miles or 36 months. Replace the hybrid starter-generator belt every 64,000 miles or 48 months.|冷卻液項目指引擎。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換一次。混合動力啟動發電機皮帶每 64,000 英里或 48 個月更換一次。|冷却液项目指发动机。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换一次。混合动力启动发电机皮带每 64,000 英里或 48 个月更换一次。");
+    if(y===2023&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&litre===1.6)return found({oil:[8000,12],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:[120000,120,24000,24],cabin:[16000,24]},"https://manuals.plus/m/f2e17fdea7e225449418d9998b8aef5d91dc227fdfcc1845e517dcfafb4b0cd4","specific","The coolant row covers the engine. The plug-in hybrid’s separate inverter coolant needs replacement every 35,000 miles or 36 months. Replace the hybrid starter-generator belt every 64,000 miles or 48 months.|冷卻液項目指引擎。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換一次。混合動力啟動發電機皮帶每 64,000 英里或 48 個月更換一次。|冷却液项目指发动机。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换一次。混合动力启动发电机皮带每 64,000 英里或 48 个月更换一次。|냉각수 항목은 엔진 기준입니다. 플러그인 하이브리드의 인버터 냉각수는 별도로 35,000마일 또는 36개월마다 교환하세요. 하이브리드 시동 발전기 벨트는 64,000마일 또는 48개월마다 교환하세요.");
     if(y===2025&&s==="ELANTRA"&&!kind&&[1.6,2].includes(litre))return found({oil:[8000,12],...(litre===2?{oilSevere:[5000,6]}:{}),air:[24000,36],rotate:[8000,12],beltCheck:[48000,72,8000,12],plug:[litre===1.6?48000:96000,0],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantra.pdf#page=435","specific",basic);
     if(y===2019&&s==="IONIQ ELECTRIC"&&kind==="BEV")return found({rotate:[5000,4],cool:[120000,96,30000,24],cabin:[15000,12]},"https://www.carmanualsonline.info/amp/hyundai-ioniq-electric-2019-owner-s-manual/41","specific",basic);
-    if(s==="TUCSON FUEL CELL"&&kind==="FCEV"&&(y===2016||y===2017))return found({visit:[6500,12],cool:[130000,120,26000,24],cabin:[13000,12]},y===2016?"https://zinref.ru/avtomobili/Hyundai/291_Hyundai%20Tucson%20Fuel%20Cell_2016_en_4600_raznie_11/016.htm":"https://www.notice-facile.com/en/manual/2239047/hyundai%2Btucson-2017","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the drive motor. Replace fuel cell stack coolant every 38,000 miles or 36 months and the ion and fuel cell air filters every 6,500 miles.|按保養週期檢查有無氫氣洩漏。冷卻液項目指驅動馬達。燃料電池堆冷卻液每 38,000 英里或 36 個月更換，離子及燃料電池空氣濾芯每 6,500 英里更換。|按保养周期检查有无氢气泄漏。冷却液项目指驱动电机。燃料电池堆冷却液每 38,000 英里或 36 个月更换，离子及燃料电池空气滤芯每 6,500 英里更换。");
+    if(s==="TUCSON FUEL CELL"&&kind==="FCEV"&&(y===2016||y===2017))return found({visit:[6500,12],cool:[130000,120,26000,24],cabin:[13000,12]},y===2016?"https://zinref.ru/avtomobili/Hyundai/291_Hyundai%20Tucson%20Fuel%20Cell_2016_en_4600_raznie_11/016.htm":"https://www.notice-facile.com/en/manual/2239047/hyundai%2Btucson-2017","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the drive motor. Replace fuel cell stack coolant every 38,000 miles or 36 months and the ion and fuel cell air filters every 6,500 miles.|按保養週期檢查有無氫氣洩漏。冷卻液項目指驅動馬達。燃料電池堆冷卻液每 38,000 英里或 36 個月更換，離子及燃料電池空氣濾芯每 6,500 英里更換。|按保养周期检查有无氢气泄漏。冷却液项目指驱动电机。燃料电池堆冷却液每 38,000 英里或 36 个月更换，离子及燃料电池空气滤芯每 6,500 英里更换。|정기 점검 시 수소 누출 여부를 확인하세요. 냉각수 항목은 구동 모터 기준입니다. 연료전지 스택 냉각수는 38,000마일 또는 36개월마다, 이온 필터와 연료전지 에어 필터는 6,500마일마다 교환하세요.");
   }
 
   // Kia owner manuals, official Canadian and U.S. editions. Distinguish market, powertrain and model year.
@@ -2048,12 +2048,12 @@
      {"oil":[8000,12],"oilSevere":[5000,6],"air":[24000,36],"cabin":[16000,24],"plug":[48000,0],"rotate":[8000,12],"brakeFluid":[48000,48],"cool":[120000,120,24000,24]}];
     const alternate=parseFloat(engine)===1.6;
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     const links=[book[0]];
     if(family==="Telluride")links.push(book[0].replace(/4\.html$/,"5.html"));
     links.push(guide);
     const oilKey=family==="Telluride"||family==="K4";
-    const context=["For the shorter oil interval, check conditions D, H and I in Kia’s severe-use table.","縮短換油週期前，請核對 Kia 嚴苛使用表中的 D、H 和 I 項。","缩短换油周期前，请核对 Kia 严苛使用表中的 D、H 和 I 项。"];
+    const context=["For the shorter oil interval, check conditions D, H and I in Kia’s severe-use table.","縮短換油週期前，請核對 Kia 嚴苛使用表中的 D、H 和 I 項。","缩短换油周期前，请核对 Kia 严苛使用表中的 D、H 和 I 项。","엔진 오일 단축 교환 주기는 기아 가혹 조건 정비표의 D, H, I 항목을 확인하세요."];
     return found(profiles[id],book[0],"specific",oilKey?note.split("|").map((v,i)=>v+" "+context[i]).join("|"):note,{sources:links});
    }
   }
@@ -2065,21 +2065,21 @@
    if(b==="Genesis"&&[2.5,3.5].includes(L)&&/turbo/i.test(engine)){
     const commonUS={oil:[8000,12],air:[24000,36],rotate:[8000,12],brakeFluid:brakeUS,cool:coolUS,beltCheck:[48000,72,8000,12]};
     if(y===2026&&s==="G80 AWD"&&!kind)return found({...commonUS,oilSevere:[5000,6]},"https://www.manuals.ca/genesis/g80-2026/manual?p=482","specific",basic);
-    if(y===2027&&((/^GV80 (AWD|RWD)$/.test(s)&&!kind)||(s==="GV80 MHEV"&&kind==="HEV"&&L===3.5)))return found(commonUS,"https://www.manualpdf.es/genesis/gv80-2027/manual?p=686","specific",kind?"The 3.5L mild hybrid also needs a separate belt inspection every 6,000 miles or 12 months and replacement every 60,000 miles or 48 months. Follow an earlier oil life alert.|3.5 升輕油電車另需每 6,000 英里或 12 個月檢查輕油電皮帶，每 60,000 英里或 48 個月更換。若機油提醒提早出現，請依提醒保養。|3.5 升轻混车型另需每 6,000 英里或 12 个月检查轻混皮带，每 60,000 英里或 48 个月更换。若机油提醒提前出现，请按提醒保养。":basic);
+    if(y===2027&&((/^GV80 (AWD|RWD)$/.test(s)&&!kind)||(s==="GV80 MHEV"&&kind==="HEV"&&L===3.5)))return found(commonUS,"https://www.manualpdf.es/genesis/gv80-2027/manual?p=686","specific",kind?"The 3.5L mild hybrid also needs a separate belt inspection every 6,000 miles or 12 months and replacement every 60,000 miles or 48 months. Follow an earlier oil life alert.|3.5 升輕油電車另需每 6,000 英里或 12 個月檢查輕油電皮帶，每 60,000 英里或 48 個月更換。若機油提醒提早出現，請依提醒保養。|3.5 升轻混车型另需每 6,000 英里或 12 个月检查轻混皮带，每 60,000 英里或 48 个月更换。若机油提醒提前出现，请按提醒保养。|3.5L 마일드 하이브리드는 별도의 벨트를 6,000마일 또는 12개월마다 점검하고 60,000마일 또는 48개월마다 교환해야 합니다. 엔진 오일 수명 알림이 더 일찍 뜨면 그에 따르세요.":basic);
    }
    if(b==="Hyundai"){
-    if(y===2026&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:coolUS,cabin:[16000,24],brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/tucson-plug-in-hybrid-2026/manual?p=577","specific","The engine and inverter use separate coolants. Replace the plug-in hybrid’s inverter coolant every 35,000 miles or 36 months. Replace the starter-generator belt every 64,000 miles or 48 months. See the severe-use chart for shorter intervals.|引擎與逆變器使用不同的冷卻液。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換，啟動發電機皮帶每 64,000 英里或 48 個月更換。嚴苛使用狀況請查閱專用保養表。|发动机与逆变器使用不同的冷却液。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换，启动发电机皮带每 64,000 英里或 48 个月更换。严苛工况请查阅专用保养表。");
+    if(y===2026&&s==="TUCSON PLUG-IN HYBRID"&&kind==="PHEV"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],rotate:[8000,12],plug:[48000,0],cool:coolUS,cabin:[16000,24],brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/tucson-plug-in-hybrid-2026/manual?p=577","specific","The engine and inverter use separate coolants. Replace the plug-in hybrid’s inverter coolant every 35,000 miles or 36 months. Replace the starter-generator belt every 64,000 miles or 48 months. See the severe-use chart for shorter intervals.|引擎與逆變器使用不同的冷卻液。插電式混合動力車的逆變器冷卻液每 35,000 英里或 36 個月更換，啟動發電機皮帶每 64,000 英里或 48 個月更換。嚴苛使用狀況請查閱專用保養表。|发动机与逆变器使用不同的冷却液。插电式混合动力车的逆变器冷却液每 35,000 英里或 36 个月更换，启动发电机皮带每 64,000 英里或 48 个月更换。严苛工况请查阅专用保养表。|엔진과 인버터는 서로 다른 냉각수를 사용합니다. 플러그인 하이브리드의 인버터 냉각수는 35,000마일 또는 36개월마다, 시동 발전기 벨트는 64,000마일 또는 48개월마다 교환하세요. 단축 주기는 가혹 조건 정비표를 확인하세요.");
     if(y===2027&&kind==="BEV"){
      if(/^IONIQ 5 (?:AWD|RWD|STANDARD RANGE)\b/.test(s))return found({cool:coolUS,brakeFluid:brakeUS,rotate:[8000,12]},"https://www.manuals.ca/hyundai/ioniq-5-2027/manual?p=746","specific",basic);
-     if(/^IONIQ 9 (?:AWD|RWD)\b/.test(s))return found({visit:[8000,12],brakeFluid:brakeUS,cool:coolUS},"https://www.manuals.ca/hyundai/ioniq-9-2027/manual?p=607","specific","The scheduled visit includes checks of the high-voltage battery and cables. Low mileage does not extend the brake fluid or coolant time limits.|定期保養包括檢查高壓電池和線纜。里程少也要依時更換煞車油和冷卻液。|定期保养包括检查高压电池和线缆。里程少也要按时更换制动液和冷却液。");
+     if(/^IONIQ 9 (?:AWD|RWD)\b/.test(s))return found({visit:[8000,12],brakeFluid:brakeUS,cool:coolUS},"https://www.manuals.ca/hyundai/ioniq-9-2027/manual?p=607","specific","The scheduled visit includes checks of the high-voltage battery and cables. Low mileage does not extend the brake fluid or coolant time limits.|定期保養包括檢查高壓電池和線纜。里程少也要依時更換煞車油和冷卻液。|定期保养包括检查高压电池和线缆。里程少也要按时更换制动液和冷却液。|정기 점검에는 고전압 배터리와 케이블 점검이 포함됩니다. 주행거리가 짧아도 브레이크액과 냉각수의 교환 기한은 연장되지 않습니다.");
     }
-    if(y===2027&&!kind&&/^PALISADE (AWD|FWD|XRT PRO)$/.test(s)&&L===3.5)return found({brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/palisade-2027/manual?p=582","specific","Inspect brake fluid every 8,000 miles or 12 months. The replacement interval is shown below. On AWD models, replace the rear differential and transfer case oils after submersion.|每 8,000 英里或 12 個月檢查煞車油，下方列出更換週期。四輪驅動車型的後差速器與分動箱如曾浸水，應更換齒輪油。|每 8,000 英里或 12 个月检查制动液，下方列出更换周期。四轮驱动车型的后差速器与分动箱如曾浸水，应更换齿轮油。");
+    if(y===2027&&!kind&&/^PALISADE (AWD|FWD|XRT PRO)$/.test(s)&&L===3.5)return found({brakeFluid:brakeUS},"https://www.manuals.ca/hyundai/palisade-2027/manual?p=582","specific","Inspect brake fluid every 8,000 miles or 12 months. The replacement interval is shown below. On AWD models, replace the rear differential and transfer case oils after submersion.|每 8,000 英里或 12 個月檢查煞車油，下方列出更換週期。四輪驅動車型的後差速器與分動箱如曾浸水，應更換齒輪油。|每 8,000 英里或 12 个月检查制动液，下方列出更换周期。四轮驱动车型的后差速器与分动箱如曾浸水，应更换齿轮油。|브레이크액은 8,000마일 또는 12개월마다 점검하세요. 교환 주기는 아래에 표시됩니다. AWD 차량이 침수되면 뒤 디퍼렌셜 오일과 트랜스퍼 케이스 오일을 교환하세요.");
    }
   }
 
    if(us&&b==="Hyundai"){
     if(y===2026&&kind==="BEV"&&/^IONIQ 5 (?:AWD|RWD|STANDARD RANGE)\b/.test(s))return found({rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manuals.co.uk/hyundai/ioniq-5-2026/manual?p=742","specific",basic);
-    if(y===2027&&kind==="HEV"&&/^SANTA FE HYBRID (?:AWD|FWD)$/.test(s)&&parseFloat(engine)===1.6)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manuals.co.uk/hyundai/santa-fe-hybrid-2027/manual?p=730","specific","The inverter and engine have the same coolant change intervals. Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months.|逆變器與引擎冷卻液的更換週期相同。混合動力啟動發電機皮帶每 8,000 英里或 12 個月檢查，每 64,000 英里或 48 個月更換。|逆变器与发动机冷却液的更换周期相同。混合动力启动发电机皮带每 8,000 英里或 12 个月检查，每 64,000 英里或 48 个月更换。");
+    if(y===2027&&kind==="HEV"&&/^SANTA FE HYBRID (?:AWD|FWD)$/.test(s)&&parseFloat(engine)===1.6)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manuals.co.uk/hyundai/santa-fe-hybrid-2027/manual?p=730","specific","The inverter and engine have the same coolant change intervals. Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months.|逆變器與引擎冷卻液的更換週期相同。混合動力啟動發電機皮帶每 8,000 英里或 12 個月檢查，每 64,000 英里或 48 個月更換。|逆变器与发动机冷却液的更换周期相同。混合动力启动发电机皮带每 8,000 英里或 12 个月检查，每 64,000 英里或 48 个月更换。|인버터와 엔진의 냉각수 교환 주기는 같습니다. 하이브리드 시동 발전기 벨트는 8,000마일 또는 12개월마다 점검하고 64,000마일 또는 48개월마다 교환하세요.");
    }
 
   if(us&&b==="Hyundai"){
@@ -2089,9 +2089,9 @@
     if(y===2010&&s==="GENESIS COUPE"&&[2,3.8].includes(L))return found({oil:L===2?[3000,6,4800,6]:[7500,12],oilSevere:L===2?[3000,3]:[3750,6],cool:[60000,60,25000,24],plug:[100000,120]},"https://www.manualzz.com/doc/54550693/hyundai-genesis-coupe--genesis-coupe-2010-owner-s-manual","specific",basic);
     if(y===2011&&s==="ELANTRA TOURING"&&L===2)return found({oil:[7500,12],oilSevere:[3750,6],plug:[100000,120],cool:[120000,120,30000,24]},"https://www.carmanualsonline.info/hyundai-elantra-touring-2011-owner-s-manual/33","specific",basic);
     if(y===2021&&s==="VELOSTER N"&&L===2)return found({oil:[6000,12],oilSevere:[3000,6],rotate:[6000,0],cabin:[12000,12],plug:[42000,0],beltCheck:[60000,72,15000,24]},"https://www.manualslib.com/manual/2037860/Hyundai-Veloster-N-2021.html?page=360","specific",basic);
-    if((y===2021||y===2022)&&/^NEXO(?: BLUE)?$/.test(s)&&kind==="FCEV")return found({visit:[6000,24],cool:[120000,120,30000,24],cabin:[6000,12]},y===2021?"https://www.carmanualsonline.info/hyundai-nexo-2021-owners-manual/44":"https://www.carmanualsonline.info/hyundai-nexo-2022-owners-manual/44","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the device cooling circuit. The fuel cell stack coolant and ion filter have a shorter interval of 36,000 miles or 36 months. Replace the fuel cell air filter every 12,000 miles.|按保養週期檢查是否洩漏氫氣。冷卻液項目指設備冷卻迴路。燃料電池堆冷卻液和離子濾芯每 36,000 英里或 36 個月更換，燃料電池空氣濾芯每 12,000 英里更換。|按保养周期检查是否泄漏氢气。冷却液项目指设备冷却回路。燃料电池堆冷却液和离子滤芯每 36,000 英里或 36 个月更换，燃料电池空气滤芯每 12,000 英里更换。");
-    if(y===2022&&kind==="PHEV"&&s==="SANTA FE PLUG-IN HYBRID"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。");
-    if(y===2027&&kind==="HEV"&&/^PALISADE HYBRID (?:AWD|FWD)(?: BLUE)?$/.test(s)&&L===2.5)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24]},"https://www.manualpdf.in/hyundai/palisade-hybrid-2027/manual?p=578","specific","The coolant row covers the engine. Replace the inverter coolant first at 120,000 miles or 120 months, then every 20,000 miles or 24 months. The water pump belt needs its first inspection at 48,000 miles or 72 months, then every 8,000 miles or 12 months.|冷卻液項目指引擎。逆變器冷卻液首次在 120,000 英里或 120 個月更換，其後每 20,000 英里或 24 個月更換。水泵皮帶首次在 48,000 英里或 72 個月檢查，其後每 8,000 英里或 12 個月檢查。|冷却液项目指发动机。逆变器冷却液首次在 120,000 英里或 120 个月更换，其后每 20,000 英里或 24 个月更换。水泵皮带首次在 48,000 英里或 72 个月检查，其后每 8,000 英里或 12 个月检查。");
+    if((y===2021||y===2022)&&/^NEXO(?: BLUE)?$/.test(s)&&kind==="FCEV")return found({visit:[6000,24],cool:[120000,120,30000,24],cabin:[6000,12]},y===2021?"https://www.carmanualsonline.info/hyundai-nexo-2021-owners-manual/44":"https://www.carmanualsonline.info/hyundai-nexo-2022-owners-manual/44","specific","Check for hydrogen leaks at the scheduled visit. The coolant row covers the device cooling circuit. The fuel cell stack coolant and ion filter have a shorter interval of 36,000 miles or 36 months. Replace the fuel cell air filter every 12,000 miles.|按保養週期檢查是否洩漏氫氣。冷卻液項目指設備冷卻迴路。燃料電池堆冷卻液和離子濾芯每 36,000 英里或 36 個月更換，燃料電池空氣濾芯每 12,000 英里更換。|按保养周期检查是否泄漏氢气。冷却液项目指设备冷却回路。燃料电池堆冷却液和离子滤芯每 36,000 英里或 36 个月更换，燃料电池空气滤芯每 12,000 英里更换。|정기 점검 시 수소 누출 여부를 확인하세요. 냉각수 항목은 장치 냉각 회로 기준입니다. 연료전지 스택 냉각수와 이온 필터에는 36,000마일 또는 36개월의 더 짧은 주기가 적용됩니다. 연료전지 에어 필터는 12,000마일마다 교환하세요.");
+    if(y===2022&&kind==="PHEV"&&s==="SANTA FE PLUG-IN HYBRID"&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。|일반 주행 시 하이브리드 시동 발전기 벨트는 8,000마일 또는 12개월마다 점검하고 64,000마일 또는 48개월마다 교환하세요.");
+    if(y===2027&&kind==="HEV"&&/^PALISADE HYBRID (?:AWD|FWD)(?: BLUE)?$/.test(s)&&L===2.5)return found({oil:[8000,12],air:[24000,36],plug:[48000,0],rotate:[8000,12],cool:[120000,120,24000,24]},"https://www.manualpdf.in/hyundai/palisade-hybrid-2027/manual?p=578","specific","The coolant row covers the engine. Replace the inverter coolant first at 120,000 miles or 120 months, then every 20,000 miles or 24 months. The water pump belt needs its first inspection at 48,000 miles or 72 months, then every 8,000 miles or 12 months.|冷卻液項目指引擎。逆變器冷卻液首次在 120,000 英里或 120 個月更換，其後每 20,000 英里或 24 個月更換。水泵皮帶首次在 48,000 英里或 72 個月檢查，其後每 8,000 英里或 12 個月檢查。|冷却液项目指发动机。逆变器冷却液首次在 120,000 英里或 120 个月更换，其后每 20,000 英里或 24 个月更换。水泵皮带首次在 48,000 英里或 72 个月检查，其后每 8,000 英里或 12 个月检查。|냉각수 항목은 엔진 기준입니다. 인버터 냉각수는 처음 120,000마일 또는 120개월에 교환하고 이후 20,000마일 또는 24개월마다 교환하세요. 워터 펌프 벨트는 처음 48,000마일 또는 72개월에 점검하고 이후 8,000마일 또는 12개월마다 점검하세요.");
   }
   if(us&&b==="Genesis"&&y===2024&&s==="GV80 AWD"&&[2.5,3.5].includes(parseFloat(engine))&&!kind)return found({oil:[8000,12],air:[24000,36],rotate:[8000,12],cool:[120000,120,24000,24],brakeFluid:[48000,48],beltCheck:[48000,72,8000,12]},"https://www.notice-facile.com/en/manual/851538/hyundai%2Bgenesis-gv80-2024","specific",basic);
 
@@ -2109,7 +2109,7 @@
      {"oil":[12000,12],"air":[48000,48],"plug":[150000,120],"rotate":[12000,0],"cabin":[24000,24]}];
     const alternate=family==="Seltos"?parseFloat(engine)===1.6:/Turbo/i.test(engine);
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。";
+    const note="Selected services from an archived copy of Kia’s owner’s manual. Match your driving conditions and oil grade to the manual. Follow the severe-use schedule where it applies. Only rotate tires between compatible positions.|以下保養項目來自第三方存檔的 Kia 原廠手冊。請核對行車環境及機油規格，符合嚴苛條件時按相應週期保養。輪胎只能在相容的位置之間換位。|以下保养项目来自第三方存档的 Kia 原厂手册。请核对行车环境及机油规格，符合严苛条件时按相应周期保养。轮胎只能在相容的位置之间换位。|기아 사용설명서 보관본에서 일부 정비 항목을 발췌했습니다. 주행 조건과 오일 등급을 사용설명서와 대조하고 해당되는 경우 가혹 조건 정비표를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     if(family==="Seltos"){
      const page=n=>book[0].replace("page-480","page-"+n);
      return found(profiles[id],page(alternate?484:480),"specific",note,{sources:[page(alternate?484:480),page(alternate?486:482),guide]});
@@ -2152,7 +2152,7 @@
      {"cabin":[30000,0]}];
     const alternate=family==="Seltos"?parseFloat(engine)===1.6:/Turbo/i.test(engine);
     const id=book[2]!==undefined&&alternate?book[2]:book[1];
-    const note="Selected milestones from an archived U.S. Kia Features & Functions Guide. Follow the owner’s manual for time limits, later visits and severe use. Only rotate tires between compatible positions.|資料來自第三方存檔的美國 Kia 功能指南，僅列部分項目。請按車主手冊確認時間限制、後續保養及嚴苛使用週期。輪胎只能在相容的位置之間換位。|数据来自第三方存档的美国 Kia 功能指南，仅列部分项目。请按车主手册确认时间限制、后续保养及严苛使用周期。轮胎只能在相容的位置之间换位。";
+    const note="Selected milestones from an archived U.S. Kia Features & Functions Guide. Follow the owner’s manual for time limits, later visits and severe use. Only rotate tires between compatible positions.|資料來自第三方存檔的美國 Kia 功能指南，僅列部分項目。請按車主手冊確認時間限制、後續保養及嚴苛使用週期。輪胎只能在相容的位置之間換位。|数据来自第三方存档的美国 Kia 功能指南，仅列部分项目。请按车主手册确认时间限制、后续保养及严苛使用周期。轮胎只能在相容的位置之间换位。|기아 미국 사양 기능 안내서(Features & Functions Guide) 보관본에서 일부 정비 시점을 발췌했습니다. 기간 기준, 이후 정비 및 가혹 조건은 사용설명서를 따르세요. 타이어는 서로 맞는 위치끼리만 교환하세요.";
     return found(profiles[id],book[0],"specific",note);
    }
   }
@@ -2160,10 +2160,10 @@
 
   if(b==="Hyundai"){
     const L=parseFloat(engine);
-    if(ca&&y===2022&&s==="ELANTRA HYBRID BLUE"&&kind==="HEV"&&L===1.6)return found({oil:[8000,6],cabin:[16000,12],air:[32000,24],plug:[160000,84]},"https://www.carmanualsonline.info/hyundai-elantra-hybrid-2022-owners-manual/?srch=oil+additives","specific","Inspect the hybrid starter-generator belt every 8,000 km or 6 months and replace it every 48,000 km or 24 months.|每 8,000 公里或 6 個月檢查混合動力啟動發電機皮帶，每 48,000 公里或 24 個月更換。|每 8,000 公里或 6 个月检查混合动力启动发电机皮带，每 48,000 公里或 24 个月更换。");
-    if(ca&&y===2023&&s==="SONATA"&&!kind&&L===2.5&&["AS8","AM8"].includes(r.gear))return found({oil:[8000,6],rotate:[16000,12],cabin:[16000,12],air:[32000,24],brakeFluid:[48000,36],plug:[160000,84],cool:[192000,120,48000,24],...(r.gear==="AS8"?{at:[96000,0]}:{})},"https://www.carmanualsonline.info/amp/hyundai-sonata-2023-owners-manual/49","specific",r.gear==="AM8"?"Inspect dual-clutch transmission fluid every 60,000 km. The 96,000 km change applies to the conventional automatic.|雙離合變速箱油每 60,000 公里檢查一次。96,000 公里的換油週期適用於傳統自動變速箱。|双离合变速箱油每 60,000 公里检查一次。96,000 公里的换油周期适用于传统自动变速箱。":basic);
+    if(ca&&y===2022&&s==="ELANTRA HYBRID BLUE"&&kind==="HEV"&&L===1.6)return found({oil:[8000,6],cabin:[16000,12],air:[32000,24],plug:[160000,84]},"https://www.carmanualsonline.info/hyundai-elantra-hybrid-2022-owners-manual/?srch=oil+additives","specific","Inspect the hybrid starter-generator belt every 8,000 km or 6 months and replace it every 48,000 km or 24 months.|每 8,000 公里或 6 個月檢查混合動力啟動發電機皮帶，每 48,000 公里或 24 個月更換。|每 8,000 公里或 6 个月检查混合动力启动发电机皮带，每 48,000 公里或 24 个月更换。|하이브리드 시동 발전기 벨트는 8,000 km 또는 6개월마다 점검하고 48,000 km 또는 24개월마다 교환하세요.");
+    if(ca&&y===2023&&s==="SONATA"&&!kind&&L===2.5&&["AS8","AM8"].includes(r.gear))return found({oil:[8000,6],rotate:[16000,12],cabin:[16000,12],air:[32000,24],brakeFluid:[48000,36],plug:[160000,84],cool:[192000,120,48000,24],...(r.gear==="AS8"?{at:[96000,0]}:{})},"https://www.carmanualsonline.info/amp/hyundai-sonata-2023-owners-manual/49","specific",r.gear==="AM8"?"Inspect dual-clutch transmission fluid every 60,000 km. The 96,000 km change applies to the conventional automatic.|雙離合變速箱油每 60,000 公里檢查一次。96,000 公里的換油週期適用於傳統自動變速箱。|双离合变速箱油每 60,000 公里检查一次。96,000 公里的换油周期适用于传统自动变速箱。|듀얼 클러치 변속기 오일은 60,000 km마다 점검하세요. 96,000 km 교환 주기는 일반 자동변속기에 적용됩니다.":basic);
     if(us&&y===2011&&s==="GENESIS COUPE"&&L===2)return found({oil:[3000,6,4800,6]},"https://charm.li/Hyundai/2011/Genesis%20Coupe%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service%20Defined/","specific",basic);
-    if(us&&y===2022&&kind==="HEV"&&/^SANTA FE HYBRID(?: BLUE)?$/.test(s)&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。");
+    if(us&&y===2022&&kind==="HEV"&&/^SANTA FE HYBRID(?: BLUE)?$/.test(s)&&L===1.6)return found({oil:[8000,12],oilSevere:[5000,6],air:[24000,36],plug:[96000,0],rotate:[8000,0],cabin:[16000,12],cool:[80000,120,24000,24],brakeFluid:[48000,48]},"https://www.notice-facile.com/en/manual/2237241/hyundai%2Bsanta-fe-plugin-hybrid-limited-2022","specific","Inspect the hybrid starter-generator belt every 8,000 miles or 12 months and replace it every 64,000 miles or 48 months under normal conditions.|正常行駛時，每 8,000 英里或 12 個月檢查混合動力啟動發電機皮帶，每 64,000 英里或 48 個月更換。|正常行驶时，每 8,000 英里或 12 个月检查混合动力启动发电机皮带，每 64,000 英里或 48 个月更换。|일반 주행 시 하이브리드 시동 발전기 벨트는 8,000마일 또는 12개월마다 점검하고 64,000마일 또는 48개월마다 교환하세요.");
   }
 
 
@@ -2198,7 +2198,7 @@
    if(book&&ev===/^(?:EV[345]|PV5)$/.test(family)){
     const [path,id]=book,url="https://ownersmanual.kia.com/full_webhelp/"+path;
     if(!id){
-     const note="Only tire rotation has been verified here. Check Kia’s full schedule for all other services. Rotate only between compatible wheel positions and check uneven wear sooner.|目前僅核實輪胎換位週期。其他保養請參閱 Kia 完整時間表。只可在相容的車輪位置間換位，如磨損不均應提早檢查。|目前仅核实轮胎换位周期。其他保养请参阅 Kia 完整时间表。只可在相容的车轮位置间换位，如磨损不均应提早检查。";
+     const note="Only tire rotation has been verified here. Check Kia’s full schedule for all other services. Rotate only between compatible wheel positions and check uneven wear sooner.|目前僅核實輪胎換位週期。其他保養請參閱 Kia 完整時間表。只可在相容的車輪位置間換位，如磨損不均應提早檢查。|目前仅核实轮胎换位周期。其他保养请参阅 Kia 完整时间表。只可在相容的车轮位置间换位，如磨损不均应提早检查。|여기서는 타이어 위치 교환 주기만 확인했습니다. 그 밖의 정비 항목은 기아 정비표 전체를 확인하세요. 서로 호환되는 위치끼리만 타이어를 바꾸고, 편마모가 보이면 주기보다 일찍 점검하세요.";
      return found({rotate:[us?8000:family==="PV5"?10000:13000,0]},url,"specific",note);
     }
     const rules=id===1?{oil:[12000,12],rotate:[12000,12],cabin:[24000,24],air:[48000,48],brakeFluid:[48000,48],plug:[156000,0],cool:[192000,120,36000,24]}:
@@ -2206,7 +2206,7 @@
     if(id>=2&&id<=4)rules.oilSevere=[8000,6];
     if(id===3||(id===5&&parseFloat(engine)===1.6)||(id===2&&r.gear==="AM8"))rules.plug=[78000,0];
     if(id===4||(id===5&&parseFloat(engine)===2)||(id===2&&r.gear==="AS8"))rules.plug=[156000,0];
-    const note="Selected items from Kia Canada’s maintenance chart. Follow earlier oil reminders and check which severe-use conditions apply to each row. Coolant here refers to the engine. Hybrids can have a separate inverter schedule.|以下為 Kia 加拿大保養表中的部分項目。請遵從較早出現的機油提示，並按每項規定核對嚴苛使用條件。所列為引擎冷卻液，混合動力車的逆變器可能另有保養週期。|以下为 Kia 加拿大保养表中的部分项目。请遵从较早出现的机油提示，并按每项规定核对严苛使用条件。所列为发动机冷却液，混合动力车的逆变器可能另有保养周期。";
+    const note="Selected items from Kia Canada’s maintenance chart. Follow earlier oil reminders and check which severe-use conditions apply to each row. Coolant here refers to the engine. Hybrids can have a separate inverter schedule.|以下為 Kia 加拿大保養表中的部分項目。請遵從較早出現的機油提示，並按每項規定核對嚴苛使用條件。所列為引擎冷卻液，混合動力車的逆變器可能另有保養週期。|以下为 Kia 加拿大保养表中的部分项目。请遵从较早出现的机油提示，并按每项规定核对严苛使用条件。所列为发动机冷却液，混合动力车的逆变器可能另有保养周期。|기아 캐나다 정비표의 일부 항목입니다. 엔진 오일 교환 알림이 먼저 뜨면 그에 따르고 각 항목에 해당하는 가혹 조건을 확인하세요. 여기서 냉각수는 엔진 냉각수를 뜻합니다. 하이브리드 차량은 인버터 냉각수 교환 주기가 별도로 정해져 있을 수 있습니다.";
     return found(rules,url,"specific",note,id===2?{sources:[url,"https://www.kia.ca/content/dam/marketing/content/vehicles/brochures/2025/sorento/MY25_Sorento_AUG26_ENG.pdf#page=7",guide]}:{});
    }
   }
@@ -2214,8 +2214,8 @@
 
   if(b==="Hyundai"&&!kind){
     const L=parseFloat(engine);
-    if(ca&&s==="GENESIS AWD"&&y===2016&&[3.8,5].includes(L))return found({air:[48000,24],oilSevere:[6000,6]},"https://www.notice-facile.com/notice/1274851/hyundai%2Bgenesis-2016","specific","Check front and rear differential oil at 60,000 km or 48 months. Replace it after submersion. The shorter oil and filter interval is for severe driving.|每 60,000 公里或 48 個月檢查前後差速器油，浸水後更換。較短的機油和濾芯週期適用於嚴苛行駛條件。|每 60,000 公里或 48 个月检查前后差速器油，浸水后更换。较短的机油和滤芯周期适用于严苛行驶条件。");
-    if(ca&&/^KONA(?: AWD)?$/.test(s)&&y===2023&&[1.6,2].includes(L))return found({},"https://www.manualslib.com/manual/3759584/Hyundai-Kona-2023.html?page=500","monitor","Follow the engine oil life alert or the maintenance limit in chapter 9, whichever comes first. Use the 1.6 turbo or 2.0 table for your engine even if the alert stays off.|按機油壽命提示或第 9 章保養期限更換機油，以先到者為準。即使沒有提示，仍要按 1.6 渦輪或 2.0 引擎的保養表進行。|按机油寿命提示或第 9 章保养期限更换机油，以先到者为准。即使没有提示，仍要按 1.6 涡轮或 2.0 发动机的保养表进行。");
+    if(ca&&s==="GENESIS AWD"&&y===2016&&[3.8,5].includes(L))return found({air:[48000,24],oilSevere:[6000,6]},"https://www.notice-facile.com/notice/1274851/hyundai%2Bgenesis-2016","specific","Check front and rear differential oil at 60,000 km or 48 months. Replace it after submersion. The shorter oil and filter interval is for severe driving.|每 60,000 公里或 48 個月檢查前後差速器油，浸水後更換。較短的機油和濾芯週期適用於嚴苛行駛條件。|每 60,000 公里或 48 个月检查前后差速器油，浸水后更换。较短的机油和滤芯周期适用于严苛行驶条件。|60,000 km 또는 48개월에 앞뒤 디퍼렌셜 오일을 점검하세요. 디퍼렌셜이 물에 잠겼다면 오일을 교환하세요. 엔진 오일과 필터의 단축 교환 주기는 가혹 조건에서 운행할 때 적용됩니다.");
+    if(ca&&/^KONA(?: AWD)?$/.test(s)&&y===2023&&[1.6,2].includes(L))return found({},"https://www.manualslib.com/manual/3759584/Hyundai-Kona-2023.html?page=500","monitor","Follow the engine oil life alert or the maintenance limit in chapter 9, whichever comes first. Use the 1.6 turbo or 2.0 table for your engine even if the alert stays off.|按機油壽命提示或第 9 章保養期限更換機油，以先到者為準。即使沒有提示，仍要按 1.6 渦輪或 2.0 引擎的保養表進行。|按机油寿命提示或第 9 章保养期限更换机油，以先到者为准。即使没有提示，仍要按 1.6 涡轮或 2.0 发动机的保养表进行。|엔진 오일 수명 알림과 사용설명서 9장의 정비 기한 중 먼저 도래하는 시점에 정비하세요. 알림이 뜨지 않아도 차량의 엔진에 맞는 1.6 터보 또는 2.0 정비표를 따르세요.");
     if(us&&y===2027&&s==="VENUE"&&L===1.6)return found({oil:[8000,12]},"https://www.hyundaiusa.com/us/en/vehicles/venue","specific",basic);
   }
 
@@ -2226,14 +2226,14 @@
    if(y===2017&&(s==="FORTE"||s==="FORTE 5")){
     const stem="https://www.easymanua.ls/kia/forte/manual?p=";
     const rules={oil:turbo?[6500,6]:[7500,12],oilSevere:turbo?[3000,6]:[3750,6],rotate:[7500,12],cabin:[15000,12]};
-    return found(rules,stem+473,"specific","Selected items from the archived U.S. Forte manual, pages 473 and 486. Check the severe-use list before choosing your oil interval.|節錄自第三方存檔的美國 Forte 車主手冊第 473 及 486 頁。請先核對嚴苛使用條件，再選擇換油週期。|节录自第三方存档的美国 Forte 车主手册第 473 及 486 页。请先核对严苛使用条件，再选择换油周期。",{sources:[stem+473,stem+486,"https://ownersmanual.kia.com/full_webhelp/YD/2017/en_US/manual/2017%20Forte%20OM.pdf",guide]});
+    return found(rules,stem+473,"specific","Selected items from the archived U.S. Forte manual, pages 473 and 486. Check the severe-use list before choosing your oil interval.|節錄自第三方存檔的美國 Forte 車主手冊第 473 及 486 頁。請先核對嚴苛使用條件，再選擇換油週期。|节录自第三方存档的美国 Forte 车主手册第 473 及 486 页。请先核对严苛使用条件，再选择换油周期。|미국용 포르테 사용설명서 보관본 473쪽과 486쪽의 일부 항목입니다. 엔진 오일 교환 주기를 정하기 전에 가혹 조건 목록을 확인하세요.",{sources:[stem+473,stem+486,"https://ownersmanual.kia.com/full_webhelp/YD/2017/en_US/manual/2017%20Forte%20OM.pdf",guide]});
    }
    const sport=y===2017&&/^SPORTAGE\b/.test(s),seltos=y===2021&&/^SELTOS\b/.test(s);
    if(sport||seltos){
     const url="https://www.dezosmanuals.com/wp-content/uploads/2021/09/"+(sport?"2017-Kia-Sportage-FFG.pdf#page=42":"2021-Kia-Seltos-FFG.pdf#page="+(turbo?58:62));
     const rules=sport?{oil:[turbo?6500:7500,0],rotate:[7500,0],cabin:[15000,0],air:[30000,0]}:
       turbo?{oil:[6000,0],rotate:[6000,0],cabin:[6000,0],air:[24000,0]}:{oil:[7500,0],rotate:[7500,0],cabin:[7500,0],air:[30000,0]};
-    return found(rules,url,"specific","Selected mileage intervals from Kia’s archived U.S. Features & Functions Guide through 60,000 miles. Use the owner’s manual for calendar limits, severe driving and later visits.|以下里程週期節錄自第三方存檔的 Kia 美國功能指南，涵蓋首 60,000 英里。請查閱車主手冊確認時間限制、嚴苛使用及後續保養。|以下里程周期节录自第三方存档的 Kia 美国功能指南，涵盖首 60,000 英里。请查阅车主手册确认时间限制、严苛使用及后续保养。");
+    return found(rules,url,"specific","Selected mileage intervals from Kia’s archived U.S. Features & Functions Guide through 60,000 miles. Use the owner’s manual for calendar limits, severe driving and later visits.|以下里程週期節錄自第三方存檔的 Kia 美國功能指南，涵蓋首 60,000 英里。請查閱車主手冊確認時間限制、嚴苛使用及後續保養。|以下里程周期节录自第三方存档的 Kia 美国功能指南，涵盖首 60,000 英里。请查阅车主手册确认时间限制、严苛使用及后续保养。|미국용 기아 주요 기능 안내서(Features & Functions Guide) 보관본에서 60,000마일까지의 주행거리별 정비 주기 일부를 발췌했습니다. 기간 기준, 가혹 조건 및 이후 정비 일정은 사용설명서를 확인하세요.");
    }
   }
 
@@ -2241,13 +2241,13 @@
   if(b==="Hyundai"&&(ca||us)){
     const L=parseFloat(engine), nine=/^IONIQ 9(?: AWD(?: PERFORMANCE)?| RWD)?$/.test(s);
     if(kind==="BEV"&&((y===2026&&(nine||(ca&&s==="KONA ELECTRIC")||(us&&s==="IONIQ 5 N")))||(us&&y===2024&&/^KONA ELECTRIC (LONG|STANDARD) RANGE$/.test(s)))){
-      const note=nine?"Use the original market. Canada lists tire rotation at 12,000 km or 12 months and first coolant replacement at 192,000 km or 120 months. The US lists 8,000 miles or 12 months and 120,000 miles or 120 months respectively.|按原銷售市場查閱。加拿大每 12,000 公里或 12 個月換位，首次更換冷卻液為 192,000 公里或 120 個月。美國則分別為 8,000 英里或 12 個月，以及 120,000 英里或 120 個月。|按原销售市场查阅。加拿大每 12,000 公里或 12 个月换位，首次更换冷却液为 192,000 公里或 120 个月。美国则分别为 8,000 英里或 12 个月，以及 120,000 英里或 120 个月。":basic;
+      const note=nine?"Use the original market. Canada lists tire rotation at 12,000 km or 12 months and first coolant replacement at 192,000 km or 120 months. The US lists 8,000 miles or 12 months and 120,000 miles or 120 months respectively.|按原銷售市場查閱。加拿大每 12,000 公里或 12 個月換位，首次更換冷卻液為 192,000 公里或 120 個月。美國則分別為 8,000 英里或 12 個月，以及 120,000 英里或 120 個月。|按原销售市场查阅。加拿大每 12,000 公里或 12 个月换位，首次更换冷却液为 192,000 公里或 120 个月。美国则分别为 8,000 英里或 12 个月，以及 120,000 英里或 120 个月。|차량이 처음 판매된 시장의 기준을 따르세요. 캐나다의 타이어 위치 교환 주기는 12,000 km 또는 12개월이며, 최초 냉각수 교환 시점은 192,000 km 또는 120개월입니다. 미국은 각각 8,000마일 또는 12개월, 120,000마일 또는 120개월입니다.":basic;
       if(ca)return found({visit:[12000,12],rotate:[12000,12],cabin:[24000,24],brakeFluid:[48000,48],cool:nine?[192000,120,36000,24]:[200000,120,40000,24]},nine?"https://ownersmanual.hyundai.com/full_webhelp/ME/2026/en_CA/ide5a68be4678.html":"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2026/en_CA/ide5a68be4678.html","specific",note);
       return found({rotate:[8000,12],cabin:[16000,24],brakeFluid:[48000,48],cool:[120000,120,24000,24]},nine?"https://ownersmanual.hyundai.com/full_webhelp/MEa/2026/en_US/zbl_t3k_ndc.html":y===2024?"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2024/en_US/idc415036e46f.html":"https://ownersmanual.hyundai.com/full_webhelp/NE1N/2026/en_US/idc415036e46f.html","specific",note);
     }
     const dn8=y===2024&&/^SONATA (AWD|FWD)$/.test(s)&&L===2.5;
     const cn7=y===2026&&/^ELANTRA(?: NON-ISG| W\/STOP-START)?$/.test(s)&&[1.6,2].includes(L);
-    if(us&&!kind&&(dn8||cn7))return found({oil:[8000,12],rotate:[8000,12],cabin:[16000,24],air:[24000,36],plug:[/turbo/i.test(engine)?48000:96000,0],brakeFluid:[48000,48],cool:[120000,120,24000,24],beltCheck:[48000,72,8000,12]},dn8?"https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/en_US/topic_ybb_1yh_lwb.html":"https://ownersmanual.hyundai.com/full_webhelp/CN7/2026/en_US/id65c760da87c.html","specific","These limits assume the specified full synthetic oil. Use the severe schedule for a lower oil grade or severe driving.|以上週期以指定的全合成機油為準。使用較低等級機油或用車環境嚴苛時，請參照嚴苛保養表。|以上周期以指定的全合成机油为准。使用较低等级机油或用车环境严苛时，请参照严苛保养表。");
+    if(us&&!kind&&(dn8||cn7))return found({oil:[8000,12],rotate:[8000,12],cabin:[16000,24],air:[24000,36],plug:[/turbo/i.test(engine)?48000:96000,0],brakeFluid:[48000,48],cool:[120000,120,24000,24],beltCheck:[48000,72,8000,12]},dn8?"https://ownersmanual.hyundai.com/full_webhelp/DN8/2024/en_US/topic_ybb_1yh_lwb.html":"https://ownersmanual.hyundai.com/full_webhelp/CN7/2026/en_US/id65c760da87c.html","specific","These limits assume the specified full synthetic oil. Use the severe schedule for a lower oil grade or severe driving.|以上週期以指定的全合成機油為準。使用較低等級機油或用車環境嚴苛時，請參照嚴苛保養表。|以上周期以指定的全合成机油为准。使用较低等级机油或用车环境严苛时，请参照严苛保养表。|이 주기는 지정된 완전 합성 엔진 오일을 사용할 때 적용됩니다. 등급이 낮은 오일을 사용하거나 가혹 조건에서 운행하면 가혹 조건 정비표를 따르세요.");
   }
 
 
@@ -2257,10 +2257,10 @@
     const magentis=s==="MAGENTIS";
     const rules={oil:magentis?[8000,4]:[6000,6],cool:[48000,24],air:[48000,24],brakeFluid:[64000,32],rotate:[12000,0],[r.gear.startsWith("M")?"mt":"at"]:[32000,16]};
     if(magentis)rules.plug=[160000,0];
-    return found(rules,magentis?"https://www.notice-facile.com/en/manual/1683955/kia%2Bmagentis-2008":"https://www.notice-facile.com/en/manual/2309423/kia%2Bspectra-2008","specific","Selected Canadian maintenance items from an archived Kia owner’s manual. Check the original manual for your spark plug type, timing belt and any severe-use limits.|節錄自第三方存檔的加拿大 Kia 車主手冊。請核對原廠手冊中的火咀種類、正時皮帶及嚴苛使用規定。|节录自第三方存档的加拿大 Kia 车主手册。请核对原厂手册中的火花塞种类、正时皮带及严苛使用规定。");
+    return found(rules,magentis?"https://www.notice-facile.com/en/manual/1683955/kia%2Bmagentis-2008":"https://www.notice-facile.com/en/manual/2309423/kia%2Bspectra-2008","specific","Selected Canadian maintenance items from an archived Kia owner’s manual. Check the original manual for your spark plug type, timing belt and any severe-use limits.|節錄自第三方存檔的加拿大 Kia 車主手冊。請核對原廠手冊中的火咀種類、正時皮帶及嚴苛使用規定。|节录自第三方存档的加拿大 Kia 车主手册。请核对原厂手册中的火花塞种类、正时皮带及严苛使用规定。|기아 사용설명서 보관본에 수록된 캐나다용 정비 항목 중 일부입니다. 점화 플러그 종류, 타이밍 벨트 및 가혹 조건별 정비 기한은 차량의 원본 사용설명서를 확인하세요.");
    }
    if(us&&y===2022&&/^NIRO(?: FE| TOURING| PLUG-IN HYBRID)?$/.test(s)&&["HEV","PHEV"].includes(kind)&&engine.startsWith("1.6 ")){
-    return found({oil:[8000,12],oilSevere:[5000,6],rotate:[8000,0],plug:[96000,0],brakeFluid:[48000,48],air:[24000,36],cool:[120000,120,24000,24]},"https://www.notice-facile.com/en/manual/1652282/kia%2Bniro-2022","specific","Selected services from an archived U.S. Kia Niro hybrid and plug-in hybrid manual. Use the shorter oil interval for severe driving or oil that does not meet Kia’s specification.|節錄自第三方存檔的美國 Kia Niro 混能及插電式混能車手冊。嚴苛行車或機油不符合原廠規格時，請按較短週期換油。|节录自第三方存档的美国 Kia Niro 混动及插电式混动车手册。严苛驾驶或机油不符合原厂规格时，请按较短周期换油。");
+    return found({oil:[8000,12],oilSevere:[5000,6],rotate:[8000,0],plug:[96000,0],brakeFluid:[48000,48],air:[24000,36],cool:[120000,120,24000,24]},"https://www.notice-facile.com/en/manual/1652282/kia%2Bniro-2022","specific","Selected services from an archived U.S. Kia Niro hybrid and plug-in hybrid manual. Use the shorter oil interval for severe driving or oil that does not meet Kia’s specification.|節錄自第三方存檔的美國 Kia Niro 混能及插電式混能車手冊。嚴苛行車或機油不符合原廠規格時，請按較短週期換油。|节录自第三方存档的美国 Kia Niro 混动及插电式混动车手册。严苛驾驶或机油不符合原厂规格时，请按较短周期换油。|미국용 기아 니로 하이브리드 및 플러그인 하이브리드 사용설명서 보관본의 일부 정비 항목입니다. 가혹 조건에서 운행하거나 기아 규격에 맞지 않는 오일을 사용하면 엔진 오일 교환 주기를 단축하세요.");
    }
   }
 
@@ -2271,15 +2271,15 @@
   // Selected items from exact Kia owner manuals and abbreviated U.S. Features & Functions Guides.
   if(b==="Kia"&&(ca||us)){
    function manualItems(rules,...urls){
-    return found(rules,urls[0],"specific","Selected services from an archived copy of the Kia owner’s manual. Check the severe-use schedule, fluid grades and equipment for your vehicle before planning a visit.|節錄自第三方存檔的 Kia 車主手冊。請按車輛配備核對嚴苛使用週期和油液規格。|节录自第三方存档的 Kia 车主手册。请按车辆配置核对严苛使用周期和油液规格。",{sources:[...urls,guide]});
+    return found(rules,urls[0],"specific","Selected services from an archived copy of the Kia owner’s manual. Check the severe-use schedule, fluid grades and equipment for your vehicle before planning a visit.|節錄自第三方存檔的 Kia 車主手冊。請按車輛配備核對嚴苛使用週期和油液規格。|节录自第三方存档的 Kia 车主手册。请按车辆配置核对严苛使用周期和油液规格。|기아 사용설명서 보관본의 일부 정비 항목입니다. 정비 일정을 잡기 전에 차량에 해당하는 가혹 조건 정비표와 각종 오일·냉각수 등의 규격, 장착 사양을 확인하세요.",{sources:[...urls,guide]});
    }
    function mileageItems(rules,url){
-    return found(rules,url,"specific","Selected early mileage intervals from an archived U.S. Kia Features & Functions Guide. The owner’s manual sets calendar limits, shorter severe-use intervals and later visits.|里程節錄自第三方存檔的美國 Kia 功能指南，僅涵蓋初期保養。請查閱車主手冊的時間限制、嚴苛使用週期及後續保養。|里程节录自第三方存档的美国 Kia 功能指南，仅涵盖初期保养。请查阅车主手册的时间限制、严苛使用周期及后续保养。");
+    return found(rules,url,"specific","Selected early mileage intervals from an archived U.S. Kia Features & Functions Guide. The owner’s manual sets calendar limits, shorter severe-use intervals and later visits.|里程節錄自第三方存檔的美國 Kia 功能指南，僅涵蓋初期保養。請查閱車主手冊的時間限制、嚴苛使用週期及後續保養。|里程节录自第三方存档的美国 Kia 功能指南，仅涵盖初期保养。请查阅车主手册的时间限制、严苛使用周期及后续保养。|미국용 기아 주요 기능 안내서(Features & Functions Guide) 보관본에서 초기 주행거리별 정비 주기 일부를 발췌했습니다. 기간 기준, 가혹 조건에서의 단축 주기 및 이후 정비 일정은 사용설명서를 따르세요.");
    }
    if(us&&y===2007&&s==="OPTIMA"&&!kind&&engine.startsWith("2.4 ")){
     const root="https://charm.li/Kia/2007/Optima%20L4-2.4L%20VIN%203/Repair%20and%20Diagnosis/Maintenance/Service%20Intervals/Normal%20Service/";
     const sources=[root+"15000%20MI%20or%2024000%20KM/",root+"22500%20MI%20or%2036000%20KM/",root+"37500%20MI%20or%2060000%20KM/",guide];
-    return found({oil:[7500,6],rotate:[7500,6]},sources[0],"specific","U.S. 2.4 L VIN 3 normal-use items from the Operation CHARM workshop manual archive. Check the owner’s manual for severe driving.|節錄自 Operation CHARM 存檔的美國 2.4 公升 VIN 3 維修手冊。嚴苛行車請核對原廠手冊。|节录自 Operation CHARM 存档的美国 2.4 升 VIN 3 维修手册。严苛驾驶请核对原厂手册。",{sources});
+    return found({oil:[7500,6],rotate:[7500,6]},sources[0],"specific","U.S. 2.4 L VIN 3 normal-use items from the Operation CHARM workshop manual archive. Check the owner’s manual for severe driving.|節錄自 Operation CHARM 存檔的美國 2.4 公升 VIN 3 維修手冊。嚴苛行車請核對原廠手冊。|节录自 Operation CHARM 存档的美国 2.4 升 VIN 3 维修手册。严苛驾驶请核对原厂手册。|Operation CHARM 정비 매뉴얼 자료실에 수록된 미국 사양 2.4 L 엔진(VIN 코드 3)의 일반 주행 기준 항목입니다. 가혹 조건에서의 정비 주기는 사용설명서를 확인하세요.",{sources});
    }
    if(ca&&y===2011&&/^BORREGO(?: 4WD)?$/.test(s)&&!kind)return manualItems({oil:[8000,4],air:[48000,24],cool:[48000,24],plug:[160000,0]},"https://www.carmanualsonline.info/kia-borrego-2011-1-g-owner-s-manual/?srch=fuel+filter","https://www.carmanualsonline.info/amp/kia-borrego-2011-1-g-owner-s-manual/");
    if(ca&&y===2012&&s==="OPTIMA HYBRID"&&kind==="HEV")return manualItems({oil:[12000,12],air:[48000,24],cabin:[24000,12]},"https://www.carmanualsonline.info/kia-optima-hybrid-2012-3-g-owner-s-manual/31","https://www.carmanualsonline.info/kia-optima-hybrid-2012-3-g-owner-s-manual/?srch=fuel+pump","https://www.carmanualsonline.info/amp/kia-optima-hybrid-2012-3-g-owner-s-manual/");
@@ -2303,13 +2303,13 @@
    if(us&&y===2022&&(/^SORENTO HYBRID (AWD|FWD)$/.test(s)&&kind==="HEV"||s==="SORENTO PLUG-IN HYBRID"&&kind==="PHEV"))return mileageItems({oil:[8000,0],rotate:[8000,0],air:[24000,0],cabin:[16000,0],plug:[48000,0],brakeFluid:[48000,0]},kind==="PHEV"?"https://www.carmanualsonline.info/kia-sorento-phev-2022-features-and-functions-guide/?srch=power+steering+fluid":"https://www.carmanualsonline.info/kia-sorento-hybrid-2022-features-and-functions-guide/2/?srch=park+assist");
   }
 
-  if(ca&&b==="Hyundai"&&y===2021&&/^PALISADE(?: AWD)?$/.test(s)&&parseFloat(engine)===3.8&&!kind)return found({oil:[12000,12],air:[36000,36],cabin:[12000,12],rotate:[12000,0],plug:[156000,0],beltCheck:[96000,72,24000,24],cool:[192000,120,48000,24],brakeFluid:[48000,48]},"https://device.report/m/67159761eb566c40bb4790255b7a61524edd01d41b3d8575ef9bc327b65ed09c","specific","Hyundai Canada, pages 7-7 to 7-11, normal use. Frequent short trips, road salt, heavy traffic and towing can require earlier service. On AWD models, replace oil in any submerged transfer case or rear differential.|加拿大 Hyundai 車主手冊第 7-7 至 7-11 頁所列為一般使用週期。經常短途行駛、路面撒鹽、塞車或拖曳可能需要提早保養。四輪驅動車型的分動箱或後差速器若浸水，應更換該部件的油液。|加拿大 Hyundai 车主手册第 7-7 至 7-11 页所列为一般使用周期。经常短途行驶、路面撒盐、堵车或拖曳可能需要提前保养。四轮驱动车型的分动箱或后差速器若浸水，应更换该部件的油液。");
+  if(ca&&b==="Hyundai"&&y===2021&&/^PALISADE(?: AWD)?$/.test(s)&&parseFloat(engine)===3.8&&!kind)return found({oil:[12000,12],air:[36000,36],cabin:[12000,12],rotate:[12000,0],plug:[156000,0],beltCheck:[96000,72,24000,24],cool:[192000,120,48000,24],brakeFluid:[48000,48]},"https://device.report/m/67159761eb566c40bb4790255b7a61524edd01d41b3d8575ef9bc327b65ed09c","specific","Hyundai Canada, pages 7-7 to 7-11, normal use. Frequent short trips, road salt, heavy traffic and towing can require earlier service. On AWD models, replace oil in any submerged transfer case or rear differential.|加拿大 Hyundai 車主手冊第 7-7 至 7-11 頁所列為一般使用週期。經常短途行駛、路面撒鹽、塞車或拖曳可能需要提早保養。四輪驅動車型的分動箱或後差速器若浸水，應更換該部件的油液。|加拿大 Hyundai 车主手册第 7-7 至 7-11 页所列为一般使用周期。经常短途行驶、路面撒盐、堵车或拖曳可能需要提前保养。四轮驱动车型的分动箱或后差速器若浸水，应更换该部件的油液。|현대자동차 캐나다 사용설명서 7-7~7-11쪽의 일반 주행 기준입니다. 잦은 단거리 주행, 제설염이 뿌려진 도로, 심한 교통 체증 또는 견인 시에는 정비 시기를 앞당겨야 할 수 있습니다. AWD 차량에서 트랜스퍼 케이스나 뒤 디퍼렌셜이 물에 잠겼다면 해당 부품의 오일을 교환하세요.");
   if(ca&&b==="Hyundai"&&y===2016&&!kind&&[2,2.4].includes(parseFloat(engine))){
     const turbo=parseFloat(engine)===2;
     const shared=turbo?{oil:[5000,6,8000,6],oilSevere:[5000,3]}:{oil:[12000,12],oilSevere:[6000,6]};
     const beltCheck=[96000,72,24000,24],air=[48000,24];
     if(/^SONATA(?: SPORT\/LIMITED)?$/.test(s))return found({...shared,beltCheck,air,cool:[192000,120,48000,24]},"https://www.carmanualsonline.info/hyundai-sonata-2016-manuel-du-propri%C3%A9taire-in-french/62","specific",basic);
-    if(/^SANTA FE SPORT(?: AWD)?$/.test(s))return found({...shared,beltCheck,air,cabin:[24000,12],rotate:[12000,6],cool:[96000,60,48000,24],plug:turbo?[72000,36]:[168000,84]},"https://www.carmanualsonline.info/hyundai-santa-fe-sport-2016-manuel-du-propri%C3%A9taire-in-french/75","specific","Hyundai Canada, pp. 7-9 to 7-34. For towing, replace automatic transmission fluid every 96,000 km and AWD transfer case and rear axle oils every 120,000 km. Change the affected AWD oil after submersion at any mileage.|加拿大 Hyundai 手冊第 7-9 至 7-34 頁。拖曳時，自排變速箱油每 96,000 公里更換，四輪驅動分動箱和後軸油每 120,000 公里更換。若分動箱或後軸浸水，應立即更換相關油液。|加拿大 Hyundai 手册第 7-9 至 7-34 页。拖曳时，自动变速箱油每 96,000 公里更换，四轮驱动分动箱和后轴油每 120,000 公里更换。若分动箱或后轴浸水，应立即更换相关油液。");
+    if(/^SANTA FE SPORT(?: AWD)?$/.test(s))return found({...shared,beltCheck,air,cabin:[24000,12],rotate:[12000,6],cool:[96000,60,48000,24],plug:turbo?[72000,36]:[168000,84]},"https://www.carmanualsonline.info/hyundai-santa-fe-sport-2016-manuel-du-propri%C3%A9taire-in-french/75","specific","Hyundai Canada, pp. 7-9 to 7-34. For towing, replace automatic transmission fluid every 96,000 km and AWD transfer case and rear axle oils every 120,000 km. Change the affected AWD oil after submersion at any mileage.|加拿大 Hyundai 手冊第 7-9 至 7-34 頁。拖曳時，自排變速箱油每 96,000 公里更換，四輪驅動分動箱和後軸油每 120,000 公里更換。若分動箱或後軸浸水，應立即更換相關油液。|加拿大 Hyundai 手册第 7-9 至 7-34 页。拖曳时，自动变速箱油每 96,000 公里更换，四轮驱动分动箱和后轴油每 120,000 公里更换。若分动箱或后轴浸水，应立即更换相关油液。|현대자동차 캐나다 사용설명서 7-9~7-34쪽 기준입니다. 견인 시 자동변속기 오일은 96,000 km마다, AWD 트랜스퍼 케이스와 뒤 차축 오일은 120,000 km마다 교환하세요. AWD 부품이 물에 잠겼다면 주행거리와 관계없이 해당 부품의 오일을 교환하세요.");
   }
 
   // Kia Canada. Keep HEV and PHEV inverter limits separate from engine coolant.
@@ -2318,12 +2318,12 @@
    const sorento=y===2026&&(s==="SORENTO HYBRID AWD"&&kind==="HEV"||s==="SORENTO PLUG-IN HYBRID"&&kind==="PHEV");
    const niro=y===2024&&(/^NIRO(?: FE)?$/.test(s)&&(!kind||kind==="HEV")||s==="NIRO PLUG-IN HYBRID"&&kind==="PHEV");
    const sportage=y===2027&&/^SPORTAGE(?: AWD)?$/.test(s)&&!kind&&engine.startsWith("2.5 ");
-   const note="Selected items from a third-party archive of Kia Canada’s owner’s manual. Match the engine and severe-use conditions before using the intervals.|以下項目節錄自第三方存檔的加拿大 Kia 車主手冊。請先核對引擎及嚴苛行車條件。|以下项目节录自第三方存档的加拿大 Kia 车主手册。请先核对发动机及严苛驾驶条件。";
+   const note="Selected items from a third-party archive of Kia Canada’s owner’s manual. Match the engine and severe-use conditions before using the intervals.|以下項目節錄自第三方存檔的加拿大 Kia 車主手冊。請先核對引擎及嚴苛行車條件。|以下项目节录自第三方存档的加拿大 Kia 车主手册。请先核对发动机及严苛驾驶条件。|외부 자료실에 보관된 기아 캐나다 사용설명서의 일부 항목입니다. 정비 주기를 적용하기 전에 엔진과 가혹 조건이 차량에 맞는지 확인하세요.";
    if((carnival||sorento||niro)&&engine.startsWith("1.6 ")||sportage){
     const url=niro?"https://manuals.plus/m/466cad442cbc910257646ca6471259b90f060886c76780b8b2287bdd55a71a57_optim.pdf#page=506":sportage?"https://device.report/m/e4e9349eccd7be0894ec7cc1ea014221ca4d991f6eb1ab0f14be0a99d6a5e5a3":"https://ownersmanual.kia.com/full_webhelp/"+(carnival?"KA4KH/2025":"MQ4KH/2026")+"/en_CA/topics/chapter9_4_1.html";
     const rules={oil:[13000,12],oilSevere:[8000,6],rotate:[13000,niro?0:12],air:[39000,36],cabin:[26000,24],brakeFluid:[78000,48],plug:[niro||sportage?156000:78000,0],cool:[195000,120,39000,24]};
-    const cooling=kind==="PHEV"?"The coolant interval shown is for the engine. The inverter coolant has a separate limit of 52,000 km or 36 months.|此處列出引擎冷卻液週期。逆變器冷卻液須每 52,000 公里或 36 個月更換。|此处列出发动机冷却液周期。逆变器冷却液须每 52,000 公里或 36 个月更换。":"The coolant interval shown covers the engine. Check the manual separately for inverter coolant where fitted.|此處列出引擎冷卻液週期。如配備逆變器，請另查其冷卻液週期。|此处列出发动机冷却液周期。如配备逆变器，请另查其冷却液周期。";
-    const label=niro||sportage?note:"Selected services from Kia Canada’s manual. Check which severe-use conditions apply.|資料節錄自加拿大 Kia 手冊。請核對適用的嚴苛行車條件。|资料节录自加拿大 Kia 手册。请核对适用的严苛驾驶条件。";
+    const cooling=kind==="PHEV"?"The coolant interval shown is for the engine. The inverter coolant has a separate limit of 52,000 km or 36 months.|此處列出引擎冷卻液週期。逆變器冷卻液須每 52,000 公里或 36 個月更換。|此处列出发动机冷却液周期。逆变器冷却液须每 52,000 公里或 36 个月更换。|표시된 냉각수 교환 주기는 엔진에 적용됩니다. 인버터 냉각수는 별도로 52,000 km 또는 36개월마다 교환하세요.":"The coolant interval shown covers the engine. Check the manual separately for inverter coolant where fitted.|此處列出引擎冷卻液週期。如配備逆變器，請另查其冷卻液週期。|此处列出发动机冷却液周期。如配备逆变器，请另查其冷却液周期。|표시된 냉각수 교환 주기는 엔진에 적용됩니다. 인버터 냉각수를 사용하는 차량은 사용설명서에서 해당 주기를 별도로 확인하세요.";
+    const label=niro||sportage?note:"Selected services from Kia Canada’s manual. Check which severe-use conditions apply.|資料節錄自加拿大 Kia 手冊。請核對適用的嚴苛行車條件。|资料节录自加拿大 Kia 手册。请核对适用的严苛驾驶条件。|기아 캐나다 사용설명서의 일부 정비 항목입니다. 어떤 가혹 조건에 해당하는지 확인하세요.";
     return found(rules,url,"specific",sportage?label:label.split("|").map((t,i)=>t+" "+cooling.split("|")[i]).join("|"));
    }
    if(y===2022&&!kind&&/^SPORTAGE(?: AWD)?$/.test(s)&&/^2\.[04] /.test(engine)){
@@ -2335,7 +2335,7 @@
    }
   }
 
-  if(us&&b==="Hyundai"&&y===2018&&s==="ELANTRA"&&parseFloat(engine)===1.4&&!kind&&/AM7/.test(r.gear))return found({oil:[6000,12],oilSevere:[3000,6],air:[18000,36],cabin:[6000,12],rotate:[6000,0],plug:[42000,0],beltCheck:[60000,72,12000,24],cool:[120000,120,30000,24]},"https://www.dezosmanuals.com/wp-content/uploads/2021/07/2018-Hyundai-Elantra-ADA-OM.pdf#page=487","specific","Kappa 1.4 T-GDI, pp. 7-14 to 7-18. Under specified severe conditions such as towing or driving on salted roads, replace dual-clutch transmission fluid every 72,000 miles.|Kappa 1.4 T-GDI，第 7-14 至 7-18 頁。在拖曳或行駛於撒鹽道路等指定的嚴苛條件下，每 72,000 英里更換雙離合器變速箱油。|Kappa 1.4 T-GDI，第 7-14 至 7-18 页。在拖曳或行驶于撒盐道路等指定的严苛条件下，每 72,000 英里更换双离合器变速箱油。");
+  if(us&&b==="Hyundai"&&y===2018&&s==="ELANTRA"&&parseFloat(engine)===1.4&&!kind&&/AM7/.test(r.gear))return found({oil:[6000,12],oilSevere:[3000,6],air:[18000,36],cabin:[6000,12],rotate:[6000,0],plug:[42000,0],beltCheck:[60000,72,12000,24],cool:[120000,120,30000,24]},"https://www.dezosmanuals.com/wp-content/uploads/2021/07/2018-Hyundai-Elantra-ADA-OM.pdf#page=487","specific","Kappa 1.4 T-GDI, pp. 7-14 to 7-18. Under specified severe conditions such as towing or driving on salted roads, replace dual-clutch transmission fluid every 72,000 miles.|Kappa 1.4 T-GDI，第 7-14 至 7-18 頁。在拖曳或行駛於撒鹽道路等指定的嚴苛條件下，每 72,000 英里更換雙離合器變速箱油。|Kappa 1.4 T-GDI，第 7-14 至 7-18 页。在拖曳或行驶于撒盐道路等指定的严苛条件下，每 72,000 英里更换双离合器变速箱油。|카파 1.4 T-GDI, 7-14~7-18쪽 기준입니다. 견인이나 제설염이 뿌려진 도로 주행 등 지정된 가혹 조건에서는 듀얼 클러치 변속기 오일을 72,000마일마다 교환하세요.");
 
   if(ca&&b==="Kia"&&!kind){
    const rio=s==="RIO"&&(y===2007||y===2008)&&/^1\.6\b/.test(engine)&&/^(A4|M5)$/.test(r.gear);
@@ -2345,27 +2345,27 @@
     const q={oil:mag?[8000,4]:[6000,6],air:[48000,24],cool:[48000,24],brakeFluid:[64000,32],rotate:[12000,0],plug:mag?[96000,48]:[48000,24]};
     if(r.gear==="M5")q.mt=[32000,16];
     else q.at=mag?[56000,28]:[32000,16];
-    return found(q,url,"specific","Selected items from the archived Canadian Kia manual. The chart also marks timing belt replacement at 96,000 km or 48 months, whichever comes first. Check the manual for inspections and dusty conditions.|節錄自存檔的加拿大 Kia 車主手冊。正時皮帶列於 96,000 公里或 48 個月更換，以先到者為準。檢查項目及多塵環境的保養請參閱手冊。|节录自存档的加拿大 Kia 车主手册。正时皮带列于 96,000 公里或 48 个月更换，以先到者为准。检查项目及多尘环境的保养请参阅手册。");
+    return found(q,url,"specific","Selected items from the archived Canadian Kia manual. The chart also marks timing belt replacement at 96,000 km or 48 months, whichever comes first. Check the manual for inspections and dusty conditions.|節錄自存檔的加拿大 Kia 車主手冊。正時皮帶列於 96,000 公里或 48 個月更換，以先到者為準。檢查項目及多塵環境的保養請參閱手冊。|节录自存档的加拿大 Kia 车主手册。正时皮带列于 96,000 公里或 48 个月更换，以先到者为准。检查项目及多尘环境的保养请参阅手册。|캐나다용 기아 사용설명서 보관본의 일부 항목입니다. 정비표에는 타이밍 벨트도 96,000 km 또는 48개월 중 먼저 도달하는 시점에 교환하도록 명시되어 있습니다. 점검 항목과 먼지가 많은 환경에서의 정비 기준은 사용설명서를 확인하세요.");
    }
   }
 
-  if(us&&b==="Hyundai"&&y===2024&&s==="VENUE"&&parseFloat(engine)===1.6&&!kind)return found({oil:[8000,12],oilSevere:[5000,6],air:[32000,48],beltCheck:[48000,72,8000,12],plug:[96000,0],cool:[120000,120,24000,24],rotate:[8000,12],brakeFluid:[60000,48]},"https://ownersmanual.hyundai.com/full_pdf/QX/2024/en_US#page=332","specific","Replace IVT fluid at 60,000-mile intervals under the listed severe conditions, including towing. See the severe-use table in the manual.|在指定的嚴苛條件下（包括拖曳），每 60,000 英里更換一次 IVT 變速箱油。請參閱車主手冊的嚴苛使用表。|在指定的严苛条件下（包括拖曳），每 60,000 英里更换一次 IVT 变速箱油。请参阅车主手册的严苛使用表。");
+  if(us&&b==="Hyundai"&&y===2024&&s==="VENUE"&&parseFloat(engine)===1.6&&!kind)return found({oil:[8000,12],oilSevere:[5000,6],air:[32000,48],beltCheck:[48000,72,8000,12],plug:[96000,0],cool:[120000,120,24000,24],rotate:[8000,12],brakeFluid:[60000,48]},"https://ownersmanual.hyundai.com/full_pdf/QX/2024/en_US#page=332","specific","Replace IVT fluid at 60,000-mile intervals under the listed severe conditions, including towing. See the severe-use table in the manual.|在指定的嚴苛條件下（包括拖曳），每 60,000 英里更換一次 IVT 變速箱油。請參閱車主手冊的嚴苛使用表。|在指定的严苛条件下（包括拖曳），每 60,000 英里更换一次 IVT 变速箱油。请参阅车主手册的严苛使用表。|견인을 포함해 사용설명서에 명시된 가혹 조건에서는 IVT 오일을 60,000마일마다 교환하세요. 사용설명서의 가혹 조건 정비표를 참고하세요.");
 
   if(us&&b==="Hyundai"&&!kind&&(y===2013&&s==="GENESIS COUPE"&&[2,3.8].includes(parseFloat(engine))||y===2014&&s==="EQUUS"&&parseFloat(engine)===5)){
     const coupe=y===2013,turbo=coupe&&parseFloat(engine)===2;
     const schedule={oil:turbo?[3000,6,5000,6]:[7500,12],oilSevere:turbo?[3000,3]:[3750,6],air:[30000,0],cabin:[15000,0],rotate:[7500,0],beltCheck:[60000,48,15000,12],plug:turbo?[45000,36]:[105000,coupe?84:0]};
     if(coupe)schedule.cool=[120000,120,30000,24];
-    const note=/^Manual/.test(r.gear)?"For severe use, Hyundai lists manual transmission and rear differential fluid every 80,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油與後差速器油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油与后差速器油。详情请参阅车主手册。":"For severe use, Hyundai lists automatic transmission fluid every 60,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 60,000 英里更換自排變速箱油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 60,000 英里更换自动变速箱油。详情请参阅车主手册。";
+    const note=/^Manual/.test(r.gear)?"For severe use, Hyundai lists manual transmission and rear differential fluid every 80,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油與後差速器油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油与后差速器油。详情请参阅车主手册。|현대자동차의 가혹 조건 정비표에 따르면 수동변속기와 뒤 디퍼렌셜 오일은 80,000마일마다 교환합니다. 해당 조건은 차량 사용설명서에서 확인하세요.":"For severe use, Hyundai lists automatic transmission fluid every 60,000 miles. Confirm the applicable conditions in your manual.|在嚴苛條件下，現代列出每 60,000 英里更換自排變速箱油。詳情請參閱車主手冊。|在严苛条件下，现代列出每 60,000 英里更换自动变速箱油。详情请参阅车主手册。|현대자동차의 가혹 조건 정비표에 따르면 자동변속기 오일은 60,000마일마다 교환합니다. 해당 조건은 차량 사용설명서에서 확인하세요.";
     return found(schedule,coupe?"https://manualzz.com/doc/23684040/hyundai-genesis-coupe-quick-reference-manual":"https://www.manualslib.com/manual/779784/Hyundai-Equus.html","specific",note);
   }
 
   if(us&&b==="Hyundai"&&y===2011&&s==="GENESIS COUPE"&&parseFloat(engine)===3.8&&!kind){
     const manualGear=/^Manual/.test(r.gear);
-    return found({oil:[7500,12],oilSevere:[3750,6],air:[30000,0],cabin:[15000,0],beltCheck:[60000,48,15000,12],cool:[120000,120,30000,24]},"https://www.manualslib.com/manual/1252459/Hyundai-Genesis-Coupe-2011.html","specific",manualGear?"For severe use, Hyundai lists manual transmission fluid every 80,000 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。":"For severe use, Hyundai lists automatic transmission fluid every 62,500 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 62,500 英里更換自排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 62,500 英里更换自动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。");
+    return found({oil:[7500,12],oilSevere:[3750,6],air:[30000,0],cabin:[15000,0],beltCheck:[60000,48,15000,12],cool:[120000,120,30000,24]},"https://www.manualslib.com/manual/1252459/Hyundai-Genesis-Coupe-2011.html","specific",manualGear?"For severe use, Hyundai lists manual transmission fluid every 80,000 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 80,000 英里更換手排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 80,000 英里更换手动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。|현대자동차의 가혹 조건 정비표에 따르면 수동변속기 오일은 80,000마일마다, 뒤 차축 오일은 60,000마일마다 교환합니다. 해당 조건은 차량 사용설명서에서 확인하세요.":"For severe use, Hyundai lists automatic transmission fluid every 62,500 miles and rear axle oil every 60,000 miles. Confirm the conditions in your manual.|在嚴苛條件下，現代列出每 62,500 英里更換自排變速箱油，每 60,000 英里更換後軸油。請核對車主手冊。|在严苛条件下，现代列出每 62,500 英里更换自动变速箱油，每 60,000 英里更换后轴油。请核对车主手册。|현대자동차의 가혹 조건 정비표에 따르면 자동변속기 오일은 62,500마일마다, 뒤 차축 오일은 60,000마일마다 교환합니다. 해당 조건은 차량 사용설명서에서 확인하세요.");
   }
 
   if(us&&b==="Hyundai"&&s==="GENESIS"&&y===2009&&!kind&&[3.8,4.6].includes(parseFloat(engine)))return found({oil:[7500,12],oilSevere:[3000,3],air:[30000,0],cabin:[10000,12],cool:[60000,60,30000,24],plug:[100000,120],beltCheck:[30000,0]},"https://www.manualslib.com/manual/1035167/Hyundai-Genesis-2009.html","specific",basic);
-  if(us&&b==="Genesis"&&s==="ELECTRIFIED GV70"&&y===2024&&kind==="BEV"&&r.drive==="AWD"&&engine==="BEV · 160 kW PMSM")return found({rotate:[8000,12],cabin:[16000,24],coolEV:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manualslib.com/manual/3499187/Genesis-Electrified-Gv70-2024.html?page=40","specific","For the all-wheel-drive electric model with a 160 kW motor at each axle. The severe-use table lists reduction gear fluid at 80,000 miles.|適用於前後軸各配一台 160 kW 馬達的四輪驅動純電車型。嚴苛使用表列明每 80,000 英里更換減速齒輪油。|适用于前后轴各配一台 160 kW 电机的四轮驱动纯电车型。严苛使用表列明每 80,000 英里更换减速齿轮油。");
+  if(us&&b==="Genesis"&&s==="ELECTRIFIED GV70"&&y===2024&&kind==="BEV"&&r.drive==="AWD"&&engine==="BEV · 160 kW PMSM")return found({rotate:[8000,12],cabin:[16000,24],coolEV:[120000,120,24000,24],brakeFluid:[48000,48]},"https://www.manualslib.com/manual/3499187/Genesis-Electrified-Gv70-2024.html?page=40","specific","For the all-wheel-drive electric model with a 160 kW motor at each axle. The severe-use table lists reduction gear fluid at 80,000 miles.|適用於前後軸各配一台 160 kW 馬達的四輪驅動純電車型。嚴苛使用表列明每 80,000 英里更換減速齒輪油。|适用于前后轴各配一台 160 kW 电机的四轮驱动纯电车型。严苛使用表列明每 80,000 英里更换减速齿轮油。|앞뒤 차축에 각각 160 kW 모터가 장착된 사륜구동 전기차에 해당합니다. 가혹 조건 정비표의 감속기 오일 교환 시점은 80,000마일입니다.");
 
 
 // Resolve these editions before the generic Canadian Service Passport fallback.
@@ -2375,7 +2375,7 @@ function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
  const {gear,drive}=r;
  const canadian="https://www.hyundaicanada.com/-/media/hyundai/feature/ownerssection/manuals/english/";
  const archive="https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/";
- const normal="Check the severe-use chart for short trips, prolonged idling and salted roads. Rotate only compatible tires.|短途、長時間怠速或常走灑鹽道路，請核對嚴苛使用保養表。只為規格相容的輪胎換位。|短途、长时间怠速或常走撒盐道路，请核对严苛使用保养表。只为规格相容的轮胎换位。";
+ const normal="Check the severe-use chart for short trips, prolonged idling and salted roads. Rotate only compatible tires.|短途、長時間怠速或常走灑鹽道路，請核對嚴苛使用保養表。只為規格相容的輪胎換位。|短途、长时间怠速或常走撒盐道路，请核对严苛使用保养表。只为规格相容的轮胎换位。|단거리 주행, 장시간 공회전 및 제설염이 뿌려진 도로 주행에 관한 가혹 조건 정비표를 확인하세요. 서로 호환되는 타이어끼리만 위치를 바꾸세요.";
  const oldHybrid={oil:[12000,12],oilSevere:[6000,6],plug:[168000,84],cool:[192000,120,48000,24],inverter:[192000,120,48000,24]};
  if(ca){
   // The Canadian catalogue omits "XL" on the 3.3 L V6, including Ultimate AWD.
@@ -2386,7 +2386,7 @@ function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
     brakes:[24000,12],brakeLines:[24000,12],steering:[24000,12],exhaust:[24000,12],cabin:[24000,12],
     air:[48000,24],beltCheck:[96000,72,24000,24],plug:[160000,120]},
     canadian+"2015/santa-fe-xl/nc-can-eng-7.pdf#page=8","specific",
-    "For the Canadian Santa Fe XL V6. The six-month visit includes tire rotation and checks. Severe use shortens the oil interval. Confirm coolant timing in your own booklet.|適用於加拿大 Santa Fe XL V6。每六個月的保養包括輪胎換位及檢查。嚴苛使用須提早換油。冷卻液週期請核對隨車手冊。|适用于加拿大 Santa Fe XL V6。每六个月的保养包括轮胎换位及检查。严苛使用须提早换油。冷却液周期请核对随车手册。");
+    "For the Canadian Santa Fe XL V6. The six-month visit includes tire rotation and checks. Severe use shortens the oil interval. Confirm coolant timing in your own booklet.|適用於加拿大 Santa Fe XL V6。每六個月的保養包括輪胎換位及檢查。嚴苛使用須提早換油。冷卻液週期請核對隨車手冊。|适用于加拿大 Santa Fe XL V6。每六个月的保养包括轮胎换位及检查。严苛使用须提早换油。冷却液周期请核对随车手册。|캐나다 사양 싼타페 XL V6에 해당합니다. 6개월 정비에는 타이어 위치 교환과 점검이 포함됩니다. 가혹 조건에서는 엔진 오일 교환 주기가 짧아집니다. 냉각수 교환 시기는 차량의 정비 안내서에서 확인하세요.");
   }
   // Both HEV and plug-in are covered by this Canadian chapter. No transmission rule.
   if(y===2018&&/^SONATA HYBRID(?: SE)?$/.test(s)&&kind==="HEV"&&engine==="2.0 L · 4 cyl · HEV"&&gear==="AM6"&&!drive)
@@ -2395,10 +2395,10 @@ function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
   // https://www.hyundaicanada.com/-/media/hyundai/showroom/2020/ioniq-hybrid/brochure/english/2020-hyundai-ioniq-product-card-en.pdf
   if(y===2020&&s==="IONIQ ELECTRIC PLUS"&&kind==="PHEV"&&engine==="1.6 L · 4 cyl · PHEV · 45 kW"&&gear==="AM6"&&!drive)
    return found({...oldHybrid,air:[48000,24],rotate:[12000,6],cabin:[24000,12]},canadian+"2020/ioniq-hev-phev/ae-hev-phev-cane-7.pdf#page=9","specific",
-    "For the plug-in hybrid. In normal use, inspect the hybrid starter-generator belt every 12,000 km or 12 months and replace it at 96,000 km or 48 months. Check the severe-use table for earlier limits.|插電混能版一般使用時，每 12,000 公里或 12 個月檢查起動發電機皮帶，每 96,000 公里或 48 個月更換。嚴苛使用請核對較短週期。|插电混动版一般使用时，每 12,000 公里或 12 个月检查起动发电机皮带，每 96,000 公里或 48 个月更换。严苛使用请核对较短周期。");
+    "For the plug-in hybrid. In normal use, inspect the hybrid starter-generator belt every 12,000 km or 12 months and replace it at 96,000 km or 48 months. Check the severe-use table for earlier limits.|插電混能版一般使用時，每 12,000 公里或 12 個月檢查起動發電機皮帶，每 96,000 公里或 48 個月更換。嚴苛使用請核對較短週期。|插电混动版一般使用时，每 12,000 公里或 12 个月检查起动发电机皮带，每 96,000 公里或 48 个月更换。严苛使用请核对较短周期。|플러그인 하이브리드에 해당합니다. 일반 주행 시 하이브리드 시동 발전기 벨트는 12,000 km 또는 12개월마다 점검하고 96,000 km 또는 48개월에 교환하세요. 단축 주기는 가혹 조건 정비표를 확인하세요.");
   if(y===2024&&s==="ELANTRA HYBRID"&&engine==="1.6 L · 4 cyl · HEV"&&kind==="HEV"&&gear==="AM6"&&!drive)
    return found({visit:[8000,6],cool:[200000,120,40000,24],inverter:[200000,120,40000,24]},archive+"ca/2024-elantrahybrid.pdf#page=465","specific",
-    "Only the service visits and two coolant circuits are shown. Check the Canadian chart for oil, filters, brakes and the hybrid starter-generator belt.|只列出保養時間和兩個冷卻系統的週期。請在加拿大版手冊核對機油、濾芯、煞車和起動發電機皮帶。|只列出保养时间和两个冷却系统的周期。请在加拿大版手册核对机油、滤芯、刹车和起动发电机皮带。");
+    "Only the service visits and two coolant circuits are shown. Check the Canadian chart for oil, filters, brakes and the hybrid starter-generator belt.|只列出保養時間和兩個冷卻系統的週期。請在加拿大版手冊核對機油、濾芯、煞車和起動發電機皮帶。|只列出保养时间和两个冷却系统的周期。请在加拿大版手册核对机油、滤芯、刹车和起动发电机皮带。|정비 방문 일정과 두 냉각 계통의 냉각수 주기만 표시됩니다. 엔진 오일, 필터, 브레이크 및 하이브리드 시동 발전기 벨트는 캐나다용 정비표를 확인하세요.");
   return;
  }
  if(y===2013&&!kind){
@@ -2417,21 +2417,21 @@ function hyundaiEditions(r,{ca,us,b,s,y,engine,kind,found,guide}){
   if(includeOil)Object.assign(rules,{oil:[7500,12],oilSevere:[3750,6]});
   const sources=[page(7500),page(15000),page(30000),page(plugs),...(includeOil?[page(3750,true)]:[]),guide];
   return found(rules,sources[0],"specific",includeOil?normal:
-   "The archived US service manual gives conflicting oil intervals. Check the oil and filter schedule in your own booklet before planning this visit.|美國維修手冊存檔列出的換油週期不一致。安排保養前請核對隨車手冊的機油及濾芯週期。|美国维修手册存档列出的换油周期不一致。安排保养前请核对随车手册的机油及滤芯周期。",{sources});
+   "The archived US service manual gives conflicting oil intervals. Check the oil and filter schedule in your own booklet before planning this visit.|美國維修手冊存檔列出的換油週期不一致。安排保養前請核對隨車手冊的機油及濾芯週期。|美国维修手册存档列出的换油周期不一致。安排保养前请核对随车手册的机油及滤芯周期。|미국용 정비 매뉴얼 보관본에 기재된 엔진 오일 교환 주기가 서로 다릅니다. 이번 정비 일정을 잡기 전에 차량의 정비 안내서에서 엔진 오일과 필터 교환 주기를 확인하세요.",{sources});
  }
  if(gear!=="Automatic (AM-S6)")return;
  if(y===2024&&/^ELANTRA HYBRID(?: BLUE)?$/.test(s)&&kind==="HEV"&&drive==="FWD"&&engine==="1.6 L · 4 cyl · HEV")
   return found({oil:[8000,12],oilSevere:[3750,6],rotate:[8000,12],plug:[96000,0],cool:[120000,120,24000,24],inverter:[120000,120,24000,24]},
    archive+"2024-elantrahybrid.pdf#page=478","specific",
-   "In normal use, inspect the hybrid starter-generator belt every 8,000 mi or 12 months and replace it every 64,000 mi or 48 months. Check the severe-use table for earlier limits.|一般使用時，每 8,000 英里或 12 個月檢查起動發電機皮帶，每 64,000 英里或 48 個月更換。嚴苛使用請核對較短週期。|一般使用时，每 8,000 英里或 12 个月检查起动发电机皮带，每 64,000 英里或 48 个月更换。严苛使用请核对较短周期。");
+   "In normal use, inspect the hybrid starter-generator belt every 8,000 mi or 12 months and replace it every 64,000 mi or 48 months. Check the severe-use table for earlier limits.|一般使用時，每 8,000 英里或 12 個月檢查起動發電機皮帶，每 64,000 英里或 48 個月更換。嚴苛使用請核對較短週期。|一般使用时，每 8,000 英里或 12 个月检查起动发电机皮带，每 64,000 英里或 48 个月更换。严苛使用请核对较短周期。|일반 주행 시 하이브리드 시동 발전기 벨트는 8,000마일 또는 12개월마다 점검하고 64,000마일 또는 48개월마다 교환하세요. 단축 주기는 가혹 조건 정비표를 확인하세요.");
  if(drive!=="AWD")return;
  if(y===2024&&/^TUCSON HYBRID(?: BLUE)?$/.test(s)&&kind==="HEV"&&engine==="1.6 L · 4 cyl · Turbo · HEV")
   return found({oil:[8000,12],oilSevere:[5000,6],brakeFluid:[48000,48],inverter:[120000,120,24000,24]},
    archive+"2024-tucsonpluginhybrid.pdf#page=633","specific",
-   "Use the HEV row of the combined guide for inverter coolant. Follow an earlier oil alert. After 100,000 miles or 10 years, use the severe schedule.|逆變器冷卻液請依合併手冊的 HEV 欄。若提早出現換油提示，請依提示處理。超過 100,000 英里或 10 年後請使用嚴苛保養表。|逆变器冷却液请按合并手册的 HEV 栏。若提前出现换油提示，请按提示处理。超过 100,000 英里或 10 年后请使用严苛保养表。");
+   "Use the HEV row of the combined guide for inverter coolant. Follow an earlier oil alert. After 100,000 miles or 10 years, use the severe schedule.|逆變器冷卻液請依合併手冊的 HEV 欄。若提早出現換油提示，請依提示處理。超過 100,000 英里或 10 年後請使用嚴苛保養表。|逆变器冷却液请按合并手册的 HEV 栏。若提前出现换油提示，请按提示处理。超过 100,000 英里或 10 年后请使用严苛保养表。|인버터 냉각수는 통합 안내서의 HEV 항목을 따르세요. 엔진 오일 교환 알림이 먼저 뜨면 그에 따르세요. 100,000마일 또는 10년이 지나면 가혹 조건 정비표를 따르세요.");
  if(y===2023&&s==="SANTA FE PLUG-IN HYBRID"&&kind==="PHEV"&&engine==="1.6 L · 4 cyl · Turbo · PHEV")
   return found({visit:[8000,12],rotate:[8000,12],cabin:[16000,12],cool:[120000,120,24000,24],inverter:[32000,36]},
    archive+"2023-santafepluginhybrid.pdf#page=582","specific",
-   "The oil footnote differs from the mileage grid. Confirm the oil interval separately and follow earlier reminders. Check the severe schedule after 100,000 miles or 10 years.|機油註腳與里數表不符，請另行確認換油週期並依較早的提示保養。超過 100,000 英里或 10 年後請核對嚴苛保養表。|机油脚注与里程表不符，请另行确认换油周期并按较早的提示保养。超过 100,000 英里或 10 年后请核对严苛保养表。");
+   "The oil footnote differs from the mileage grid. Confirm the oil interval separately and follow earlier reminders. Check the severe schedule after 100,000 miles or 10 years.|機油註腳與里數表不符，請另行確認換油週期並依較早的提示保養。超過 100,000 英里或 10 年後請核對嚴苛保養表。|机油脚注与里程表不符，请另行确认换油周期并按较早的提示保养。超过 100,000 英里或 10 年后请核对严苛保养表。|엔진 오일 교환 주기가 각주와 주행거리별 정비표에 서로 다르게 표시되어 있습니다. 교환 주기를 별도로 확인하고 알림이 먼저 뜨면 그에 따르세요. 100,000마일 또는 10년이 지나면 가혹 조건 정비표를 확인하세요.");
 }
 });

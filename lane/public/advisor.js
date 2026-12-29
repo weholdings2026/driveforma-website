@@ -181,7 +181,8 @@ function sms(d,href){
  const first=clean(d.name).split(" ")[0],car=vehicle(d);
  const text=[(first?"Hi "+first+", here":"Here")+"'s a closer look at the services we recommend for your "+(car||"vehicle")+" and how each one helps.",
  (first?first+"，":"")+"您好！請按以下連結，了解"+(car?"您的 "+car+" ":"")+"今次建議的保養項目、原因及好處。",
- (first?first+"，":"")+"您好！请点击以下链接，了解"+(car?"您的 "+car+" ":"")+"本次建议的保养项目、原因和好处。"];
+ (first?first+"，":"")+"您好！请点击以下链接，了解"+(car?"您的 "+car+" ":"")+"本次建议的保养项目、原因和好处。",
+ (first?first+" 님, ":"")+"안녕하세요. 아래 링크에서 "+(car?car+" 차량에 ":"고객님 차량에 ")+"권장하는 정비 항목과 각 작업이 필요한 이유를 확인해 주세요."];
  return text[d.lang]+"\n"+href;
 }
 (function advisor(){
@@ -289,7 +290,7 @@ function sms(d,href){
    $("subject").textContent=d.model?vehicleHeading(d,d.lang):labels.guide[d.lang];
    $("subject").lang=labels.locale[d.lang];
    $("empty").hidden=!!d.items.size;
-   lbuttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===d.lang)));
+   $("langs").value=labels.langs[d.lang];
    if(rebuild)picked();
    const warn=[];
    if(d.missing)warn.push(d.year?"The previous model isn’t listed for "+d.year+". Choose a model or set Year to Any.":"Vehicle not recognized. Choose a model or use a generic guide.");
@@ -327,9 +328,13 @@ function sms(d,href){
  $("year").append(option("Any",""));
  const lastYear=Math.max(latest,new Date().getFullYear()+2);
  for(let y=lastYear;y>=2000;y--)$("year").append(option(String(y),String(y)));
- const lbuttons=labels.buttons.map((name,i)=>{
-   const b=button(name,()=>{d.lang=i;refresh(false)});b.lang=labels.locale[i];$("langs").append(b);return b;
+ labels.buttons.forEach((name,i)=>{
+   const item=option(name,labels.langs[i]);item.lang=labels.locale[i];$("langs").append(item);
  });
+ $("langs").onchange=()=>{
+   const i=labels.langs.indexOf($("langs").value);
+   if(i>=0){d.lang=i;refresh(false)}
+ };
  for(const [title,items] of groups){
    const group=create("fieldset"),grid=create("div","grid");
    group.append(create("legend","",title),grid);

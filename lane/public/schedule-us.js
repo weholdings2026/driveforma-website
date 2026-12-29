@@ -4,7 +4,7 @@
   if((us||ca)&&["Ford","Lincoln","Mercury"].includes(b)&&!/(?:SHELBY|GT350|GT500|DARK HORSE|MACH 1|FOCUS (?:RS|ST)|FIESTA ST|RAPTOR|F-?150 (?:LIGHTNING|POLICE)|POLICE|SPECIAL SERVICE|SUPER DUTY|CNG)/.test(s)&&kind!=="FCEV"){
    const pdf="https://www.fordservicecontent.com/",classic=pdf+"Ford_Content/catalog/owner_guides/";
    const mi=(a,z,m=0)=>[us?a:z,m];
-   const normal="Selected items for normal use. Follow the earlier dashboard reminder. Check the linked guide for towing, long idling, severe conditions and equipment differences. Cabin filters apply only where fitted.|以下為一般行駛的部分保養項目。如儀錶提早提示，請按提示保養。拖車、長時間怠速、嚴苛環境及不同裝備的要求請查閱手冊。冷氣濾芯只適用於有此配備的車輛。|以下为常规驾驶的部分保养项目。如仪表提前提示，请按提示保养。拖车、长时间怠速、严苛工况和不同配置的要求请查阅手册。空调滤芯仅适用于有此配置的车辆。";
+   const normal="Selected items for normal use. Follow the earlier dashboard reminder. Check the linked guide for towing, long idling, severe conditions and equipment differences. Cabin filters apply only where fitted.|以下為一般行駛的部分保養項目。如儀錶提早提示，請按提示保養。拖車、長時間怠速、嚴苛環境及不同裝備的要求請查閱手冊。冷氣濾芯只適用於有此配備的車輛。|以下为常规驾驶的部分保养项目。如仪表提前提示，请按提示保养。拖车、长时间怠速、严苛工况和不同配置的要求请查阅手册。空调滤芯仅适用于有此配置的车辆。|일반 주행 기준의 일부 정비 항목입니다. 계기판에 알림이 먼저 뜨면 그에 따르세요. 견인, 장시간 공회전, 가혹한 주행 환경 및 장비별 차이는 연결된 안내서에서 확인하세요. 에어컨 필터는 장착 차량에만 해당합니다.";
    const hybrid=kind==="HEV"||kind==="PHEV"||/\b(?:ENERGI|HYBRID|HEV|PHEV)\b/.test(s);
    const name=s.replace(/[^A-Z0-9]/g,"");
    const modelKey=name.match(/^(?:MUSTANGMACHE|MUSTANG|F150|TRANSITCONNECT|TRANSIT|ESCAPE|EXPEDITION|EXPLORER|RANGER|FUSION|FOCUS|FIESTA|BRONCOSPORT|BRONCO|ECOSPORT|FLEX|TAURUS|EDGE|MAVERICK|CMAX|MKZ|MKT|MKS|MKX|MKC|NAVIGATOR|NAUTILUS|AVIATOR|CORSAIR|TOWNCAR|MILAN|MARINER)/)?.[0];
@@ -25,7 +25,7 @@
       q.cabin=[24000,0];q.plug=[144000,0];
       if(!name.startsWith("FOCUS"))q.air=[48000,0];
      }
-     return found(q,classic+file+".pdf","specific","Canadian gasoline schedule. Check the special operating conditions in the booklet for frequent towing, idling, heavy loads or E85 use. Filters apply where fitted.|加拿大汽油車保養表。經常拖車、怠速、重載或使用 E85 時，請查看手冊的特殊用車條件。濾芯項目只適用於裝有該配備的車輛。|加拿大汽油车保养表。经常拖车、怠速、重载或使用 E85 时，请查看手册的特殊用车条件。滤芯项目仅适用于配备该部件的车辆。");
+     return found(q,classic+file+".pdf","specific","Canadian gasoline schedule. Check the special operating conditions in the booklet for frequent towing, idling, heavy loads or E85 use. Filters apply where fitted.|加拿大汽油車保養表。經常拖車、怠速、重載或使用 E85 時，請查看手冊的特殊用車條件。濾芯項目只適用於裝有該配備的車輛。|加拿大汽油车保养表。经常拖车、怠速、重载或使用 E85 时，请查看手册的特殊用车条件。滤芯项目仅适用于配备该部件的车辆。|캐나다 가솔린 차량 정비 기준입니다. 견인이나 공회전이 잦거나 무거운 짐을 싣거나 E85 연료를 사용한다면 안내서의 특수 운행 조건을 확인하세요. 필터는 해당 부품이 장착된 차량에만 적용됩니다.");
     }
    }
    if(us&&gas&&y>=2005&&y<=2010&&/^(?:F150|ESCAPE|EXPEDITION|EXPLORER|RANGER|MUSTANG|CROWNVIC|FIVEHUNDRED|FOCUS|FREESTAR|FREESTYLE|FUSION|TAURUS|THUNDERBIRD|MILAN|GRANDMARQUIS|MONTEGO|MONTEREY|MARINER|MOUNTAINEER|MARKLT|NAVIGATOR|LS|TOWNCAR|ZEPHYR|SABLE|FLEX|EDGE|MKZ|MKX|MKS|MKT|TRANSITCONNECT)/.test(name)&&!(y===2007&&/^(?:EDGE|MKX|MKZ)/.test(name))){
@@ -34,14 +34,14 @@
     if(!/^FOCUS/.test(name))rules.air=[30000,0];
     if(y===2010)rules.cool=[105000,72,45000,36];
     const extra=y===2010?"":" For factory Premium Gold coolant, check the separate calendar limits in the booklet.";
-    const note=normal.split("|").map((v,i)=>v+[" Under special conditions, change oil sooner if you reach 200 engine hours."+extra," 特殊情況下，引擎運作滿 200 小時便要換油。如使用原廠 Premium Gold 冷卻液，請查看手冊的更換期限。"," 特殊情况下，发动机运行满 200 小时就要换油。如使用原厂 Premium Gold 冷却液，请查看手册的更换期限。"][i]).join("|");
+    const note=normal.split("|").map((v,i)=>v+[" Under special conditions, change oil sooner if you reach 200 engine hours."+extra," 特殊情況下，引擎運作滿 200 小時便要換油。如使用原廠 Premium Gold 冷卻液，請查看手冊的更換期限。"," 特殊情况下，发动机运行满 200 小时就要换油。如使用原厂 Premium Gold 冷却液，请查看手册的更换期限。"," 특수 운행 조건에서는 엔진 가동 시간이 200시간에 먼저 도달하면 오일을 교환하세요."+(y===2010?"":" 순정 Premium Gold 냉각수를 사용한다면 사용 설명서에서 별도의 교환 기한을 확인하세요.")][i]).join("|");
     return found(rules,classic+file+".pdf","specific",note);
    }
    if(b==="Ford"&&kind==="HEV"&&(modelKey==="ESCAPE"&&y>=2005&&y<=2012||modelKey==="FUSION"&&y>=2010&&y<=2012)){
     const esc=modelKey==="ESCAPE",file=String(y).slice(-2)+(esc?"hevog":"fhyog")+((esc?(y===2006||y===2009):y===2010)?2:1)+"e.pdf";
     const rules={oil:mi(10000,16000,12),cool:[us?100000:160000,y<=2006?60:72,us?50000:80000,36]};
     if(y>=2006&&y<=2010)rules.plug=mi(100000,160000);
-    return found(rules,classic+file,"monitor",y<=2010?"Change oil earlier if the engine reaches 200 hours or the dashboard calls for service. The guide covers extra work in severe conditions.|引擎運作滿 200 小時或儀錶提早提示時，請提早更換機油。嚴苛行車環境下的額外保養請參閱手冊。|发动机运行满 200 小时或仪表提前提示时，请提前更换机油。严苛工况下的额外保养请查阅手册。":normal);
+    return found(rules,classic+file,"monitor",y<=2010?"Change oil earlier if the engine reaches 200 hours or the dashboard calls for service. The guide covers extra work in severe conditions.|引擎運作滿 200 小時或儀錶提早提示時，請提早更換機油。嚴苛行車環境下的額外保養請參閱手冊。|发动机运行满 200 小时或仪表提前提示时，请提前更换机油。严苛工况下的额外保养请查阅手册。|엔진 가동 시간이 200시간에 먼저 도달하거나 계기판에 정비 알림이 먼저 뜨면 오일을 일찍 교환하세요. 가혹 조건에서 필요한 추가 작업은 안내서에 나와 있습니다.":normal);
    }
    // Per-model schedules. Omitted flags leave unverified items to the linked manual.
    const books={"F1502011":["11f12og2e.pdf","pcaxt"],
@@ -221,8 +221,8 @@
     const name=s.replace(/\b(?:AWD|FWD|RWD|4WD|2WD|4X4|4X2|ESV|DENALI|SEDAN|COUPE|WAGON|HATCHBACK)\b/g,"").replace(/-/g," ").replace(/\s+/g," ").trim().replace(/^BOLT$/,"BOLT EV").replace(/^CT5 V$/,"CT5");
     const entry=models[b.toUpperCase()+" "+y+" "+name], bolt=/^BOLT (?:EUV|EV)$/.test(name);
     const auto=/^A/i.test(r.gear||"");
-    const note="Follow the oil life reminder as soon as it appears. Change the oil and filter at least annually on vehicles with this system. Your manual may call for earlier service for towing or severe use.|如配備機油壽命監測系統，提示亮起時便要安排保養，機油和濾芯最少每年更換一次。拖車或嚴苛使用時，請按手冊較短的週期保養。|如配备机油寿命监测系统，提示亮起时就应安排保养，机油和滤芯至少每年更换一次。拖车或严苛使用时，请按手册较短的周期保养。";
-    const eNote="Rotate tyres only if the wheel and tyre sizes allow it. Check your manual for the rotation pattern.|只在輪圈和輪胎尺寸合適時才調位，調位方式請參閱手冊。|仅在轮圈和轮胎尺寸合适时才换位，换位方式请参阅手册。";
+    const note="Follow the oil life reminder as soon as it appears. Change the oil and filter at least annually on vehicles with this system. Your manual may call for earlier service for towing or severe use.|如配備機油壽命監測系統，提示亮起時便要安排保養，機油和濾芯最少每年更換一次。拖車或嚴苛使用時，請按手冊較短的週期保養。|如配备机油寿命监测系统，提示亮起时就应安排保养，机油和滤芯至少每年更换一次。拖车或严苛使用时，请按手册较短的周期保养。|오일 수명 알림이 뜨면 바로 정비하세요. 이 기능이 있는 차량은 늦어도 1년에 한 번은 오일과 필터를 교환해야 합니다. 견인이나 가혹한 운행 조건에서는 사용 설명서에 따라 더 일찍 정비해야 할 수 있습니다.";
+    const eNote="Rotate tyres only if the wheel and tyre sizes allow it. Check your manual for the rotation pattern.|只在輪圈和輪胎尺寸合適時才調位，調位方式請參閱手冊。|仅在轮圈和轮胎尺寸合适时才换位，换位方式请参阅手册。|휠과 타이어 규격상 위치 교환이 가능한 경우에만 실시하세요. 교환 순서는 사용 설명서에서 확인하세요.";
     if(entry&&((fuel&&!bolt)||(bolt&&ev))){
       const rules={visit:[mi(7500,12000),0]},ct5=name==="CT5";
       if(fuel)rules.oil=[0,12];
@@ -302,8 +302,8 @@
     if(f.includes("A")&&!ph)q.air=[us?30000:48000,0];
     if(f.includes("P"))q.plug=[us?60000:96000,0];
     if(f.includes("T")&&!ph&&(brand==="R"||/3\.6 L/.test(engine)))q.plug=[us?100000:160000,0];
-    const hours=f.includes("H")?[" The 350 engine-hour limit includes idling."," 引擎運轉上限為 350 小時，包括怠速時間。"," 发动机运行上限为 350 小时，包括怠速时间。"]:["","",""];
-    const note=["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter intervals in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"].map((t,i)=>t+hours[i]).join("|");
+    const hours=f.includes("H")?[" The 350 engine-hour limit includes idling."," 引擎運轉上限為 350 小時，包括怠速時間。"," 发动机运行上限为 350 小时，包括怠速时间。"," 엔진 가동 시간 상한인 350시간에는 공회전 시간도 포함됩니다."]:["","","",""];
+    const note=["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter intervals in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。","오일 교환 주기는 최대 허용 간격입니다. 오일 교환 알림이 먼저 뜨면 그에 따르세요. 가혹 조건에서는 사용 설명서에 나온 더 짧은 교환 주기를 확인하세요."].map((t,i)=>t+hours[i]).join("|");
     const direct="https://vehicleinfo.mopar.com/assets/publications/"+path;
     if(crossBorder)return found({oil:q.oil},direct,"specific",note);
     return found(q,direct,"specific",note);
@@ -311,17 +311,17 @@
   }
 
   if(c==="MX"&&b==="Ford"&&y>=2025&&y<=2026&&!ev&&!/RAPTOR|SHELBY|SUPER DUTY/.test(s)){
-   return general({visit:[0,12]},"https://www.ford.mx/propietarios/programa-mantenimiento/2020-posteriores/","Ford México gives a twelve-month limit. Use the earlier mileage limit from your model’s service table. The distance varies by vehicle.|福特墨西哥列出的時間上限為十二個月。各車款里程上限不同，若提前達到手冊列出的里程，請提早保養。|福特墨西哥列出的时间上限为十二个月。各车型里程上限不同，如提前达到手册列出的里程，请提早保养。");
+   return general({visit:[0,12]},"https://www.ford.mx/propietarios/programa-mantenimiento/2020-posteriores/","Ford México gives a twelve-month limit. Use the earlier mileage limit from your model’s service table. The distance varies by vehicle.|福特墨西哥列出的時間上限為十二個月。各車款里程上限不同，若提前達到手冊列出的里程，請提早保養。|福特墨西哥列出的时间上限为十二个月。各车型里程上限不同，如提前达到手册列出的里程，请提早保养。|포드 멕시코는 정비 기한을 12개월로 정합니다. 해당 모델의 정비표에 나온 주행거리에 먼저 도달하면 그때 정비하세요. 기준 거리는 차량마다 다릅니다.");
   }
   if((ca||us)&&b==="Rivian"&&y>=2022&&y<=2027&&/^R(?:1[ST]|2)/.test(s)){
    const q={brakeFluid:[0,36]},common="https://rivian.com/stories/do-electric-cars-need-oil-changes",tires="https://assets.rivian.com/2md5qhoeajym/5HOJlFn8au2jEOws2LDCtu/c87fa20deb700e11d0403b1c3dcd9a24/R1-tire-service-guide-en-us-20240304.pdf#page=27";
    if(/^R1[ST]/.test(s))q.rotate=[us?7500:12000,0];
    const sources=q.rotate?[tires,common]:[common];
-   return found(q,sources[0],q.rotate?"specific":"brand","Check that your wheel and tire sizes allow rotation. The 2022–2024 R1 Quad also has a drive unit fluid service. Check the motor configuration in your guide.|先確認輪圈及輪胎尺寸是否適合換位。2022 至 2024 年 R1 四摩打版另有驅動單元換油項目，請按手冊核對摩打配置。|先确认轮毂和轮胎尺寸是否适合换位。2022 至 2024 年 R1 四电机版另有驱动单元换油项目，请按手册核对电机配置。",{sources});
+   return found(q,sources[0],q.rotate?"specific":"brand","Check that your wheel and tire sizes allow rotation. The 2022–2024 R1 Quad also has a drive unit fluid service. Check the motor configuration in your guide.|先確認輪圈及輪胎尺寸是否適合換位。2022 至 2024 年 R1 四摩打版另有驅動單元換油項目，請按手冊核對摩打配置。|先确认轮毂和轮胎尺寸是否适合换位。2022 至 2024 年 R1 四电机版另有驱动单元换油项目，请按手册核对电机配置。|휠과 타이어 규격상 위치 교환이 가능한지 확인하세요. 2022~2024년형 R1 쿼드에는 구동 장치 오일 정비도 포함됩니다. 안내서에서 모터 구성을 확인하세요.",{sources});
   }
   if((ca||us)&&b==="Lucid"&&/^(AIR|GRAVITY)/.test(s)&&y>=2022&&y<=2027){
    const annual=[us?12000:19300,12],q={visit:annual,cabin:annual,wipers:annual,brakeFluid:[us?24000:38600,24]};
-   return general(q,"https://lucidmotors.com/knowledge/ownership/maintenance-and-warranty/service-and-maintenance","Lucid’s general schedule also includes an annual key fob battery change. Check tire sizes before rotation. Some wheel sets have different front and rear sizes.|Lucid 的一般保養包括每年更換車匙電池。前後輪胎尺寸可能不同，換位前請先確認。|Lucid 的一般保养包括每年更换钥匙电池。前后轮胎尺寸可能不同，换位前请先确认。");
+   return general(q,"https://lucidmotors.com/knowledge/ownership/maintenance-and-warranty/service-and-maintenance","Lucid’s general schedule also includes an annual key fob battery change. Check tire sizes before rotation. Some wheel sets have different front and rear sizes.|Lucid 的一般保養包括每年更換車匙電池。前後輪胎尺寸可能不同，換位前請先確認。|Lucid 的一般保养包括每年更换钥匙电池。前后轮胎尺寸可能不同，换位前请先确认。|루시드의 일반 정비표에는 매년 스마트키 배터리를 교환하는 작업도 포함됩니다. 앞뒤 바퀴 규격이 다른 경우가 있으니 위치 교환 전에 타이어 크기를 확인하세요.");
   }
 
   // Exact owner book and oil-life section for each legacy GM nameplate.
@@ -353,7 +353,7 @@
    if(page){
     const [make,car]=label.split(" ");
     const url="https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/"+y+"/"+make+"/"+car+"/"+y+"_"+make+"_"+car+"_owners.pdf#page="+page;
-    return found({oil:[0,12]},url,"monitor","Follow the oil life system. Even if the reminder stays off, change the oil and filter at least once a year. The date below is the latest limit. Check the maintenance section for other services.|請按機油壽命提示更換機油和濾芯，即使沒有提示，亦最少每年更換一次。下方日期是最遲期限，其他項目請參閱手冊保養章節。|请按机油寿命提示更换机油和滤芯，即使没有提示，也至少每年更换一次。下方日期是最晚期限，其他项目请参阅手册保养章节。");
+    return found({oil:[0,12]},url,"monitor","Follow the oil life system. Even if the reminder stays off, change the oil and filter at least once a year. The date below is the latest limit. Check the maintenance section for other services.|請按機油壽命提示更換機油和濾芯，即使沒有提示，亦最少每年更換一次。下方日期是最遲期限，其他項目請參閱手冊保養章節。|请按机油寿命提示更换机油和滤芯，即使没有提示，也至少每年更换一次。下方日期是最晚期限，其他项目请参阅手册保养章节。|오일 수명 알림에 따르세요. 알림이 뜨지 않아도 늦어도 1년에 한 번은 오일과 필터를 교환하세요. 아래 날짜는 최종 기한입니다. 나머지 작업은 사용 설명서의 정비 항목을 확인하세요.");
    }
   }
 
@@ -548,7 +548,7 @@
      if(has("y")||has("v"))rules.cool=[us?200000:has("v")?320000:322000,120,us?100000:160000,60];
     }
     if(has("t")&&/^(?:A(?:uto|[MSV]?\d)|CVT)/i.test(r.gear)&&!/5-spd/i.test(r.gear))rules.at=mi(150000,240000);
-    const normal="Selected items for normal use. The oil interval is a maximum. Follow an earlier oil life reminder. Towing, heavy loads and long periods of idling may shorten intervals. Check your manual for equipment and special use. Cabin filters apply where fitted.|以下為一般行駛的部分保養項目。換油週期為上限，如儀錶提早提示，請提前換油。拖車、重載或長時間怠速可能需要縮短週期。請按車上裝備和用途查閱手冊。冷氣濾芯只適用於有此配備的車輛。|以下为常规驾驶的部分保养项目。换油周期为上限，如仪表提前提示，请提前换油。拖车、重载或长时间怠速可能需要缩短周期。请按车辆配置和用途查阅手册。空调滤芯仅适用于有此配置的车辆。";
+    const normal="Selected items for normal use. The oil interval is a maximum. Follow an earlier oil life reminder. Towing, heavy loads and long periods of idling may shorten intervals. Check your manual for equipment and special use. Cabin filters apply where fitted.|以下為一般行駛的部分保養項目。換油週期為上限，如儀錶提早提示，請提前換油。拖車、重載或長時間怠速可能需要縮短週期。請按車上裝備和用途查閱手冊。冷氣濾芯只適用於有此配備的車輛。|以下为常规驾驶的部分保养项目。换油周期为上限，如仪表提前提示，请提前换油。拖车、重载或长时间怠速可能需要缩短周期。请按车辆配置和用途查阅手册。空调滤芯仅适用于有此配置的车辆。|일반 주행 기준의 일부 항목입니다. 표시된 오일 교환 주기는 최대 허용 간격입니다. 오일 수명 알림이 먼저 뜨면 그에 따르세요. 견인, 무거운 짐 운반, 장시간 공회전 시 주기가 짧아질 수 있습니다. 장비별 규정과 특수 운행 조건은 사용 설명서에서 확인하세요. 에어컨 필터는 장착 차량에만 해당합니다.";
     return found(rules,link,fixed?"specific":"monitor",normal);
    }
   }
@@ -584,8 +584,8 @@
     if(y>=2016&&y<=2018||[2021,2022,2025].includes(y))rules.brakeFluid=[0,60];
     if(y===2019)rules.brakeFluid=[0,36];
     if([2020,2022,2023,2025].includes(y))rules.at=[0,36];
-    const note="Change the engine oil and filter when the oil life message appears, at least once a year. Track use may require earlier service.|請按機油壽命提示更換機油和濾芯，每年至少一次。賽道駕駛可能需要提早保養。|请按机油寿命提示更换机油和滤芯，每年至少一次。赛道驾驶可能需要提前保养。";
-    const extra=y>=2016&&y<=2019?" On dry sump engines, GM also specifies a break-in oil and filter change at 500 mi (800 km).| 乾式油底殼引擎另需在磨合至 800 公里（500 英里）時更換機油和濾芯。| 干式油底壳发动机还要在磨合至 800 公里（500 英里）时更换机油和滤芯。":rules.at?" For the dual-clutch transmission, follow an earlier fluid life message and check the separate filter schedule.| 雙離合器波箱油如提早出現更換提示，請提前更換。濾芯另有保養週期。| 双离合变速箱油如提前出现更换提示，请提前更换。滤芯另有保养周期。":"";
+    const note="Change the engine oil and filter when the oil life message appears, at least once a year. Track use may require earlier service.|請按機油壽命提示更換機油和濾芯，每年至少一次。賽道駕駛可能需要提早保養。|请按机油寿命提示更换机油和滤芯，每年至少一次。赛道驾驶可能需要提前保养。|오일 수명 알림이 뜨면 엔진 오일과 필터를 교환하고, 알림이 없어도 늦어도 1년에 한 번은 교환하세요. 서킷 주행 시 더 일찍 정비해야 할 수 있습니다.";
+    const extra=y>=2016&&y<=2019?" On dry sump engines, GM also specifies a break-in oil and filter change at 500 mi (800 km).| 乾式油底殼引擎另需在磨合至 800 公里（500 英里）時更換機油和濾芯。| 干式油底壳发动机还要在磨合至 800 公里（500 英里）时更换机油和滤芯。| 드라이 섬프 방식 엔진은 GM 지침에 따라 길들이기 기간 중 500마일(800 km)에 오일과 필터를 한 번 더 교환합니다.":rules.at?" For the dual-clutch transmission, follow an earlier fluid life message and check the separate filter schedule.| 雙離合器波箱油如提早出現更換提示，請提前更換。濾芯另有保養週期。| 双离合变速箱油如提前出现更换提示，请提前更换。滤芯另有保养周期。| 듀얼 클러치 변속기는 변속기 오일 수명 알림이 먼저 뜨면 그에 따르고 필터의 별도 정비 주기도 확인하세요.":"";
     return found(rules,book,"monitor",note.split("|").map((p,i)=>p+(extra.split("|")[i]||"")).join("|"));
    }
   }
@@ -642,7 +642,7 @@
      }
     }
     if(family==="terrain"&&y===2018)rules.brakeFluid=[0,60];
-    return found(rules,book,"specific","Selected diesel services for normal use. Change oil and filter when prompted or at least annually. Follow earlier fuel filter warnings. Dust, towing and long idling can shorten intervals. Rotate only if the tire layout allows it. Check the manual and any diesel supplement for the full schedule.|以下是柴油車一般行駛的部分保養項目。機油及濾芯按提示更換，最少每年一次。燃油濾芯提示若提早出現，請按提示處理。多塵、拖車及長時間怠速可縮短週期。輪胎配置許可才可對調。完整內容請查閱手冊及適用的柴油引擎補充說明。|以下是柴油车常规驾驶的部分保养项目。按提示更换机油和滤芯，至少每年一次。燃油滤芯提示若提前出现，请按提示处理。多尘、拖车和长时间怠速可缩短周期。轮胎配置允许时才可换位。完整内容请查阅手册及适用的柴油发动机补充说明。");
+    return found(rules,book,"specific","Selected diesel services for normal use. Change oil and filter when prompted or at least annually. Follow earlier fuel filter warnings. Dust, towing and long idling can shorten intervals. Rotate only if the tire layout allows it. Check the manual and any diesel supplement for the full schedule.|以下是柴油車一般行駛的部分保養項目。機油及濾芯按提示更換，最少每年一次。燃油濾芯提示若提早出現，請按提示處理。多塵、拖車及長時間怠速可縮短週期。輪胎配置許可才可對調。完整內容請查閱手冊及適用的柴油引擎補充說明。|以下是柴油车常规驾驶的部分保养项目。按提示更换机油和滤芯，至少每年一次。燃油滤芯提示若提前出现，请按提示处理。多尘、拖车和长时间怠速可缩短周期。轮胎配置允许时才可换位。完整内容请查阅手册及适用的柴油发动机补充说明。|일반 주행 기준의 디젤 차량 정비 항목 일부입니다. 알림이 뜨면 오일과 필터를 교환하고, 알림이 없어도 늦어도 1년에 한 번은 교환하세요. 연료 필터 경고가 먼저 뜨면 그에 따르세요. 먼지, 견인, 장시간 공회전으로 주기가 짧아질 수 있습니다. 타이어 배치상 허용되는 경우에만 위치를 바꾸세요. 전체 정비표는 사용 설명서와 디젤 보충 안내서를 확인하세요.");
    }
   }
 
@@ -817,7 +817,7 @@
      }
      if(has("t")&&!sport&&/^A(?:[SM]?\d|utomatic)/i.test(r.gear))q.at=mi(150000,240000);
     }
-    if(Object.keys(q).length)return found(q,"https://www.fordservicecontent.com/"+file,q.oil&&!has("g")?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。");
+    if(Object.keys(q).length)return found(q,"https://www.fordservicecontent.com/"+file,q.oil&&!has("g")?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。|일반 주행 기준의 일부 항목입니다. 계기판에 먼저 뜨는 알림과 해당 엔진 또는 고성능 모델의 보충 안내서를 따르세요. 장비, 견인, 장시간 공회전, 서킷 주행, 먼지 많은 도로에 따라 정비 기한이 달라질 수 있습니다.");
    }
   }
   // Chrysler Group 2005–10. Key the owner's book to the body and powertrain.
@@ -1079,15 +1079,15 @@
  }
 })[key]?.[y];
     if(book){
-      if(key==="Crossfire")return found({oilLimit:[0,12],air:[us?60000:96000,48],fuelFilter:[us?60000:96000,48]},book,"monitor","The Flexible Service System adjusts the oil reminder as you drive. Change oil and filter when it calls for service or within a year, whichever comes first. Fuel and air filter dates are approximate.|車輛會依行車情況調整換油提示。請按提示更換機油與濾芯，最遲一年一次。燃油和空氣濾芯週期為約數。|车辆会按行驶情况调整换油提示。请按提示更换机油和滤芯，最迟一年一次。燃油和空气滤芯周期为近似值。");
+      if(key==="Crossfire")return found({oilLimit:[0,12],air:[us?60000:96000,48],fuelFilter:[us?60000:96000,48]},book,"monitor","The Flexible Service System adjusts the oil reminder as you drive. Change oil and filter when it calls for service or within a year, whichever comes first. Fuel and air filter dates are approximate.|車輛會依行車情況調整換油提示。請按提示更換機油與濾芯，最遲一年一次。燃油和空氣濾芯週期為約數。|车辆会按行驶情况调整换油提示。请按提示更换机油和滤芯，最迟一年一次。燃油和空气滤芯周期为近似值。|가변 정비 시스템(Flexible Service System)은 운행 상태에 따라 오일 교환 알림을 조절합니다. 알림이 뜨는 시점과 1년 중 먼저 도래하는 때에 오일과 필터를 교환하세요. 연료 필터와 에어 필터 날짜는 예상치입니다.");
       if(key.endsWith("_Diesel")){
         const months=y===2008?12:0;
-        return found({oil:[us?12500:20000,months],oilSevere:[us?6250:10000,months]},book,"specific","These are the diesel tables. Use Schedule B for the driving conditions listed in your manual, including frequent short trips or towing. The gasoline table is different.|這是柴油車的週期。經常短途行車、拖曳或符合手冊其他條件，請按 B 表保養。汽油車另有週期。|这是柴油车的周期。经常短途行驶、拖曳或符合手册其他条件，请按 B 表保养。汽油车另有周期。");
+        return found({oil:[us?12500:20000,months],oilSevere:[us?6250:10000,months]},book,"specific","These are the diesel tables. Use Schedule B for the driving conditions listed in your manual, including frequent short trips or towing. The gasoline table is different.|這是柴油車的週期。經常短途行車、拖曳或符合手冊其他條件，請按 B 表保養。汽油車另有週期。|这是柴油车的周期。经常短途行驶、拖曳或符合手册其他条件，请按 B 表保养。汽油车另有周期。|디젤 차량 정비표입니다. 잦은 단거리 주행이나 견인 등 사용 설명서에 명시된 조건에 해당하면 정비표 B를 따르세요. 가솔린 차량에는 별도 정비표가 적용됩니다.");
       }
       const oil=[us?6000:10000,6],fixed=y<2008||key.startsWith("PT_")||key==="Viper"||(y===2008&&key.endsWith("_SRT")&&key!=="Caliber_SRT");
-      if(key==="Caravan")return found({oil},book,"specific","This is the upper oil change limit. Check Schedule B before using it. Short trips, cold weather or frequent stops may require earlier changes.|這是最長換油週期。請先查閱手冊 B 表。短途、寒冷天氣或頻繁停車都可能需要提早換油。|这是最长换油周期。请先查阅手册 B 表。短途、寒冷天气或频繁停车都可能需要提前换油。");
-      if(fixed||key==="Dakota"&&y===2008)return found({oil,oilSevere:[us?3000:key==="Town_Country"?4800:5000,3]},book,"specific","Use the shorter oil schedule if any severe-use condition in your engine’s table applies. Examples include frequent short trips or stop-and-go driving. Follow an earlier oil reminder. Check the booklet for E85 and special use.|符合引擎保養表任何嚴苛條件，如常行短途或經常走走停停，請用較短換油週期。提示較早出現就按提示保養。使用 E85 或特殊用途請查閱手冊。|符合发动机保养表任何严苛条件，如常跑短途或经常走走停停，请用较短换油周期。提示提前出现就按提示保养。使用 E85 或特殊用途请查阅手册。");
-      return found({oilLimit:oil},book,"monitor","The oil change indicator can come on early. Change oil and filter when it appears or at the listed limit, whichever comes first. Check the manual for demanding use, including extended off-road driving.|換油提示可能提早亮起。請按提示或列出的上限更換機油與濾芯，以先到者為準。長時間越野等嚴苛用途請查閱手冊。|换油提示可能提前亮起。请按提示或列出的上限更换机油和滤芯，以先到者为准。长时间越野等严苛用途请查阅手册。");
+      if(key==="Caravan")return found({oil},book,"specific","This is the upper oil change limit. Check Schedule B before using it. Short trips, cold weather or frequent stops may require earlier changes.|這是最長換油週期。請先查閱手冊 B 表。短途、寒冷天氣或頻繁停車都可能需要提早換油。|这是最长换油周期。请先查阅手册 B 表。短途、寒冷天气或频繁停车都可能需要提前换油。|표시된 시점은 오일 교환의 최종 기한입니다. 적용하기 전에 정비표 B를 확인하세요. 단거리 주행, 추운 날씨, 잦은 정차로 더 일찍 교환해야 할 수 있습니다.");
+      if(fixed||key==="Dakota"&&y===2008)return found({oil,oilSevere:[us?3000:key==="Town_Country"?4800:5000,3]},book,"specific","Use the shorter oil schedule if any severe-use condition in your engine’s table applies. Examples include frequent short trips or stop-and-go driving. Follow an earlier oil reminder. Check the booklet for E85 and special use.|符合引擎保養表任何嚴苛條件，如常行短途或經常走走停停，請用較短換油週期。提示較早出現就按提示保養。使用 E85 或特殊用途請查閱手冊。|符合发动机保养表任何严苛条件，如常跑短途或经常走走停停，请用较短换油周期。提示提前出现就按提示保养。使用 E85 或特殊用途请查阅手册。|엔진별 정비표의 가혹 조건에 하나라도 해당하면 더 짧은 오일 교환 주기를 적용하세요. 잦은 단거리 주행이나 정차와 출발을 반복하는 운전이 해당할 수 있습니다. 오일 알림이 먼저 뜨면 그에 따르세요. E85 연료와 특수 운행 조건은 안내서에서 확인하세요.");
+      return found({oilLimit:oil},book,"monitor","The oil change indicator can come on early. Change oil and filter when it appears or at the listed limit, whichever comes first. Check the manual for demanding use, including extended off-road driving.|換油提示可能提早亮起。請按提示或列出的上限更換機油與濾芯，以先到者為準。長時間越野等嚴苛用途請查閱手冊。|换油提示可能提前亮起。请按提示或列出的上限更换机油和滤芯，以先到者为准。长时间越野等严苛用途请查阅手册。|오일 교환 표시등이 일찍 켜질 수 있습니다. 표시등이 켜지는 시점과 명시된 기한 중 먼저 도래하는 때에 오일과 필터를 교환하세요. 장시간 비포장도로 주행 등 가혹 조건은 사용 설명서에서 확인하세요.");
     }
   }
 
@@ -1191,14 +1191,14 @@
     const q=isEV?{rotate:limit(10000,16000,0)}:{oil:intervals[key]};
     if(key==="B")q.brakeFluid=[0,24];
     const note=isEV?
-      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。"]:
-      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"];
+      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。","타이어 홈의 깊이 차이가 2/32인치(1.5 mm)에 이르면 위치를 더 일찍 바꾸세요. 휠 규격에 맞는 방법은 사용 설명서를 확인하세요. 앞뒤 타이어를 서로 바꿀 수 없는 차도 있습니다."]:
+      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。","오일 교환 주기는 최대 허용 간격입니다. 오일 교환 알림이 먼저 뜨면 그에 따르세요. 가혹 조건에서는 사용 설명서에 나온 더 짧은 교환 주기를 확인하세요."];
     function append(a){a.forEach((t,i)=>note[i]+=" "+t);}
-    if(key==="P")append(["Only distance with the engine running counts toward the 10,000 mi (16,000 km) limit. The planner shows the time limit.","16,000 公里（10,000 英里）只計引擎運轉時的行駛里程。此處顯示時間上限。","16,000 公里（10,000 英里）只计发动机运转时的行驶里程。此处显示时间上限。"]);
-    if(key==="W")append(["The 3.0 L supplement and the main manual show different distance limits. Confirm the applicable mileage with your dealer. Only the shared time limit is shown.","3.0 公升補充手冊和主手冊列出的里程不同。請向經銷商確認適用里程，此處只列共同的時間上限。","3.0 升补充手册和主手册列出的里程不同。请向经销商确认适用里程，此处只列共同的时间上限。"]);
-    if("HLP".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。"]);
-    if(family==="Ram1500"&&(y===2025||y===2026)&&/\bHO\b/.test(s))append(["This is the standard 1500 schedule. For an RHO, use the separate 6,000 mi (10,000 km) or six-month limit.","此為一般 1500 的週期。RHO 另有 10,000 公里（6,000 英里）或 6 個月的上限。","此为普通 1500 的周期。RHO 另有 10,000 公里（6,000 英里）或 6 个月的上限。"]);
-    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。"]);
+    if(key==="P")append(["Only distance with the engine running counts toward the 10,000 mi (16,000 km) limit. The planner shows the time limit.","16,000 公里（10,000 英里）只計引擎運轉時的行駛里程。此處顯示時間上限。","16,000 公里（10,000 英里）只计发动机运转时的行驶里程。此处显示时间上限。","엔진이 작동 중일 때 주행한 거리만 10,000마일(16,000 km) 기준에 포함됩니다. 여기에는 기간 기준만 표시합니다."]);
+    if(key==="W")append(["The 3.0 L supplement and the main manual show different distance limits. Confirm the applicable mileage with your dealer. Only the shared time limit is shown.","3.0 公升補充手冊和主手冊列出的里程不同。請向經銷商確認適用里程，此處只列共同的時間上限。","3.0 升补充手册和主手册列出的里程不同。请向经销商确认适用里程，此处只列共同的时间上限。","3.0 L 보충 안내서와 사용 설명서의 주행거리 기준이 다릅니다. 해당 차량에 적용되는 주행거리는 딜러에 확인하세요. 여기에는 두 안내서에 공통된 기간 기준만 표시합니다."]);
+    if("HLP".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。","엔진 가동 시간 상한인 350시간에는 공회전 시간도 포함됩니다."]);
+    if(family==="Ram1500"&&(y===2025||y===2026)&&/\bHO\b/.test(s))append(["This is the standard 1500 schedule. For an RHO, use the separate 6,000 mi (10,000 km) or six-month limit.","此為一般 1500 的週期。RHO 另有 10,000 公里（6,000 英里）或 6 個月的上限。","此为普通 1500 的周期。RHO 另有 10,000 公里（6,000 英里）或 6 个月的上限。","일반 1500 모델의 정비 기준입니다. RHO 모델은 별도의 6,000마일(10,000 km) 또는 6개월 기준을 따르세요."]);
+    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。","제조사 사용 설명서의 보관본도 참고했습니다."]);
     return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))]});
    }
   }
@@ -1207,10 +1207,10 @@
   if((us||ca)&&y>=2005&&y<=2017&&["Pontiac","Saturn","Hummer","GMC","Chevrolet"].includes(b)){
    if(b==="Pontiac"&&!kind){
     const vibe={"2005":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/vibe/2005_pontiac_vibe_owners.pdf#page=329","2006":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2006/pontiac/vibe/2006_pontiac_vibe_owners.pdf#page=339","2007":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2007/pontiac/vibe/2007_pontiac_vibe_owners.pdf#page=377","2008":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2008/pontiac/vibe/2008_pontiac_vibe_owners.pdf#page=317","2009":"https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=277","2010":"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2010/pontiac/vibe/2010_pontiac_vibe_owners.pdf#page=271"}[y];
-    if(vibe&&/^VIBE(?: AWD| GT)?$/.test(s))return found({oil:[us?5000:8000,3],rotate:[us?5000:8000,0]},vibe,"specific","Change oil and filter at the earlier time or distance. Tire rotation follows distance. See the maintenance schedule for the other checks.|機油和濾芯以時間或里程先到者為準。輪胎按里程對調。其他檢查請參閱手冊。|机油和滤芯以时间或里程先到者为准。轮胎按里程换位。其他检查请参阅手册。");
+    if(vibe&&/^VIBE(?: AWD| GT)?$/.test(s))return found({oil:[us?5000:8000,3],rotate:[us?5000:8000,0]},vibe,"specific","Change oil and filter at the earlier time or distance. Tire rotation follows distance. See the maintenance schedule for the other checks.|機油和濾芯以時間或里程先到者為準。輪胎按里程對調。其他檢查請參閱手冊。|机油和滤芯以时间或里程先到者为准。轮胎按里程换位。其他检查请参阅手册。|기간과 주행거리 중 먼저 도달하는 기준에 맞춰 오일과 필터를 교환하세요. 타이어 위치 교환은 주행거리 기준입니다. 그 밖의 점검은 정비표를 확인하세요.");
     const wave={"2005":"https://www.manualslib.com/manual/3120013/Chevrolet-Pontiac-Wave-2005.html?page=277","2006":"https://www.manualslib.com/manual/3094162/Chevrolet-Pontiac-Wave-2006.html?page=316","2007":"https://www.manualslib.com/manual/3185549/Chevrolet-Pontiac-Wave-2007.html?page=375","2008":"https://www.manualslib.com/manual/738745/Pontiac-Pontiac-Wave-2008.html?page=335"}[y];
     const city=(ca&&wave&&/^WAVE(?: 5)?$/.test(s))?wave:y===2005&&s==="SUNFIRE"?"https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2005/pontiac/sunfire/2005_pontiac_sunfire_owners.pdf#page=301":"";
-    if(city)return found({oil:[us?3000:5000,3],...(/^WAVE/.test(s)&&[2006,2008].includes(y)?{timingBelt:[100000,0]}:{})},city,"specific",us?"These oil limits apply to short trips and city use. If none of the short-trip conditions apply, the highway limit is 7,500 miles or 12 months. Use the manual to choose your schedule.|下列機油週期適用於短途及市區行駛。若不符合任何短途條件，高速公路行駛的上限為 7,500 英里或 12 個月。請按手冊選擇週期。|下列机油周期适用于短途及市区驾驶。若不符合任何短途条件，高速公路行驶的上限为 7,500 英里或 12 个月。请按手册选择周期。":"These oil limits apply to short trips and city use. For long highway trips, check the separate schedule in the manual.|下列機油週期適用於短途及市區行駛。長途高速行駛請參閱手冊中相應的保養表。|下列机油周期适用于短途及市区驾驶。长途高速行驶请参阅手册中相应的保养表。");
+    if(city)return found({oil:[us?3000:5000,3],...(/^WAVE/.test(s)&&[2006,2008].includes(y)?{timingBelt:[100000,0]}:{})},city,"specific",us?"These oil limits apply to short trips and city use. If none of the short-trip conditions apply, the highway limit is 7,500 miles or 12 months. Use the manual to choose your schedule.|下列機油週期適用於短途及市區行駛。若不符合任何短途條件，高速公路行駛的上限為 7,500 英里或 12 個月。請按手冊選擇週期。|下列机油周期适用于短途及市区驾驶。若不符合任何短途条件，高速公路行驶的上限为 7,500 英里或 12 个月。请按手册选择周期。|단거리와 시내 주행에 적용하는 오일 교환 기준입니다. 단거리 주행 조건에 하나도 해당하지 않으면 고속도로 주행 기준은 7,500마일 또는 12개월입니다. 사용 설명서에서 해당 정비표를 선택하세요.":"These oil limits apply to short trips and city use. For long highway trips, check the separate schedule in the manual.|下列機油週期適用於短途及市區行駛。長途高速行駛請參閱手冊中相應的保養表。|下列机油周期适用于短途及市区驾驶。长途高速行驶请参阅手册中相应的保养表。|단거리와 시내 주행에 적용하는 오일 교환 기준입니다. 장거리 고속도로 주행 시 사용 설명서의 별도 정비표를 확인하세요.");
    }
    const name=s.match(/^(?:MONTANA SV6|MONTANA|GRAND PRIX|GRAND AM|AZTEK|BONNEVILLE|G[3568]|GTO|PURSUIT|SOLSTICE|TORRENT|ASTRA|SKY|ION|RELAY|VUE HYBRID|AURA HYBRID|VUE|AURA|L300|H3T?|EXPRESS|SAVANA|SUBURBAN|YUKON)\b/)?.[0]||(us&&b==="Chevrolet"&&/^VAN 1500\/2500\b/.test(s)?"EXPRESS":"");
    const eligible=name&&(!kind&&!s.includes("HYBRID")||kind==="HEV"&&/^(VUE|AURA) HYBRID$/.test(name)&&/^2\.4 L\b/.test(engine))&&
@@ -1295,7 +1295,7 @@
       "2008":"https://www.carmanualsonline.info/saturn-aura-hybrid-2008-owners-manual/32",
       "2009":"https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2009/2k09auragreenhy.pdf#page=256"}};
     const book=books[b+" "+name]?.[y];
-    if(book)return found({oil:[0,12]},book,"monitor","Follow the oil life reminder and change the oil and filter at least once a year. The date shown is the latest limit. See the manual for other service items.|請依照機油壽命提示更換機油和濾芯，最少每年一次。所示日期為最遲期限。其他保養項目請參閱手冊。|请按照机油寿命提示更换机油和滤芯，至少每年一次。所示日期为最晚期限。其他保养项目请参阅手册。");
+    if(book)return found({oil:[0,12]},book,"monitor","Follow the oil life reminder and change the oil and filter at least once a year. The date shown is the latest limit. See the manual for other service items.|請依照機油壽命提示更換機油和濾芯，最少每年一次。所示日期為最遲期限。其他保養項目請參閱手冊。|请按照机油寿命提示更换机油和滤芯，至少每年一次。所示日期为最晚期限。其他保养项目请参阅手册。|오일 수명 알림에 따르고, 늦어도 1년에 한 번은 오일과 필터를 교환하세요. 표시된 날짜는 최종 기한입니다. 나머지 정비 항목은 사용 설명서에서 확인하세요.");
    }
   }
 
@@ -1324,20 +1324,20 @@
     const q=isEV?{rotate:limit(10000,16000,0)}:{oil:intervals[key]};
     if(key==="B"||family==="Charger")q.brakeFluid=[0,24];
     const note=isEV?
-      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。"]:
-      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。"];
+      ["Rotate sooner if tread depths differ by 2/32 inch (1.5 mm). Follow the manual for your wheel sizes. Some front and rear tires cannot trade places.","如胎紋深度相差 1.5 毫米（2/32 吋），請提早換位。依手冊確認輪胎尺寸，部分車型的前後輪不能互換。","如胎纹深度相差 1.5 毫米（2/32 英寸），请提前换位。请按手册确认轮胎尺寸，部分车型的前后轮不能互换。","타이어 홈의 깊이 차이가 2/32인치(1.5 mm)에 이르면 위치를 더 일찍 바꾸세요. 휠 규격에 맞는 방법은 사용 설명서를 확인하세요. 앞뒤 타이어를 서로 바꿀 수 없는 차도 있습니다."]:
+      ["The oil interval is a maximum. Follow an earlier oil change reminder. Check the manual for shorter limits in demanding conditions.","換油週期是上限。如換油提示較早亮起，請按提示換油。嚴苛用車環境下，請查閱手冊列明的較短週期。","换油周期是上限。如果换油提示提前亮起，请按提示换油。严苛用车环境下，请查阅手册列出的较短周期。","오일 교환 주기는 최대 허용 간격입니다. 오일 교환 알림이 먼저 뜨면 그에 따르세요. 가혹 조건에서는 사용 설명서에 나온 더 짧은 교환 주기를 확인하세요."];
     function append(a){a.forEach((t,i)=>note[i]+=" "+t);}
-    if("HL".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。"]);
-    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。"]);
+    if("HL".includes(key))append(["The 350 engine-hour limit includes idling.","引擎運轉上限為 350 小時，包括怠速時間。","发动机运行上限为 350 小时，包括怠速时间。","엔진 가동 시간 상한인 350시간에는 공회전 시간도 포함됩니다."]);
+    if(books.some(p=>p.startsWith("https://")))append(["Sources include an archived copy of the manufacturer’s manual.","資料來源包括原廠手冊的存檔副本。","资料来源包括原厂手册的存档副本。","제조사 사용 설명서의 보관본도 참고했습니다."]);
     return found(q,ref,"specific",note.join("|"),{sources:[...new Set([...refs,guide].filter(Boolean))]});
    }
   }
   // Additional regional, fleet and specialty Ford-family schedules.
   if(c==="MX"&&b==="Lincoln"&&y>=2025&&y<=2026&&/^(AVIATOR|CORSAIR|NAVIGATOR|NAUTILUS)\b/.test(s))
-   return found({visit:[15000,12],air:[30000,24],cabin:[30000,24]},"https://www.lincoln.mx/propietarios/servicio-lincoln/","brand","Lincoln Mexico’s schedule from 2020 onward. Cabin filter where fitted.|適用於 2020 年起的墨西哥林肯車款。冷氣濾網僅限配備車型。|适用于 2020 年起的墨西哥林肯车型。空调滤芯仅限配备车型。");
+   return found({visit:[15000,12],air:[30000,24],cabin:[30000,24]},"https://www.lincoln.mx/propietarios/servicio-lincoln/","brand","Lincoln Mexico’s schedule from 2020 onward. Cabin filter where fitted.|適用於 2020 年起的墨西哥林肯車款。冷氣濾網僅限配備車型。|适用于 2020 年起的墨西哥林肯车型。空调滤芯仅限配备车型。|2020년부터 적용되는 링컨 멕시코의 정비 기준입니다. 에어컨 필터는 장착 차량에만 해당합니다.");
   if((us||ca)&&["Ford","Lincoln","Mercury"].includes(b)&&kind!=="FCEV"&&kind!=="Diesel"&&!/SUPER DUTY|CNG|DARK HORSE SC/.test(s)){
    const name=s.replace(/[^A-Z0-9]/g,""),base="https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/";
-   const old=(q,file,hours=false)=>found(q,file.startsWith("https:")?file:base+file,"specific",hours?"Observe the manual’s 200 engine-hour limit where specified. Long idling can bring service forward.|依手冊指定的 200 引擎小時上限。長時間怠速可能需提早保養。|依手册指定的 200 发动机小时上限。长时间怠速可能需提早保养。":"Selected normal-use intervals. Severe use may require earlier service.|一般使用的部分週期。嚴苛使用可能需要提早保養。|一般使用的部分周期。严苛使用可能需要提早保养。");
+   const old=(q,file,hours=false)=>found(q,file.startsWith("https:")?file:base+file,"specific",hours?"Observe the manual’s 200 engine-hour limit where specified. Long idling can bring service forward.|依手冊指定的 200 引擎小時上限。長時間怠速可能需提早保養。|依手册指定的 200 发动机小时上限。长时间怠速可能需提早保养。|사용 설명서에 엔진 가동 시간 200시간 제한이 명시돼 있다면 그 기준을 지키세요. 장시간 공회전하면 정비 시기가 앞당겨질 수 있습니다.":"Selected normal-use intervals. Severe use may require earlier service.|一般使用的部分週期。嚴苛使用可能需要提早保養。|一般使用的部分周期。严苛使用可能需要提早保养。|일반 주행 기준의 일부 정비 주기입니다. 가혹 조건에서는 더 일찍 정비해야 할 수 있습니다.");
    if(ca&&/^E[123]50/.test(name)&&[2005,2006].includes(y))return old({oil:[10000,6]},y===2005?"05tciig3e.pdf":"06tciig2e.pdf");
    if(ca&&/^(FREESTAR|FREESTYLE|GRANDMARQUIS)/.test(name)&&y===2006)return old({oil:[10000,6]},"06cciig1e.pdf");
    if(us&&/^(FOCUS|E[123]50|AVIATOR|CROWNVIC)/.test(name)&&y>=2005&&y<=2007)return old(/POLICE/.test(name)?{oil:[3000,3]}:{oil:[5000,6],oilSevere:[3000,3]},["05frdmg4e.pdf","06frdmg3e.pdf","07frdmg1e.pdf"][y-2005],true);
@@ -1397,7 +1397,7 @@
       q.plug=mi(60000,96000);
       if(has("l"))q.at=mi(30000,48000);
       if(!phev)q.oil=mi(10000,16000,12);
-      return found(q,url,"specific","For extensive idling and low-speed fleet duty. Follow earlier oil reminders.|僅適用於長時間怠速和低速行駛的車隊用車。請依照較早的換油提示。|仅适用于长时间怠速和低速行驶的车队用车。请依照较早的换油提示。");
+      return found(q,url,"specific","For extensive idling and low-speed fleet duty. Follow earlier oil reminders.|僅適用於長時間怠速和低速行駛的車隊用車。請依照較早的換油提示。|仅适用于长时间怠速和低速行驶的车队用车。请依照较早的换油提示。|장시간 공회전이나 저속 운행이 많은 업무용 차량 기준입니다. 오일 교환 알림이 먼저 뜨면 그에 따르세요.");
      }
     }else if(has("z")){
      q.cabin=mi(10000,16000,24);
@@ -1421,7 +1421,7 @@
       if(has("t")&&/^A(?:[SM]?\d|utomatic)/i.test(r.gear))q.at=mi(150000,240000);
      }
     }
-    if(Object.keys(q).length)return found(q,url,q.oil?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。");
+    if(Object.keys(q).length)return found(q,url,q.oil?"monitor":"specific","Selected normal-use items. Follow earlier dashboard reminders and the supplement for your engine or performance model. Equipment, towing, long idling, track use and dusty roads can change these limits.|以下只列一般使用的部分項目。請依照較早出現的儀錶提示和引擎或性能版補充手冊。裝備、拖車、長時間怠速、賽道或多塵路況可能影響週期。|以下只列一般使用的部分项目。请依照较早出现的仪表提示和发动机或性能版补充手册。装备、拖车、长时间怠速、赛道或多尘路况可能影响周期。|일반 주행 기준의 일부 항목입니다. 계기판에 먼저 뜨는 알림과 해당 엔진 또는 고성능 모델의 보충 안내서를 따르세요. 장비, 견인, 장시간 공회전, 서킷 주행, 먼지 많은 도로에 따라 정비 기한이 달라질 수 있습니다.");
    }
   }
 
@@ -1520,7 +1520,7 @@
         2016: "https://www.carmanualsonline.info/cadillac-elr-2016-owners-manual/25"
       }
     }[family]?.[y];
-    if(ref)return found({oil:[0,/^(?:volt|elr)$/.test(family)?24:12]},ref,"monitor","Change the engine oil and filter when the oil life display calls for it, or at the calendar limit if that comes first. See the owner’s manual and any hybrid supplement for other service items.|按機油壽命提示或到達期限時更換機油和濾芯，以較早者為準。其他保養項目請參閱車主手冊和混能車補充手冊（如有）。|按机油寿命提示或到达期限时更换机油和滤芯，以较早者为准。其他保养项目请参阅车主手册和混合动力车补充手册（如有）。");
+    if(ref)return found({oil:[0,/^(?:volt|elr)$/.test(family)?24:12]},ref,"monitor","Change the engine oil and filter when the oil life display calls for it, or at the calendar limit if that comes first. See the owner’s manual and any hybrid supplement for other service items.|按機油壽命提示或到達期限時更換機油和濾芯，以較早者為準。其他保養項目請參閱車主手冊和混能車補充手冊（如有）。|按机油寿命提示或到达期限时更换机油和滤芯，以较早者为准。其他保养项目请参阅车主手册和混合动力车补充手册（如有）。|오일 수명 표시가 교환을 알릴 때와 달력상 교환 기한 중 먼저 도래하는 때에 엔진 오일과 필터를 교환하세요. 다른 항목은 사용 설명서와 하이브리드 보충 안내서를 확인하세요.");
   }
 
 
@@ -1579,7 +1579,7 @@
         2026: "https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/26_CHEV_Corvette_OM_en_US_U_18519895B_2025%20OCT31_2P.pdf#page=345"
       }
     }[family]?.[y];
-    if(ref&&!ev)return found({oil:[0,12]},ref,"monitor","For road use follow the oil life monitor or the annual limit, whichever comes first. Track use has separate instructions. Check the high performance supplement before driving on a circuit.|一般道路駕駛時，按機油壽命提示或每年換油，以較早者為準。賽道駕駛另有要求，請先查看高性能車補充手冊。|一般道路驾驶时，按机油寿命提示或每年换油，以较早者为准。赛道驾驶另有要求，请先查看高性能车补充手册。");
+    if(ref&&!ev)return found({oil:[0,12]},ref,"monitor","For road use follow the oil life monitor or the annual limit, whichever comes first. Track use has separate instructions. Check the high performance supplement before driving on a circuit.|一般道路駕駛時，按機油壽命提示或每年換油，以較早者為準。賽道駕駛另有要求，請先查看高性能車補充手冊。|一般道路驾驶时，按机油寿命提示或每年换油，以较早者为准。赛道驾驶另有要求，请先查看高性能车补充手册。|일반 도로에서는 오일 수명 알림과 1년 중 먼저 도래하는 기준에 따르세요. 서킷 주행에는 별도 지침이 있습니다. 서킷에 들어가기 전에 고성능 차량 보충 안내서를 확인하세요.");
     if(ref&&ev){
       const spec={rotate:[12000,0]};
       if(y>=2023){
@@ -1587,31 +1587,31 @@
         if(!(family==="SILVERADO"&&y===2024))spec.coolEV=[240000,60];
       }
       if(["CELESTIQ","LYRIQ","HUMMER"].includes(family)||family==="OPTIQ"&&y===2026||family==="BOLT"&&y!==2021)spec.brakeFluid=[0,60];
-      return found(spec,ref,"specific","Selected items from the Canadian schedule. Rotate tires only in the pattern allowed for your wheel sizes and tread direction. Check the manual for additional inspections and severe use.|以下為加拿大保養表的部分項目。輪胎換位必須符合輪圈尺寸、胎紋方向及原廠規定。其他檢查及嚴苛使用要求請查閱手冊。|以下为加拿大保养表的部分项目。轮胎换位必须符合轮圈尺寸、胎纹方向及原厂规定。其他检查及严苛使用要求请查阅手册。");
+      return found(spec,ref,"specific","Selected items from the Canadian schedule. Rotate tires only in the pattern allowed for your wheel sizes and tread direction. Check the manual for additional inspections and severe use.|以下為加拿大保養表的部分項目。輪胎換位必須符合輪圈尺寸、胎紋方向及原廠規定。其他檢查及嚴苛使用要求請查閱手冊。|以下为加拿大保养表的部分项目。轮胎换位必须符合轮圈尺寸、胎纹方向及原厂规定。其他检查及严苛使用要求请查阅手册。|캐나다 정비표의 일부 항목입니다. 휠 크기와 타이어의 회전 방향에 맞는 허용된 순서로만 위치를 바꾸세요. 추가 점검과 가혹 조건은 사용 설명서에서 확인하세요.");
     }
   }
 
   // Ford-family onboard service monitors and selected owner tables.
   if((us||ca)&&!ev&&(b==="Ford"||b==="Lincoln")&&kind!=="Diesel"){
-   const normal=[us?10000:16000,12], monitor="Use the dashboard reminder if it appears sooner. Severe service, equipment and performance supplements can change these limits.|如儀錶板提早提示，請提前保養。嚴苛使用、配備及性能版補充手冊可能影響週期。|如仪表板提早提示，请提前保养。严苛使用、配置及性能版补充手册可能影响周期。";
+   const normal=[us?10000:16000,12], monitor="Use the dashboard reminder if it appears sooner. Severe service, equipment and performance supplements can change these limits.|如儀錶板提早提示，請提前保養。嚴苛使用、配備及性能版補充手冊可能影響週期。|如仪表板提早提示，请提前保养。严苛使用、配置及性能版补充手册可能影响周期。|계기판에 알림이 먼저 뜨면 그에 따르세요. 가혹 조건이나 장비 구성, 고성능 차량 보충 안내서에 따라 정비 기한이 달라질 수 있습니다.";
    if(b==="Ford"){
     const truck=y===2027&&/^F-?150\b/.test(s),sport=y===2026&&/^BRONCO SPORT\b/.test(s);
     if(truck||sport){
      const q={oil:normal,brakeFluid:[0,36],cabin:[us?20000:32000,0],air:[us?30000:48000,0]};
      if(!/RAPTOR/.test(s))Object.assign(q,{plug:[us?100000:160000,0],at:[us?150000:240000,0],cool:[us?200000:320000,120,us?100000:160000,60]});
-     return found(q,truck?"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=11294":"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2026_Bronco_Sport_OM_EN-US_v1.pdf","monitor",truck?"Follow earlier oil alerts and the performance supplement. For a pickup bed power outlet with severe use, spark plugs are due at 60,000 mi (96,600 km).|以較早的機油提示及性能版補充手冊為準。配備貨斗電源插座並作嚴苛用途時，火星塞每 96,600 公里（60,000 英里）更換。|以较早的机油提示及性能版补充手册为准。配备货斗电源插座并作严苛用途时，火花塞每 96,600 公里（60,000 英里）更换。":monitor);
+     return found(q,truck?"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2304758&Uid=G2304757&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=11294":"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2026_Bronco_Sport_OM_EN-US_v1.pdf","monitor",truck?"Follow earlier oil alerts and the performance supplement. For a pickup bed power outlet with severe use, spark plugs are due at 60,000 mi (96,600 km).|以較早的機油提示及性能版補充手冊為準。配備貨斗電源插座並作嚴苛用途時，火星塞每 96,600 公里（60,000 英里）更換。|以较早的机油提示及性能版补充手册为准。配备货斗电源插座并作严苛用途时，火花塞每 96,600 公里（60,000 英里）更换。|오일 알림이 먼저 뜨면 그에 따르고 고성능 차량 보충 안내서를 확인하세요. 픽업트럭 적재함 전원 콘센트를 가혹 조건에서 사용하는 경우 60,000마일(96,600 km)에 점화 플러그를 교환합니다.":monitor);
     }
     if(y===2027&&/^MAVERICK\b/.test(s)){
      const hybrid=kind==="HEV";
-     return found({oil:hybrid?[0,12]:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2327710&Uid=G2329663&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=11312","monitor",hybrid?"Follow the monitor within one year. A hybrid may go farther than the usual distance limit.|油電車里程可能較長，請按照儀錶提示，最遲一年內更換。|混动车里程可能较长，请按照仪表提示，最迟一年内更换。":monitor);
+     return found({oil:hybrid?[0,12]:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2327710&Uid=G2329663&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=USA&vFilteringEnabled=False&variantid=11312","monitor",hybrid?"Follow the monitor within one year. A hybrid may go farther than the usual distance limit.|油電車里程可能較長，請按照儀錶提示，最遲一年內更換。|混动车里程可能较长，请按照仪表提示，最迟一年内更换。|오일 수명 알림에 따라 늦어도 1년 이내에 정비하세요. 하이브리드는 일반적인 주행거리 기준보다 더 멀리 운행할 수 있습니다.":monitor);
     }
     if(y===2017&&/^TRANSIT CONNECT\b/.test(s)&&engine.startsWith("2.5 L"))
-     return found({air:[us?30000:48000,0]},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1623682&Uid=G1628577&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612531&userMarket=usa&vFilteringEnabled=False&variantid=4218","monitor","Follow the oil-life monitor. Ford’s example places the engine air filter at 30,000 mi (48,000 km). Check it sooner in dust. Only for frequent towing, roof cargo, heavy commercial idling or dusty roads, also change automatic transmission fluid every 30,000 mi (48,000 km).|依機油壽命提示保養。福特範例在 48,000 公里（30,000 英里）更換空氣濾芯，多塵路況請提前檢查。只有經常拖車、使用車頂行李架、商用長時間怠速或在多塵路面行駛，才需每 48,000 公里更換自排油。|依机油寿命提示保养。福特示例在 48,000 公里（30,000 英里）更换空气滤芯，多尘路况请提前检查。只有经常拖车、使用车顶行李架、商用长时间怠速或在多尘路面行驶，才需每 48,000 公里更换自动变速箱油。");
+     return found({air:[us?30000:48000,0]},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1623682&Uid=G1628577&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612531&userMarket=usa&vFilteringEnabled=False&variantid=4218","monitor","Follow the oil-life monitor. Ford’s example places the engine air filter at 30,000 mi (48,000 km). Check it sooner in dust. Only for frequent towing, roof cargo, heavy commercial idling or dusty roads, also change automatic transmission fluid every 30,000 mi (48,000 km).|依機油壽命提示保養。福特範例在 48,000 公里（30,000 英里）更換空氣濾芯，多塵路況請提前檢查。只有經常拖車、使用車頂行李架、商用長時間怠速或在多塵路面行駛，才需每 48,000 公里更換自排油。|依机油寿命提示保养。福特示例在 48,000 公里（30,000 英里）更换空气滤芯，多尘路况请提前检查。只有经常拖车、使用车顶行李架、商用长时间怠速或在多尘路面行驶，才需每 48,000 公里更换自动变速箱油。|오일 수명 알림을 따르세요. 포드의 예시에서 엔진 에어 필터 교환 시점은 30,000마일(48,000 km)입니다. 먼지가 많은 곳에서는 더 일찍 점검하세요. 잦은 견인, 지붕 위 짐 운반, 업무상 장시간 공회전 또는 먼지 많은 도로 주행에 해당하는 경우에만 자동변속기 오일도 30,000마일(48,000 km)마다 교환합니다.");
     if(y===2024&&/^RANGER\b/.test(s))return found({oil:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2066315&Uid=G2328629&buildType=web&countryCode=USA&div=f&languageCode=EN&userMarket=USA&vCode=&vFilteringEnabled=True&variantid=9478","monitor",monitor);
     if(y===2025&&/^BRONCO RAPTOR\b/.test(s))return found({oil:normal},"https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2427133&Uid=G2427132&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1612530&userMarket=CAN&vFilteringEnabled=False&variantid=10129","monitor",monitor);
     if(ca&&(y===2005||y===2007)){
      const oilGuide=({"2005FIVE HUNDRED":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05500og2e.pdf#page=68","2005FREESTAR":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05winog2e.pdf#page=85","2005FREESTYLE":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/05219og3e.pdf#page=16","2007GRAND MARQUIS":"https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/07grnog2e.pdf#page=81"})[y+s.replace(/ (?:AWD|FWD|4WD|FFV|VAN|WAGON).*$/,"")];
-     if(oilGuide)return found({oil:[8000,6]},oilGuide,"monitor","The oil monitor uses approximately 8,000 km or 180 days. Follow any earlier alert.|機油監測系統以約 8,000 公里或 180 天為準。較早提示時應提前保養。|机油监测系统以约 8,000 公里或 180 天为准。较早提示时应提前保养。");
+     if(oilGuide)return found({oil:[8000,6]},oilGuide,"monitor","The oil monitor uses approximately 8,000 km or 180 days. Follow any earlier alert.|機油監測系統以約 8,000 公里或 180 天為準。較早提示時應提前保養。|机油监测系统以约 8,000 公里或 180 天为准。较早提示时应提前保养。|오일 수명 알림의 기준은 약 8,000 km 또는 180일입니다. 알림이 먼저 뜨면 그에 따르세요.");
     }
    }
    if(b==="Lincoln"&&/^NAVIGATOR\b/.test(s)&&(y===2024||(us&&y===2027)))
@@ -1621,7 +1621,7 @@
   // Mexico. National maintenance tables and local vehicle manuals take precedence.
   if(c==="MX"&&(y===2025||y===2026)){
    const visitMX=(km,mo,src,scope="specific",note=basic)=>found({visit:[km,mo]},src,scope,note);
-   const indicatorMX=src=>found({oilLimit:[0,12]},src,"monitor","Change the oil when the dashboard reminder comes on or at 12 months, whichever comes first. Check the manual for any earlier distance or heavy-use limit.|儀表提示換油或滿 12 個月，以先到者為準。若手冊有更早的里程或嚴苛使用限制，請依手冊辦理。|仪表提示换油或满 12 个月，以先到者为准。若手册有更早的里程或严苛使用限制，请依手册办理。");
+   const indicatorMX=src=>found({oilLimit:[0,12]},src,"monitor","Change the oil when the dashboard reminder comes on or at 12 months, whichever comes first. Check the manual for any earlier distance or heavy-use limit.|儀表提示換油或滿 12 個月，以先到者為準。若手冊有更早的里程或嚴苛使用限制，請依手冊辦理。|仪表提示换油或满 12 个月，以先到者为准。若手册有更早的里程或严苛使用限制，请依手册办理。|계기판의 오일 교환 알림과 12개월 중 먼저 도래하는 때에 오일을 교환하세요. 사용 설명서에 더 짧은 주행거리 기준이나 가혹 조건 기준이 있는지도 확인하세요.");
    if(b==="Dodge"&&y===2025){
     const src="https://www.dodge.com/mx/posventa/servicio-y-mantenimiento.html";
     if(/^(ATTITUDE|JOURNEY)\b/.test(s))return visitMX(10000,12,src);
@@ -1636,7 +1636,7 @@
    if(b==="Renault"&&y===2025){
     const src="https://www.renault.com.mx/discover-renault-service.html?cat=1&opc=categoria";
     if(/^MASTER\b/.test(s)&&kind==="Diesel")return visitMX(20000,12,src,"brand");
-    if(/^(ARKANA|DUSTER|KANGOO|KARDIAN|KOLEOS|KWID|LOGAN|OROCH|STEPWAY)\b/.test(s)&&!ev&&kind!=="Diesel")return visitMX(10000,12,src,"brand","Renault Mexico also calls for an interim check every 5,000 km or six months on gasoline and hybrid vehicles.|雷諾墨西哥另建議汽油車及油電車每 5,000 公里或 6 個月做一次中期檢查。|雷诺墨西哥另建议汽油车及油电车每 5,000 公里或 6 个月做一次中期检查。");
+    if(/^(ARKANA|DUSTER|KANGOO|KARDIAN|KOLEOS|KWID|LOGAN|OROCH|STEPWAY)\b/.test(s)&&!ev&&kind!=="Diesel")return visitMX(10000,12,src,"brand","Renault Mexico also calls for an interim check every 5,000 km or six months on gasoline and hybrid vehicles.|雷諾墨西哥另建議汽油車及油電車每 5,000 公里或 6 個月做一次中期檢查。|雷诺墨西哥另建议汽油车及油电车每 5,000 公里或 6 个月做一次中期检查。|르노 멕시코는 가솔린과 하이브리드 차량에 5,000 km 또는 6개월마다 중간 점검도 지정합니다.");
    }
    if(b==="Seat"){
     if(y===2026&&/^SEAT (ARONA|ATECA|LEON|IBIZA)\b/.test(s))return visitMX(10000,12,"https://www.seat.mx/servicio/mantenimiento/inicio");
@@ -1650,9 +1650,9 @@
     if(y===2026&&/^EX2\b/.test(s)&&kind==="BEV")return visitMX(20000,12,"https://galerias.geelymexico.com/autos-electricos/servicios-de-mantenimiento/geely-ex2");
     if(y===2026&&/^EX5 EM I\b/.test(s)&&kind==="PHEV")return visitMX(15000,12,"https://universidad.geelymexico.com/autos-nuevas-energias/servicios-de-mantenimiento/geely-ex5-em-i");
    }
-   if(b==="Baic"&&/^U5 PLUS\b/.test(s))return found({oil:[5000,6,7500,6],oilSevere:[2500,0]},"https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manual_Propietario_U5PLUS____.pdf#page=255","specific","The first visit is at 5,000 km or six months. Under severe conditions the manual shortens the oil and filter interval to 2,500 km.|首次保養為 5,000 公里或 6 個月。嚴苛使用時，手冊要求每 2,500 公里更換機油及濾芯。|首次保养为 5,000 公里或 6 个月。严苛使用时，手册要求每 2,500 公里更换机油及滤芯。");
+   if(b==="Baic"&&/^U5 PLUS\b/.test(s))return found({oil:[5000,6,7500,6],oilSevere:[2500,0]},"https://www.motornation.com.mx/static/agency-go-virtual/Motornation/Manuales_de_Propietario/Manuales_de_Propietario_BAIC/Manual_Propietario_U5PLUS____.pdf#page=255","specific","The first visit is at 5,000 km or six months. Under severe conditions the manual shortens the oil and filter interval to 2,500 km.|首次保養為 5,000 公里或 6 個月。嚴苛使用時，手冊要求每 2,500 公里更換機油及濾芯。|首次保养为 5,000 公里或 6 个月。严苛使用时，手册要求每 2,500 公里更换机油及滤芯。|첫 정비는 5,000 km 또는 6개월입니다. 사용 설명서에 따르면 가혹 조건에서는 오일과 필터 교환 주기가 2,500 km로 짧아집니다.");
    if(b==="MG"&&y===2025&&/^MG 3\b/.test(s))return visitMX(10000,6,"https://www.mgmotor.com.mx/resources/Legaleslucky7.pdf#page=2");
-   if(b==="Peugeot"&&y===2025&&/^(2008|3008|PARTNER|RIFTER)\b/.test(s))return visitMX(10000,0,"https://www.peugeot.com.mx/clientes-peugeot/servicios-y-mantenimiento/mantenimiento-periodico.html","brand","Peugeot Mexico also sets a time limit of six or 12 months, depending on the model. Follow the date in your booklet if it comes first.|標緻墨西哥另按車型訂出 6 或 12 個月的時限。若手冊列出的日期較早，請按該日期保養。|标致墨西哥另按车型订出 6 或 12 个月的时限。若手册列出的日期较早，请按该日期保养。");
+   if(b==="Peugeot"&&y===2025&&/^(2008|3008|PARTNER|RIFTER)\b/.test(s))return visitMX(10000,0,"https://www.peugeot.com.mx/clientes-peugeot/servicios-y-mantenimiento/mantenimiento-periodico.html","brand","Peugeot Mexico also sets a time limit of six or 12 months, depending on the model. Follow the date in your booklet if it comes first.|標緻墨西哥另按車型訂出 6 或 12 個月的時限。若手冊列出的日期較早，請按該日期保養。|标致墨西哥另按车型订出 6 或 12 个月的时限。若手册列出的日期较早，请按该日期保养。|푸조 멕시코는 모델에 따라 6개월 또는 12개월의 기한도 정하고 있습니다. 안내서에 표시된 날짜가 먼저 오면 그날을 기준으로 정비하세요.");
    if(b==="Jetour"||b==="Soueast"){
     const chart="https://jetoursoueasttampico.com/wp-content/pdf/Tablas-de-mantenimiento-Jetour-Soueast-2026.pdf#page=1";
     if(b==="Soueast"&&/^SOUEAST S(?:06 DM 1\.5T|07 1\.[56]T|09 1\.6T)\b/.test(s))return visitMX(10000,12,chart.replace("#page=1","#page=2"));
@@ -1706,14 +1706,14 @@
     if(book){
       const sources=[].concat(book);
       if(!sources[0].includes("www."+b.toLowerCase()+".com.mx/"))return;
-      const reminder="Selected normal-use intervals from the Mexican manual. Follow earlier reminders and the severe-use instructions for your driving. Check the manual for limits based on engine hours and any separate filter changes.|以下為墨西哥版手冊的一般使用保養項目。若提示較早出現或屬嚴苛使用，請依相應指示。請在手冊核對引擎運轉時數限制和個別濾芯週期。|以下为墨西哥版手册的一般使用保养项目。若提示较早出现或属严苛使用，请依相应指示。请在手册核对发动机运转时数限制和单独的滤芯周期。";
+      const reminder="Selected normal-use intervals from the Mexican manual. Follow earlier reminders and the severe-use instructions for your driving. Check the manual for limits based on engine hours and any separate filter changes.|以下為墨西哥版手冊的一般使用保養項目。若提示較早出現或屬嚴苛使用，請依相應指示。請在手冊核對引擎運轉時數限制和個別濾芯週期。|以下为墨西哥版手册的一般使用保养项目。若提示较早出现或属严苛使用，请依相应指示。请在手册核对发动机运转时数限制和单独的滤芯周期。|멕시코 사용 설명서의 일반 주행 기준 중 일부입니다. 알림이 먼저 뜨면 그에 따르고 운행 환경에 맞는 가혹 조건 지침을 적용하세요. 엔진 가동 시간 기준과 별도 필터 교환 항목은 사용 설명서에서 확인하세요.";
       const plan=(q,note=reminder)=>found(q,sources[0],"specific",note,{sources});
       const annual=[12000,12],long=[240000,72],brake=[0,60],cabin=[36000,24];
       if(ev){
         if(["OPTIQ","BLAZER EV","EQUINOX EV","HUMMER EV","HUMMER EV SUV"].includes(name))
-          return plan({rotate:annual,cabin,coolEV:[240000,60],brakeFluid:brake},"The Mexican manual also calls for electric drive unit fluid every 72,000 km. Only rotate tires between compatible positions. See the manual for additional work.|墨西哥版手冊亦規定每 72,000 公里更換電動驅動單元油液。輪胎只可在相容的位置之間換位。其他項目請查閱手冊。|墨西哥版手册还规定每 72,000 公里更换电动驱动单元油液。轮胎只能在兼容的位置之间换位。其他项目请查阅手册。");
-        if(name==="EXPRESS MAX EV")return plan({brakeFluid:[60000,24],coolEV:[60000,24]},"The reduction gear lubricant is also due at 72,000 km or 24 months. See the manual for all inspections.|減速齒輪潤滑油也須每 72,000 公里或 24 個月更換。檢查項目請查閱手冊。|减速齿轮润滑油也需每 72,000 公里或 24 个月更换。检查项目请查阅手册。");
-        if(name==="SPARK EUV")return plan({cabin:[24000,24]},"Cabin filter from the revised Mexican manual. Check its full table for the early drivetrain and coolant services.|車廂濾芯依墨西哥新版手冊。請查閱完整保養表，核對傳動系統及冷卻液的首次保養。|空调滤芯依墨西哥新版手册。请查阅完整保养表，核对传动系统及冷却液的首次保养。");
+          return plan({rotate:annual,cabin,coolEV:[240000,60],brakeFluid:brake},"The Mexican manual also calls for electric drive unit fluid every 72,000 km. Only rotate tires between compatible positions. See the manual for additional work.|墨西哥版手冊亦規定每 72,000 公里更換電動驅動單元油液。輪胎只可在相容的位置之間換位。其他項目請查閱手冊。|墨西哥版手册还规定每 72,000 公里更换电动驱动单元油液。轮胎只能在兼容的位置之间换位。其他项目请查阅手册。|멕시코 사용 설명서는 전기 구동 장치 오일도 72,000 km마다 교환하도록 정하고 있습니다. 타이어는 서로 교환할 수 있는 위치끼리만 바꾸세요. 추가 작업은 사용 설명서를 확인하세요.");
+        if(name==="EXPRESS MAX EV")return plan({brakeFluid:[60000,24],coolEV:[60000,24]},"The reduction gear lubricant is also due at 72,000 km or 24 months. See the manual for all inspections.|減速齒輪潤滑油也須每 72,000 公里或 24 個月更換。檢查項目請查閱手冊。|减速齿轮润滑油也需每 72,000 公里或 24 个月更换。检查项目请查阅手册。|감속기 윤활유도 72,000 km 또는 24개월에 교환합니다. 전체 점검 항목은 사용 설명서를 확인하세요.");
+        if(name==="SPARK EUV")return plan({cabin:[24000,24]},"Cabin filter from the revised Mexican manual. Check its full table for the early drivetrain and coolant services.|車廂濾芯依墨西哥新版手冊。請查閱完整保養表，核對傳動系統及冷卻液的首次保養。|空调滤芯依墨西哥新版手册。请查阅完整保养表，核对传动系统及冷却液的首次保养。|개정된 멕시코 사용 설명서의 에어컨 필터 기준입니다. 초기에 필요한 구동계와 냉각수 정비는 전체 정비표를 확인하세요.");
         return;
       }
       if(kind==="PHEV"&&name==="CAPTIVA PHEV"&&L===1.5)return plan({oil:[6000,0,12000,0],air:annual,cabin:[36000,36],at:[48000,48],plug:[64000,0],brakeFluid:[24000,24,60000,0]});
@@ -1732,7 +1732,7 @@
         return plan({...(name==="TRACKER"?{oil:annual,oilSevere:[6000,6]}:{oilLimit:[0,12]}),rotate:annual,air:[48000,0],plug:[96000,0],brakeFluid:[36000,24],cool:[120000,60],...(auto?{at:[72000,0]}:{})});
       if(name==="S10 MAX"&&[2,2.4].includes(L))return plan({oil:[6000,6],rotate:annual,air:[24000,0],plug:[24000,0],fuelFilter:[36000,0],cool:long,rearDiff:[6000,6,72000,36],...(mt?{mt:[6000,6,72000,0]}:{})});
       if(name==="TORNADO VAN"&&L===1.5&&mt)return plan({visit:[6000,6],rotate:annual,air:[12000,0],fuelFilter:[12000,0],plug:[42000,0],mt:[6000,6,42000,0],...(y===2026?{oil:[6000,6,12000,12]}:{})});
-      if(name==="CORVETTE"&&L===5.5)return plan({oilLimit:[0,12],visit:annual},"Follow the oil life monitor and change oil and filter at least yearly. The dual-clutch transmission needs an initial external filter change around 12,000 km. See the manual for the exact break-in window and track use.|請遵循機油壽命提示，至少每年更換機油及濾芯。雙離合變速箱約 12,000 公里須首次更換外置濾芯，請查閱手冊的磨合期限與賽道使用規定。|请遵循机油寿命提示，至少每年更换机油及滤芯。双离合变速箱约 12,000 公里需首次更换外置滤芯，请查阅手册的磨合期限与赛道使用规定。");
+      if(name==="CORVETTE"&&L===5.5)return plan({oilLimit:[0,12],visit:annual},"Follow the oil life monitor and change oil and filter at least yearly. The dual-clutch transmission needs an initial external filter change around 12,000 km. See the manual for the exact break-in window and track use.|請遵循機油壽命提示，至少每年更換機油及濾芯。雙離合變速箱約 12,000 公里須首次更換外置濾芯，請查閱手冊的磨合期限與賽道使用規定。|请遵循机油寿命提示，至少每年更换机油及滤芯。双离合变速箱约 12,000 公里需首次更换外置滤芯，请查阅手册的磨合期限与赛道使用规定。|오일 수명 알림을 따르고, 늦어도 1년에 한 번은 오일과 필터를 교환하세요. 듀얼 클러치 변속기는 약 12,000 km에 외부 필터를 처음 교환해야 합니다. 정확한 길들이기 기간과 서킷 주행 기준은 사용 설명서를 확인하세요.");
       const size={ENCLAVE:2.5,ACADIA:2.5,TERRAIN:1.5,TRAVERSE:2.5,BLAZER:3.6,TRAX:1.2,ESCALADE:6.2};
       const v8=["CHEYENNE","TAHOE","SUBURBAN","SIERRA"].includes(name)&&[5.3,6.2].includes(L);
       if((size[name]===L||v8)&&(auto||cvt)){
@@ -1744,18 +1744,18 @@
         return plan(q);
       }
     }
-    if(b==="GMC"&&!kind&&/^(ACADIA|TERRAIN|YUKON)\b/.test(s))return general({visit:[12000,12]},"https://www.gmc.com.mx/suvs","GMC México’s basic SUV visit. Check your own model’s booklet for individual services and follow an earlier oil life message.|墨西哥 GMC 建議的休旅車基本保養週期。請核對車主手冊的各項保養並遵循較早的機油壽命提示。|墨西哥 GMC 建议的 SUV 基本保养周期。请核对车主手册的各项保养并遵循较早的机油寿命提示。");
+    if(b==="GMC"&&!kind&&/^(ACADIA|TERRAIN|YUKON)\b/.test(s))return general({visit:[12000,12]},"https://www.gmc.com.mx/suvs","GMC México’s basic SUV visit. Check your own model’s booklet for individual services and follow an earlier oil life message.|墨西哥 GMC 建議的休旅車基本保養週期。請核對車主手冊的各項保養並遵循較早的機油壽命提示。|墨西哥 GMC 建议的 SUV 基本保养周期。请核对车主手册的各项保养并遵循较早的机油寿命提示。|GMC 멕시코의 SUV 기본 정비 주기입니다. 개별 정비 항목은 해당 모델의 안내서를 확인하고 오일 수명 알림이 먼저 뜨면 그에 따르세요.");
   }
 
 
   if(c==="MX"&&(y===2025||y===2026)){
-   if(b==="Jeep"&&y===2025&&/^(COMPASS|GRAND (?:CHEROKEE|WAGONEER)|JT|RENEGADE|WRANGLER)\b/.test(s))return found({oilLimit:[0,12]},"https://www.jeep.com.mx/posventa/servicio-y-mantenimiento.html","monitor","Book the oil service when the maintenance indicator comes on or at 12 months, whichever comes first. Follow any earlier distance or heavy-use limit in your manual.|保養提示亮起或滿 12 個月時安排換油，以先到者為準。若手冊另列較早的里程或嚴苛使用時限，請以手冊為準。|保养提示亮起或满 12 个月时安排换油，以先到者为准。若手册另列较早的里程或严苛使用时限，请以手册为准。");
+   if(b==="Jeep"&&y===2025&&/^(COMPASS|GRAND (?:CHEROKEE|WAGONEER)|JT|RENEGADE|WRANGLER)\b/.test(s))return found({oilLimit:[0,12]},"https://www.jeep.com.mx/posventa/servicio-y-mantenimiento.html","monitor","Book the oil service when the maintenance indicator comes on or at 12 months, whichever comes first. Follow any earlier distance or heavy-use limit in your manual.|保養提示亮起或滿 12 個月時安排換油，以先到者為準。若手冊另列較早的里程或嚴苛使用時限，請以手冊為準。|保养提示亮起或满 12 个月时安排换油，以先到者为准。若手册另列较早的里程或严苛使用时限，请以手册为准。|정비 표시등이 켜지는 시점과 12개월 중 먼저 도래하는 때에 오일 교환을 예약하세요. 사용 설명서에 더 이른 주행거리 또는 가혹 조건 기준이 있으면 그에 따르세요.");
    // Changan Auto México national charts, effective March 2026, mirrored by an authorized distributor.
    if(b==="Changan"||b==="Deepal"){
-    const severeMX="For severe use, Changan Mexico shortens the service visit to 5,000 km or three months. See the manual for the work at each visit.|長安墨西哥把嚴苛使用時的保養週期縮短為每 5,000 公里或 3 個月。各次保養項目請參閱手冊。|长安墨西哥把严苛使用时的保养周期缩短为每 5,000 公里或 3 个月。各次保养项目请参阅手册。";
+    const severeMX="For severe use, Changan Mexico shortens the service visit to 5,000 km or three months. See the manual for the work at each visit.|長安墨西哥把嚴苛使用時的保養週期縮短為每 5,000 公里或 3 個月。各次保養項目請參閱手冊。|长安墨西哥把严苛使用时的保养周期缩短为每 5,000 公里或 3 个月。各次保养项目请参阅手册。|창안 멕시코는 가혹 조건에서 정비 주기를 5,000 km 또는 3개월로 단축합니다. 방문할 때마다 필요한 작업은 사용 설명서를 확인하세요.";
     if(b==="Changan"&&/^(HONOR S|NEW STAR TRUCK)\b/.test(s)&&!kind&&/^M/i.test(r.gear))return found({visit:[5000,3,10000,6],mt:[5000,3,20000,6]},"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Comercial.png","specific",severeMX);
     if((b==="Changan"&&/^(HUNTER E REEV|(?:EADO|CS55) PLUS IDD)\b/.test(s))||(b==="Deepal"&&/^(G318 REEV|S07 (?:BEV|REEV)|S05 REEV)\b/.test(s))){
-     return found({cool:[60000,0]},"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Electricos.jpeg","specific","Changan Mexico lists coolant checks every 10,000 km or six months and electric transmission oil at 60,000 km or three years. Check your booklet for service visit dates because the chart and its footnote differ.|長安墨西哥列明每 10,000 公里或 6 個月檢查冷卻液，每 60,000 公里或 3 年更換電動變速箱油。保養表與註腳的時間不同，請依隨車手冊確認保養日期。|长安墨西哥列明每 10,000 公里或 6 个月检查冷却液，每 60,000 公里或 3 年更换电动变速箱油。保养表与注脚的时间不同，请依随车手册确认保养日期。");
+     return found({cool:[60000,0]},"https://www.changancelaya.mx/static/agency-go-virtual/Changan/2026/Precios_de_mantenimiento/Electricos.jpeg","specific","Changan Mexico lists coolant checks every 10,000 km or six months and electric transmission oil at 60,000 km or three years. Check your booklet for service visit dates because the chart and its footnote differ.|長安墨西哥列明每 10,000 公里或 6 個月檢查冷卻液，每 60,000 公里或 3 年更換電動變速箱油。保養表與註腳的時間不同，請依隨車手冊確認保養日期。|长安墨西哥列明每 10,000 公里或 6 个月检查冷却液，每 60,000 公里或 3 年更换电动变速箱油。保养表与注脚的时间不同，请依随车手册确认保养日期。|창안 멕시코는 냉각수를 10,000 km 또는 6개월마다 점검하고 전기차 변속기 오일은 60,000 km 또는 3년에 교환하도록 정합니다. 정비표와 각주가 서로 다르므로 방문 시기는 차량 안내서에서 확인하세요.");
     }
     if(b==="Changan"&&/^(ALSVIN|CS35 (?:PLUS|MAX)|CS55 PLUS|CS75 PLUS|EADO PLUS|HUNTER (?:PLUS|WORK)|UNI-K)\b/.test(s)&&!kind&&!/\bIDD\b/.test(s)){
      const rules={visit:[10000,6],cool:[60000,36]};
@@ -1777,7 +1777,7 @@
       const archive=pickup?"https://manuals.plus/m/baa476334e6f0fea2897d7a1a69a8a52ee59b8daa7ded02c47c0676e35d839f2":"https://manuals.plus/m/f4dac790501f3539a9371fbbadc33350aff58543c98d6145518a8972bafc6925";
       const rules={oil:[12000,12],rotate:[12000,12],air:[24000,0],cabin:[36000,24],at:[72000,0],brakeFluid:[0,60],cool:[240000,72]};
       if(pickup)rules.plug=[L===2.7?96000:156000,0];
-      return found(rules,book,"specific","Selected normal-use services from the GM México owner’s manual, verified against an archived copy. Follow earlier oil and air filter messages. The transmission service includes the filter. Use the manual for engine-hour limits and severe use.|依墨西哥 GM 車主手冊及其存檔副本核對的一般保養項目。較早出現的機油及空氣濾芯提示優先。變速箱保養包括更換濾芯。引擎時數上限及嚴苛使用要求請查閱手冊。|依墨西哥 GM 车主手册及其存档副本核对的一般保养项目。较早出现的机油及空气滤芯提示优先。变速箱保养包括更换滤芯。发动机时数上限及严苛使用要求请查阅手册。",{sources:[book,archive]});
+      return found(rules,book,"specific","Selected normal-use services from the GM México owner’s manual, verified against an archived copy. Follow earlier oil and air filter messages. The transmission service includes the filter. Use the manual for engine-hour limits and severe use.|依墨西哥 GM 車主手冊及其存檔副本核對的一般保養項目。較早出現的機油及空氣濾芯提示優先。變速箱保養包括更換濾芯。引擎時數上限及嚴苛使用要求請查閱手冊。|依墨西哥 GM 车主手册及其存档副本核对的一般保养项目。较早出现的机油及空气滤芯提示优先。变速箱保养包括更换滤芯。发动机时数上限及严苛使用要求请查阅手册。|GM 멕시코 사용 설명서에서 일반 주행 정비 항목 일부를 발췌해 보관본과 대조했습니다. 오일이나 에어 필터 알림이 먼저 뜨면 그에 따르세요. 변속기 정비에는 필터도 포함됩니다. 엔진 가동 시간 기준과 가혹 조건은 사용 설명서를 확인하세요.",{sources:[book,archive]});
     }
   }
 
@@ -1785,7 +1785,7 @@
     const book={2016:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2015-2016-Mustang-Shelby-GT350-Supplement-version-1_su_EN-US_07_2015.pdf",2018:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Mustang-Shelby-Supplement-version-2_su_EN-US_05_2018.pdf",2020:"https://www.mustang6g.com/forums/attachments/2020-ford-mustang-shelby-gt350-supplement-version-1_su_en-us_07_2019-pdf.403988/",2021:"https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2021-Ford-Mustang-Shelby-GT500-Supplement-version-1_su_EN-US_01_2021.pdf"}[y];
     const rules={oilLimit:[y===2018?7500:10000,12],cabin:[20000,0],air:[30000,0],plug:[100000,0]};
     if(y===2021){ rules.at=[40000,0];rules.fuelFilter=[50000,0]; }
-    return found(rules,book,"monitor",y===2021?"Use the oil life display. The dual-clutch gearbox needs its side filter serviced every 20,000 miles and fluid and filter every 40,000 miles. Track use has separate limits.|按機油壽命提示換油。雙離合器變速箱每 20,000 英里保養側濾芯，每 40,000 英里更換油液和濾芯。賽道使用另有規定。|按机油寿命提示换油。双离合变速箱每 20,000 英里保养侧滤芯，每 40,000 英里更换油液和滤芯。赛道使用另有规定。":"Follow the oil life display if it calls for service earlier. These limits are for normal road use. See the Shelby supplement for track use and special conditions.|如機油壽命提示較早出現，請提前保養。這些週期適用於一般道路行駛，賽道及特殊使用請查閱 Shelby 補充手冊。|如机油寿命提示较早出现，请提前保养。这些周期适用于一般道路行驶，赛道及特殊使用请查阅 Shelby 补充手册。");
+    return found(rules,book,"monitor",y===2021?"Use the oil life display. The dual-clutch gearbox needs its side filter serviced every 20,000 miles and fluid and filter every 40,000 miles. Track use has separate limits.|按機油壽命提示換油。雙離合器變速箱每 20,000 英里保養側濾芯，每 40,000 英里更換油液和濾芯。賽道使用另有規定。|按机油寿命提示换油。双离合变速箱每 20,000 英里保养侧滤芯，每 40,000 英里更换油液和滤芯。赛道使用另有规定。|오일 수명 표시를 따르세요. 듀얼 클러치 변속기는 20,000마일마다 측면 필터를 정비하고 40,000마일마다 오일과 필터를 교환해야 합니다. 서킷 주행에는 별도 기준이 적용됩니다.":"Follow the oil life display if it calls for service earlier. These limits are for normal road use. See the Shelby supplement for track use and special conditions.|如機油壽命提示較早出現，請提前保養。這些週期適用於一般道路行駛，賽道及特殊使用請查閱 Shelby 補充手冊。|如机油寿命提示较早出现，请提前保养。这些周期适用于一般道路行驶，赛道及特殊使用请查阅 Shelby 补充手册。|오일 수명 표시가 정비를 먼저 알리면 그에 따르세요. 이 기준은 일반 도로 주행용입니다. 서킷 주행과 특수 조건은 셸비 보충 안내서를 확인하세요.");
   }
   // ROUSH supplements take precedence over the standard Mustang and F-150 schedules.
   if(us&&b==="Roush Performance"&&!kind&&engine==="5.0 L · 8 cyl · Supercharged"){
@@ -1795,6 +1795,6 @@
       mustang&&y===2017?"https://manuals.plus/m/759f2f9bee4e113ac2449c8b383b3c323fe91744a85a14aa48ac983cb6732c24.pdf#page=15":
       truck&&y===2017?"https://manuals.plus/m/39f1594af76256beb4bc6e8014d39e99735a94464d5c943e31c9ce5dbe3ae298":"";
     if(book)return found({oil:[3000,6]},book,"specific",
-      "The ROUSH supplement sets the oil and filter interval for this supercharged V8. Sustained hard driving or high operating temperatures call for earlier changes. See the Ford manual for work that the supplement does not change.|此機械增壓 V8 引擎的機油及濾芯週期依據 ROUSH 補充手冊。持續高負荷駕駛或引擎工作溫度高時須提早更換。其他未變更的保養項目請查閱 Ford 手冊。|此机械增压 V8 发动机的机油及滤芯周期依据 ROUSH 补充手册。持续高负荷驾驶或发动机工作温度高时须提早更换。其他未变更的保养项目请查阅 Ford 手册。");
+      "The ROUSH supplement sets the oil and filter interval for this supercharged V8. Sustained hard driving or high operating temperatures call for earlier changes. See the Ford manual for work that the supplement does not change.|此機械增壓 V8 引擎的機油及濾芯週期依據 ROUSH 補充手冊。持續高負荷駕駛或引擎工作溫度高時須提早更換。其他未變更的保養項目請查閱 Ford 手冊。|此机械增压 V8 发动机的机油及滤芯周期依据 ROUSH 补充手册。持续高负荷驾驶或发动机工作温度高时须提早更换。其他未变更的保养项目请查阅 Ford 手册。|이 슈퍼차저 장착 V8 엔진의 오일과 필터 교환 주기는 ROUSH 보충 안내서에 나와 있습니다. 고부하 주행이 계속되거나 작동 온도가 높으면 더 일찍 교환하세요. 보충 안내서에서 변경하지 않은 항목은 포드 사용 설명서를 따르세요.");
   }
 });
