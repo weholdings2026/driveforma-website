@@ -375,8 +375,10 @@ window.LanePlanner=(()=>{
   "Climate control service|冷氣系統清潔|空调系统清洁|냉난방 장치 정비"
  ],
  "of": [
-  "Repeated short trips can leave fuel and moisture in the oil. Change the oil and filter on time, even at low mileage. If there’s sludge, have the oil pickup and oil flow checked before considering any cleaning. Routine engine flushes aren’t recommended.|經常短途行駛，機油中可能積聚燃油和水分。即使里數低，亦要按時更換機油及濾芯。如發現油泥，應先檢查吸油口及機油循環，再決定如何處理。不建議定期沖洗引擎油路。|经常短途行驶，机油中可能积聚燃油和水分。即使里程低，也要按时更换机油和机滤。如果发现油泥，应先检查吸油口和机油循环，再决定如何处理。不建议定期冲洗发动机油路。|짧은 거리를 자주 주행하면 오일에 연료와 수분이 남을 수 있습니다. 주행거리가 짧아도 오일과 필터를 제때 교환하세요. 슬러지가 보이면 세척을 결정하기 전에 오일 흡입구와 오일 순환 상태를 점검받으세요. 일상적인 엔진 플러싱은 권장하지 않습니다.",
+  "An oil change removes contaminants carried in the old oil. A hot oil flush may loosen soft deposits that cling to narrow oil passages. Routine engine flushes aren’t recommended. Follow the oil and filter schedule, even on short trips. Have heavy sludge or restricted flow diagnosed first.|換油能帶走舊機油中的雜質。熱機油清洗可能有助鬆解黏在狹窄油道內的軟油泥。日常保養毋須定期清洗，即使只行短途也要按時更換機油及濾芯。若油泥嚴重或供油不暢，請先查明原因。|换油可带走旧机油中的杂质。热机油清洗可能有助于松动附着在狭窄油道内的软油泥。日常保养无需定期清洗，即使只跑短途也要按时更换机油和机滤。若油泥严重或供油不畅，请先查明原因。|오일을 교환하면 오일에 떠 있던 이물질이 빠져나갑니다. 열간 오일 플러싱은 좁은 오일 통로에 붙은 부드러운 슬러지를 일부 떼어낼 수 있습니다. 정기적인 플러싱은 권장하지 않습니다. 단거리 위주로 주행해도 오일과 필터는 제때 교환하세요. 슬러지가 심하거나 오일 흐름이 원활하지 않다면 먼저 원인을 진단받으세요.",
   [
+   ["King Bearings · Oil feed holes","https://www.kingbearings.com/wp-content/uploads/2014/10/Oil-hole-of-new-design-for-high-performance-bearings.pdf#page=2"],
+   ["Wynn’s · Cleaner product data","https://www.wynns.eu/products/TDS/W51265_TDS_EN.pdf"],
    [
     "SAE · 912387",
     "https://saemobilus.sae.org/papers/observations-a-transparent-oil-pan-cold-start-short-trip-service-912387"
@@ -386,7 +388,7 @@ window.LanePlanner=(()=>{
     "https://www.mazda.ca/en/digital-owners-manual/2025/cx-50/contents/68140800.html"
    ]
   ],
-  "Hot oil flush and sludge|熱機油清洗與油泥|热机油清洗与油泥|고온 오일 세척과 슬러지"
+  "Hot oil flush and sludge|熱機油清洗與油泥|热机油清洗与油泥|열간 오일 플러싱과 슬러지"
  ]
 };
  Object.assign(terms,{
@@ -511,6 +513,8 @@ window.LanePlanner=(()=>{
   "B.C. Vehicle Inspection Manual · Disc brakes": "BC주 차량 검사 지침 · 디스크 브레이크",
   "Vermont DMV · Surface rust and pitting": "버몬트주 차량관리국 · 표면 녹과 점 부식",
   "Automotive Brake Systems · Rotor thickness": "Automotive Brake Systems · 브레이크 디스크 두께",
+  "King Bearings · Oil feed holes": "King Bearings · 오일 공급 구멍",
+  "Wynn’s · Cleaner product data": "Wynn’s · 세정제 제품 자료",
   "Mazda · Oil pressure": "마쓰다 · 오일 압력"
 };
  function cite(wrap,refs){
@@ -573,7 +577,7 @@ window.LanePlanner=(()=>{
  }
  function researchRefs(key){
   const sources=studies[key][1];
-  return key==="of"&&(!row||row.market)?sources.slice(0,1):sources;
+  return key==="of"&&(!row||row.market)?sources.filter(([name])=>name!=="Mazda · Oil pressure"):sources;
  }
  const serviceSources={
   at:[["SAE · Shift clutch friction","https://saemobilus.sae.org/papers/fluid-effects-shifting-clutch-friction-2016-01-2206"],["FTC · Transmission diagnosis","https://consumer.ftc.gov/sites/default/files/articles/pdf/pdf-0078-auto-repair.pdf#page=14"]],

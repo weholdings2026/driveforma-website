@@ -1,5 +1,5 @@
 "use strict";
-function draw(item,lang){
+function draw(item,lang,oilMode="flush"){
  const k=item.brakeService||item.key, ink="#12192e",gold="#ffbd50",ice="#97dfff",lilac="#b4a8ff",white="#fff9ea",dark="#25314d",sil="#b9c8e2",red="#ff8062",none="none";
  const U=n=>`url(#ln-paint-${n})`, metal=U('steel'), oil=U('oil'), violet=U('amethyst'),rub=U("rubber"),rim=U("rim"),shine=U("glow"),blue=U("blue");
  const group=(body,t="",a="")=>`<g ${t?'transform="'+t+'"':""} ${a}>${body}</g>`;
@@ -283,15 +283,49 @@ function draw(item,lang){
     pal(310,54,.76,true,blue)+star(125,57,8)+star(293,187,7,ice)+
     tags([60,39,178,66],[373,213,355,148]);
  }else if(k==='of'){
-  art=pal(373,47,.76,true)+box(102,62,236,152,19,metal,ink,4)+
-   box(120,78,200,119,11,rub)+box(60,90,55,95,11,violet)+box(325,102,58,71,10,metal)+
-   box(40,115,360,46,7,dark)+box(129,84,139,108,7,oil)+
-   rep(12,i=>path('M'+(136+11*i)+' 92v91',none,white,4))+
-   box(129,115,171,45,7,metal)+rep(8,i=>dot(142+16*i,137,4,dark,ink,1))+
-   flows("M43 126H108V86H289V108H187V146H403",gold,4)+
-   flows("M43 148H108V187H292V168H187V146",gold,4)+arrow(398,146,0,gold)+
-   box(109,49,221,16,7,rim)+box(109,208,221,16,7,rim)+
-   tags([58,47,165,104],[385,211,310,146]);
+  // A cutaway of the main gallery, three feeds and a close-up of the oilway.
+  // Keep both oil paths open. A cleaning example still leaves some deposits.
+  const flushing=oilMode==="flush",sludge="#623632",edge="#391f25",amber="#ffb43e";
+  const feeds=[66,123,180],lens="ln-gallery";
+  const journal=x=>dot(x,172,24,rim,ink,3)+dot(x,172,19,oil,ink,2)+
+   dot(x,172,14,metal,ink,2)+dot(x,172,8,rub,ink,1.8)+glint('M'+(x-10)+' 165q4 -6 11 -5',white,2);
+  const deposit=(base,h,flip)=>group(
+   path("M221 0H419V9Q401 17 388 13Q379 25 363 19Q347 17 337 28Q327 35 308 25Q298 19 289 24Q280 30 267 18Q258 14 246 17L221 9Z",sludge,edge,2.8)+
+   glint("M262 11q7 0 15 7M307 17q14 9 23 4M362 12l9 1","#a9623e",3)+
+   dot(296,10,3,edge,none)+dot(344,11,4,edge,none)+dot(384,8,2.6,edge,none),
+   'translate('+(flip?640:0)+' '+base+') scale('+(flip?-1:1)+' '+(flip?-h:h)+')');
+  const loose=rep(4,i=>motion(dot(245,126+(i%2)*14,2.8,sludge,edge,1),"carry",0,0,
+   `--rest-x:${10+i*39}px;animation-delay:${-i*.9}s`));
+  const release=flushing?[[280,99,16,0],[312,158,-10,18],[350,94,24,26],[267,164,-12,13]].map(([x,y,dy,dx],i)=>
+   motion(e(x,y,5.2,3.6,sludge,edge,1.4)+dot(x-3,y+1,2.7,sludge,none),"lift",0,0,
+    `--lift:${dy}px;--rest-x:${dx}px;animation-delay:${-i*1.2}s`)).join(""):"";
+  art='<defs><clipPath id="'+lens+'"><circle cx="320" cy="131" r="88"/></clipPath></defs>'+
+   pal(51,40,.79,true)+
+   path("M40 197H208L197 220Q194 226 185 226H67Q57 226 54 220Z",rim,ink,4)+
+   box(36,192,177,14,5,metal,ink,3)+box(89,220,25,10,3,dark,ink,2)+
+   box(38,60,169,38,10,violet,ink,4)+box(94,46,41,15,3,rub,ink,3)+
+   rep(4,i=>glint('M'+(100+9*i)+' 50v6',sil,2))+
+   rep(3,i=>box(51+i*56,67,34,12,4,lilac,ink,2))+
+   box(26,81,193,119,10,metal,ink,4)+box(32,85,181,8,3,rim,ink,2)+
+   box(37,140,170,54,7,dark,ink,2)+
+   box(11,97,37,29,5,rim,ink,3)+box(15,95,9,33,2,metal,ink,2)+
+   feeds.map(x=>glint('M'+x+' 111V159',ink,16)+glint('M'+x+' 111V159',amber,10)).join("")+
+   box(8,101,196,21,7,oil,ink,3)+
+   feeds.map(x=>glint('M'+x+' 115V127',amber,10)+flows('M'+x+' 113V151',white,2.8)+journal(x)).join("")+
+   flows("M12 112H189","#fff6bb",3.3)+arrow(49,112,0,white,.79)+
+   hex(39,133,4.2)+hex(206,133,4.2)+
+   path("M169 89L274 51L259 204L163 133Z","#b2e6ff",none,0,'opacity=".15"')+
+   path("M167 89L275 50M162 133L262 204",none,ice,2,'stroke-dasharray="5 5"')+
+   dot(157,111,23,none,ink,5)+dot(157,111,23,none,ice,3)+
+   dot(320,131,97,rim,ink,4)+dot(320,131,92,rub,ice,2)+
+   group(dot(320,131,90,metal,none)+
+    rep(18,i=>glint('M'+(195+14*i)+' 86l46 -46M'+(195+14*i)+' 226l46 -46',"#586c92",1.7))+
+    box(221,84,200,94,0,oil,ink,5)+glint("M224 81H416",white,3)+glint("M224 181H416",sil,3)+
+    deposit(85,flushing ? .54 : 1,false)+deposit(177,flushing ? .64 : 1,true)+
+    flows("M231 132H405","#fff6ba",3.5)+arrow(396,132,0,white,1.06)+loose+release,
+    "",'clip-path="url(#'+lens+')"')+
+   glint("M240 86Q271 31 337 41",white,2.4)+
+   tags([27,220,66,136],[398,33,328,flushing?96:105]);
  }else if(k==='lb'){
   art=pal(383,42,.79)+
   path("M301 42Q50 38 50 130T301 218L236 168L235 81Z",metal,ink,4)+

@@ -229,7 +229,7 @@
  at:["Transmission fluid (automatic)","更換自動波箱油","更换自动变速箱油","자동 변속기 오일","at atf a/t automatic transmission fluid oil gearbox 自動波 波箱油 自動變速箱 自动挡 变速箱油"],
  mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","수동 변속기 오일","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手動變速箱 手动挡 变速箱油"],
  "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","12V 배터리 교체","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
- "of":["Engine oil flush","機油系統清洗","机油系统清洗","엔진 오일 플러싱","hot oil flush hof sludge lubrication 油泥 潤滑 润滑"],
+ "of":[...source.get("of").names,"engine oil flush hof sludge deposits buildup oil gallery galleries feed holes passages lubrication 機油系統清洗 机油系统清洗 发动机油路清洗 油泥 機油油道 机油油道 供油孔 潤滑 润滑 엔진 오일 플러싱 슬러지 오일 통로 공급 구멍"],
  "ac":["Climate control service","冷氣系統清潔","空调系统清洁","냉난방 장치 정비","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","브레이크액","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
  "fm": [brakeChoices.fm,"前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","앞 브레이크 패드 교체 및 디스크 연마","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
@@ -368,7 +368,28 @@
   input.value="";showList(false);
   move(ids[(ids.indexOf(active)+delta+ids.length)%ids.length],up);
  }
- function paint(){get("art").innerHTML=draw(source.get(active),language)}
+ let oilMode="flush";
+ const oilViews={
+  change:[["Oil change","一般換油","常规换油","오일 교환"],
+    ["Loose particles leave with the old oil. Some sludge can stay on the walls.","舊機油會帶走懸浮的雜質，部分油泥仍可能黏在油道壁上。","旧机油会带走悬浮的杂质，部分油泥仍可能附着在油道壁上。","오일에 떠 있는 이물질은 폐유와 함께 빠져나가지만 벽에 붙은 슬러지는 남을 수 있습니다."]],
+  flush:[["Hot oil flush","熱機油清洗","热机油清洗","열간 오일 플러싱"],
+    ["A cleaner circulating in warm oil may loosen some of the sludge before the oil drains.","清潔劑隨溫熱的機油循環，可在放油前幫助鬆解部分油泥。","清洗剂随温热的机油循环，可能在放油前松动部分油泥。","따뜻한 오일과 함께 순환하는 세정제가 오일을 빼기 전에 슬러지를 일부 떼어낼 수 있습니다."]]
+ };
+ function paint(){
+  const isOil=active==="of",compare=get("oil-compare");
+  compare.hidden=get("oil-note").hidden=!isOil;
+  if(isOil){
+   compare.setAttribute("aria-label",["Compare oil services","比較機油服務","比较机油服务","오일 정비 비교"][language]);
+   for(const [mode,[name]] of Object.entries(oilViews)){
+    const button=get("oil-"+mode);
+    button.textContent=name[language];
+    button.setAttribute("aria-pressed",String(oilMode===mode));
+    button.onclick=()=>{if(mode!==oilMode){oilMode=mode;paint()}};
+   }
+   set("oil-note",oilViews[oilMode][1][language]);
+  }else oilMode="flush";
+  get("art").innerHTML=draw(source.get(active),language,oilMode);
+ }
  function showBattery(l){
   const box=get("battery");
   const test=active==="ba"&&batteryTest(selected);
@@ -419,7 +440,8 @@
   const component=item.brakeService||active;
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
-   active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:labels[axle];
+   active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:
+   active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle];
   set("caption",caption[l]);
   set("what",item.what[l]);showBattery(l);
   const signs=get("signs");

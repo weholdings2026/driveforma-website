@@ -31,6 +31,14 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 #lane-example .client:lang(zh) p{line-height:1.75}
 #lane-example .theatre{background:radial-gradient(ellipse at 48% 35%,#48547b 0%,#263950 40%,#172936 76%,#11202c 100%);color:white;overflow:hidden;position:relative}
 #lane-example .ln-mechanism{display:block;width:100%;height:auto;max-width:500px;margin:0 auto;overflow:visible}
+#lane-example #ln-oil-compare{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:15px auto 0;width:min(94%,370px);background:#0f1f2dd9;border:1px solid #ffffff42;border-radius:14px;padding:4px}
+#lane-example #ln-oil-compare button{padding:7px 5px;background:transparent;color:#edf1ff;border:none;font-size:15px;min-height:42px;line-height:1.25}
+#lane-example #ln-oil-compare button:hover{background:#ffffff21}
+#lane-example #ln-oil-compare button[aria-pressed=true]{background:#f8f7ff;color:#343092;box-shadow:0 1px 5px #05091875}
+#lane-example #ln-oil-compare button:focus-visible{outline:3px solid #ffbd50;outline-offset:0}
+#lane-example #ln-oil-note{max-width:54ch;padding:0 16px 16px;margin:0 auto;color:#fff;text-align:center;text-wrap:balance;font-size:15px;line-height:1.4}
+#lane-example .ln-carry{transform:translateX(var(--rest-x))}
+#lane-example .ln-lift{transform:translate(var(--rest-x),var(--lift))}
 #lane-example .legend{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px;border-top:1px solid #ffffff24;background:#0f1f2d;padding:12px 17px}
 #lane-example .badge{font-size:14px;line-height:1.24;letter-spacing:-.015em;color:white;flex-wrap:nowrap;font-weight:550}
 #lane-example .badge strong{background:#b4a8ff;color:#12192e;min-width:23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 Arial,sans-serif}
@@ -89,6 +97,8 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 @keyframes lns-wipe{0%,100%{transform:rotate(-29deg)}50%{transform:rotate(129deg)}}
 @keyframes lns-spin{to{transform:rotate(360deg)}}
 @keyframes lns-flow{to{stroke-dashoffset:-120}}
+@keyframes lns-carry{0%{transform:translate(-12px,0);opacity:0}12%,82%{opacity:1}100%{transform:translate(182px,0);opacity:0}}
+@keyframes lns-lift{0%,12%{transform:translate(0,0);opacity:1}30%{transform:translate(8px,var(--lift));opacity:1}85%{opacity:1}100%{transform:translate(136px,var(--lift));opacity:0}}
 @keyframes lns-bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes lns-splash{0%,100%{opacity:0}15%,62%{opacity:1}55%{transform:translate(-6px,-22px)}}
 /* One pitch across the bevel. dx = 3.22 - .16y at each end of the tapered teeth. */
@@ -107,6 +117,8 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
  #lane-example .ln-wipe{animation:lns-wipe 2.6s ease-in-out infinite}
  #lane-example .ln-turn{animation:lns-spin var(--period,8s) linear infinite}
  #lane-example .ln-flow{animation:lns-flow 2.1s linear infinite}
+ #lane-example .ln-carry{animation:lns-carry 3.6s linear infinite}
+ #lane-example .ln-lift{animation:lns-lift 4.8s ease-in infinite}
  #lane-example .ln-bob{animation:lns-bob 2.25s ease-in-out infinite}
  #lane-example .ln-wave,#lane-example .ln-squeeze{animation:lns-slide 2.1s ease-in-out infinite}
  #lane-example .ln-splash{animation:lns-splash 1.3s ease-in-out infinite}

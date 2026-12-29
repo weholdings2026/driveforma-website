@@ -1082,9 +1082,9 @@ const catalog = [
  {
   "key": "of",
   "names": [
-   "Engine oil flush",
-   "引擎機油系統清洗",
-   "发动机油路清洗"
+   "Hot oil flush",
+   "熱機油清洗",
+   "热机油清洗"
   ],
   "short": "Oil flush",
   "cut": [
@@ -1094,35 +1094,35 @@ const catalog = [
   ],
   "tags": [
    [
-    "Oil filter",
-    "機油濾芯",
-    "机油滤芯"
+    "Oil feed holes",
+    "供油孔",
+    "供油孔"
    ],
    [
-    "Oil flow",
-    "機油流向",
-    "机油流向"
+    "Sludge buildup",
+    "積聚的油泥",
+    "堆积的油泥"
    ]
   ],
   "what": [
-   "Engine oil carries heat and debris away from moving parts. An oil change drains the old oil and replaces the filter. A flush adds a cleaning step to loosen material inside the engine before the oil is replaced.",
-   "機油帶走活動零件的熱量和雜質。換油是排出舊油及更換濾芯。清洗服務還會在換油前嘗試清除引擎內的沉積物。",
-   "机油带走运动部件的热量和杂质。换油是排出旧油并更换滤芯。清洗服务还会在换油前尝试清除发动机内的沉积物。"
+   "Oil flows through channels called oil galleries. Small feed holes carry it to bearings, where a thin film of oil keeps moving metal surfaces apart.",
+   "機油沿着引擎內的油道流動，再經細小的供油孔送到軸承。薄薄一層油膜把活動的金屬表面分隔開，減少磨損。",
+   "机油沿着发动机内的油道流动，再经细小的供油孔送到轴承。一层薄薄的油膜将运动中的金属表面隔开，减少磨损。"
   ],
   "why": [
-   "Frequent short trips can leave fuel and moisture in the oil, so the time limit for oil changes still matters. Short trips alone don’t call for a flush. If a technician finds thick sludge, the first step is to check oil flow and find the cause.",
-   "經常短途行駛，燃油和水分可能留在機油裏，即使行車里數少也要按時換油。單憑短途行駛無法判斷是否需要清洗。若發現厚厚的油泥，技師應先檢查機油循環，找出成因。",
-   "经常跑短途，燃油和水分可能留在机油里，即使里程少也要按时换油。单凭短途行驶无法判断是否需要冲洗。如果发现厚厚的油泥，技师应先检查机油循环，找出原因。"
+   "Draining the oil carries away dirt suspended in it. Replacing the filter removes the particles it caught. Sticky deposits can still cling to the passage walls and narrow the openings.",
+   "放走舊機油時，懸浮在油中的雜質會一併排出。更換濾芯也會帶走它截留的微粒，但黏在油道內壁的油泥仍可能留下來，令供油孔變窄。",
+   "排放旧机油时，悬浮在油中的杂质会随之排出。更换机滤也会带走滤芯截留的颗粒，但附着在油道内壁的油泥仍可能留下，使供油孔变窄。"
   ],
   "benefit": [
-   "For routine care, use the specified oil and a new filter. If deposits are restricting flow, targeted cleaning may help oil reach moving parts again. A flush is appropriate only if the manufacturer allows it for that engine and condition.",
-   "日常保養使用符合規格的機油並更換機油濾芯即可。若積垢阻礙機油流動，清理堵塞位置有助機油重新流到活動零件。只有車廠容許在這款引擎和這種情況下沖洗，才適合做這項服務。",
-   "日常保养使用符合规格的机油并更换机油滤芯即可。如果积垢阻碍机油流动，清理堵塞位置有助于让机油重新流到运动部件。只有厂家允许在这款发动机和这种情况下冲洗，才适合做这项服务。"
+   "In the example shown, a cleaner circulates with warm oil before the oil and filter change. It may loosen soft deposits so they drain with the old oil. For routine care, follow the service schedule. Only consider a flush if the manufacturer allows it for your engine.",
+   "圖中示範的做法是在更換機油和濾芯前，讓清潔劑隨溫熱的機油循環。部分較軟的油泥可能會鬆脫，隨舊油排出。日常保養請依照原廠保養表，只有車廠容許這款引擎使用這種清洗方法時才考慮清洗。",
+   "图中示例是在更换机油和机滤前，让清洗剂随温热的机油循环。部分较软的油泥可能会松动，随旧油排出。日常保养请遵循原厂保养表，只有厂家允许这款发动机使用这种清洗方法时才考虑清洗。"
   ],
   "wait": [
-   "Heavy sludge can block the screen where the pump draws in oil. Without enough oil, the bearings can wear rapidly. If the oil pressure light comes on while driving, pull over safely, switch off the engine and arrange assistance.",
-   "油泥積聚過多，可能堵塞機油泵吸油口的濾網。軸承缺乏潤滑就會迅速磨損。若行車時機油壓力警告燈亮起，請在安全位置停車，關掉引擎並求助。",
-   "油泥积聚过多，可能堵塞机油泵吸油口的滤网。轴承缺少润滑就会迅速磨损。如果行驶中机油压力警告灯亮起，请安全靠边停车，关闭发动机并寻求帮助。"
+   "Heavy sludge or a blocked passage needs diagnosis. A flush may not clear it. Restricted oil flow can damage bearings. If the oil pressure light comes on while driving, pull over safely, switch off the engine and arrange help.",
+   "如有大量油泥或油道已堵塞，應先找出原因，清洗未必能疏通。供油不足可損壞軸承。若行車時機油壓力警告燈亮起，請在安全位置停車，關掉引擎並求助。",
+   "大量油泥或油道堵塞需要先查明原因，清洗未必能疏通。供油不足可能损坏轴承。如果行驶中机油压力警告灯亮起，请安全靠边停车，关闭发动机并寻求帮助。"
   ]
  },
  {
@@ -1218,7 +1218,7 @@ const serviceSymptoms={
  db:["A brief squeal when you start the car or turn on the A/C can be a slipping belt. A worn belt may also stay quiet, so the rib and edge inspection matters.","起動引擎或開冷氣時短暫的尖叫聲，可能來自皮帶打滑。皮帶磨損也可以沒有聲音，所以要檢查凸紋和邊緣。","启动发动机或打开空调时短暂的尖叫声，可能来自皮带打滑。皮带磨损也可能没有声音，因此要检查皮带的凸棱和边缘。"],
  bt:["You may hear a rattle at idle or a squeal as the engine speeds up. A small leak can show up during an inspection before you hear anything.","怠速時可能聽到咯咯聲，加速時可能有尖叫聲。輕微滲漏可能在出現異響前已被技師發現。","怠速时可能听到咯咯声，加速时可能有尖叫声。轻微渗漏可能在出现异响前就被技师发现。"],
  ef:["A clogged filter can make the engine feel sluggish when you merge or climb a hill. A small tear may let dust through without changing how the car feels.","濾芯堵塞時，上斜或駛入快線加速可能感到無力。細小裂口卻可讓灰塵進入，駕駛時未必察覺。","滤芯堵塞时，上坡或并入快车道加速可能感到无力。小裂口可能让灰尘进入，开车时却未必能察觉。"],
- of:["Sludge can build up quietly. Dark oil by itself doesn’t tell you the engine needs flushing. An oil pressure warning calls for a safe stop and engine shutdown right away.","油泥可以慢慢積聚而沒有徵兆。單憑機油顏色深無法判斷是否要清洗。若機油壓力警示燈亮起，請立即安全停車並熄匙。","油泥可能悄悄积累。仅凭机油颜色深无法判断是否需要清洗。若机油压力警告灯亮起，请立即安全停车并熄火。"],
+ of:["Sludge can build up without obvious symptoms. Dark oil alone doesn’t mean you need a flush. For routine care, follow the oil and filter schedule in your owner’s manual.","油泥可能靜悄悄地積聚。機油顏色深並不代表需要清洗。日常保養請按車主手冊的週期更換機油及濾芯。","油泥可能在没有明显症状的情况下积聚。机油颜色深并不代表需要清洗。日常保养请按车主手册的周期更换机油和机滤。"],
  lb:["One side may look dim against a wall. A turn signal might blink faster than usual, or the dash may show a lamp warning. A failed rear bulb can go unnoticed from inside.","照向牆壁時，一邊車燈可能較暗。方向燈可能閃得特別快，或儀錶出現車燈警示。在車內很難察覺車尾燈泡燒掉。","照向墙壁时，一侧车灯可能较暗。转向灯可能闪得特别快，仪表也可能出现车灯警告。在车内很难察觉车尾灯泡烧坏。"],
  me:["The engine may shake for a few seconds after a cold start, hesitate or stumble. Worn spark plugs can feel similar, so the symptoms alone can’t confirm carbon buildup.","冷車起動後，引擎可能抖動幾秒，或加速時不順暢。火花塞磨損也會有類似情況，單憑這些徵兆不能確定有積碳。","冷车启动后，发动机可能抖动几秒，或加速时不顺畅。火花塞磨损也会有类似情况，仅凭这些症状不能确定有积碳。"],
  ma:["The car may hesitate when you accelerate, idle unevenly or use more fuel. A check engine light can appear even when you feel little change.","加速時可能反應遲緩、怠速不穩或耗油量增加。有時即使行車感覺如常，引擎故障燈也會亮起。","加速时可能反应迟缓、怠速不稳或油耗增加。有时即使驾驶感觉正常，发动机故障灯也会亮起。"],
@@ -1279,7 +1279,7 @@ const serviceQuestions={
  lb:["Is it the bulb or the whole lamp?","只需換燈泡，還是要換整組車燈？","只需换灯泡，还是要换整个车灯总成？"],
  ef:["When does the engine need a new air filter?","引擎空氣濾芯何時要換？","什么时候该换发动机空气滤芯？"],
  ac:["Why clean the coil behind the dashboard?","為何要清潔儀錶板後的蒸發器？","为什么要清洁仪表台后的蒸发器？"],
- of:["When is a regular oil change enough?","甚麼情況下只需正常換機油？","什么情况下只需正常换机油？"],
+ of:["What can an oil change leave behind?","換機油後還可能留下甚麼？","换机油后还可能留下什么？"],
  ba:["Would recharging the battery be enough?","把電池充滿就可以了嗎？","给蓄电池充满电就够了吗？"],
  bs:["Why service the brakes if the pads look fine?","煞車皮看來還很厚，為何要保養煞車？","刹车片看着还很厚，为什么要保养刹车？"],
  fm:["Why machine the rotors when replacing the pads?","更換煞車皮時，為何要車削煞車碟？","换刹车片时，为什么要车削刹车盘？"],
@@ -1677,17 +1677,17 @@ const brakeChoicesKo={
     "대시보드 안쪽의 코일은 왜 청소하나요?"
   ],
   "of": [
-    "엔진 오일 플러싱",
+    "열간 오일 플러싱",
     "오일 플러싱",
-    "엔진 오일 플러싱",
-    "오일 필터",
-    "오일 흐름",
-    "엔진 오일은 움직이는 부품에서 열과 이물질을 씻어 냅니다. 일반적인 오일 교환은 오래된 오일을 빼고 필터를 교환하는 작업입니다. 플러싱은 오일을 교환하기 전에 엔진 내부의 침전물을 풀어 주는 세척 단계를 추가합니다.",
-    "짧은 거리를 자주 달리면 오일에 연료와 수분이 남을 수 있어 기간 기준의 교환 주기도 중요합니다. 단거리 주행만으로 플러싱이 필요한 것은 아닙니다. 걸쭉한 찌꺼기가 발견되면 먼저 오일이 잘 흐르는지 확인하고 원인을 찾아야 합니다.",
-    "일상적인 정비에는 규격에 맞는 오일과 새 필터를 사용하세요. 침전물이 오일 흐름을 막으면 해당 부위를 세척해 윤활을 회복할 수 있습니다. 플러싱은 제조사가 해당 엔진과 상태에 허용한 경우에만 실시해야 합니다.",
-    "찌꺼기가 많이 쌓이면 오일 펌프 흡입구의 거름망이 막힐 수 있습니다. 오일이 부족하면 베어링이 빠르게 닳습니다. 주행 중 오일 압력 경고등이 켜지면 안전한 곳에 즉시 정차해 시동을 끄고 도움을 요청하세요.",
-    "찌꺼기가 쌓여도 별다른 증상이 없을 수 있습니다. 오일 색이 짙다는 이유만으로 플러싱이 필요하다고 판단할 수 없습니다. 오일 압력 경고가 뜨면 즉시 안전한 곳에 정차해 시동을 끄세요.",
-    "일반 오일 교환만으로 충분한 경우는 언제인가요?"
+    "오일 플러싱",
+    "오일 공급 구멍",
+    "쌓인 슬러지",
+    "엔진 오일은 오일 갤러리라는 통로를 따라 흐릅니다. 작은 공급 구멍을 통해 베어링에 도달한 오일은 얇은 막을 만들어 금속 표면이 직접 맞닿지 않게 합니다.",
+    "기존 오일을 빼면 오일에 떠 있던 이물질도 함께 빠져나갑니다. 필터를 교환하면 필터에 잡힌 입자도 제거됩니다. 하지만 통로 벽에 달라붙은 슬러지는 남아서 공급 구멍을 좁힐 수 있습니다.",
+    "그림에서는 오일과 필터를 교환하기 전에 따뜻한 오일과 함께 세정제를 순환시킵니다. 부드러운 슬러지가 일부 떨어져 폐유와 함께 빠져나갈 수 있습니다. 평소에는 정비 주기를 따르고 제조사가 해당 엔진에 허용한 경우에만 플러싱을 고려하세요.",
+    "슬러지가 많이 쌓였거나 오일 통로가 막혔다면 원인을 먼저 진단해야 합니다. 플러싱만으로는 뚫리지 않을 수 있습니다. 오일 공급이 부족하면 베어링이 손상될 수 있습니다. 주행 중 오일 압력 경고등이 켜지면 안전한 곳에 정차해 시동을 끄고 도움을 요청하세요.",
+    "슬러지가 쌓여도 별다른 증상이 없을 수 있습니다. 오일 색이 짙다는 이유만으로 플러싱이 필요하다고 판단할 수 없습니다. 평소에는 사용 설명서의 오일 및 필터 교환 주기를 따르세요.",
+    "오일을 교환해도 무엇이 남을 수 있나요?"
   ],
   "ba": [
     "12V 배터리 교환",
