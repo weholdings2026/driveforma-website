@@ -2278,6 +2278,7 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-wl-motion");ok(h("shell").attrs["data-paused"]==="true","pause gauge");
  home.click("ln-wl-motion");
  const cards=()=>h("wl-grid").children;
+ const symbolCount=55;
  const lightSearch=q=>{h("wl-query").value=q;h("wl-query").oninput();return cards().map(c=>c.attrs["data-light"])};
  for(const [l,suffix] of ["","-tc","-sc","-ko"].entries()){
   go("#lights"+suffix);
@@ -2287,19 +2288,24 @@ async function tests(files,origin="https://preview.example"){
   for(const key of ["quick-lights","lights-link","lights-cta","wl-kicker"])ok(h(key).textContent===(key==="quick-lights"?["Dashboard lights","儀錶板燈號","仪表盘灯号","계기판 경고등"][l]:symbolHeading),"symbol navigation "+key);
   ok(h("wl-query").attrs["aria-label"].includes(l?symbolHeading:"dashboard symbols"),"symbol search in each language");
   const all=[...cards()];
-  ok(all.length===51&&new Set(all.map(c=>c.attrs["data-light"])).size===51,"distinct dashboard symbols");
+  ok(all.length===symbolCount&&new Set(all.map(c=>c.attrs["data-light"])).size===symbolCount,"distinct dashboard symbols");
   const artwork=new Set();
   for(const card of all){
    const id=card.attrs["data-light"],[face,action,detail]=card.children;
    const svg=face.children[0].innerHTML;
    ok(svg.includes("<svg")&&!/undefined|NaN|<script|<animate/i.test(svg),"steady symbol "+id);
+   if(["sbs","sbs-off","bsm-off","fuel-door"].includes(id)){
+    ok(svg.includes(">OFF<")===id.endsWith("-off"),"match OFF marking "+id);
+    ok(svg.includes(id==="fuel-door"?"wl-white":"wl-amber"),"default lamp colour "+id);
+   }
    artwork.add(svg);
    const title=face.children[1].children[0].textContent;
    ok(title.length>1&&action.textContent.length>=10&&detail.children[1].textContent.length>=12,"action and meaning "+id);
    ok(l===0||[title,action.textContent,detail.children[1].textContent].every(t=>(l===3?/[가-힣]/:/[\u3400-\u9fff]/).test(t)),"locale "+id);
-   if(["cruise","adaptive","distance","steering"].includes(id)){
+   if(["cruise","adaptive","distance","steering","sbs"].includes(id)){
     const pair=detail.children[2].children;
     ok(pair.length===2&&pair[0].children[0].innerHTML!==pair[1].children[0].innerHTML,"distinct examples "+id);
+    if(id==="sbs")ok(pair[0].children[0].innerHTML.includes("wl-amber")&&pair[1].children[0].innerHTML.includes("wl-red"),"brake support colours");
     ok(pair.every(c=>!c.children[0].innerHTML.includes("undefined")&&(l===0||(l===3?/[가-힣]/:/[\u3400-\u9fff]/).test(c.children[2].textContent))),"translated examples "+id);
    }
    await detail.children[detail.children.length-2].onclick();
@@ -2323,19 +2329,27 @@ async function tests(files,origin="https://preview.example"){
   }
  }
  for(const [q,id] of [["distance setting","distance"],["white steering wheel","steering"],["intelligent cruise control","adaptive"],["車距","distance"],["巡航 方向盘","steering"]])ok(lightSearch(q).includes(id),"assist search "+q);
+ for(const [q,ids] of [
+  ["Mazda yellow",["service","sbs","sbs-off","bsm-off"]],["Mazda seatbelt",["belt"]],["white cruise main",["cruise"]],
+  ["SBS/SCBS",["sbs","sbs-off"]],["Smart City Brake Support OFF",["sbs-off"]],["red flashing SBS",["sbs"]],
+  ["amber two cars star arrow",["sbs","sbs-off"]],["BSM OFF",["bsm-off"]],["blind spot off",["bsm-off"]],
+  ["white gas pump arrow",["fuel-door"]],["yellow fuel pump",["fuel"]],
+  ["盲點監察關閉",["bsm-off"]],["智能制动辅助关闭",["sbs-off"]],["주유구 방향",["fuel-door"]]
+ ])ok(lightSearch(q).join()===ids.join(),"match cluster symbols "+q);
  ok(!lightSearch("qqzz").length&&!h("wl-empty").hidden,"dashboard empty state");
- home.click("ln-wl-clear");ok(cards().length===51,"restore lamps");
+ home.click("ln-wl-clear");ok(cards().length===symbolCount,"restore lamps");
  h("wl-filters").children[1].onclick();ok(cards().length<51&&cards().every(c=>c.children[0].children[0].innerHTML.includes("wl-red")),"colour filter");
  lightSearch("triangle");languageChoice(h("langs"),1);
  ok(cards().length===1&&cards()[0].attrs["data-light"]==="master"&&h("wl-query").value==="triangle","retain search and colour on translation");
  go("#lights");
  home.click("ln-wl-mode");
- ok(cards().length===51&&cards()[0].href==="#lights-cel","shape gallery");
+ ok(cards().length===symbolCount&&cards()[0].href==="#lights-cel","shape gallery");
+ ok(lightSearch("SCBS OFF").length===1&&cards()[0].href==="#lights-sbs-off","match OFF by shape");
  lightSearch("tpm");ok(cards().length===1&&cards()[0].href==="#lights-tpms","filter symbols by shape");
  languageChoice(h("langs"),1);
  ok(cards()[0].href==="#lights-tpms-tc","localized shape link");
  go(cards()[0].href);ok(cards()[0].attrs["data-light"]==="tpms"&&cards()[0].children[2].open,"shape opens detail");
- go(h("wl-all").href);ok(cards().length===51&&cards()[0].href==="#lights-cel-tc","back to all symbols");
+ go(h("wl-all").href);ok(cards().length===symbolCount&&cards()[0].href==="#lights-cel-tc","back to all symbols");
  home.click("ln-wl-mode");ok(cards()[0].attrs["data-light"]==="cel","back to actions");
  go("#lights-cel");
  ok(cards()[0].children[1].textContent.includes("Flashing")&&cards()[0].children[2].children[1].textContent.includes("catalytic converter"),"flashing CEL is actionable");
