@@ -1,12 +1,23 @@
 # Lane service coverage
 
-## 29 December 2026
+## 29 December 2026 · Ferrari and service interval preview
 
-The test evaluated all **51,342 vehicle configurations** available to the public maintenance planner. A configuration is a combination of market, model year, make, model, engine, transmission, drive and powertrain as supplied by the catalogue. Shared trim names do not create extra counts. The report counts Canada, Mexico and the United States separately.
+The planner audit covers **51,450 configurations** across three markets. Of those, **2,017 still need an owner’s manual or VIN-specific schedule** and **6,467 give dashboard guidance without a numeric interval**. General guidance can cover an inspection, an owner check or a dealer recommendation. These counts cannot establish complete factory coverage.
 
-Compared with the same vehicle list and the rules at [9ddbc19](https://github.com/weholdings2026/driveforma-website/commit/9ddbc198b1f9ec8833ada35ed4830a51aa3544c3), **10,452** configurations changed service rules, visit counts, milestones or coverage level. Of those, **1,004** previously offered manual entry only. 0 moved back to manual entry only. The remaining **2,465** manual-only configurations still have no verified service timing. Changing a rule does not establish a complete booklet.
+The comparison uses the previous [public vehicle snapshot](https://github.com/weholdings2026/driveforma-website/actions/runs/52500874879) and the rules at [c0939f3](https://github.com/weholdings2026/driveforma-website/commit/c0939f36ae48e3e9084bbc24ef305b7beb821f21). The latest [catalogue and browser checks](https://github.com/weholdings2026/driveforma-website/actions/runs/52562856904) include downloadable CSV files with sources and the remaining manual-only entries. The archived files expire after 30 days. The automated comparison reruns both sets of rules on the expanded catalogue and therefore includes newly listed cars in its change totals.
 
-[Full audit run](https://github.com/weholdings2026/driveforma-website/actions/runs/52500874879) includes the public vehicle list, the complete coverage CSV, changed profiles, rows still requiring manual entry, validation results and staging screenshots. The downloadable files are retained for 30 days.
+- The update added 108 Ferrari configurations. It retained every previous vehicle and changed 585 existing profiles.
+- Of the previous 2,465 manual-only entries, 247 gained numeric timing and 201 gained instructions for checking a vehicle’s service indicator. No previously timed entry lost its timing.
+- Overall, 385 more entries have at least one numeric rule. This includes general recommendations and owner checks. Selecting the precise gearbox also restores details that were hidden for 10 entries in the previous interface.
+
+## Ferrari
+
+All **365 Ferrari entries** have at least one timing reference. There are 184 Canadian, 172 US and nine Mexican entries. The catalogue includes Ferrari for 2005–2027 in Canada and the US and for both Mexican model years, 2025 and 2026. Additional models may exist beyond the published records.
+
+- [Ferrari North America](https://static.nhtsa.gov/odi/tsbs/2016/MC-10195125-9999.pdf) describes the seven-year program. Its visit interval does not establish every maintenance item or any entitlement after year seven.
+- [The predictive maintenance bulletin](https://static.nhtsa.gov/odi/tsbs/2020/MC-10171114-0001.pdf) and [usage-based oil limits](https://static.nhtsa.gov/odi/tsbs/2020/MC-10172053-0001.pdf) distinguish inspections from oil and filter changes. Confirm participation where the car was eligible for optional enrollment. Monza and Daytona have separate publications.
+- Older cars use relevant handbook references. Combined catalogue labels and older handbook editions require version confirmation. The LaFerrari annual check refers to LaFerrari Power enrollment.
+- The US 2011 599 SA Aperta and 2016 F60 America have **dealer guidance only**. An annual check is shown as a general reference. The factory service books for these editions remain unverified.
 
 ## Reading the counts
 
@@ -24,16 +35,16 @@ Each configuration belongs to one column. No column certifies that every service
 
 |Market and make|Total|Multiple|Single|Visit|Monitor with limits|Monitor only|General|Manual only|
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
-|**All markets**|51,342|17,927|4,405|647|7,107|6,296|12,495|2,465|
-|**CA**|23,301|7,279|2,225|267|2,944|3,367|6,325|894|
-|**MX**|1,198|182|61|116|40|18|437|344|
-|**US**|26,843|10,466|2,119|264|4,123|2,911|5,733|1,227|
+|**All markets**|51,450|17,988|4,508|649|7,150|6,467|12,671|2,017|
+|**CA**|23,396|7,308|2,281|269|2,950|3,467|6,428|693|
+|**MX**|1,207|182|61|116|40|18|477|313|
+|**US**|26,847|10,498|2,166|264|4,160|2,982|5,766|1,011|
 |CA Acura|234|16|0|0|216|2|0|0|
 |CA Alfa Romeo|69|2|0|0|61|0|0|6|
 |CA Aston Martin|131|46|9|39|0|0|0|37|
 |CA Audi|951|659|29|0|0|0|263|0|
 |CA BMW|1694|0|0|0|57|1637|0|0|
-|CA Bentley|156|17|0|40|0|0|0|99|
+|CA Bentley|156|37|0|40|0|63|0|16|
 |CA Bugatti|17|0|0|9|0|0|6|2|
 |CA Buick|234|15|0|0|0|0|219|0|
 |CA Cadillac|532|69|0|0|14|0|447|2|
@@ -41,7 +52,7 @@ Each configuration belongs to one column. No column certifies that every service
 |CA Chrysler|293|83|150|0|54|0|0|6|
 |CA Dodge|680|156|447|0|76|0|0|1|
 |CA FIAT|90|5|76|0|8|0|0|1|
-|CA Ferrari|89|0|0|2|0|0|41|46|
+|CA Ferrari|184|2|56|4|3|0|119|0|
 |CA Fisker|8|0|0|0|0|0|0|8|
 |CA Ford|1530|252|217|0|1005|0|52|4|
 |CA GMC|1048|153|0|0|116|0|779|0|
@@ -56,7 +67,7 @@ Each configuration belongs to one column. No column certifies that every service
 |CA Jeep|587|231|294|0|61|0|0|1|
 |CA Karma|7|0|0|0|0|0|0|7|
 |CA Kia|698|359|277|0|0|0|62|0|
-|CA Lamborghini|131|14|1|0|0|0|46|70|
+|CA Lamborghini|131|14|1|0|0|0|71|45|
 |CA Land Rover|305|50|4|1|0|177|73|0|
 |CA Lexus|558|8|0|0|0|0|550|0|
 |CA Lincoln|220|21|44|0|152|0|0|3|
@@ -73,10 +84,10 @@ Each configuration belongs to one column. No column certifies that every service
 |CA Porsche|1269|879|47|10|0|288|0|45|
 |CA Ram|169|107|60|0|0|0|0|2|
 |CA Rivian|186|184|0|0|0|0|2|0|
-|CA Rolls-Royce|153|0|0|0|0|0|0|153|
+|CA Rolls-Royce|153|0|0|0|3|37|0|113|
 |CA Saab|115|0|16|0|63|36|0|0|
 |CA Saturn|82|0|0|0|82|0|0|0|
-|CA Scion|44|15|0|0|0|0|0|29|
+|CA Scion|44|22|0|0|0|0|0|22|
 |CA Smart Eq|2|0|0|0|0|0|0|2|
 |CA Srt|4|0|0|0|0|0|0|4|
 |CA Subaru|505|158|7|0|0|0|300|40|
@@ -102,6 +113,7 @@ Each configuration belongs to one column. No column certifies that every service
 |MX Deepal|10|0|8|0|0|0|0|2|
 |MX Dodge|12|0|0|5|7|0|0|0|
 |MX FIAT|13|0|0|10|0|0|0|3|
+|MX Ferrari|9|0|0|0|0|0|9|0|
 |MX Ford|76|0|0|0|0|0|74|2|
 |MX GMC|35|16|0|0|0|0|9|10|
 |MX Gac|1|0|0|0|0|0|0|1|
@@ -122,7 +134,7 @@ Each configuration belongs to one column. No column certifies that every service
 |MX Mitsubishi|37|0|0|0|0|0|35|2|
 |MX Nissan|45|0|0|0|0|0|45|0|
 |MX Peugeot|6|0|0|0|0|0|6|0|
-|MX Porsche|75|0|0|0|0|0|0|75|
+|MX Porsche|75|0|0|0|0|0|31|44|
 |MX Ram|15|0|0|4|7|0|0|4|
 |MX Renault|16|0|0|0|0|0|16|0|
 |MX Seat|30|12|0|18|0|0|0|0|
@@ -140,9 +152,9 @@ Each configuration belongs to one column. No column certifies that every service
 |US Aston Martin|149|51|11|40|0|0|0|47|
 |US Audi|1008|982|12|14|0|0|0|0|
 |US Azure Dynamics|1|0|0|0|0|0|0|1|
-|US BMW|2136|0|0|0|716|1419|0|1|
+|US BMW|2136|0|0|0|744|1391|0|1|
 |US BYD|7|0|0|0|0|0|0|7|
-|US Bentley|162|19|0|46|0|0|0|97|
+|US Bentley|162|38|0|46|0|62|0|16|
 |US Bmw Alpina|2|0|0|0|0|0|0|2|
 |US Bugatti Rimac|4|0|0|0|0|0|0|4|
 |US Bugatti|22|0|0|14|0|0|6|2|
@@ -153,7 +165,7 @@ Each configuration belongs to one column. No column certifies that every service
 |US Coda Automotive|2|0|0|0|0|0|0|2|
 |US Dodge|685|231|392|0|56|0|0|6|
 |US FIAT|84|40|35|0|9|0|0|0|
-|US Ferrari|168|0|0|3|0|0|108|57|
+|US Ferrari|172|0|47|3|4|0|118|0|
 |US Fisker|4|0|0|0|0|0|0|4|
 |US Ford|1707|535|27|0|1124|0|0|21|
 |US GMC|1067|126|0|0|136|0|793|12|
@@ -170,12 +182,12 @@ Each configuration belongs to one column. No column certifies that every service
 |US Karma|5|0|0|0|0|0|0|5|
 |US Kia|803|648|84|0|0|0|0|71|
 |US Koenigsegg|3|0|0|0|0|0|0|3|
-|US Lamborghini|140|12|0|0|0|0|49|79|
+|US Lamborghini|140|12|0|0|0|0|72|56|
 |US Land Rover|359|63|4|1|0|242|49|0|
 |US Lexus|670|148|0|0|0|0|522|0|
 |US Lincoln|325|64|8|0|250|0|0|3|
 |US Lordstown|1|0|0|0|0|0|0|1|
-|US Lotus|44|0|0|0|0|0|0|44|
+|US Lotus|44|12|0|0|0|0|0|32|
 |US Lucid|72|0|0|0|0|0|72|0|
 |US MINI|555|0|0|0|124|431|0|0|
 |US Mahindra|1|0|0|0|0|0|0|1|
@@ -191,10 +203,10 @@ Each configuration belongs to one column. No column certifies that every service
 |US Pagani|6|0|0|0|0|0|0|6|
 |US Polestar|36|0|0|0|0|0|34|2|
 |US Pontiac|154|22|2|0|117|0|0|13|
-|US Porsche|1430|906|59|0|0|146|285|34|
+|US Porsche|1430|907|59|0|0|146|285|33|
 |US Ram|172|115|55|0|0|0|0|2|
 |US Rivian|187|185|0|0|0|0|2|0|
-|US Rolls-Royce|155|0|0|0|43|0|0|112|
+|US Rolls-Royce|155|0|0|0|46|39|0|70|
 |US Roush Performance|62|0|6|0|0|0|56|0|
 |US Ruf Automobile|4|0|0|0|0|0|0|4|
 |US Saab|149|23|12|0|59|36|0|19|
@@ -209,7 +221,7 @@ Each configuration belongs to one column. No column certifies that every service
 |US Suzuki|191|132|0|22|4|0|0|33|
 |US Tecstar, Lp|6|0|0|0|0|0|0|6|
 |US Tesla|197|197|0|0|0|0|0|0|
-|US Toyota|1376|769|128|0|2|2|473|2|
+|US Toyota|1376|769|128|0|4|0|473|2|
 |US Vinfast|13|0|0|0|0|0|0|13|
 |US Volkswagen|732|707|24|0|0|0|0|1|
 |US Volvo|536|372|38|0|0|35|66|25|
