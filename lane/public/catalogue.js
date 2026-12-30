@@ -31,13 +31,16 @@ const models = {
 };
 // One directory for the advisor and customer screens. Link order stays independent.
 const serviceSections=[
- {"labels":["Brakes","煞車系統","刹车系统"],"keys":["bs","fm","rm","fr","rr","bf"]},
- {"labels":["Driveline","傳動系統","传动系统"],"keys":["fd","rd","at","mt","ax","bo","cj"]},
- {"labels":["Electrical & visibility","電器與行車視野","电气与行车视野"],"keys":["kf","lb","wi"]},
- {"labels":["Engine","引擎","发动机"],"keys":["al","ba","bc","co","db","bt","oc","of","ma","me","rad","sp","st","tb"]},
- {"labels":["Filters & climate","濾芯與冷氣","滤芯与空调"],"keys":["cf","ac","ef"]},
- {"labels":["Suspension & steering","懸掛與轉向","悬架与转向"],"keys":["sh","lc","uc","bj","sl","te"]},
- {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
+ {"labels":["A/C & cabin air","冷氣與車廂空氣","空调与车内空气","에어컨 및 실내 공기"],"keys":["ac","acr","cf"]},
+ {"labels":["Battery & electrical","電池與電器","蓄电池与电气系统","배터리 및 전기 장치"],"keys":["al","ba","bc","kf","st"]},
+ {"labels":["Brakes","煞車系統","刹车系统","브레이크"],"keys":["bs","fm","rm","fr","rr","bf"]},
+ {"labels":["Cooling system","冷卻系統","冷却系统","냉각 계통"],"keys":["co","rad"]},
+ {"labels":["Driveline","傳動系統","传动系统","동력 전달 장치"],"keys":["fd","rd","at","mt","ax","bo","cj"]},
+ {"labels":["Engine","引擎","发动机","엔진"],"keys":["db","bt","oc","of","sp"]},
+ {"labels":["Intake & emissions","進氣與排放","进气与排放","흡기 및 배출가스"],"keys":["ef","ma","me","tb"]},
+ {"labels":["Lights & wipers","車燈與雨刷","车灯与雨刮","등화 장치 및 와이퍼"],"keys":["lb","wi"]},
+ {"labels":["Suspension & steering","懸掛與轉向","悬架与转向","서스펜션 및 조향"],"keys":["sh","lc","uc","bj","sl","te"]},
+ {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮","타이어 및 휠"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
 ];
 const codes = {
  al:"zA",
@@ -1036,15 +1039,17 @@ const catalog = [
  {
   "key": "ac",
   "names": [
-   "Climate control service",
-   "冷氣系統清潔保養",
-   "空调系统清洁保养"
+   "A/C evaporator cleaning",
+   "冷氣蒸發器清潔",
+   "空调蒸发器清洁"
   ],
-  "short": "Climate control",
+  "short": "A/C cleaning",
+  "aliases": ["Climate control service","Climate control","冷氣系統清潔保養","空调系统清洁保养","A/C evaporator cleaning","AC evaporator cleaning","Evaporator cleaning","AC cleaning","冷氣系統清潔","空调系统清洁","냉난방 장치 정비"],
+  "keywords": "hvac aircon air conditioning mould musty odour smell coil evaporator clean",
   "cut": [
-   "control service",
-   "清潔保養",
-   "清洁保养"
+   "cleaning",
+   "清潔",
+   "清洁"
   ],
   "tags": [
    [
@@ -1393,8 +1398,6 @@ const brakeChoicesKo={
  "bs": "네 바퀴 브레이크 정비"
 };
 {
- const sectionNames=["브레이크","동력 전달 장치","전기 장치 및 시야 확보","엔진","필터 및 냉난방","서스펜션 및 조향","타이어 및 휠"];
- serviceSections.forEach(({labels},i)=>{labels[3]=sectionNames[i]});
  const koreanLabels={
   "langs": "ko",
   "locale": "ko-KR",
@@ -2118,11 +2121,28 @@ const componentRepairs=[
   wait:["Overheating can seriously damage the engine. If the engine overheats or you see steam, pull over safely, shut off the engine and arrange a tow. Stay clear of steam. Never open a hot cooling system cap.","引擎過熱可造成嚴重損壞。如果引擎過熱或冒出蒸氣，請在安全地點停車、熄匙並安排拖車。遠離蒸氣，切勿在高溫時打開水箱蓋或冷卻液儲液罐蓋。","发动机过热可能造成严重损坏。如果发动机过热或冒出蒸汽，请在安全地点停车、熄火并安排拖车。远离蒸汽，切勿在高温时打开散热器盖或冷却液储液罐盖。","과열되면 엔진이 심하게 손상될 수 있습니다. 엔진이 과열되거나 수증기가 보이면 안전한 곳에 정차하고 시동을 끈 뒤 견인을 요청하세요. 수증기에 가까이 가지 말고, 뜨거울 때는 라디에이터나 냉각수 보조 탱크의 캡을 절대 열지 마세요."],
   sources:[["HELLA · Radiators","https://www.hella.com/forvia-us/assets/documents/BI_Thermal_Management_Radiator_2026.pdf#page=2"],["HELLA · Cooling system checks","https://www.hella.com/techworld/us/technical/car-cooling-system/cooling-system-check/"],["Mazda · Overheating","https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2025/m3s/2025-mazda3-hatchback-sedan-owners-manual.pdf#page=459"]],
   brief:["Radiator","水箱","散热器","라디에이터"]
+ },
+ {
+  key:"acr",
+  code:"I",
+  aliases:["AC recharge","A/C refrigerant recharge","recharge A/C","recharge AC","recharge air conditioning","air conditioning recharge","air conditioner recharge","refrigerant recharge","A/C regas","AC regas","aircon regas","A/C evac and recharge","evacuate and recharge A/C","冷氣加雪種","加雪種","補充冷媒","空调加氟","加冷媒","空調冷媒充填","에어컨 가스 충전"],
+  keywords:"A/C AC HVAC aircon air conditioning service recharge recharging refill regas re-gas refrigerant freon r134a r1234yf evac evacuate recovery leak warm vents blowing hot not cold 冷氣 空调 空調 雪種 雪种 冷媒 製冷劑 制冷剂 加氟 不冷 에어컨 가스 냉매 충전 미지근",
+  names:["A/C recharge","冷氣冷媒加注","空调制冷剂加注","에어컨 냉매 충전"],
+  cut:["recharge","冷媒加注","制冷剂加注","냉매 충전"],
+  tags:[["A/C service machine","冷媒回收加注機","制冷剂回收加注机","냉매 회수·충전기"],["Cool air at the vent","出風口的冷風","出风口的冷风","송풍구의 찬바람"]],
+  what:["Refrigerant carries heat from inside the car to the outside. A technician recovers the remaining refrigerant, removes air and moisture under vacuum, then fills the system with the type and weight specified for your car.","冷媒把車廂內的熱力帶到車外。技師先回收剩餘的冷媒，抽真空排走空氣和水分，再按車廠指定的種類和重量加注冷媒。","制冷剂把车内的热量带到车外。技师先回收剩余的制冷剂，抽真空排出空气和水分，再按厂家指定的种类和重量加注制冷剂。","냉매는 차 안의 열을 밖으로 옮깁니다. 정비사는 남아 있는 냉매를 회수하고 진공 상태로 만들어 공기와 수분을 제거한 뒤, 차량에 맞는 종류의 냉매를 규정된 무게만큼 채웁니다."],
+  question:["Does warm air mean I need a recharge?","冷氣吹暖風就要加雪種嗎？","空调吹暖风就得加制冷剂吗？","찬바람이 안 나오면 냉매를 충전해야 하나요?"],
+  why:["Warm air can have several causes. The technician checks the vent temperature, system pressures and possible leaks. A recharge makes sense when the charge is low or a repair required opening the system.","冷氣不夠冷可能有多個原因。技師會量度出風口溫度和系統壓力，並檢查有沒有洩漏。若確認冷媒不足，或維修時曾打開冷媒管路，才需要重新加注。","空调不够冷可能有多种原因。技师会测量出风口温度和系统压力，并检查是否泄漏。确认制冷剂不足，或维修时曾打开制冷管路，才需要重新加注。","찬바람이 나오지 않는 원인은 여러 가지입니다. 정비사는 송풍구 온도와 시스템 압력을 측정하고 누출 여부를 확인합니다. 냉매가 부족하거나 수리 중 냉매 배관을 열었다면 다시 충전합니다."],
+  benefit:["Too little or too much refrigerant can reduce cooling. A measured charge takes the guesswork out of filling the system. The technician checks the air temperature at the vents again to confirm the result.","冷媒過多或過少都會影響製冷。按重量準確加注後，技師會再次量度出風口溫度，確認製冷效果。","制冷剂过多或过少都会影响制冷。按重量准确加注后，技师会再次测量出风口温度，确认制冷效果。","냉매는 너무 적어도 많아도 냉방 성능이 떨어집니다. 규정량을 정확히 채운 다음 송풍구 온도를 다시 측정해 냉방이 제대로 되는지 확인합니다."],
+  symptoms:["The fan may blow strongly while the air feels barely cool. If the air is cold but smells musty, the evaporator or its drain may need attention instead.","即使風量很大，吹出來的風也可能不夠冷。若冷氣夠凍但有霉味，則要檢查蒸發器或排水管。","即使风量很大，吹出来的风也可能不够冷。如果冷气充足却有霉味，应检查蒸发器或排水管。","바람은 세게 나오는데 시원하지 않을 수 있습니다. 찬바람이 잘 나오면서 곰팡이 냄새가 난다면 증발기나 배수관을 점검할 필요가 있습니다."],
+  wait:["A recharge can restore cooling, but it can’t seal a leak. If cooling fades again, have the leak located and repaired. A weak A/C system can also take longer to clear fog from the windshield.","加注冷媒可以恢復製冷，但無法堵住漏點。若冷氣很快又不夠凍，應找出漏點並修復。冷氣效能下降也可能令擋風玻璃除霧需時更長。","加注制冷剂可以恢复制冷，但无法堵住漏点。如果空调很快又不够冷，应查找并修复漏点。制冷效果差还可能使前挡风玻璃除雾变慢。","냉매를 채우면 다시 시원해질 수 있지만 누출 부위가 막히지는 않습니다. 냉방이 다시 약해지면 새는 곳을 찾아 수리하세요. 에어컨 성능이 떨어지면 앞유리의 김이 더 늦게 사라질 수도 있습니다."],
+  sources:[["EPA · A/C recharge and leaks","https://www.epa.gov/mvac/options-recharging-your-air-conditioner"],["HELLA · A/C testing and service","https://www.hella.com/techworld/en/technical/car-air-conditioning/car-air-conditioning/"],["Mazda · Windshield defogging","https://www.mazda.ca/en/digital-owners-manual/2021/mazda3/contents/06010403.html"]],
+  brief:["A/C recharge","加注冷媒","加制冷剂","냉매 충전"]
  }
 ];
 for(const item of componentRepairs){
  const {key,code,brief,symptoms,question}=item;
- if(key!=="rad")item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
+ if(!["rad","acr"].includes(key))item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
  codes[key]=code;
  order.push(key);
  serviceQuestions[key]=question;
@@ -2143,6 +2163,11 @@ const componentRepair=(()=>{
  const corner=/\b(?:front|rear|left|right|lh|rh|lf|rf|lr|rr|fl|fr|rl|l h|r h)\b/g;
  return q=>{
   if(/^(?:replace|r&r|remove and replace) (?:the )?(?:leaking |cracked )?(?:engine )?(?:rad|radiator)(?: assembly)?(?: (?:due to )?(?:leak|leaking))?$/.test(q))return "rad";
+  // A recommendation must explicitly name the refrigerant work. Symptoms,
+  // leak checks and general A/C service notes do not identify a recharge.
+  const job=q.replace(/\ba\s+c\b/g,"ac").replace(/^perform (?:an? )?/,"").replace(/\s*&\s*/g," and ").replace(/\bre gas\b/g,"regas");
+  if(/^(?:(?:ac|air conditioning|air conditioner|aircon|hvac)(?: system)?(?: refrigerant)? (?:recharge|regas|refill|(?:evac(?:uate)?|recover) and recharge)|(?:recharge|regas|(?:evac(?:uate)?|recover) and recharge) (?:the )?(?:ac|air conditioning|air conditioner|aircon|hvac)(?: system)?|refrigerant recharge|evac(?:uate)? and recharge)$/.test(job))return "acr";
+  if(names.get(q)==="acr"||names.get(job)==="acr")return "acr";
   let part=q.replace(/^(?:replace|replacement of|change|renew|r\s*&\s*r|remove and replace) (?:the )?/,"")
    .replace(/^(?:both|2|two|4|all four|all 4|pair of) /,"")
    .replace(corner," ").replace(/\s+/g," ").trim()
@@ -2157,7 +2182,8 @@ const componentRepair=(()=>{
    .replace(/^(?:inner|outer) (?=cv |axle |tie ?rod)/,"")
    .replace(/^cv (?:inner|outer) /,"cv ")
    .replace(/^cv (?:axle|joint) (?:inner|outer) boots?$/,"cv boot");
-  return names.get(part.replace(/^wheel brg$/,"wheel bearing"))||"";
+  const key=names.get(part.replace(/^wheel brg$/,"wheel bearing"));
+  return key==="acr"?"":key||"";
  };
 })();
 // Keep invalid edits out of the field. Don't salvage digits from a mixed

@@ -689,6 +689,61 @@ function draw(item,lang,oilMode="flush"){
    motion(dot(355,190,4.5,gold,none),"light")+
    tags([43,222,85,180],[398,211,366,174]);
  }
+ if(k==="acr"){
+  // The machine measures the charge. The separate cabin view shows the cooling check.
+  const low="#479bff",high="#ff725e";
+  const dial=(x,color,angle)=>group(
+   dot(0,0,28,color,ink,3)+dot(0,0,22,white,ink,2)+
+   rep(11,i=>group(glint(i%5?"M0 -18V-16":"M0 -18V-13",dark,1.9),"rotate("+(i*25-125)+")"))+
+   group(path("M-1.7 5L0 -15L1.7 5Z",ink,ink,1.2),"rotate("+angle+")")+
+   dot(0,0,3.5,rim,ink,1.7)+box(-6,10,12,4,2,color,none),
+   "translate("+x+" 79)");
+  const wheel=x=>box(x,211,14,22,4,rub,ink,2)+dot(x+7,229,9,rub,ink,2.5)+dot(x+7,229,4,sil,ink,1.8);
+  const hose=(d,color,shineColor)=>glint(d,ink,12)+glint(d,color,7.5)+glint(d,shineColor,1.7);
+  const coupler=(x,y,color)=>group(box(-4,4,8,14,2,oil,ink,2)+box(-15,-4,11,8,1,oil,ink,2)+
+   box(-9,-6,18,16,3,metal,ink,2.4)+box(-12,-12,24,9,3,color,ink,2.4)+
+   glint("M-6 -8H-1",white,1.8)+glint("M-5 4H5",dark,1.6),"translate("+x+" "+y+")");
+  const flake=(x,y,size)=>group(radial(0,0,6,glint("M0 0V-12M-4 -9L0 -5L4 -9",ice,2.2)),
+   "translate("+x+" "+y+") scale("+size+")");
+  const vent=box(232,22,96,66,16,metal,ink,3.5)+box(239,29,82,52,10,ink,ink,1.8)+
+   rep(4,i=>box(242,33+i*12,76,8,3,rim,ink,1.8))+box(266,49,26,12,4,metal,ink,2.4)+
+   glint("M272 55H286",white,2)+
+   rep(3,i=>{
+    const y=41+14*i,dy=12*(i-1),d="M306 "+y+"C348 "+y+" 349 "+(y+dy*1.4)+" 405 "+(y+dy*1.4);
+    return glint(d,"#468cbe",6)+flows(d,ice,3.6)+arrow(409,y+dy*1.4,0,ice,.72);
+   })+motion(dot(367,55,16,"#23324a",none)+flake(367,55,1.05),"wave");
+  const station=wheel(45)+wheel(131)+box(49,24,93,35,9,rub,ink,3)+box(59,32,73,18,5,"#23324a",ink,2.5)+
+   box(36,56,126,164,11,violet,ink,4)+box(26,42,141,77,15,rim,ink,4)+
+   glint("M34 63V58Q34 49 45 49H144",white,3)+dial(65,low,-49)+dial(128,high,52)+
+   box(44,127,101,78,8,rub,ink,3)+box(51,134,87,35,5,ink,sil,2)+
+   flake(67,151,.85)+rep(5,i=>box(85+9*i,157-i*4,6,5+i*4,1.5,ice,none))+
+   motion(dot(129,141,3.5,gold,none),"light")+
+   rep(3,i=>glint("M56 "+(180+i*7)+"H101","#8097ba",3.6))+
+   dot(124,187,11,metal,ink,2.4)+glint("M124 187L129 182",ink,2.6)+
+   [128,157].map(y=>box(158,y-7,14,14,2,metal,ink,2.5)+box(169,y-5,9,10,2,oil,ink,2)).join("");
+  const vehicle=box(226,202,35,34,8,rub)+box(376,202,35,34,8,rub)+
+   path("M237 157L248 110Q250 100 262 100H376Q388 100 390 110L401 157Z",metal,ink,4)+
+   path("M248 151L258 113Q259 109 266 109H372Q379 109 380 113L390 151Z",rub,ink,2.6)+
+   glint("M264 132L268 117H369L373 132M276 124H362","#5a6f94",3)+
+   path("M241 148L228 139L217 140Q212 150 227 152H241ZM396 148L409 139L420 140Q425 150 410 152H396Z",rim,ink,2.6)+
+   path("M219 208V174L236 144H401L418 174V208Q418 225 402 225H235Q219 225 219 208Z",metal,ink,4)+
+   path("M234 177L247 141H390L403 177Z",ink,ink,2)+
+   box(320,132,55,44,6,rim,ink,2.6)+box(326,139,42,30,4,rub,ink,2)+
+   rep(4,i=>glint("M"+(336+i*8)+" 146v16",sil,3))+
+   pipe("M247 171H281Q289 171 289 163V160",7)+pipe("M300 148V156Q300 163 307 163H317",5)+
+   path("M225 180L268 185L277 198L237 195Q225 194 225 180Z",ice,ink,2.6)+
+   path("M412 180L369 185L360 198L400 195Q412 194 412 180Z",ice,ink,2.6)+
+   glint("M233 186l23 3M404 186l-23 3",white,3)+
+   path("M279 184H358L348 216H289Z",rub,ink,3)+rep(4,i=>glint("M"+(287+2*i)+" "+(191+6*i)+"h"+(63-4*i),sil,2))+
+   dot(319,194,8,metal,ink,2)+dot(319,194,3,violet,ink,1.5)+
+   box(231,205,36,9,4,dark,ink,2)+box(370,205,36,9,4,dark,ink,2);
+  art=station+vehicle+
+   hose("M176 128C204 128 188 201 223 158Q240 135 284 135",high,"#ffb49e")+
+   hose("M176 157C198 157 176 215 208 209S219 158 249 158",low,ice)+
+   coupler(299,135,high)+coupler(264,158,low)+vent+pal(198,65,.76,true,blue)+
+   tags([23,24,46,54],[411,108,379,82]);
+ }
+
  const desc=(item.names[lang]+" · A — "+item.tags[0][lang]+" · B — "+item.tags[1][lang]).replaceAll("&","&amp;");
  return `<svg class="ln-mechanism" role="img" aria-label="${desc}" viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><title>${desc}</title>${defs}${e(219,235,159,12,'#0d142b',none,0,'opacity=".52"')}${star(27,152,6)}${star(412,131,5,lilac)}${star(335,21,5)}${star(102,231,5,ice)}${art}</svg>`;
 }

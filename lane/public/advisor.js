@@ -14,7 +14,7 @@ const display={
  ro:"Tire rotation",
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
- mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":catalog.find(item=>item.key==="of").names[0]};
+ mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":catalog.find(item=>item.key==="ac").names[0],"of":catalog.find(item=>item.key==="of").names[0]};
 for(const item of componentRepairs)if(!item.legacyOnly)display[item.key]=item.names[0];
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
@@ -363,13 +363,13 @@ function sms(d,href){
  // Filter the existing checkboxes without changing a draft or its review status.
  const search=$("service-search"),sections=[];
  function filterChoices(){
-   const q=normalizeItem(search.value),terms=q.split(" ");
+   const q=normalizeItem(search.value).replace(/\ba c\b/g,"ac"),terms=q.split(" ");
    const exact=q&&matchItem(q,catalog),specific=componentKeys.has(exact);
    let found=0;
    for(const {group,entries} of sections){
      let visible=0;
      for(const {key,label,words} of entries){
-       label.hidden=key!==exact&&(specific||!terms.every(term=>words.includes(term)));
+       label.hidden=key!==exact&&(specific||!terms.every(term=>term==="ac"?words.split(" ").includes(term):words.includes(term)));
        if(!label.hidden)visible++;
      }
      group.hidden=!visible;
@@ -398,7 +398,7 @@ function sms(d,href){
     };
     label.append(input,display[key]);boxes.set(key,input);grid.append(label);
     const item=catalog.find(s=>s.key===key);
-    entries.push({key,label,words:normalizeItem([title,...serviceNames(item),...(item.brief||[]),item.keywords||""].join(" "))});
+    entries.push({key,label,words:normalizeItem([title,...serviceNames(item),...(item.brief||[]),item.keywords||""].join(" ")).replace(/\ba c\b/g,"ac")});
    }
    $("choices").append(group);
  }
