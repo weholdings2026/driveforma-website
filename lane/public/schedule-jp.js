@@ -1,6 +1,111 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  if(ca&&b==="Subaru"){
+   // The shared North American owner's manuals cover Canadian models. Only use
+   // intervals in the manual itself, independently of the US warranty table.
+   const litre=parseFloat(engine);
+   const key=!kind&&s==="XV CROSSTREK AWD"&&litre===2&&/^(AV6?|M5)$/.test(r.gear)?"XV":
+    kind==="HEV"&&s==="XV CROSSTREK HYBRID AWD"&&litre===2&&r.gear==="AV6"?"XH":
+    !kind&&s==="CROSSTREK AWD"&&(litre===2||y===2021&&litre===2.5)&&/^(AV[78]|M6)$/.test(r.gear)?"CT":
+    !kind&&s==="ASCENT AWD"&&litre===2.4&&r.gear==="AV8"?"AS":
+    kind==="PHEV"&&s==="CROSSTREK HYBRID AWD"?"PH":
+    !kind&&s==="BRZ"&&litre===2.4&&/^(M6|AS6)$/.test(r.gear)?"BR":"";
+   const doc={
+    XV2013:"https://pdfcoffee.com/2013-subaru-xv-crosstrek-88571-pdf-free.html",
+    XV2014:"https://manuals.plus/m/3d76b6fbf4a0f3cb398c721dab8f19a77a1c158dc8303b0502addd64160eef7a",
+    XH2015:"MSA5M1524CSTIS",
+    XV2016:"MSA5M1601AIMPSTIS020116",
+    CT2019:"https://viewer.joomag.com/manuels-subaru-crosstrek-manuel-du-propri%C3%A9taire-crosstrek-2019/0100824001532546333/p443",
+    CT2020:"MSA5M2007C_STIS-opt",
+    CT2021:"MSA5M2107B_STIS-Opt",
+    AS2019:"MSA5M1900B_STIS",
+    AS2020:"MSA5M2000B_STIS-opt",
+    AS2021:"https://manuals.plus/m/665e76e25cd0f8c67d3fc92af71f0b3a14add8de09bf6870aba51a53981c4777",
+    AS2023:"MSA5M2300A_STIS-Opt",
+    PH2020:"https://www.manualzz.com/doc/53370341/subaru-2020-crosstrek-hybrid-owner-s-manual",
+    PH2021:"MSA5M2108A_STIS-OPT",
+    PH2023:"MSA5M2308A_STIS-Opt",
+    BR2023:"MSA5M2306A_STIS-Opt"
+   }[key+y];
+   if(doc){
+    const url=doc.startsWith("https:")?doc:"https://techinfo.subaru.com/stis/doc/ownerManual/"+doc+".pdf";
+    // 2019 Crosstrek still says 12,000 km. Ascent already says 10,000 km that year.
+    const spec={cool:[220000,132,0,0],rotate:[key==="XV"||key==="XH"||key+y==="CT2019"?12000:10000,0]};
+    const sources=[url];
+    if(key+y==="CT2019")sources.push("https://manuals.plus/m/6b84e5d624d539e30257b5c6f1840e755a014ee6a52cc99eee3eb8db0f1d549c");
+    sources.push(guide);
+    const advice="The first engine coolant change assumes unmixed, factory-filled Subaru Super Coolant. Mixing coolant types can shorten its life. Check the Canadian warranty and service booklet for oil changes and other work.|首次更換引擎冷卻液的週期適用於未混用其他冷卻液的原廠 Subaru Super Coolant。混用可縮短使用壽命。機油更換及其他保養請查閱加拿大保固及保養手冊。|首次更换发动机冷却液的周期适用于未混用其他冷却液的原厂 Subaru Super Coolant。混用可能缩短使用寿命。机油更换及其他保养请查阅加拿大保修及保养手册。|엔진 냉각수의 첫 교환 시기는 출고 시 주입된 Subaru Super Coolant에 다른 냉각수를 섞지 않은 경우에 적용됩니다. 혼합하면 수명이 짧아질 수 있습니다. 엔진 오일 교환과 기타 정비는 캐나다 보증 및 정비 책자를 확인하세요.";
+    return found(spec,url,"specific",advice,{sources});
+   }
+   // Subaru Canada's public BRZ fluid recommendations do not distinguish model years.
+   // Keep them at brand scope and never replace a booklet-backed entry.
+   if(!kind&&litre===2&&([2013,2014,2015,2016,2017,2019,2020].includes(y)&&s==="BRZ"||y===2020&&s==="BRZ TS")&&/^(M6|AS6)$/.test(r.gear)){
+    const spec={rearDiff:[96000,48],cool:[220000,132,120000,72]};
+    if(r.gear==="M6")spec.mt=[96000,48];
+    else spec.at=[110000,66];
+    return found(spec,guide,"brand","Subaru Canada lists these BRZ fluid recommendations without a model year. Confirm the intervals for your year and transmission in the Canadian service booklet. Severe use may call for earlier changes.|加拿大 Subaru 列出的 BRZ 油液更換建議未區分年份。請按年份及變速箱核對加拿大保養手冊。嚴苛用車可能要提早更換。|加拿大斯巴鲁列出的 BRZ 油液更换建议未区分年份。请按年份及变速箱核对加拿大保养手册。严苛用车可能要提前更换。|스바루 캐나다의 BRZ 오일 교환 권장 주기는 연식별로 구분되지 않습니다. 캐나다 정비 책자에서 연식과 변속기에 맞는 주기를 확인하세요. 가혹 조건에서는 더 일찍 교환해야 할 수 있습니다.");
+   }
+  }
+
+  if(us&&b==="Mazda"&&kind==="HEV"&&r.drive==="4WD"){
+   const note="Follow the wrench if it appears sooner. Use the shorter oil interval for prolonged idling or low speeds, or driving mainly on unpaved or mountain roads.|扳手燈提早亮起時請依提示保養。如長時間怠速或低速行駛，或主要行駛於未鋪裝道路或山路，請採用較短的換油週期。|扳手灯提前亮起时请依提示保养。如长时间怠速或低速行驶，或主要行驶于未铺装道路或山路，请采用较短的换油周期。|렌치 표시등이 먼저 켜지면 안내에 따르세요. 장시간 공회전하거나 저속으로 주행하는 경우 또는 주로 비포장도로나 산길을 달리는 경우에는 더 짧은 오일 교환 주기를 적용하세요.";
+   const visits={air:4,brakes:1,coolantCheck:1,brakeFluid:2,brakeLines:2,steering:2,suspension:2,boots:2,bolts:2};
+   if(y===2027&&s==="CX-90 4WD"&&engine==="3.3 L · 6 cyl · Turbo · HEV"&&r.gear==="Automatic (S8)")
+    return found({oil:[10000,12],oilSevere:[5000,6],rotate:[7500,0],tires:[7500,12],cabin:[30000,24],plug:[40000,0],cool:[120000,120,60000,60],kit:[0,12]},
+     "https://www.manualzz.com/doc/91521757/mazda-cx-90-2027-owner-s-manual","specific",note,{flexible:true,visits});
+  }
+
+  if((us||ca)&&b==="Nissan"&&y===2027&&!kind){
+   // Nissan's 2027 North American manuals address both countries in the
+   // maintenance chapter. Match each catalogue independently. The factory
+   // tables provide both units, starting with the linked normal service.
+   const cvt="Automatic (variable gear ratios)",nine="Automatic (S9)";
+   const match=ca?[
+    ["armada",517,/^ARMADA 4WD(?: PRO-4X)?$/,"3.5 L · 6 cyl","AS9","4WD"],
+    ["kicks",487,/^KICKS(?: AWD)?$/,"2.0 L · 4 cyl","AV",s==="KICKS"?"":"AWD"],
+    ["murano",450,/^MURANO AWD$/,"2.0 L · 4 cyl","AS9","AWD"],
+    ["pathfinder",516,/^PATHFINDER 4WD(?: ROCK CREEK)?$/,"3.5 L · 6 cyl","AS9","4WD"],
+    ["rogue",488,/^ROGUE AWD(?: ROCK CREEK)?$/,"1.5 L · 3 cyl","AV8","AWD"],
+    ["sentra",450,/^SENTRA (?:S|SL\/SV|SR)$/,"2.0 L · 4 cyl","AV",""]
+   ].find(([,,model,motor,gear,drive])=>model.test(s)&&engine===motor&&r.gear===gear&&(r.drive||"")===drive): [
+    ["altima",394,/^ALTIMA(?: AWD)?$/,"2.5 L · 4 cyl",cvt],
+    ["armada",517,/^ARMADA (?:2WD|4WD(?: PRO-4X)?)$/,"3.5 L · 6 cyl · Turbo",nine],
+    ["frontier",411,/^FRONTIER (?:2WD|4WD(?: PRO4X)?)$/,"3.8 L · 6 cyl",nine],
+    ["kicks",487,/^KICKS (?:AWD|FWD)$/,"2.0 L · 4 cyl",cvt],
+    ["murano",450,/^MURANO AWD$/,"2.0 L · 4 cyl · Turbo",nine],
+    ["pathfinder",516,/^PATHFINDER (?:2WD|4WD(?: PLATINUM| ROCK CREEK)?)$/,"3.5 L · 6 cyl",nine],
+    ["rogue",488,/^ROGUE (?:AWD(?: ROCK CREEK)?|FWD)$/,"1.5 L · 3 cyl · Turbo","Automatic (AV-S8)"],
+    ["sentra",450,/^SENTRA (?:SR|WITH (?:SPORT\/)?NORMAL\/ECO MODES)$/,"2.0 L · 4 cyl",cvt]
+   ].find(([,,model,motor,gear])=>model.test(s)&&engine===motor&&r.gear===gear);
+   if(match){
+    const [name,page]=match,frontier=name==="frontier",short=name==="murano"||name==="rogue";
+    const k=ca?(short?12000:16000):frontier?15000:short?7500:10000;
+    const q={oil:frontier?[7500,6]:[k,12],rotate:frontier?[7500,6]:[k,12],
+     cabin:[k,12],brakes:[k,12],brakeLines:[k,12],brakeFluid:[k*2,24],air:[ca?48000:30000,frontier?24:short?48:36]};
+    if(!frontier||r.drive==="4WD")q.boots=[k,12];
+    if(frontier||name==="armada"){
+     q.atCheck=[k,12];
+     q.rearDiffCheck=[k,12];
+     if(r.drive==="4WD")q.frontDiffCheck=[k,12];
+    }
+    if(frontier)q.propService=[k,12];
+    const note=ca?
+     "Standard intervals from Nissan’s North American manual. Follow an earlier oil reminder. Check the severe-use table for shorter intervals.|依日產北美車主手冊的一般保養週期。如換油提示提早出現，請依提示換油。嚴苛使用時請查閱較短的保養週期。|依日产北美车主手册的一般保养周期。如换油提示提前出现，请依提示换油。严苛使用时请查阅较短的保养周期。|닛산 북미 사용 설명서의 일반 정비 주기입니다. 오일 교환 알림이 먼저 뜨면 그에 따르세요. 가혹 조건에서는 해당 정비표의 더 짧은 주기를 확인하세요.":frontier?
+     "Use Nissan’s severe schedule if applicable. Grease the propeller shaft again after immersion in water.|嚴苛使用時請依日產的嚴苛保養表。傳動軸浸水後請重新加注潤滑脂。|严苛使用时请依日产的严苛保养表。传动轴浸水后请重新加注润滑脂。|가혹 조건에서는 닛산의 가혹 조건 정비표를 따르세요. 프로펠러 샤프트가 물에 잠겼다면 그리스를 다시 주입하세요.":
+     "Follow an earlier oil reminder and reset it after service. Check Nissan’s severe-use table for shorter intervals.|如換油提示提早出現，請依提示換油並重設提醒。嚴苛使用時請查閱日產的嚴苛保養表。|如换油提示提前出现，请依提示换油并重置提醒。严苛使用时请查阅日产的严苛保养表。|오일 교환 알림이 먼저 뜨면 그에 따라 교환하고 알림을 초기화하세요. 가혹 조건에서는 닛산의 가혹 조건 정비표에 따라 주기를 단축하세요.";
+    return found(q,"https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/"+name+"/2027/2027-nissan-"+name+"-owner-manual.pdf#page="+page,"specific",note,{flexible:!frontier});
+   }
+  }
+
+  if(ca&&b==="Nissan"&&y===2027&&kind==="BEV"&&r.gear==="A1"){
+   const leaf=/^LEAF (?:PLATINUM\+|S\+|SV\+|S)$/.test(s)&&engine===(s==="LEAF S"?"BEV · 130 kW":"BEV · 160 kW");
+   const ariya=/^ARIYA (?:PLATINUM\+ E-4ORCE|SV\+ E-4ORCE|SV)$/.test(s)&&engine===(s==="ARIYA SV"?"BEV · 160 kW":"BEV · 290 kW");
+   if(leaf||ariya)return general({cabin:[24000,12],brakeFluid:[48000,0],keyBattery:[72000,36]},
+    "https://www.nissan.ca/service/service-maintenance/electric-vehicles.html",
+    "These are Nissan Canada’s general EV intervals for the LEAF and ARIYA. Confirm the schedule in your 2027 manual.|這是日產加拿大為 LEAF 和 ARIYA 列出的一般電動車保養週期。請查閱 2027 年式車主手冊確認。|这是日产加拿大为 LEAF 和 ARIYA 列出的一般电动车保养周期。请查阅 2027 年款车主手册确认。|닛산 캐나다에서 안내하는 LEAF와 ARIYA의 일반 전기차 정비 주기입니다. 2027년형 사용 설명서에서 확인하세요.");
+  }
+
   // Scion Canada C0TCI-WMR15-01, pp. 25–26 and engine air filter explanation. Both alternating visits include oil and filter.
   if(ca&&b==="Scion"&&y===2015&&!kind&&({TC:"2.5",XB:"2.4",IQ:"1.3","FR-S":"2.0"})[s]===engine.split(" ")[0]){
    const fr=s==="FR-S",spec={oil:[8000,6],air:[48000,0],brakeService:[32000,24],brakeFluid:[48000,36],cool:[160000,120,80000,60],plug:fr?[96000,72]:[192000,144]};
@@ -1712,7 +1817,9 @@
   if((ca||us)&&b==="Mazda"&&y===2026&&/^CX-50 4WD$|^CX-50 (?:TURBO|HYBRID) 4WD$/.test(s)&&/^2\.5 L · 4 cyl/.test(engine)){
    const k=ca?16000:10000;
    const note="Follow the wrench if it comes on sooner. The shorter oil interval applies to extended idling or low speeds, driving mainly on unpaved roads or frequent mountain driving.|扳手提示較早出現時，請提前保養。經常長時間怠速、低速行駛，或主要行駛於未鋪裝道路或山路，應採用較短的換油週期。|扳手提示较早出现时，请提前保养。经常长时间怠速、低速行驶，或主要行驶于未铺装道路或山路，应采用较短的换油周期。|렌치 모양의 정비 표시등이 먼저 켜지면 그에 따르세요. 장시간 공회전이나 저속 주행, 주로 비포장도로를 달리거나 산길 운행이 잦은 경우에는 더 짧은 오일 교환 주기를 적용하세요.";
-   if(kind==="HEV"&&s==="CX-50 HYBRID 4WD"){
+   // The US catalogue identifies the hybrid by engine and eCVT.
+   if(kind==="HEV"&&(s==="CX-50 HYBRID 4WD"||us&&s==="CX-50 4WD"&&r.drive==="4WD"&&
+      engine==="2.5 L · 4 cyl · HEV"&&r.gear==="Automatic (variable gear ratios)")){
     const m=(km,mi)=>ca?km:mi;
     const q={oil:[k,12],oilSevere:[k/2,6],rotate:[k,0],cabin:[3*k,24],plug:[m(192000,120000),0],
      cool:[m(160000,100000),0,m(80000,50000),0],coolEV:[m(240000,150000),0,m(80000,50000),0]};
@@ -1728,7 +1835,16 @@
   }
   if(us&&b==="Mazda"&&s==="SPEED 3"&&!kind&&/^2\.3 L/.test(engine)&&/^Manual 6/.test(r.gear)&&[2008,2012].includes(y)){
    const path=y===2008?"2008/mazdaspeed3/2008-mazdaspeed3-maintenance-schedule.pdf":"2012/mazdaspeed3/2012-mazda-speed-3-owners-manual.pdf#page=376";
-   return found({oil:[7500,6],oilSevere:[5000,4]},"https://www.mazdausa.com/siteassets/pdf/owners-optimized/"+path,"specific","Use Schedule 2 for repeated short trips, extended idling and the other conditions in the manual. Check the turbo engine row in the applicable schedule for spark plugs.|經常短程行駛、長時間怠速或符合手冊其他條件時請用保養表 2。火花塞請查閱適用保養表的渦輪引擎一欄。|经常短途行驶、长时间怠速或符合手册其他条件时请用保养表 2。火花塞请查阅适用保养表的涡轮发动机一栏。|단거리 주행이 반복되거나 장시간 공회전하는 경우, 또는 설명서의 다른 가혹 조건에 해당하면 정비표 2를 따르세요. 점화 플러그는 해당 정비표에서 터보 엔진 항목을 확인하세요.");
+   const annual=[15000,12],twoYears=[30000,24],service=[7500,6],short=[5000,4];
+   const rules={oil:service,oilSevere:short,rotate:[7500,0],plug:[75000,0],cabin:[y===2008?25000:30000,24],
+    air:[37500,30],cool:[120000,120,60000,60],coolOther:[60000,48,0,24],valveCheck:[75000,0],
+    brakes:annual,brakeLines:twoYears,steering:twoYears,suspension:twoYears,boots:twoYears,bolts:twoYears,
+    fuelLines:twoYears,emissions:[60000,48],exhaust:[45000,60],beltCheck:[37500,30],locks:service,hinges:service};
+   // US 2.3 turbo, Schedule 2. Keep all dependent tasks on the same selection.
+   const schedule2={rotate:[5000,0],plug:[60000,0],air:twoYears,cabin:[25000,24],beltCheck:twoYears,
+    coolantCheck:short,lights:short,tires:short,locks:short,hinges:short};
+   return found(rules,"https://www.mazdausa.com/siteassets/pdf/owners-optimized/"+path,"specific",
+    "Use Schedule 2 for repeated short trips, extended idling or other conditions listed in the manual. Check the radiator cap or nearby label for FL22 before selecting a coolant interval.|經常短程行駛、長時間怠速或符合手冊其他條件時，請用保養表 2。選擇冷卻液週期前，請查看水箱蓋或附近是否有 FL22 標記。|经常短途行驶、长时间怠速或符合手册其他条件时，请用保养表 2。选择冷却液周期前，请查看散热器盖或附近是否有 FL22 标记。|잦은 단거리 운행, 장시간 공회전 등 설명서의 조건에 해당하면 정비표 2를 따르세요. 냉각수 주기를 선택하기 전에 라디에이터 캡이나 주변에 FL22 표시가 있는지 확인하세요.",{schedule2});
   }
   if(us&&b==="Mazda"&&y===2019&&/^CX-5 [24]WD$/.test(s)&&kind==="Diesel"&&/^2\.2 L/.test(engine))
    return found({oil:[7500,12],oilSevere:[5000,6],cool:[120000,120,60000,60],rotate:[7500,0]},
