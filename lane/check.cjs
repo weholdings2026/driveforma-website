@@ -2424,20 +2424,25 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-next");ok(active()==="db"&&h("shift").hidden&&!h("shift-text").textContent,"no transmission carryover");
  go("#services");
  ok(filter("driveline")==="bo,ax,cj,fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
- for(const [q,items] of [["A/C","ac,acr,cf"],["A/C service","ac,acr"],["AC recharge","acr"],["A/C recharge","acr"],["refrigerant","acr"],["evaporator","ac"],["Climate control service","ac"],["cooling system","co,rad"],["radiator flush","co"],["rad","rad"],["冷卻系統","co,rad"],["냉매 충전","acr"]])ok(filter(q)===items,"service search "+q+" returned "+filter(q));
+ for(const [q,items] of [["A/C","acr,cf,ac"],["A/C service","acr,ac"],["AC recharge","acr"],["A/C recharge","acr"],["refrigerant","acr"],["evaporator","ac"],["Climate control service","ac"],["cooling system","co,rad"],["radiator flush","co"],["rad","rad"],["冷卻系統","co,rad"],["냉매 충전","acr"]])ok(filter(q)===items,"service search "+q+" returned "+filter(q));
+ for(const q of ["A/C evaporator cleaning","AC cleaning","Climate control","冷氣蒸發器清潔","空调蒸发器清洁","에어컨 증발기 세척"]){
+  ok(filter(q)==="ac"&&serviceButtons()[0].textContent==="Climate control service","climate service label for "+q);
+ }
+ const climate=run("index.html","#2EXXXXQ1").get;
+ ok(climate("ln-what").textContent.includes("A/C evaporator cleaning")&&climate("ln-art").innerHTML.includes("Climate control service"),"original climate link retains cleaning explanation");
  ok(filter("變速箱")==="at,mt","transmission search");
  for(const q of ["Hot Oil Flush","Engine Oil Flush","oil galleries","oil feed holes","HOF","油泥","供油孔","오일 통로","熱機油清洗","열간 오일 플러싱"]){
   ok(filter(q)==="of","find the oil flush guide by "+q);
   ok(serviceButtons()[0].textContent==="Engine Oil Flush","consistent result for "+q);
  }
- ok(filter("")==="ac,acr,cf,al,ba,bc,kf,st,bf,fm,rm,fr,rr,bs,co,rad,bo,ax,cj,fd,rd,at,mt,db,bt,oc,of,sp,ef,me,ma,tb,lb,wi,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
+ ok(filter("")==="acr,cf,ac,al,ba,bc,kf,st,bf,fm,rm,fr,rr,bs,co,rad,bo,ax,cj,fd,rd,at,mt,db,bt,oc,of,sp,ef,me,ma,tb,lb,wi,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
  for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","lc,uc"],["suspension bushings","lc,uc"],["bushing","lc,uc"],["torn bushing","lc,uc"],["lower control arm bushings","lc"],["upper arm bushing","uc"],["LCA bushing","lc"],["UCA bushing","uc"],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"],["sway bar bushing",""],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["radiator","rad"],["rad","rad"],["radiator flush","co"],["散熱器","rad"],["水箱","rad"],["散热器","rad"],["라디에이터","rad"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
  home.click("ln-clear");ok(serviceButtons().length===48&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
- ok(h("art").innerHTML.includes(apiNames.get("ac")[0]),"ignore IME composition");
+ ok(h("art").innerHTML.includes(apiNames.get("acr")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
@@ -2688,7 +2693,7 @@ async function tests(files,origin="https://preview.example"){
  // One explanation per repair. Different parts on different corners can coexist.
  g("paste").value="Radiator hose, radiator cap, radiator fan, inspect radiator, radiator leaking, declined radiator replacement, radiator flush";click("import");
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXC1"),"no automatic radiator repair for related parts, findings or flushes");
- for(const [q,keys] of [["A/C","ac,acr,cf"],["AC service","ac,acr"],["Cooling system","co,rad"],["A/C cleaning","ac"]]){
+ for(const [q,keys] of [["A/C","acr,cf,ac"],["AC service","acr,ac"],["Cooling system","co,rad"],["A/C cleaning","ac"]]){
   ok(findService(q).map(label=>label.children[0].value).join()===keys,"advisor choices for "+q);
  }
  // A symptom or a diagnostic request cannot authorize refrigerant work.
@@ -2696,7 +2701,9 @@ async function tests(files,origin="https://preview.example"){
   g("paste").value=v+", coolant service";click("import");
   ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXC1"),"review unclear A/C work "+v);
  }
- for(const s of ["Climate control service","A/C evaporator cleaning","AC cleaning","Evaporator cleaning"]){
+ for(const s of ["Climate control service","A/C evaporator cleaning","A/C cleaning","AC cleaning","Evaporator cleaning","冷氣蒸發器清潔","空调蒸发器清洁","에어컨 증발기 세척"]){
+  const found=findService(s);
+  ok(found.length===1&&found[0].children[1]==="Climate control service","advisor climate title "+s);
   g("paste").value=s+", A/C recharge";click("import");
   ok(g("matching").hidden&&g("preview").href.endsWith("#2EXXXXQI2"),"cleaning and recharge are distinct "+s);
  }

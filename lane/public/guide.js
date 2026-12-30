@@ -14,7 +14,7 @@
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};
  const source=new Map(catalog.map(c=>[c.key,c]));
- const short={ac:["A/C cleaning","清潔蒸發器","清洁蒸发器","증발기 세척"],sh:["Shocks","避震器","减振器","쇼크 업소버"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
+ const short={ac:source.get("ac").names,sh:["Shocks","避震器","减振器","쇼크 업소버"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
  let selected=null,active="",language=0;
  let planning=false,plannerLoading=false;
  const words={
