@@ -86,9 +86,17 @@ Brake service covers all four wheels. Previous axle-specific links retain their 
 
 Give customers a separate guide when the part, repair, safety advice or decision changes. Keep one guide when only the corner, axle or quantity changes. Record those details on the estimate. For example, front and rear lower control arms share a guide. An upper arm has its own diagram. The axle boot, joint and complete CV axle each explain a different repair. Inner and outer tie rods share one diagram that identifies both ends.
 
-The advisor checklist, pasted recommendations and public directory share the repair names in `chassisRepairs`. Only complete repair names and explicit aliases select a repair on import. Use keywords to help customers search broader terms. Leave an unspecified control arm, axle or boot for review. Inspection findings determine these repairs. The planner links them under Beyond the calendar.
+The advisor checklist, pasted recommendations and public directory share the repair names in `componentRepairs`. Only complete repair names and explicit aliases select a repair on import. Use keywords to help customers search broader terms. Leave an unspecified control arm, axle or boot for review. Inspection findings determine these repairs. The planner links them under Beyond the calendar.
 
 Preserve the order and code of each existing entry when adding repairs. Upper and lower arms use `zU` and `zL`. Ball joints, stabilizer links and tie rods use `zJ`, `zN` and `zY`. CV axles, boots, joints and wheel bearings use `zX`, `zF`, `zQ` and `zG`.
+
+## Engine radiator
+
+Radiator replacement uses `zP` and `#services-rad`. Show it after inspection only. A radiator flush belongs to coolant service. Hoses, fans, caps and unconfirmed leaks need review. Keep this guide out of recurring intervals and electric drive coolant schedules.
+
+- [HELLA radiator faults](https://www.hella.com/forvia-us/assets/documents/BI_Thermal_Management_Radiator_2026.pdf#page=2)
+- [HELLA pressure checks and bleeding](https://www.hella.com/techworld/sg/technical/car-cooling-system/rinsing-and-ventilating-cooling-system/)
+- [Mazda overheating precautions](https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2025/m3s/2025-mazda3-hatchback-sedan-owners-manual.pdf#page=459)
 
 ## Control arm bushings
 

@@ -2266,7 +2266,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 46"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 47"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -2391,7 +2391,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===46,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===47,"compatible "+hash);
   const names=new Set();
   for(const option of serviceButtons()){
    option.onclick();
@@ -2399,7 +2399,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===46,"unique library items");
+  ok(names.size===47,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===serviceButtons()[0].value,"plain service URL starts at first menu item");
@@ -2421,19 +2421,19 @@ async function tests(files,origin="https://preview.example"){
   ok(filter(q)==="of","find the oil flush guide by "+q);
   ok(serviceButtons()[0].textContent==="Engine Oil Flush","consistent result for "+q);
  }
- ok(filter("")==="bf,fm,rm,fr,rr,bs,bo,ax,cj,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,sp,st,tb,cf,ac,ef,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
- for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","lc,uc"],["suspension bushings","lc,uc"],["bushing","lc,uc"],["torn bushing","lc,uc"],["lower control arm bushings","lc"],["upper arm bushing","uc"],["LCA bushing","lc"],["UCA bushing","uc"],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"],["sway bar bushing",""],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["unlikely",""]]){
+ ok(filter("")==="bf,fm,rm,fr,rr,bs,bo,ax,cj,fd,rd,at,mt,kf,lb,wi,al,ba,bc,co,db,bt,oc,of,me,ma,rad,sp,st,tb,cf,ac,ef,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
+ for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","lc,uc"],["suspension bushings","lc,uc"],["bushing","lc,uc"],["torn bushing","lc,uc"],["lower control arm bushings","lc"],["upper arm bushing","uc"],["LCA bushing","lc"],["UCA bushing","uc"],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"],["sway bar bushing",""],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["radiator","rad"],["rad","rad"],["radiator flush","co"],["散熱器","rad"],["水箱","rad"],["散热器","rad"],["라디에이터","rad"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(serviceButtons().length===46&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(serviceButtons().length===47&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
  ok(h("art").innerHTML.includes(apiNames.get("bf")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(serviceButtons().length===46,"escape clears search");
+ ok(serviceButtons().length===47,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
@@ -2585,7 +2585,7 @@ async function tests(files,origin="https://preview.example"){
  const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
  ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
  const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
- for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Suspension & steering",["sh","lc","uc","bj","sl","te"]],["Tires & wheels",["ti","tr","ro","wb","wa","be","vs","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
+ for(const [name,ids] of [["Brakes",["bs","fm","rm","fr","rr","bf"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Electrical & visibility",["kf","lb","wi"]],["Engine",["al","ba","bc","co","db","bt","oc","of","ma","me","rad","sp","st","tb"]],["Filters & climate",["cf","ac","ef"]],["Suspension & steering",["sh","lc","uc","bj","sl","te"]],["Tires & wheels",["ti","tr","ro","wb","wa","be","vs","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
  click("new");check("at");check("mt");ok(g("preview").href.endsWith("#2EXXXXzM1"),"one transmission type per guide");
  g("paste").value="ATF, MTF, cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"conflicting transmissions require review");
@@ -2677,6 +2677,8 @@ async function tests(files,origin="https://preview.example"){
  g("paste").value="Tire leak, Front shock is leaking, Declined rear shocks, Replace shock mounts, Valve stem seals, Declined bead seal, Cabin air filter";click("import");
  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"do not infer an ambiguous or declined repair");
  // One explanation per repair. Different parts on different corners can coexist.
+ g("paste").value="Radiator hose, radiator cap, radiator fan, inspect radiator, radiator leaking, declined radiator replacement, radiator flush";click("import");
+ ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXC1"),"no automatic radiator repair for related parts, findings or flushes");
  const chassisCases=[
   ["lc","zL","Replace left rear lower control arm assembly","Replace both front lower control arms","R&R RR LCA","Replace LF lower control arm due to a torn bushing","Rear lower control arm","LF and RF LCAs","lower wishbone"],
   ["uc","zU","Front upper control arms","UCA","LR upper arm replacement","R&R right rear upper control arm","Replace both upper arms for torn bushings"],
@@ -2686,6 +2688,7 @@ async function tests(files,origin="https://preview.example"){
   ["ax","zX","CV axles","Replace RF CV axle assembly","halfshaft","R&R left front CV shaft"],
   ["bo","zF","axle boots","R&R RF outer CV boot","Replace left rear inner CV axle boot","CV axle outer boot","CV joint boot"],
   ["cj","zQ","outer CV joint","Replace LF inner CV joint","CV joints"],
+  ["rad","zP","rad","radiator","radiator assembly","Replace leaking radiator","R&R engine radiator","Replace the radiator due to leak"],
   ["wh","zG","wheel hub bearing","LR wheel bearing","front wheel bearings","Replace right rear wheel hub assembly"]
  ];
  for(const [id,code,...names] of chassisCases){
@@ -2724,7 +2727,7 @@ async function tests(files,origin="https://preview.example"){
   ok(serviceButtons(selectedRepairs.get("ln-list")).map(b=>b.value).join()==="bo,ax,cj,lc,bu,uc","shared repair guides "+lang);
  }
  const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
- ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===43,"full guide including extra brake service");
+ ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===44,"full guide including extra brake service");
  let n=0;for(const lang of [0,1,2,3])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);
@@ -2735,7 +2738,7 @@ async function tests(files,origin="https://preview.example"){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
      const text=id=>test.get("ln-"+id).textContent;
      ok(!test.get("ln-signs").open&&!text("symptoms-title").includes("What you might notice"),"symptoms are secondary "+c.key);
-     if(["al","bf","oc","of","co","ti","wb"].includes(c.key))ok(/stop safely|pull over|停車|停车|정차|멈추|세우/i.test(text("wait")),"visible safety "+c.key+" "+lang);
+     if(["al","bf","oc","of","co","ti","wb","rad"].includes(c.key))ok(/stop safely|pull over|停車|停车|정차|멈추|세우/i.test(text("wait")),"visible safety "+c.key+" "+lang);
      ok(text("symptoms").length>=(lang?20:60)&&!text("symptoms").includes("undefined"),"symptoms "+c.key+" "+lang);
      ok(test.get("ln-shift").hidden===!["at","mt"].includes(c.key),"shift advice only on transmissions");
      if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗","세척"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯","필터"][lang]:["synchronizer","同步環","同步环","동기화 링"][lang]),"what a fluid service can fix");
@@ -2856,7 +2859,7 @@ async function tests(files,origin="https://preview.example"){
  const tree=()=>walk(planner.get("ln-planner")),query=f=>tree().find(f);
  ok(!files["planner.js"].includes("116,000")&&query(n=>n.placeholder==="Enter km"),"neutral odometer hint");
  ok(!query(n=>n.href==="#services-bu"),"no standalone bushing job in planner");
- for(const id of ["sh","vs","be","wa","lc","uc","bj","te","sl","ax","bo","cj","wh"])ok(query(n=>n.href==="#services-"+id),"condition-based item "+id);
+ for(const id of ["sh","vs","be","wa","lc","uc","bj","te","sl","ax","bo","cj","wh","rad"])ok(query(n=>n.href==="#services-"+id),"condition-based item "+id);
  const control=name=>query(n=>n.name===name);
  const choose=(key,val)=>{const n=control(key);ok(n&&!n.disabled&&n.children.some(o=>o.value===val),"select "+key+" "+val);n.value=val;n.onchange()};
  const roadOptions=()=>control("roadYear").children.slice(1).map(x=>x.value);

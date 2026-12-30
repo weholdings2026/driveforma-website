@@ -15,7 +15,7 @@ const display={
  wi:"Wiper blades",
  at:"Transmission fluid (automatic)",
  mt:"Transmission fluid (manual)","ba":"Battery replacement (12 V)","fd":"Differential fluid (front)","rd":"Differential fluid (rear)","cf":"Cabin air filter","ef":"Engine air filter","sp":"Spark plugs","bf":"Brake fluid","db":"Drive belt","bt":"Drive belt & tensioner",...brakeChoices,"ti":"Tire replacement","tr":"Tire repair","ma":"Mass airflow sensor (MAF)","tb":"Throttle body","co":"Coolant service","lb":"Light bulbs","me":"Major emissions service","ac":"Climate control service","of":catalog.find(item=>item.key==="of").names[0]};
-for(const item of chassisRepairs)if(!item.legacyOnly)display[item.key]=item.names[0];
+for(const item of componentRepairs)if(!item.legacyOnly)display[item.key]=item.names[0];
 for(const [,keys] of groups)keys.sort((a,b)=>display[a].localeCompare(display[b],"en"));
 const advisorOrder=groups.flatMap(([,keys])=>keys);
 
@@ -118,9 +118,9 @@ function matchItem(line,catalog){
  const q=normalizeItem(line);
  if(!q)return "";
  const normalized=q.replace(/^(?:replace|change|renew|perform|service|r&r) /,"");
- const exact=catalog.find(s=>!chassisKeys.has(s.key)&&serviceNames(s).some(n=>normalizeItem(n)===(s.aliases?normalized:q)));
+ const exact=catalog.find(s=>!componentKeys.has(s.key)&&serviceNames(s).some(n=>normalizeItem(n)===(s.aliases?normalized:q)));
  if(exact)return exact.key;
- const repair=chassisRepair(q)||brakeRepair(q)||suspensionOrWheel(q);
+ const repair=componentRepair(q)||brakeRepair(q)||suspensionOrWheel(q);
  if(repair)return repair;
  const aliases=[
  ["al",/^(?:replace )?alternator(?: assembly)?(?: replacement)?$/],
@@ -146,7 +146,7 @@ function matchItem(line,catalog){
  ["tb",/^throttle body(?: service| cleaning| clean)?$/],
  ["bt",/^(?:drive |serpentine )?belts? (?:w |with |and |\+ |& )?tensioner$/],
  ["db",/^(?:drive|serpentine) belts?(?: only| replacement| without tensioner)?$/],
- ["sp",/^spark ?plugs?(?: replacement)?$/],["co",/^(?:coolant|cooling system) (?:flush|replacement|change|exchange|service)$/],
+ ["sp",/^spark ?plugs?(?: replacement)?$/],["co",/^radiator (?:flush|coolant (?:change|exchange))$|^(?:coolant|cooling system) (?:flush|replacement|change|exchange|service)$/],
  ["ac",/^(?:climate control(?: service)?|(?:a\s?c )?evaporator clean(?:ing)?)$/],
  ["me",/^(?:mes|major emissions service)$/],["tr",/^(?:flat )?tires? (?:puncture )?repair$/],
  ["ti",/^(?:\d+ )?(?:new )?tires?(?: replacement)?$/],
@@ -364,7 +364,7 @@ function sms(d,href){
  const search=$("service-search"),sections=[];
  function filterChoices(){
    const q=normalizeItem(search.value),terms=q.split(" ");
-   const exact=q&&matchItem(q,catalog),specific=chassisKeys.has(exact);
+   const exact=q&&matchItem(q,catalog),specific=componentKeys.has(exact);
    let found=0;
    for(const {group,entries} of sections){
      let visible=0;

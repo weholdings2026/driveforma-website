@@ -439,6 +439,34 @@ function draw(item,lang,oilMode="flush"){
   arrow(196,48,180,red,1.2)+arrow(215,218,0,ice,1.2)+
   box(43,67,174,135,10,metal,ink,4)+box(55,77,150,114,3,rub)+rep(18,i=>glint(`M${62+i*8} 82v102`,sil,2.4))+box(61,56,30,13,4,metal)+
   fan(130,134,57)+engine(250,92,1.19)+tags([69,29,150,49],[375,215,296,212]);
+ }else if(k==='rad'){
+  // Cross-flow core. Coolant travels in parallel tubes between the folded fins.
+  const tank=group(
+   box(61,206,17,19,5,rub)+box(55,206,29,9,3,rim,ink,2)+
+   path("M88 46H69Q51 46 51 65V190Q51 209 69 209H88Z",rub,ink,4)+
+   glint("M58 186V68Q58 54 70 54H81","#8395ba",3)+
+   rep(5,i=>box(56,66+i*29,27,8,3,rim,ink,1.8))+
+   box(81,43,12,169,3,metal)+rep(10,i=>box(76,51+i*16,14,8,2,metal,ink,1.8)));
+  const neck=box(18,66,40,30,6,rub)+box(17,63,10,36,3,metal)+glint("M33 71H51",sil,3);
+  const fins="M93 0"+"l5 -12 5 12".repeat(22);
+  const coolant=U("coolant");
+  art='<defs><linearGradient id="ln-paint-coolant" gradientUnits="userSpaceOnUse" x1="93" x2="313"><stop stop-color="'+red+'"/><stop offset=".5" stop-color="'+lilac+'"/><stop offset="1" stop-color="'+ice+'"/></linearGradient></defs>'+
+   box(84,44,238,166,4,ink)+
+   rep(7,i=>group(path(fins,none,"#92a9cd",2)+glint("M93 5H313",sil,2.5),"translate(0 "+(65+i*22)+")"))+
+   rep(3,i=>{
+    const y=70+i*44,d="M89 "+y+"H317";
+    return glint(d,ink,13)+box(89,y-5,228,10,0,coolant,none)+flows(d,white,3.3)+arrow(212,y,0,ink,.83);
+   })+
+   [39,199].map(y=>box(79,y,248,12,3,metal)+glint("M101 "+(y+4)+"H304",white,2)).join("")+
+   box(59,23,22,29,4,rim)+box(47,14,46,17,6,metal)+box(57,12,26,11,3,oil,ink,2)+
+   tank+group(tank,"translate(406 0) scale(-1 1)")+
+   neck+group(neck,"translate(406 254) scale(-1 -1)")+
+   flows("M17 81H61",red,5)+arrow(54,81,0,red)+flows("M345 173H389",ice,5)+arrow(383,173,0,ice)+
+   motion(dot(324,154,25,shine,none),"light")+
+   path("M320 147Q332 137 334 155Q327 160 328 172L324 198Q331 218 320 218Q309 218 317 199L320 172Q309 155 320 147Z",blue,ink,2.6)+
+   glint("M318 158Q318 149 324 149M321 178L320 197",white,2.6)+
+   path("M320 222Q337 243 320 245Q303 243 320 222Z",blue,ink,2.5)+dot(317,237,2.4,white,none)+
+   pal(394,52,.8,true,blue)+tags([141,23,168,81],[391,111,326,153]);
  }else if(k==='ac'){
   // A cutaway of the evaporator housing, condensate drain and blower.
   art=box(28,74,376,109,22,metal,ink,4)+box(39,85,353,87,15,dark)+
