@@ -396,6 +396,10 @@ window.LanePlanner=(()=>{
   wiperCheck:["Inspect wipers and washers","檢查雨刷及噴水器","检查雨刷和喷水器","와이퍼와 워셔 작동 점검"],
   mtCheck:["Inspect manual transmission oil","檢查手排變速箱油","检查手动变速箱油", "수동변속기 오일 점검","mt"],
   cvNuts:["Tighten rear inboard CV joint nuts","緊固後傳動軸內側等速接頭螺帽","紧固后传动轴内侧等速万向节螺母", "뒤쪽 등속 조인트 안쪽 너트 조임"],
+  pdkClutch:["Change PDK clutch fluid (ATF)","更換 PDK 離合器油 (ATF)","更换 PDK 离合器油 (ATF)","PDK 클러치 오일(ATF) 교환"],
+  pdkOil:["Change PDK gearbox oil","更換 PDK 齒輪油","更换 PDK 齿轮油","PDK 기어 오일 교환"],
+  radiatorCheck:["Check radiator and air intakes for blockage","檢查水箱及進氣口有否堵塞","检查散热器及进气口是否堵塞","라디에이터 및 공기 흡입구 막힘 점검"],
+  keyBattery:["Replace key fob battery","更換遙控鑰匙電池","更换遥控钥匙电池","스마트키 배터리 교환"],
   propService:["Tighten or lubricate the propeller shaft as specified","按規定緊固或潤滑傳動軸","按规定紧固或润滑传动轴", "제조사 지침에 따라 프로펠러 샤프트 체결부 조임 또는 윤활"],
   brakeMaintenance:["Service brakes","保養煞車系統","保养制动系统", "브레이크 정비","bs"],
   clutchCheck:["Inspect clutch fluid and operation","檢查離合器油液及操作","检查离合器油液和操作", "클러치액 및 클러치 작동 상태 점검"],
@@ -1147,7 +1151,8 @@ window.LanePlanner=(()=>{
   }
   if(row.predictive&&!state.manual.oil)check("predictive","My car has Ferrari Predictive Maintenance|我的車已加入 Ferrari 預測性保養計劃|我的车已加入 Ferrari 预测性保养计划|페라리 예측 정비 프로그램 적용 차량");
   if(row.tesla==="cybertruck")check("hepaSevere","Driving off-road or on dirt roads|越野或泥路行駛|越野或土路行驶|오프로드 또는 비포장도로 주행");
-  if(profile.oilSevere)check("oilSevere",!row.market&&row.visits?
+  if(profile.oilSevere)check("oilSevere",row.schedule2?
+   "Use Mazda Schedule 2 for severe driving|嚴苛駕駛時採用 Mazda 保養表 2|严苛驾驶时采用 Mazda 保养表 2|가혹 조건에 맞춰 마쓰다 정비표 2 적용":!row.market&&row.visits?
    ("Long idling, low speeds, mostly unpaved "+(profile.brakeFluidSevere?"or dusty ":"")+"roads, or mountain / uphill driving|長時間怠速、低速、主要行駛未鋪裝路面"+(profile.brakeFluidSevere?"或多塵路段":"")+"、山路或上坡|长时间怠速、低速、主要行驶未铺装路面"+(profile.brakeFluidSevere?"或多尘路段":"")+"、山路或上坡") : row.model==="B-Series"?
    "Special use such as frequent cold trips under 16 km below freezing, towing, off-road, heavy dust, hot stop-and-go traffic or long idling. Check Schedule 2 for other items.|特殊用途，例如冰點下經常行駛不足 16 公里、拖車、越野、多塵、炎熱塞車或長時間怠速。其他項目請參閱表二。|特殊用途，例如冰点下经常行驶不足 16 公里、拖车、越野、多尘、炎热拥堵或长时间怠速。其他项目请查表二。|영하의 날씨에 16km 미만의 단거리 주행을 자주 하거나, 견인, 오프로드 주행, 먼지가 심한 환경, 무더위 속 정체 구간 주행, 장시간 공회전 등이 잦은 경우입니다. 기타 항목은 정비표 2를 확인하세요.":
    "My driving meets the severe oil service conditions in the linked manual.|我的用車情況符合手冊所列的嚴苛換油條件。|我的用车情况符合手册所列的严苛换油条件。|내 운행 조건은 연결된 사용 설명서의 가혹 조건 엔진 오일 교환 기준에 해당합니다.");
@@ -1175,8 +1180,9 @@ window.LanePlanner=(()=>{
   }
  }
  function rules(){
-  const f={...state.flags},p=profile,all=[];
+  const f={...state.flags},all=[];
   if(f.short||f.airSevere)f.oilSevere=true;
+  const p=f.oilSevere&&row?.schedule2?{...profile,...row.schedule2}:profile;
   if(!row||!p)return all;
   for(const [id,val] of Object.entries(p)){
    if(!terms[id]||id==="cool"&&(p.coolOther||p.coolGreen)&&!f.cool)continue;
@@ -1254,7 +1260,7 @@ window.LanePlanner=(()=>{
  const inspections=new Set(["brakes","drumCheck","fluidCheck","beltCheck","batteryCheck","steering","suspension",
   "brakeLines","boots","exhaust","emissions","fuelLines","hinges","body","locks","tires","airCheck","coolantCheck",
   "lights","kit","bolts","washer","booster","atCheck","frontDiffCheck","rearDiffCheck","valveCheck","powerLevel",
-  "cabinCheck","hvCheck","heaterCheck","clutchCheck","wiperCheck","shiftCheck","evCoolCheck","evGearCheck","brakeMeasure","mtCheck","cooling","parking","lugs","pcvCheck","shield"]);
+  "radiatorCheck","cabinCheck","hvCheck","heaterCheck","clutchCheck","wiperCheck","shiftCheck","evCoolCheck","evGearCheck","brakeMeasure","mtCheck","cooling","parking","lugs","pcvCheck","shield"]);
  function included(checks,host,rotation){
   const wrap=el("div","","mx-included"),details=el("details");
   const belt=checks.find(x=>x.id==="beltCheck");

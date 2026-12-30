@@ -1,6 +1,49 @@
 "use strict";
 // Resolve only a matching region, model, year and equipment group.
 (window.LaneSchedules ||= []).push(function(r,{c,y,b,model,engine,kind,us,ca,s,ev,guide,found,general,minder,basic,manual,hondas}){
+  if((us||ca)&&!kind&&["Volvo","Porsche","Aston Martin"].includes(b)){
+   // PCNA PNA 000 162 QG and matching inspection sheet, MY22 onward.
+   // US only. The Canadian model page uses a different service limit.
+   if(us&&b==="Porsche"&&engine==="4.0 L · 6 cyl"&&r.gear==="Automatic (AM-S7)"&&
+      y<=2025&&((s==="718 GT4 RS"&&y>=2023)||(s==="718 SPYDER RS"&&y>=2024))){
+     const oil="https://static.nhtsa.gov/odi/tsbs/2023/MC-10245042-0001.pdf";
+     const inspection="https://static.nhtsa.gov/odi/tsbs/2023/MC-10245044-0001.pdf";
+     const limit=[12000,12],check=[12000,24],major=[24000,48];
+     return found({oil:limit,brakeLines:limit,cabin:check,boots:check,plug:check,tires:limit,wiperCheck:check,
+       radiatorCheck:check,pdkClutch:[48000,72],pdkOil:[96000,144],
+       brakes:check,coolantCheck:check,belt:major,fuelLines:major,air:major,exhaust:major,steering:major,brakeFluid:[0,24]},oil,"specific",
+       "Porsche lists separate limits for oil service and inspection. Follow an earlier reminder or local service booklet. Ask about extra checks before track use.|Porsche 的機油保養與車輛檢查期限不同。請依車內提示或當地手冊中較早的期限保養。上賽道前請確認額外檢查項目。|保时捷的机油保养与车辆检查期限不同。请按车内提示或当地手册中较早的期限保养。上赛道前请确认额外检查项目。|포르쉐는 엔진 오일 교환과 차량 점검 주기가 다릅니다. 차량 알림이나 현지 정비 책자에 더 이른 시기가 나오면 그에 따르세요. 서킷 주행 전에는 추가 점검 항목을 확인하세요.",
+       {sources:[oil,inspection,guide].filter(Boolean)});
+   }
+
+   // SPL-30-1135 appendices 2 and 4. Model guidance only. Do not infer oil
+   // changes from the labour chart or include the optional pollen filter.
+   if(b==="Aston Martin"&&y>=2020&&y<=2023&&/^(A8|Automatic \(S8\)|Automatic 8-spd)$/.test(r.gear)){
+     const db11=y>=2022&&/^DB11 V(8|12)$/.test(s);
+     const dbs=ca?(y<=2021?s==="DBS SUPERLEGGERA":s==="DBS V12"):s==="DBS";
+     const v8=db11&&s==="DB11 V8"&&/^4\.0 L · 8 cyl(?: · Turbo)?$/.test(engine);
+     const v12=(dbs||(db11&&s==="DB11 V12"))&&/^5\.2 L · 12 cyl(?: · Turbo)?$/.test(engine);
+     if(v8||v12){
+       const source="https://static.nhtsa.gov/odi/tsbs/2018/MC-10154240-9999.pdf#page="+(db11?3:5);
+       return general({air:[us?30000:48000,0],plug:[v8?(us?40000:64000):(us?80000:128000),0],
+         rearDiff:[us?60000:96000,0],brakeFluid:[0,24]},source,
+         "Aston Martin’s 2018 checklists give these model guidelines. Check your VIN-specific booklet for revisions and engine oil limits. Clean the differential filter with each differential oil change.|依據 Aston Martin 2018 年車型保養表。請按車身號碼查閱手冊，確認修訂及機油期限。更換差速器油時要清潔濾網。|依据阿斯顿·马丁 2018 年车型保养表。请按车架号查阅手册，确认修订和机油期限。更换差速器油时要清洁滤网。|애스턴마틴의 2018년 차종별 점검표 기준입니다. 차대번호에 맞는 책자에서 변경 사항과 엔진 오일 교환 주기를 확인하세요. 차동 기어 오일 교환 시 필터도 청소하세요.");
+     }
+   }
+
+   // Volvo Canada describes only the first six visits as an estimate.
+   if(ca&&b==="Volvo"&&engine==="2.0 L · 4 cyl"&&r.gear==="AS8"&&
+      ((y===2016&&/^XC90 T[56]( AWD)?$/.test(s))||(y===2017&&/^(XC90|S90|V90(?: CC)?) T[56]( AWD)?$/.test(s)))){
+     const marks={},rules={};
+     for(const [key,visits] of Object.entries({oil:[1,2,3,4,5,6],cabin:[4,6],air:[4],plug:[6]})){
+       marks[key]=visits.map(n=>[16000*n,0]);
+       rules[key]=marks[key][0];
+     }
+     return found(rules,"https://www.volvocars.com/en-ca/l/scheduled-maintenance/","brand",
+       "Volvo Canada estimates the first six visits for gasoline cars. Check your model-year booklet for earlier time limits, brake fluid and visits after 96,000 km.|這是 Volvo 加拿大汽油車前六次保養的估算。請查閱年款手冊，確認較早的時間上限、煞車油及 96,000 公里後的保養。|这是沃尔沃加拿大汽油车前六次保养的估算。请查阅年款手册，确认较早的时间上限、刹车油和 96,000 公里后的保养。|볼보 캐나다의 가솔린 차량 첫 여섯 번 정비 예상표입니다. 연식별 책자에서 더 이른 기한, 브레이크액 교환 및 96,000km 이후 정비를 확인하세요.",{marks});
+   }
+  }
+
   // Lotus Service Notes OI, North America, LSL462d. Track editions use another sheet.
   if(us&&b==="Lotus"&&!kind&&y>=2005&&y<=2011&&s==="ELISE/EXIGE"&&/^1\.8 L .*4 cyl/.test(engine)&&/^Manual 6-spd$/i.test(r.gear)){
     const sheet="https://c1042593.r93.cf3.rackcdn.com/8717_1761_LSL462d_Elise-Exige_maintenance_schedule_USA.pdf#page=1";
