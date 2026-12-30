@@ -1039,17 +1039,17 @@ const catalog = [
  {
   "key": "ac",
   "names": [
-   "A/C evaporator cleaning",
-   "冷氣蒸發器清潔",
-   "空调蒸发器清洁"
+   "Climate control service",
+   "冷氣系統清潔保養",
+   "空调系统清洁保养"
   ],
-  "short": "A/C cleaning",
-  "aliases": ["Climate control service","Climate control","冷氣系統清潔保養","空调系统清洁保养","A/C evaporator cleaning","AC evaporator cleaning","Evaporator cleaning","AC cleaning","冷氣系統清潔","空调系统清洁","냉난방 장치 정비"],
+  "short": "Climate control",
+  "aliases": ["A/C evaporator cleaning","AC evaporator cleaning","Evaporator cleaning","A/C cleaning","AC cleaning","冷氣蒸發器清潔","空调蒸发器清洁","冷氣系統清潔","空调系统清洁","에어컨 증발기 세척","에어컨 세척","증발기 세척"],
   "keywords": "hvac aircon air conditioning mould musty odour smell coil evaporator clean",
   "cut": [
-   "cleaning",
-   "清潔",
-   "清洁"
+   "control service",
+   "清潔保養",
+   "清洁保养"
   ],
   "tags": [
    [
@@ -1064,9 +1064,9 @@ const catalog = [
    ]
   ],
   "what": [
-   "The evaporator is the cold coil behind your dashboard. Air passes between its fins and cools down. Moisture collects there, much like water on a cold glass.",
-   "儀錶板後面的蒸發器為空氣降溫。空氣經過冰冷的散熱片時，水分會凝結在表面，就像冰飲杯上的水珠。",
-   "仪表台后面的蒸发器为空气降温。空气经过冰冷的翅片时，水分会凝结在表面，就像冰饮杯上的水珠。"
+   "This service includes A/C evaporator cleaning. The evaporator is the cold coil behind your dashboard. As air passes through its fins, it cools down and moisture collects on the coil, much like water on a cold glass.",
+   "這項保養包括清潔冷氣蒸發器。儀錶板後面的蒸發器為空氣降溫。空氣經過冰冷的散熱片時，水分會凝結在表面，就像冰飲杯上的水珠。",
+   "这项保养包括清洁空调蒸发器。仪表台后面的蒸发器为空气降温。空气经过冰冷的翅片时，水分会凝结在表面，就像冰饮杯上的水珠。"
   ],
   "why": [
    "Damp dust on the coil can support bacteria and mould even while the air still feels cold. A technician checks the filter, drain and coil to find where moisture or debris is collecting. A new filter can’t remove buildup already on the coil.",
@@ -1668,12 +1668,12 @@ const brakeChoicesKo={
     "패드가 멀쩡해 보이는데도 브레이크 정비가 필요한가요?"
   ],
   "ac": [
-    "에어컨 증발기 세척",
-    "증발기 세척",
-    "에어컨 세척",
+    "냉난방 장치 정비",
+    "장치 정비",
+    "냉난방 정비",
     "증발기 냉각핀",
     "송풍구로 가는 공기",
-    "증발기는 대시보드 안쪽에서 공기를 차갑게 식히는 코일입니다. 공기가 냉각핀 사이를 지나며 식으면 찬 유리잔 표면에 물방울이 맺히듯 코일에 습기가 맺힙니다.",
+    "이 정비에는 에어컨 증발기 세척이 포함됩니다. 증발기는 대시보드 안쪽에서 공기를 차갑게 식히는 코일입니다. 공기가 냉각핀 사이를 지나며 식으면 찬 유리잔 표면에 물방울이 맺히듯 코일에 습기가 맺힙니다.",
     "찬바람이 잘 나와도 코일에 붙은 젖은 먼지에서 세균과 곰팡이가 자랄 수 있습니다. 정비사는 필터와 배수구, 코일을 살펴 습기와 이물질이 쌓인 곳을 찾습니다. 필터를 새로 바꿔도 코일에 이미 쌓인 때는 남습니다.",
     "코일이 냄새의 원인이라면 전용 세정제로 냉각핀을 청소해 냄새를 줄일 수 있습니다. 막힌 배수구를 뚫으면 대시보드 안에 물이 고이지 않고 밖으로 빠져나갑니다.",
     "습기와 오염물이 남으면 냄새가 계속 돌아올 수 있습니다. 바닥 카펫이 젖었다면 배수 불량이나 누수를 점검하세요. 따뜻한 바람이 나오면 냉방 계통을 별도로 확인해야 합니다.",
