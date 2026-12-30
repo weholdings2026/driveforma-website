@@ -14,7 +14,7 @@
  const make=(tag,cls="")=>{const n=document.createElement(tag);n.className=cls;return n};
  const set=(id,value)=>{get(id).textContent=value};
  const source=new Map(catalog.map(c=>[c.key,c]));
- const short={sh:["Shocks","避震器","减振器","쇼크 업소버"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
+ const short={ac:["A/C cleaning","清潔蒸發器","清洁蒸发器","증발기 세척"],sh:["Shocks","避震器","减振器","쇼크 업소버"],vs:["Valve stems","氣嘴","气门嘴","밸브 스템"],be:["Bead seal","胎唇密封","胎圈密封","비드 밀봉"],wa:["Alignment","四輪定位","四轮定位","얼라인먼트"],ba:["12 V battery","12 V 電池","12 V 蓄电池","12V 배터리"],fd:["Front diff","前差速器","前差速器","앞 디퍼렌셜"],rd:["Rear diff","後差速器","后差速器","뒤 디퍼렌셜"],cf:["Cabin filter","冷氣隔塵網","空调滤芯","에어컨 필터"],ef:["Engine filter","引擎濾芯","发动机滤芯","엔진 에어 필터"],me:["Emissions","積碳清潔","积碳清洁","배출가스 관리"],ma:["MAF sensor","空氣流量感應器","空气流量传感器","공기 유량 센서"]};
  let selected=null,active="",language=0;
  let planning=false,plannerLoading=false;
  const words={
@@ -230,7 +230,7 @@
  mt:["Transmission fluid (manual)","更換手動波箱油","更换手动变速箱油","수동 변속기 오일","mt mtf m/t manual gearbox gear oil stick shift standard transmission fluid 手波 波箱油 手排 手動 手動變速箱 手动挡 变速箱油"],
  "ba":["Battery replacement (12 V)","更換電池（12 V）","更换蓄电池（12 V）","12V 배터리 교체","battery replacement 12v starting cca cold cranking amps 12 v 電瓶 電池 电瓶 电池"],
  "of":[...source.get("of").names,"sludge deposits buildup oil gallery galleries feed holes passages lubrication 機油系統清洗 机油系统清洗 发动机油路清洗 油泥 機油油道 机油油道 供油孔 潤滑 润滑 엔진 오일 플러싱 슬러지 오일 통로 공급 구멍"],
- "ac":["Climate control service","冷氣系統清潔","空调系统清洁","냉난방 장치 정비","hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
+ "ac":[...source.get("ac").names,"hvac ac a/c air conditioning evaporator odour smell mildew frigi clean aircon 冷氣 空调 蒸發器 蒸发器"],
  "bf": ["Brake fluid","煞車油（迫力油）","刹车油（制动液）","브레이크액","brakes flush bleed brakefluid hydraulic 迫力油 制動液 制动液 煞車 刹车"],
  "fm": [brakeChoices.fm,"前輪煞車皮＋車削煞車碟","前轮刹车片＋车削刹车盘","앞 브레이크 패드 교체 및 디스크 연마","brakes discs machining resurface resurfacing turn frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 車碟 车盘"],
  "fr": [brakeChoices.fr,"前輪煞車皮＋新煞車碟","前轮刹车片＋新刹车盘","앞 브레이크 패드 및 디스크 교체","brakes discs replace replacement frontbrakes 迫力 前迫力 前煞車 前刹车 前制动 換碟 换盘"],
@@ -264,7 +264,7 @@
  const sortedKeys=sections.flatMap(s=>s.keys);
  const alphabetical=sortedKeys.filter(k=>k!=="fb"&&k!=="rb"&&!source.get(k).legacyOnly);
  const topicRoute=new RegExp("^#services(?:-("+sortedKeys.join("|")+"))?(?:-(tc|sc|ko))?$");
- const wordsOf=s=>s.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff\uac00-\ud7a3]+/g)||[];
+ const wordsOf=s=>s.normalize("NFKC").toLowerCase().replace(/\ba\s*\/\s*c\b/g,"ac").match(/[a-z0-9]+|[\u3400-\u9fff\uac00-\ud7a3]+/g)||[];
  const index=new Map(sortedKeys.map(k=>[k,wordsOf([...directory[k],...source.get(k).names,...(source.get(k).aliases||[])].join(" "))]));
  const input=get("search"),list=get("list"),sidebar=get("directory");
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
@@ -289,7 +289,7 @@
   if(!selected||sidebar.hidden)return;
   const l=language,terms=wordsOf(input.value);
   const items=idsForGuide();
-  const matches=(t,w)=>/[\u3400-\u9fff\uac00-\ud7a3]/.test(t)?w.includes(t):w.startsWith(t);
+  const matches=(t,w)=>t==="ac"?w===t:/[\u3400-\u9fff\uac00-\ud7a3]/.test(t)?w.includes(t):w.startsWith(t);
   const exact=componentRepair(terms.join(" "));
   matching=items.filter(k=>{
    if(exact)return k===exact;
@@ -447,6 +447,7 @@
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
    active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:
+   active==="acr"?["Refrigerant service and cooling check","加注冷媒及測試製冷效果","加注制冷剂并检查制冷效果","냉매 충전 및 냉방 성능 확인"]:
    active==="rad"?["Radiator seam leak","水箱接縫滲漏","散热器接缝渗漏","라디에이터 이음부 누수"]:
    active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle];
   set("caption",caption[l]);

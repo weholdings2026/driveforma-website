@@ -371,7 +371,7 @@ window.LaneLights = (() => {
    ["路面可能结冰","雪花图标可能提示路面结冰。请平稳减速，增大车距，避免急刹或突然转向。","系统根据车外气温发出提示，路面温度可能有所不同。例如通往桥面的道路看似正常，桥上却可能已经结冰。轮胎在冰面容易失去抓地力，刹停距离也会增加。即使图标没有亮起，也要留意湿滑路段。"],
    ["도로 결빙 주의","눈송이 표시는 도로가 얼어 있을 수 있다는 경고입니다. 부드럽게 감속하고 차간거리를 늘리세요. 급제동이나 급격한 방향 전환을 피하세요.","이 경고는 외부 기온을 기준으로 하며 실제 노면 온도와 다를 수 있습니다. 다리로 진입하는 길이 깨끗해 보여도 다리 위는 얼어 있을 수 있습니다. 빙판에서는 타이어가 쉽게 미끄러지고 제동 거리가 길어질 수 있습니다. 표시가 꺼져 있어도 미끄러운 구간을 주의하세요."]
   ]},
-  {id:"wear",colors:["amber"],aliases:"brake pads wear circle dotted dashed broken 煞車皮 迫力皮 刹车片 磨損 磨损 패드마모 브레이크패드 라이닝 마모센서 디스크",copy:[
+  {id:"wear",colors:["amber"],aliases:"brake pads wear VW Volkswagen BMW MINI Audi circle dotted dashed broken 煞車皮 迫力皮 刹车片 磨損 磨损 패드마모 브레이크패드 라이닝 마모센서 디스크",copy:[
    ["Brake pad wear","If braking changes or a red brake warning appears while driving, stop safely and get help. An amber pad warning means the pads may be thin. Arrange a prompt inspection.","Brake pads press against the rotors to slow the car. The warning can appear when one pad wears down to its sensor, and some systems monitor only selected wheels. An inspection checks how much material remains on each pad. Waiting until the lining wears through can damage the rotors and reduce braking performance."],
    ["煞車皮磨損","行駛中若煞車反應有異或紅色煞車警示亮起，請安全停車求助。黃色煞車皮警示表示煞車皮可能已變薄，請盡快安排檢查。","煞車皮壓向煞車碟，令車輛減速。只要一塊煞車皮磨至感應器位置，警示便可能亮起，而且有些系統只監察個別車輪。檢查可確認每塊煞車皮的剩餘厚度。若拖到摩擦材料耗盡，可能損傷煞車碟並影響煞車效能。"],
    ["刹车片磨损","行驶中若制动反应异常或红色制动警告灯亮起，请安全停车求助。黄色刹车片警告灯表示刹车片可能已变薄，请尽快安排检查。","刹车片压向刹车盘，让车辆减速。只要一块刹车片磨到传感器位置，就可能触发警告，而且有些系统只监测个别车轮。检查可确认每块刹车片的剩余厚度。若拖到摩擦材料耗尽，可能损伤刹车盘并影响制动性能。"],
@@ -395,7 +395,7 @@ window.LaneLights = (() => {
    ["自动驻车警告","停车等候时请持续踩稳制动踏板。若警告持续，请安排检查。","黄色 AUTO HOLD 可能表示自动驻车失效，松开制动踏板时车辆可能溜动。许多车型用白灯表示待命，绿灯表示系统正在保持制动。"],
    ["오토 홀드 경고","정차 중에는 브레이크 페달을 계속 단단히 밟으세요. 경고가 계속되면 점검받으세요.","노란색 AUTO HOLD 표시가 켜지면 브레이크에서 발을 뗄 때 차가 움직일 수 있습니다. 많은 차종에서 흰색은 대기 상태, 녹색은 브레이크가 차를 멈춘 상태로 유지하고 있음을 뜻합니다."]
   ]},
-  {id:"start",colors:["green","white","amber"],aliases:"auto start stop i istop idle engine a circle arrow restart 自動啟停 自动启停 怠速 오토스탑 오토스톱 스탑앤고 스톱앤고 공회전제한 재시동 원형 화살표 시동꺼짐 점멸 깜빡임",copy:[
+  {id:"start",colors:["green","white","amber"],aliases:"auto start stop i istop crossed out diagonal slash idle engine a circle arrow restart 自動啟停 自动启停 怠速 오토스탑 오토스톱 스탑앤고 스톱앤고 공회전제한 재시동 원형 화살표 시동꺼짐 점멸 깜빡임",copy:[
    ["Auto stop-start","The engine may have paused to save fuel. Keep the brake pressed at a stop. The engine can restart on its own.","A green A in a circular arrow often means the engine has paused, for example at a red light. A crossed-out A can mean conditions prevent an automatic stop. If the indicator flashes or turns amber, follow the dash message. Set the parking brake and switch the vehicle off before leaving."],
    ["引擎自動啟停","引擎可能已暫停運轉以節省燃油。停車時請踩穩煞車，引擎可自行重啟。","等紅燈時，環形箭嘴內的綠色 A 通常表示引擎已暫停。A 上有斜線，可能表示目前未符合自動熄火的條件。若指示燈閃爍或轉為黃色，請按儀錶提示處理。離車前請拉好手掣並完全關閉車輛電源。"],
    ["发动机自动启停","发动机可能已暂停运转以节省燃油。停车时请踩稳刹车，发动机可以自行重启。","等红灯时，环形箭头内的绿色 A 通常表示发动机已暂停。A 上有斜线，可能表示目前不满足自动熄火的条件。若指示灯闪烁或变黄，请按仪表提示处理。离车前请拉好手刹并完全关闭车辆电源。"],
@@ -539,13 +539,13 @@ window.LaneLights = (() => {
    ["柴油预热灯","启动前请等柴油预热灯熄灭。若行驶时常亮或闪烁，请尽快安排检修。","线圈图标表示预热塞正在加热燃烧室，让柴油在寒冷天气里更容易点燃。启动前短暂亮起属于正常现象。部分柴油车在行驶时也会用此灯提示发动机控制系统故障。若动力突然大幅下降，请安全停车求助。"],
    ["디젤 예열 표시등","디젤 예열 표시가 꺼질 때까지 기다렸다가 시동을 거세요. 표시등이 계속 켜져 있거나 주행 중에 깜빡이면 신속히 점검받으세요.","코일 표시는 추운 날씨에도 연료에 불이 잘 붙도록 예열 플러그가 엔진 연소실을 데우고 있다는 뜻입니다. 시동 전 잠깐 켜지는 것은 정상입니다. 일부 디젤 차량에서는 주행 중 엔진 제어 이상을 알리는 경고로도 쓰입니다. 출력이 급격히 떨어지면 안전하게 정차하고 도움을 요청하세요."]
   ]},
-  {id:"dpf",colors:["amber"],aliases:"exhaust particulate filter warnings soot dots smoke DPF diesel 柴油 碳粒 顆粒 颗粒 捕集器 매연저감장치 매연필터 입자필터 재생 그을음 디피에프 경유 배기 점멸 깜빡임",copy:[
-   ["Diesel particulate filter","The exhaust filter may be filling with soot. Follow the dash instructions. If the light flashes or a fault appears, seek immediate service.","The filter traps soot and periodically heats up to burn it off. Frequent short trips can interrupt this cleaning cycle, and a blocked filter can lead to reduced power. Only attempt a cleaning drive if your manual specifies one for this warning. Never try it with an active fault or a stop warning."],
-   ["柴油微粒過濾器（DPF）","排氣過濾器可能已積聚過多碳粒。請按儀錶提示處理，若燈號閃爍或顯示故障，請立即安排檢修。","過濾器會收集碳粒，並定期升溫把碳粒燒掉。經常短途行駛可能中斷這個清潔過程，堵塞後車輛動力可能下降。只有在車主手冊針對此警示列明行車清潔方法時，才可依照指示進行。若有故障或停車警示，切勿嘗試。"],
-   ["柴油颗粒捕集器（DPF）","排气颗粒捕集器可能已积聚过多碳烟。请按仪表提示处理，若灯光闪烁或显示故障，请立即安排检修。","捕集器会收集碳烟，并定期升温将其烧掉。经常短途行驶可能中断这个清洁过程，堵塞后车辆动力可能下降。只有车主手册针对此警告明确要求行驶清洁时，才可按指示进行。若有故障或停车警告，切勿尝试。"],
-   ["디젤 매연 저감 장치(DPF)","배기가스 필터에 그을음이 쌓이고 있을 수 있습니다. 계기판 지시를 따르세요. 경고등이 깜빡이거나 고장 메시지가 뜨면 즉시 점검받으세요.","필터는 그을음을 모았다가 주기적으로 온도를 높여 태웁니다. 짧은 거리만 자주 운전하면 이 재생 과정이 중단될 수 있고, 필터가 막히면 출력이 떨어질 수 있습니다. 사용설명서에서 해당 경고에 대해 재생 주행을 지시할 때만 시도하세요. 고장이나 정차 경고가 떠 있으면 절대 시도하지 마세요."]
+  {id:"dpf",colors:["amber"],aliases:"exhaust particulate filter warnings soot dots smoke DPF diesel petrol gasoline GPF OPF VW Volkswagen SEAT 汽油 柴油 碳粒 顆粒 颗粒 捕集器 가솔린 휘발유 디젤 매연저감장치 매연필터 입자필터 재생 그을음 디피에프 경유 배기 점멸 깜빡임",copy:[
+   ["Exhaust particulate filter (DPF / GPF)","The exhaust filter may be filling with soot. Follow the dash instructions. If the light flashes or a fault appears, seek immediate service.","Diesel engines use a DPF. Some gasoline engines use a GPF, also called an OPF. These filters trap soot and burn it off with heat. Frequent short trips can interrupt this cleaning cycle, and a blocked filter can lead to reduced power. Only attempt a cleaning drive if your manual specifies one for this warning. Never try it with an active fault or a stop warning."],
+   ["排氣微粒過濾器（DPF / GPF）","排氣過濾器可能已積聚過多碳粒。請按儀錶提示處理，若燈號閃爍或顯示故障，請立即安排檢修。","柴油車的 DPF 和部分汽油車的 GPF（又稱 OPF）會收集碳粒，再利用高溫燃燒碳粒。經常短途行駛可能中斷這個清潔過程，堵塞後車輛動力可能下降。只有在車主手冊針對此警示列明行車清潔方法時，才可依照指示進行。若有故障或停車警示，切勿嘗試。"],
+   ["排气颗粒捕集器（DPF / GPF）","排气颗粒捕集器可能已积聚过多碳烟。请按仪表提示处理，若灯光闪烁或显示故障，请立即安排检修。","柴油车的 DPF 和部分汽油车的 GPF（也叫 OPF）会收集碳烟，再利用高温将其烧掉。经常短途行驶可能中断这个清洁过程，堵塞后车辆动力可能下降。只有车主手册针对此警告明确要求行驶清洁时，才可按指示进行。若有故障或停车警告，切勿尝试。"],
+   ["배기가스 미립자 필터(DPF / GPF)","배기가스 필터에 그을음이 쌓이고 있을 수 있습니다. 계기판 지시를 따르세요. 경고등이 깜빡이거나 고장 메시지가 뜨면 즉시 점검받으세요.","디젤 차량의 DPF와 일부 가솔린 차량의 GPF(OPF)는 그을음을 모았다가 높은 열로 태웁니다. 짧은 거리만 자주 운전하면 이 재생 과정이 중단될 수 있고, 필터가 막히면 출력이 떨어질 수 있습니다. 사용설명서에서 해당 경고에 대해 재생 주행을 지시할 때만 시도하세요. 고장이나 정차 경고가 떠 있으면 절대 시도하지 마세요."]
   ]},
-  {id:"def",colors:["amber","red"],aliases:"DEF diesel exhaust fluid adblue ad blue low refill urea countdown 尿素 柴油 排氣 排气 애드블루 아드블루 요소수부족 경유 배출가스",copy:[
+  {id:"def",colors:["amber","red"],aliases:"DEF SCR AdBlue system fault malfunction diesel exhaust fluid adblue ad blue low refill urea countdown 尿素 柴油 排氣 排气 애드블루 아드블루 요소수부족 경유 배출가스",copy:[
    ["Diesel exhaust fluid (DEF)","Check the message. Low DEF needs a prompt refill in the DEF tank. A system fault needs service, even if the tank is full.","This fluid, also called AdBlue, helps the exhaust system reduce harmful emissions. A countdown can tell you how far you have before the vehicle limits speed or prevents a restart. Never pour DEF into the diesel fuel tank. If you do, leave the engine off and call for assistance."],
    ["柴油車尿素液（DEF）","請查看儀錶提示。尿素液不足時，請盡快補充到專用的 DEF 液箱。若顯示系統故障，即使液箱已滿也要檢修。","這種尿素液又稱 AdBlue，可協助排氣系統減少有害排放。倒數里程可提示你還能行駛多遠，之後車輛可能限制車速或無法重新起動。切勿把尿素液加入柴油箱。若誤加，請勿啟動引擎，並立即求助。"],
    ["柴油车尿素液（DEF）","请查看仪表提示。尿素液不足时，请尽快补充到专用的 DEF 液箱。若显示系统故障，即使液箱已满也要检修。","这种尿素液也叫 AdBlue，可帮助排气系统减少有害排放。倒计里程可以提示你还能行驶多远，之后车辆可能限制车速或无法重新启动。切勿把尿素液加入柴油箱。若误加，请勿启动发动机，并立即求助。"],
@@ -574,6 +574,108 @@ window.LaneLights = (() => {
    ["電動或混能車 READY","READY 亮起代表車輛即使沒有聲音也能行駛。準備起步前，請一直踩穩煞車。","電動馬達可在汽油引擎未運轉或幾乎無聲的情況下驅動車輛。鬆開煞車前請先確認檔位，尤其是倒車離開泊車位時。離車前請轉至 P 檔、拉好手掣、關閉電源，並確認 READY 燈已熄滅。"],
    ["电动或混动车 READY","READY 亮起表示车辆即使没有声音也能行驶。准备起步前，请一直踩稳刹车。","电机可在汽油发动机未运转或几乎无声的情况下驱动车辆。松开刹车前请先确认挡位，尤其是倒车离开停车位时。离车前请挂入 P 挡、拉好手刹、关闭电源，并确认 READY 灯已熄灭。"],
    ["전기차·하이브리드 주행 준비(READY)","READY가 켜지면 소리가 나지 않아도 차가 움직일 수 있습니다. 출발할 준비가 될 때까지 브레이크 페달을 밟고 계세요.","하이브리드 차량의 가솔린 엔진이 꺼져 있어도 전기 모터로 차가 조용히 움직일 수 있습니다. 특히 주차 공간에서 후진해 나올 때는 브레이크에서 발을 떼기 전에 기어 위치를 확인하세요. 내리기 전에는 기어를 P에 놓고 주차 브레이크를 건 뒤 전원을 끄고 READY가 꺼졌는지 확인하세요."]
+  ]},
+  {id:"stop",colors:["red"],aliases:"Renault Peugeot Citroen Citroën Dacia stop immediately danger critical urgent serious fault engine failure STOP message letters 停車 停车 紅字 红字 嚴重故障 严重故障 熄火 정차 정지 긴급 멈춤 고장 빨간 글씨",copy:[
+   ["Red STOP warning","Pull over as soon as it’s safe. Switch off the engine, leave it off and call roadside assistance.","The red word STOP signals a serious problem. Another light or a message usually identifies the affected system. Tell the roadside team what else you see. This is different from the circular arrow for automatic stop-start."],
+   ["紅色 STOP 警告","請在安全情況下立即靠邊停車，關掉引擎，切勿重新啟動，並致電道路救援。","紅色 STOP 字樣代表嚴重問題，通常另有燈號或訊息指出哪個系統出現問題。請把一同出現的提示告訴救援人員。此警告與引擎自動啟停的環形箭嘴不同。"],
+   ["红色 STOP 警告","请在确保安全的情况下立即靠边停车，关闭发动机，切勿重新启动，并联系道路救援。","红色 STOP 字样表示有严重问题，通常还会有其他灯光或信息指出哪个系统出现问题。请将同时出现的提示告诉救援人员。此警告与发动机自动启停的环形箭头不同。"],
+   ["빨간색 STOP 경고","안전한 곳에 즉시 정차하고 시동을 끄세요. 다시 시동을 걸지 말고 긴급 출동을 요청하세요.","빨간색 STOP 문구는 심각한 문제를 뜻합니다. 함께 켜진 경고등이나 메시지가 어느 장치의 문제인지 알려 주는 경우가 많습니다. 출동 직원에게 함께 표시된 내용을 알려 주세요. 자동 정차 및 재시동을 나타내는 원형 화살표와는 다릅니다."]
+  ]},
+  {id:"air-suspension",colors:["amber","red"],aliases:"Volvo air suspension ride height chassis level leveling levelling control horizontal up down arrows car too high low air springs pneumatic Airmatic air ride 空氣懸掛 氣壓避震 空气悬架 空气悬挂 車身高度 车身高度 箭嘴 箭头 에어 서스펜션 차고 높이 조절 화살표",copy:[
+   ["Air suspension and ride height","Red warning, a stop message or an unstable ride? Pull over safely and arrange a tow. If the car says it’s too high, slow down and contact a workshop.","Air springs raise or lower the car. A brief adjustment message can be normal. An amber service warning can mean the system cannot keep the car at the right height. Arrange service promptly."],
+   ["空氣懸掛與車身高度","若亮紅燈、提示停車或車身不穩，請安全靠邊停車並安排拖車。若提示車身過高，請減速並聯絡維修中心。","氣壓彈簧可升降車身，短暫顯示調節高度的訊息可以是正常現象。黃色檢修警告可能表示系統無法維持適當的車身高度，請盡快安排檢查。"],
+   ["空气悬架与车身高度","如果亮红灯、提示停车或车身不稳，请安全靠边停车并安排拖车。如果提示车身过高，请减速并联系维修中心。","空气弹簧可以升降车身，短暂显示高度调节信息可能属于正常现象。黄色检修警告可能表示系统无法维持合适的车身高度，请尽快安排检查。"],
+   ["에어 서스펜션 및 차고","빨간 경고등이나 정차 안내가 뜨거나 차체가 불안정하면 안전한 곳에 정차하고 견인을 요청하세요. 차체가 너무 높다는 안내가 뜨면 속도를 줄이고 정비소에 연락하세요.","공기 스프링이 차체 높이를 조절합니다. 높이 조절 안내가 잠깐 뜨는 것은 정상일 수 있습니다. 노란색 점검 경고는 적절한 차체 높이를 유지하지 못한다는 뜻일 수 있으니 신속히 점검받으세요."]
+  ]},
+  {id:"epc",colors:["amber"],aliases:"EPC electronic power control Volkswagen VW Audi SEAT Skoda Škoda petrol gasoline engine management 電子動力控制 汽油引擎 电子动力控制 汽油发动机 전자식 엔진 출력 제어 폭스바겐 아우디",copy:[
+   ["Electronic power control (EPC)","If EPC stays on after starting or appears while driving, stop somewhere safe and call for assistance.","On many Volkswagen Group petrol engines, EPC lights up briefly when you switch on the ignition. If it stays on, the computer has detected a problem controlling the engine. The letters alone cannot identify which part needs attention."],
+   ["電子動力控制（EPC）","若起動後 EPC 仍亮著，或行車途中亮起，請在安全地方停車求助。","福士集團旗下多款汽油車在接通電源時，EPC 燈會短暫亮起。若持續亮起，代表電腦偵測到引擎控制系統異常。單憑這三個字母無法判斷是哪個零件出問題。"],
+   ["电子动力控制（EPC）","如果启动后 EPC 仍亮着，或在行驶途中亮起，请在安全地点停车求助。","大众集团旗下多款汽油车在接通电源时，EPC 灯会短暂亮起。如果持续亮起，说明电脑检测到发动机控制系统异常。仅凭这三个字母无法判断哪个部件出了问题。"],
+   ["전자식 엔진 출력 제어(EPC)","시동 후에도 EPC가 계속 켜져 있거나 주행 중에 켜지면 안전한 곳에 정차하고 도움을 요청하세요.","폭스바겐 그룹의 여러 가솔린 차량에서는 시동 전 전원을 켜면 EPC가 잠시 켜집니다. 계속 켜져 있으면 엔진 제어 계통에서 이상이 감지되었다는 뜻입니다. 이 표시만으로는 어느 부품에 문제가 있는지 알 수 없습니다."]
+  ]},
+  {id:"diesel-water",colors:["amber"],aliases:"VW Volkswagen SEAT Fiat diesel fuel pump water separator filter droplets three drops 柴油濾芯 水滴 油水分離器 柴油滤芯 油水分离器 디젤 연료필터 수분 경고등 물방울 경유",copy:[
+   ["Water in diesel","Contact a workshop promptly. If this appears just after refuelling or the engine runs roughly, pull over safely, switch off the engine and get advice before restarting.","The drops beside the pump mean the car has detected water in the diesel. Some models collect water in a separator at the fuel filter. A technician may need to drain it and check the fuel."],
+   ["柴油含水","請盡快聯絡維修中心。若剛入油後亮燈或引擎運轉不穩，請安全停車並關掉引擎，重新啟動前先向技師查詢。","入油機旁的水滴表示車輛偵測到柴油含水。部分車款會把水收集在柴油濾芯的油水分離器內，技師可能需要排水並檢查燃油。"],
+   ["柴油含水","请尽快联系维修中心。如果刚加油后亮灯或发动机运转不稳，请安全停车并关闭发动机，重启前请先咨询技师。","加油机旁的水滴表示车辆检测到柴油含水。部分车型会把水收集在柴油滤清器的油水分离器内，技师可能需要排水并检查燃油。"],
+   ["디젤 연료 수분 경고","신속히 정비소에 연락하세요. 주유 직후에 켜지거나 엔진이 불안정하게 작동하면 안전하게 정차하고 시동을 끈 뒤 다시 시동을 걸기 전에 정비소에 문의하세요.","주유기 옆 물방울은 경유에서 수분이 감지됐다는 뜻입니다. 일부 차량은 연료 필터의 수분 분리기에 물이 모입니다. 정비소에서 물을 빼고 연료를 점검해야 할 수 있습니다."]
+  ]},
+  {id:"steering-lock",colors:["red","amber"],aliases:"Volkswagen VW steering wheel flashing blinking column locked electronic steering lock ESCL ELV padlock ! 方向柱鎖 軚盤鎖 閃爍 转向柱锁 方向盘锁 闪烁 핸들 잠김 스티어링 휠 잠금 깜빡임",copy:[
+   ["Steering column lock","Stop safely. If the light is red, keeps flashing or the wheel will not turn normally, stay parked and call roadside assistance.","On some Volkswagens a flashing steering wheel warns that the electronic steering lock may fail to release. A steady light can mean a steering assistance fault. Tell the recovery operator about the lock so the car is not towed on all four wheels."],
+   ["轉向柱鎖故障","請安全停車。若亮紅燈、燈號持續閃爍或軚盤轉動異常，請勿再駕駛，並聯絡道路救援。","部分福士車款的軚盤符號閃爍表示電子轉向柱鎖可能無法解鎖。長亮則可能是轉向輔助故障。請告知救援人員轉向柱鎖有問題，避免四輪著地拖車。"],
+   ["转向柱锁故障","请安全停车。如果亮红灯、灯光持续闪烁或方向盘转动异常，请勿继续驾驶，并联系道路救援。","部分大众车型的方向盘符号闪烁表示电子转向柱锁可能无法解锁。常亮则可能是转向助力故障。请告知救援人员转向柱锁有问题，避免四轮着地拖车。"],
+   ["스티어링 칼럼 잠금장치 이상","안전하게 정차하세요. 빨간불이 켜지거나 계속 깜빡이거나 핸들이 정상적으로 돌아가지 않으면 운전을 중단하고 긴급 출동을 요청하세요.","일부 폭스바겐 차량에서는 핸들 표시가 깜빡이면 전자식 잠금장치가 풀리지 않을 수 있습니다. 계속 켜져 있으면 조향 보조 장치에 문제가 있을 수 있습니다. 네 바퀴가 모두 지면에 닿은 상태로 견인하지 않도록 견인 기사에게 잠금장치 이상을 알려 주세요."]
+  ]},
+  {id:"dampers",colors:["amber"],aliases:"Volkswagen VW DCC adaptive chassis control electronic suspension damper shock absorber adjustable shocks 避震器 電子懸掛 減震器 减震器 自适应悬架 전자제어 서스펜션 쇼크업소버 댐퍼",copy:[
+   ["Adaptive suspension dampers","Arrange a suspension check promptly. If the car feels unstable, pull over safely and call for help.","Adaptive dampers change how firmly the suspension controls movement over bumps and through turns. A fault can change how the car rides or handles. The light alone cannot tell you whether a shock absorber needs replacing."],
+   ["主動式避震器","請盡快安排檢查懸掛系統。若車身不穩，請安全靠邊停車求助。","主動式避震器會調節阻尼，控制車輛在顛簸路面及轉彎時的晃動。系統故障可能影響乘坐感受或操控，單憑燈號無法判斷是否需要更換避震器。"],
+   ["自适应减震器","请尽快安排检查悬架系统。如果车身不稳，请安全靠边停车求助。","自适应减震器会调节阻尼，控制车辆在颠簸路面和转弯时的晃动。系统故障可能影响乘坐感受或操控，仅凭灯光无法判断是否需要更换减震器。"],
+   ["전자제어 서스펜션 댐퍼","서스펜션을 신속히 점검받으세요. 차가 불안정하게 느껴지면 안전한 곳에 정차하고 도움을 요청하세요.","전자제어 댐퍼는 요철을 지나거나 코너를 돌 때 차체의 움직임을 조절합니다. 이상이 생기면 승차감이나 조종성이 달라질 수 있습니다. 이 표시만으로는 댐퍼 교체가 필요한지 알 수 없습니다."]
+  ]},
+  {id:"rpm-limit",colors:["amber"],aliases:"Volkswagen VW tachometer exclamation gauge revs rev limit rpm limited ! 轉速表 轉數限制 转速表 转速限制 엔진 회전수 제한 회전계 느낌표",copy:[
+   ["Engine speed limited (RPM)","Ease off the accelerator and check the message. For low oil pressure or overheating, stop safely, switch off the engine and call for help.","The engine may limit its revolutions per minute to prevent overheating. Some Volkswagen models also use this symbol for low oil pressure. If the message is unclear, stop safely and switch off the engine while you get advice."],
+   ["引擎轉速受限","請放鬆油門並查看儀錶提示。若機油壓力過低或引擎過熱，請安全停車、熄匙並求助。","為防止過熱，引擎可能會限制每分鐘轉數。部分福士車款也用此符號提示機油壓力過低。若訊息不清楚，請安全停車並關掉引擎，再向技師查詢。"],
+   ["发动机转速受限","请松开油门并查看仪表提示。如果机油压力过低或发动机过热，请安全停车、关闭发动机并求助。","为了防止过热，发动机可能会限制每分钟转数。部分大众车型也用此符号提示机油压力过低。如果信息不明确，请安全停车并关闭发动机，再咨询技师。"],
+   ["엔진 회전수 제한(RPM)","가속 페달에서 발을 떼고 계기판 메시지를 확인하세요. 오일 압력이 낮거나 엔진이 과열되면 안전하게 정차하고 시동을 끈 뒤 도움을 요청하세요.","과열을 막기 위해 엔진 회전수가 제한될 수 있습니다. 일부 폭스바겐 차량은 엔진 오일 압력이 낮을 때도 이 표시가 켜집니다. 메시지가 불분명하면 안전하게 정차하고 시동을 끈 상태에서 도움을 요청하세요."]
+  ]},
+  {id:"wiper-fault",colors:["amber"],aliases:"VW Volkswagen windscreen windshield wiper malfunction blade not working 雨撥故障 水撥 擋風玻璃 雨刮器故障 雨刷 挡风玻璃 와이퍼 고장 앞유리",copy:[
+   ["Windshield wiper fault","If you cannot see clearly, pull over safely. Have the wipers checked before driving in rain or snow.","The single blade on a windshield warns that the wiper system may fail to clear the glass. The similar symbol with a spray of drops usually refers to the washer fluid level."],
+   ["雨撥故障","若視線受阻，請安全靠邊停車。在雨雪天駕駛前，請先檢查雨撥。","擋風玻璃上只有一支雨撥的符號表示系統可能無法刮清玻璃。相似但上方有噴水圖案的符號通常提示玻璃水液位過低。"],
+   ["雨刮器故障","如果视线受阻，请安全靠边停车。在雨雪天驾驶前，请先检查雨刮器。","挡风玻璃上只有一支雨刮器的符号表示系统可能无法刮清玻璃。相似但上方有喷水图案的符号通常提示玻璃水液位过低。"],
+   ["앞유리 와이퍼 고장","시야가 확보되지 않으면 안전한 곳에 정차하세요. 비나 눈이 오는 날 주행하기 전에 와이퍼를 점검받으세요.","앞유리에 와이퍼 하나가 그려진 표시는 와이퍼가 유리를 제대로 닦지 못할 수 있다는 뜻입니다. 비슷한 모양에 물이 뿜어져 나오는 표시는 보통 워셔액 부족을 알립니다."]
+  ]},
+  {id:"rain-sensor",colors:["amber"],aliases:"VW Volkswagen automatic rain sensing wipers rain light sensor auto wipe 雨量感應器 自動雨撥 雨量传感器 自动雨刷 레인 센서 오토 와이퍼 빗물 감지",copy:[
+   ["Rain sensor fault","Use the manual wiper settings as needed. Stop safely if visibility is poor and have the sensor checked.","The sensor normally adjusts the wipers as rainfall changes. When this warning appears, automatic wiping may start too late or fail to start. Some cars use the same sensor for automatic headlights, so check the lights too."],
+   ["雨量感應器故障","請按需要手動操作雨撥。若視線不清，請安全停車，並安排檢查感應器。","感應器通常會按雨量調節雨撥。出現警示時，自動雨撥可能延遲起動或沒有反應。部分車款的自動頭燈也使用同一感應器，請一併檢查車燈。"],
+   ["雨量传感器故障","请按需要手动操作雨刮器。如果视线不清，请安全停车，并安排检查传感器。","传感器通常会根据雨量调节雨刮器。出现警示时，自动雨刮器可能延迟启动或没有反应。部分车型的自动大灯也使用同一个传感器，请同时检查车灯。"],
+   ["레인 센서 이상","필요에 따라 와이퍼를 수동으로 조작하세요. 시야가 좋지 않으면 안전하게 정차하고 센서를 점검받으세요.","평소에는 센서가 빗물의 양에 따라 와이퍼 작동을 조절합니다. 이 경고가 켜지면 자동 와이퍼 작동이 늦거나 작동하지 않을 수 있습니다. 일부 차량은 자동 전조등도 같은 센서를 사용하므로 조명도 확인하세요."]
+  ]},
+  {id:"ev-sound",colors:["amber"],aliases:"VW Volkswagen e-Sound AVAS acoustic vehicle alerting system pedestrian warning sound off EV speaker electric engine noise 行人警示音 低速提示音 電動車 扬声器 电动车 보행자 경고음 가상 엔진 사운드 스피커 전기차",copy:[
+   ["Pedestrian warning sound off","Take extra care near people walking or cycling, especially when reversing or parking. Arrange a prompt system check.","Some electric vehicles play a sound outside the car at low speeds so people can hear it approaching. On Volkswagen models with this warning, the external sound may be missing even if the cabin speakers work normally."],
+   ["行人警示音停用","請特別留意行人及單車騎士，尤其是倒車或泊車時。請盡快安排檢查系統。","部分電動車低速行駛時會向車外發出提示音，讓人聽到車輛接近。配備此警示的福士車款即使車內揚聲器運作正常，車外提示音仍可能失效。"],
+   ["行人警示音停用","请特别留意行人和骑车人，尤其是倒车或停车时。请尽快安排检查系统。","部分电动车低速行驶时会向车外发出提示音，让人听到车辆接近。配备此警示的大众车型即使车内扬声器工作正常，车外提示音仍可能失效。"],
+   ["보행자 경고음 꺼짐","특히 후진하거나 주차할 때 보행자와 자전거 이용자에게 주의하세요. 시스템을 신속히 점검받으세요.","일부 전기차는 저속에서 차가 다가오는 것을 알리기 위해 외부로 소리를 냅니다. 이 경고가 켜지는 폭스바겐 차량에서는 실내 스피커가 정상이어도 차량 외부의 경고음은 들리지 않을 수 있습니다."]
+  ]},
+  {id:"fatigue",colors:["amber","red","white"],aliases:"Mercedes Benz Mercedes-Benz Volvo ATTENTION ASSIST Driver Alert Control DAC take a break time for a break coffee cup mug steam steaming tea saucer sleepy sleep drowsiness tired tiredness fatigue rest concentration eyes inoperative 咖啡 咖啡杯 茶杯 休息 疲勞 疲劳 睡意 駕駛者警示 驾驶员注意力 注意力輔助 注意力辅助 커피 커피잔 찻잔 휴식 졸음운전 주의력 경고 피곤",copy:[
+   ["Driver fatigue alert","A coffee cup and a break reminder? Find a safe place to park and rest or switch drivers. If you feel sleepy, stop for a break even without a warning.","A break reminder means the car has detected signs of fatigue or distraction. A fault or blocked-camera message can mean the alert is unavailable. If that message persists, have the system checked."],
+   ["疲勞駕駛提示","看到咖啡杯和休息提示時，請找安全地方停車休息或換人駕駛。即使沒有提示，感到睏倦也要停車休息。","車輛察覺你可能疲倦或分心。若咖啡杯同時附有故障或鏡頭受阻的訊息，表示提醒功能暫時無法使用。若故障訊息持續，請安排檢查。"],
+   ["疲劳驾驶提醒","看到咖啡杯和休息提示时，请找安全地点停车休息或换人驾驶。即使没有提示，感到困倦也要停车休息。","车辆检测到你可能疲倦或分心。如果咖啡杯同时伴有故障或摄像头被遮挡的信息，表示提醒功能暂时无法使用。如果故障信息持续出现，请安排检查。"],
+   ["운전자 피로 경고","커피잔과 함께 휴식 안내가 뜨면 안전한 곳에 주차하고 쉬거나 운전자를 바꾸세요. 경고가 없어도 졸리면 차를 세우고 쉬세요.","차량이 피로나 주의력 저하의 징후를 감지했습니다. 일부 차종에서는 커피잔과 함께 고장이나 카메라 가림 메시지가 뜨면 경고 기능을 사용할 수 없다는 뜻입니다. 고장 메시지가 계속되면 점검받으세요."]
+  ]},
+  {id:"sos",colors:["red"],aliases:"Volvo Mercedes Benz Mercedes-Benz SOS NOT READY eCall e Call emergency call system malfunction service required unavailable assistance phone telephone waves crash accident telematics 緊急呼叫 紧急呼叫 緊急求助 紧急求助 緊急通話 紧急通话 自動報警 自动报警 긴급 전화 긴급통화 비상 호출 이콜 고장",copy:[
+   ["Emergency call fault (SOS)","If the warning stays on after startup, arrange prompt service. In an emergency, use a phone to call for help when safe. The car may be unable to make the call.","The car can normally call for help after certain crashes. Some models show SOS NOT READY while the car is off. A warning that persists with the car on can mean the system has a fault."],
+   ["緊急呼叫系統故障（SOS）","啟動後警告仍在，請盡快安排檢修。遇上緊急情況，請在安全時用電話求助，車輛可能無法代為呼叫。","發生某些碰撞時，車輛通常會自動求助。部分車款在電源關閉時會顯示 SOS NOT READY。啟動後若警告持續，系統可能有故障。"],
+   ["紧急呼叫系统故障（SOS）","启动车辆后如果警告仍在，请尽快安排检修。遇到紧急情况，请在安全时用手机求助，车辆可能无法代为呼叫。","发生某些碰撞时，车辆通常会自动呼救。部分车型在电源关闭时会显示 SOS NOT READY。启动后如果警告持续，系统可能发生了故障。"],
+   ["긴급 호출 시스템 이상 (SOS)","차량을 켠 뒤에도 경고가 계속되면 신속히 점검받으세요. 위급할 때 차량이 구조 요청을 하지 못할 수 있으니 안전을 확보한 뒤 전화로 직접 도움을 요청하세요.","일정한 충돌 조건에서 차량이 자동으로 구조를 요청하는 기능입니다. 일부 차종은 전원이 꺼져 있으면 SOS NOT READY가 표시됩니다. 차량을 켠 뒤에도 경고가 남으면 시스템에 이상이 있을 수 있습니다."]
+  ]},
+  {id:"slippery",colors:["amber"],aliases:"Volvo connected safety slippery road ahead skid skidding car sliding wavy squiggly lines triangle low grip traction surface road condition alert wet icy 前方路滑 滑溜 濕滑 湿滑 打滑 三角形 路面 狀況 状况 미끄러운 도로 노면 삼각형 자동차 미끄럼 빙판 커넥티드 세이프티",copy:[
+   ["Slippery road ahead","Slow down smoothly and leave a bigger gap. Avoid abrupt braking, acceleration or steering as you approach the slippery stretch.","On cars with connected road alerts, a skidding car inside a triangle warns of poor grip reported ahead. A flashing skid symbol on its own can mean your car is already helping control a skid."],
+   ["前方路面濕滑","平穩減速並加大跟車距離。接近濕滑路段時，避免急煞、急加速或猛打方向盤。","配備聯網路況提示的車輛，以三角形內的打滑車輛圖案提醒你，前方有路面抓地力不足的通報。若只有打滑圖案閃爍，則可能是你的車正介入防滑。"],
+   ["前方路面湿滑","平稳减速并加大跟车距离。接近湿滑路段时，避免急刹车、急加速或猛打方向盘。","配备联网路况提醒的车辆会用三角形内的打滑车辆图案，提示前方有路面抓地力不足的报告。如果只有打滑图案闪烁，则可能是你的车正在介入防滑。"],
+   ["전방 미끄러운 도로","부드럽게 속도를 줄이고 차간거리를 늘리세요. 미끄러운 구간에서는 급제동이나 급가속, 급격한 방향 전환을 피하세요.","도로 정보를 공유하는 차량에서 삼각형 안의 미끄러지는 차 그림은 전방 노면이 미끄럽다는 알림입니다. 삼각형 없이 미끄러지는 차 그림만 깜빡이면 내 차의 자세 제어 장치가 작동 중일 수 있습니다."]
+  ]},
+  {id:"hazard-ahead",colors:["amber"],aliases:"Volvo Connected Safety hazard warning lights ahead alert another car triangle road incident stopped vehicle flashers four ways traffic danger accident 前方危險 前方危险 前車警示燈 前车警示灯 雙閃 双闪 死火燈 三角形 路況 路况 前方事故 전방 위험 비상등 비상 경고등 삼각형 사고 도로 정차 차량 커넥티드 세이프티",copy:[
+   ["Hazard lights ahead","Look well ahead, ease off the accelerator and leave more room. Be ready for slow or stopped traffic.","On cars with connected road alerts, this triangle can mean another vehicle ahead has switched on its hazard lights. The alert cannot tell you why the lights are on or whether the road is clear."],
+   ["前方車輛開啟危險警告燈","留意前方，放鬆油門並拉開跟車距離。前方車輛可能慢駛或停下，請準備煞車。","配備聯網路況提示的車輛顯示這個三角形時，可能是前方有車開啟了危險警告燈（死火燈）。提示無法說明對方開燈的原因，也無法確認道路是否暢通。"],
+   ["前方车辆开启双闪","注意前方，松开油门并拉开跟车距离。前方车辆可能正在减速或已经停车，请准备刹车。","配备联网路况提醒的车辆显示这个三角形时，可能是前方有车开启了危险报警闪光灯（双闪）。提示无法说明对方开灯的原因，也无法确认道路是否畅通。"],
+   ["전방 차량 비상등 알림","멀리 앞을 살피고 가속 페달에서 발을 떼며 차간거리를 늘리세요. 서행하거나 멈춘 차량에 대비하세요.","도로 정보를 공유하는 차량에서 이 삼각형은 전방의 다른 차량이 비상등을 켰다는 알림일 수 있습니다. 비상등을 켠 이유나 도로가 다시 안전해졌는지까지는 알 수 없습니다."]
+  ]},
+  {id:"speed-sign",colors:["white","red"],aliases:"BMW MINI Volvo traffic road sign information recognition speed limit info assistance warning exceeded flashing circle red ring round number 30 50 60 kmh mph overspeed speeding ISA RSI 速限 限速標誌 限速标志 道路標誌 道路标志 交通標誌 交通标志 超速 圓圈 圆圈 數字 数字 속도 제한 표지판 인식 도로 교통 과속 경고 숫자 원형",copy:[
+   ["Speed limit sign","Check the posted limit and your actual speed. A flashing number or chime can warn that you’re over the detected limit. Slow down safely if needed.","A camera or map supplies the speed limit on the display. The car may miss a temporary sign or show an outdated limit. This sign alone does not mean the car will slow down for you."],
+   ["限速標誌提示","核對路旁的限速標誌及實際車速。數字閃爍或響起提示音，可能表示車速超過系統偵測到的限制。需要時請安全減速。","車輛透過鏡頭或地圖取得限速資料，可能漏讀臨時標誌或顯示過時的限制。單憑這個標誌，無法確定車輛會否自動減速。"],
+   ["限速标志提醒","核对路旁的限速标志和实际车速。数字闪烁或响起提示音，可能表示车速超过系统检测到的限速。必要时请安全减速。","车辆通过摄像头或地图获取限速信息，可能漏读临时标志或显示过时的限速。仅凭这个标志，无法确定车辆是否会自动减速。"],
+   ["제한 속도 표지","도로 표지판과 실제 속도를 확인하세요. 숫자가 깜빡이거나 알림음이 울리면 차량이 인식한 제한 속도를 넘었을 수 있습니다. 필요하면 안전하게 감속하세요.","카메라나 지도에서 가져온 제한 속도입니다. 임시 표지판을 놓치거나 이전 속도 제한이 표시될 수 있습니다. 이 표시만으로 차량이 알아서 감속한다고 판단하지 마세요."]
+  ]},
+  {id:"descent",colors:["green","white","amber"],aliases:"BMW MINI Volvo Land Rover Range Rover HDC hill descent control downhill assist DAC car on slope mountain steep grade decline incline brake off road gradient 陡坡緩降 陡坡缓降 斜坡落斜 下坡輔助 下坡辅助 下斜 下坡控制 내리막 경사로 저속 주행 제어 장치 언덕 내리막길 급경사",copy:[
+   ["Hill descent control (HDC)","Steer and watch your speed. If the light turns amber or a fault appears, be ready to brake yourself. Avoid steep descents if you cannot control the speed safely.","This feature can apply the brakes to hold a low speed downhill. Green usually means it’s working. White or grey can mean standby. An amber warning can mean that help is unavailable."],
+   ["陡坡緩降控制（HDC）","控制方向並留意車速。若亮起黃燈或出現故障訊息，請準備自行煞車。若無法安全控制車速，請避免駛下陡坡。","下坡時，系統可自動煞車以維持低速。綠燈通常表示正在運作，白色或灰色可能表示待命，黃色警告則可能表示輔助功能已無法使用。"],
+   ["陡坡缓降控制（HDC）","控制方向并留意车速。如果亮起黄灯或出现故障信息，请准备自行刹车。若无法安全控制车速，请避免驶下陡坡。","下坡时，系统可自动制动以保持低速。绿灯通常表示正在工作，白色或灰色可能表示待命，黄色警告则可能表示辅助功能无法使用。"],
+   ["경사로 저속 주행 제어 (HDC)","직접 조향하며 속도를 확인하세요. 황색 경고등이 켜지거나 고장 안내가 뜨면 직접 제동할 준비를 하세요. 안전하게 속도를 조절하기 어렵다면 가파른 내리막을 피하세요.","내리막에서 자동으로 브레이크를 작동해 낮은 속도를 유지하는 기능입니다. 보통 녹색은 작동 중이고 흰색이나 회색은 대기 상태입니다. 황색 경고는 기능을 사용할 수 없다는 뜻일 수 있습니다."]
+  ]},
+  {id:"info",colors:["amber"],aliases:"Volvo information message symbol letter i lower case lowercase square box circle dashboard see display notification driver read text information center orange yellow 資訊 信息 訊息 提示 字母 方框 圓圈 圆圈 儀表 仪表 提醒 메시지 표시 정보 안내 알림 아이 글자 사각형",copy:[
+   ["Information message","Read the message and check for a second warning when safe. If the display tells you to stop, pull over safely and follow its instructions.","The small letter i draws your attention to a message. The wording and any other symbol tell you which system needs attention and how urgently you need to act."],
+   ["儀錶訊息提示","請在安全時閱讀訊息，並查看有沒有其他警告燈。若儀錶指示你停車，請安全靠邊停車並依照指示處理。","小寫字母 i 提醒你查看訊息。訊息內容及同時亮起的其他符號，會告訴你哪個系統需要注意，以及是否要立即處理。"],
+   ["仪表信息提示","请在安全时阅读信息，并查看是否有其他警告灯。如果仪表指示停车，请安全靠边停车并按照指示处理。","小写字母 i 提醒你查看信息。信息内容和同时亮起的其他符号会告诉你哪个系统需要注意，以及是否要立即处理。"],
+   ["계기판 안내 메시지","안전할 때 메시지를 읽고 다른 경고등도 살펴보세요. 정차하라는 안내가 나오면 안전한 곳에 차를 세우고 지시를 따르세요.","소문자 i는 확인해야 할 메시지가 있다는 표시입니다. 메시지와 함께 켜진 다른 표시를 보면 어느 장치에 주의해야 하는지, 얼마나 급한 상황인지 알 수 있습니다."]
   ]}
  ];
  // Representative instrument markings, kept steady even on entries about flashing lights.
@@ -725,7 +827,31 @@ window.LaneLights = (() => {
  symbols.roadIce=small("ice",23,19,.425)+path("M7 55L23 9M73 55L57 9");
  symbols.stabilityText=ring(40,32,25)+wide("TC",21)+path("M19 53L61 11");
  symbols.handbrakeBolt=brakes+solid("M40 15L29 35H39L36 49L52 28H42L49 15Z");
+ // European cluster designs. Shared meanings keep a single guide and URL.
+ symbols.stop=wide("STOP",25);
+ symbols["air-suspension"]='<g transform="translate(0 1) scale(.76)">'+slimCar+'</g>'+
+   path("M5 49H54M67 11V52M60 18L67 11L74 18M60 45L67 52L74 45","stroke-width='3.6'");
+ symbols.epc=wide("EPC",32);
+ const droplet=(x,y)=>solid("M"+x+" "+y+"q-10 14 0 14t0-14Z");
+ symbols["diesel-water"]=small("fuel",-4,0,.93)+droplet(69,9)+droplet(69,27)+droplet(69,45);
+ symbols["steering-lock"]=small("steering",-3,6,.81)+path("M48 35H74V57H48ZM53 35V27a8 8 0 0 1 16 0v8")+dot(61,44,3)+path("M61 44V50","stroke-width='3'");
+ symbols["dampers"]='<g transform="rotate(30 40 32)">'+ring(40,7,4)+ring(40,57,4)+
+   path("M40 11V28M34 28H46V49H34ZM40 49V53M28 16H52L28 23L52 30L28 37L52 44","stroke-width='3.2'")+'</g>';
+ symbols["rpm-limit"]=bang(10,34)+path("M24 49A26 26 0 1 1 72 49M48 13V19M30 21L34 25M24 37H30M66 37H72M48 39L65 17")+dot(48,39,5);
+ symbols["wiper-fault"]=path("M6 19Q40 1 74 19L62 53Q40 43 18 53ZM42 46L24 21M25 33L34 26")+dot(42,47,3.8);
+ symbols["rain-sensor"]=headlight+path("M32 19H23M31 31H18M32 43H23M17 11Q-3 32 17 53M22 18Q9 32 22 46","stroke-width='3.5'");
+ symbols["ev-sound"]='<g transform="translate(15 6) scale(.68)">'+slimCar+'</g>'+
+   solid("M5 10H11L20 3V25L11 18H5Z")+path("M25 9Q30 14 25 19M31 4Q41 14 31 24","stroke-width='3'")+label("OFF",40,60,20);
+ symbols.fatigue=path("M13 23H57V33Q57 48 42 48H28Q13 48 13 33ZM57 26H63C76 26 71 41 56 41M10 55H64M26 15C32 10 22 8 27 4M37 15C43 10 33 8 38 4M48 15C54 10 44 8 49 4");
+ symbols.sos=label("SOS",40,54,28)+dot(40,21,3)+path("M29 21Q40 10 51 21M22 14Q40 -3 58 14","stroke-width='3.6'");
+ symbols.slippery=path("M40 5L75 58H5Z")+small("traction",19,21,.525);
+ symbols["hazard-ahead"]=path("M39 12L69 58H9ZM39 28L54 50H24Z")+ring(62,16,12)+'<g transform="translate(51 7) scale(.28)">'+body+'</g>';
+ symbols["speed-sign"]='<circle cx="40" cy="32" r="27" fill="#fff" stroke="#ec3e45" stroke-width="5"/><g color="#142031">'+wide("50",29)+'</g>';
+ symbols.descent='<g transform="translate(41 24) rotate(24) scale(.82) translate(-40 -32)">'+slimCar+'</g>'+path("M5 28L75 59");
+ symbols.info=path("M23 7H57Q65 7 65 15V49Q65 57 57 57H23Q15 57 15 49V15Q15 7 23 7Z")+dot(40,19,3.5)+path("M35 29H40V46M34 46H46","stroke-width='5'");
+ symbols.startOff=symbols.start+path("M15 55L65 9");
  const alternates={
+  start:["startOff"],"steering-lock":["eps"],
   door:["hood","hatch"],lane:["laneLines"],blind:["mirrorCars"],security:["keyCar"],key:["keySignal"],
   service:["serviceLift"],ice:["roadIce"],"esc-off":["stabilityText"],"epb-fault":["handbrakeBolt"]
  };
@@ -759,6 +885,8 @@ window.LaneLights = (() => {
  const colourTerms=new Map(Object.entries(tones).flatMap(([id,t])=>tokens(t[4]).map(word=>[word,id])));
  // Instrument labels are literal markings, including short versions used in the US and Canada.
  const markings={
+  epc:["EPC"],stop:["STOP"],fatigue:["ATTENTION ASSIST","TAKE A BREAK"],sos:["SOS NOT READY","eCall"],
+  dampers:["DCC"],"ev-sound":["AVAS"],descent:["HDC"],"air-suspension":["VEHICLE TOO HIGH"],def:["AdBlue","UREA"],
   cel:["CHECK","CHECK ENGINE"],tpms:["LOW TIRE PRESSURE"],brake:["BRAKE"],abs:["ABS","ANTILOCK","ABS 4x4"],
   charge:["MAIN"],oil:["LOW OIL PRESSURE"],level:["OIL LEVEL","MIN"],hot:["HOT COOLANT TEMP"],srs:["SRS","AIR BAG"],
   "rear-belt":["REAR SEAT BELTS"],eps:["PS","EPS"],traction:["LOW TRAC","TCS","ESC","ESP","DSC"],"esc-off":["ESC OFF","ESP OFF","TRAC OFF","TCS OFF"],
@@ -772,7 +900,7 @@ window.LaneLights = (() => {
   "assist-fault":["i-ACTIVSENSE"],hold:["AUTO H","AUTO HOLD","BRAKE HOLD","HOLD"],afs:["AFS OFF","AFLS"],
   "auto-beam":["AUTO","AHB","HBA"],cruise:["CRUISE","CRUISE MAIN","CRUISE CONTROL","SET"],
   adaptive:["ACC","DRCC","MRCC"],"acc-off":["ACC OFF"],"acc-fault":["ACC UNAVAILABLE"],
-  sport:["PWR MODE","SPORT MODE"],eco:["ECO MODE","ECON","ECO+"],tow:["TOW"],dpf:["DPF"]
+  sport:["PWR MODE","SPORT MODE"],eco:["ECO MODE","ECON","ECO+"],tow:["TOW"],dpf:["DPF","GPF","OPF"]
  };
  const searchWords=s=>tokens(s.replace(/\blights? on\b/gi,"position lights").replace(/\bcheck oil\b/gi,"oil")).filter(t=>!ignored.has(t));
  const searchable=new Map(entries.map(r=>{
