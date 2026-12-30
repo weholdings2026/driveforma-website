@@ -34,7 +34,7 @@ const serviceSections=[
  {"labels":["Brakes","煞車系統","刹车系统"],"keys":["bs","fm","rm","fr","rr","bf"]},
  {"labels":["Driveline","傳動系統","传动系统"],"keys":["fd","rd","at","mt","ax","bo","cj"]},
  {"labels":["Electrical & visibility","電器與行車視野","电气与行车视野"],"keys":["kf","lb","wi"]},
- {"labels":["Engine","引擎","发动机"],"keys":["al","ba","bc","co","db","bt","oc","of","ma","me","sp","st","tb"]},
+ {"labels":["Engine","引擎","发动机"],"keys":["al","ba","bc","co","db","bt","oc","of","ma","me","rad","sp","st","tb"]},
  {"labels":["Filters & climate","濾芯與冷氣","滤芯与空调"],"keys":["cf","ac","ef"]},
  {"labels":["Suspension & steering","懸掛與轉向","悬架与转向"],"keys":["sh","lc","uc","bj","sl","te"]},
  {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
@@ -1930,7 +1930,7 @@ const brakeChoicesKo={
 // One guide per repair scope. Corner, axle and quantity belong on the estimate.
 // Keep this list append-only for shared links. Aliases identify a specific repair.
 // Broader keywords are searchable but must never choose a pasted recommendation.
-const chassisRepairs=[
+const componentRepairs=[
  {
   key:"lc",
   code:"zL",
@@ -2101,23 +2101,40 @@ const chassisRepairs=[
   question:["Is that hum coming from a bearing or a tire?","嗡嗡聲來自軸承還是輪胎？","嗡嗡声来自轴承还是轮胎？","웅웅거리는 소리는 베어링과 타이어 중 어디서 나나요?"],
   sources:[["Timken · Checking a hub bearing","https://www.timken.com/wp-content/uploads/2017/08/LV3-Checking-Hub-Assembly.pdf#page=1"],["Timken · Wheel bearing symptoms","https://www.timken.com/wp-content/uploads/2017/08/LV5-Symptoms-of-a-Worn-Wheel-Hub-Bearing.pdf#page=1"],["MOOG · Wheel hub assemblies","https://www.moogparts.com/en-ca/parts-matter/all-about-hub-assemblies.html"]],
   brief:["Wheel bearing","車輪軸承","轮毂轴承","휠 베어링"]
+ },
+ {
+  key:"rad",
+  code:"zP",
+  aliases:["radiator","rad","engine radiator","radiator assembly","engine cooling radiator","散熱器","散热器","水箱","引擎水箱","发动机水箱","라디에이터","라디에이터 교체"],
+  keywords:"replace leaking leaks coolant antifreeze overheating cracked tank seam cooling fins 滲漏 漏水 過熱 过热 누수 과열",
+  names:["Radiator replacement","更換水箱（散熱器）","更换散热器（水箱）","라디에이터 교환"],
+  cut:["replacement","水箱","散热器","교환"],
+  tags:[["Cooling fins","散熱鰭片","散热片","냉각 핀"],["Leaking seam","接縫滲漏","接缝渗漏","이음부 누수"]],
+  what:["Hot coolant from the engine flows through thin tubes in the radiator. As air passes between the metal fins, it carries heat away. The cooled fluid then returns to the engine.","引擎的高溫冷卻液流經水箱內的細管。空氣穿過金屬散熱鰭片時帶走熱力，降溫後的冷卻液再流回引擎。","发动机的高温冷却液流经散热器内的细管。空气穿过金属散热片时带走热量，降温后的冷却液再流回发动机。","엔진에서 뜨거워진 냉각수가 라디에이터의 가느다란 관을 통과합니다. 금속 핀 사이로 공기가 지나가며 열을 빼앗고, 식은 냉각수는 엔진으로 돌아갑니다."],
+  question:["Does the radiator need replacing, or is it a hose?","漏水的是水箱還是水喉？","是散热器漏了，还是水管漏了？","라디에이터에서 새나요, 호스에서 새나요?"],
+  why:["A leaking hose can leave coolant on a perfectly good radiator. A pressure test helps trace the leak. Replacement may be needed if a tank is cracked, a seam leaks or a blockage inside the radiator keeps it from cooling the engine.","水喉滲漏也會令完好的水箱沾上冷卻液。技師可透過加壓測試找出漏點。若水箱的側槽破裂、接縫滲漏，或內部堵塞影響散熱，便可能需要更換水箱。","水管渗漏也会让完好的散热器沾上冷却液。技师可通过加压测试找到漏点。如果散热器侧水室开裂、接缝渗漏，或内部堵塞影响散热，就可能需要更换散热器。","호스에서 샌 냉각수가 멀쩡한 라디에이터에 묻기도 합니다. 압력 검사로 누수 지점을 찾을 수 있습니다. 탱크에 금이 갔거나 이음부가 새거나 내부가 막혀 열을 충분히 식히지 못하면 라디에이터 교환이 필요할 수 있습니다."],
+  benefit:["Fresh coolant alone can’t seal a cracked tank. Replacing the damaged radiator restores cooling. The technician refills the system with the specified coolant, removes trapped air and checks for leaks.","單換冷卻液無法修補水箱裂縫。換上新水箱可恢復散熱能力。技師會注入指定的冷卻液、排出系統內的空氣，再檢查有沒有滲漏。","单换冷却液无法修补水室裂缝。更换受损的散热器能恢复散热能力。技师会加注规定的冷却液、排出系统内的空气，再检查有无泄漏。","냉각수만 바꿔서는 탱크의 균열을 막을 수 없습니다. 손상된 라디에이터를 교환하면 냉각 성능이 회복됩니다. 정비사는 규격에 맞는 냉각수를 채우고 공기를 뺀 뒤 누수 여부를 확인합니다."],
+  symptoms:["You might notice dried coolant along a seam, a puddle under the front of the car or a rising temperature gauge. A small leak may only appear when the system is under pressure.","水箱接縫可能有乾涸的冷卻液痕跡，車頭下方可能有積液，水溫錶讀數亦可能升高。輕微滲漏有時只在系統加壓後才出現。","散热器接缝处可能有干涸的冷却液痕迹，车头下方可能有积液，水温表读数也可能升高。轻微渗漏有时只在系统加压后才出现。","이음부에 냉각수가 말라붙은 자국이 남거나 차 앞쪽 바닥에 액체가 고이고 수온계가 평소보다 높게 올라갈 수 있습니다. 작은 누수는 압력이 걸릴 때만 나타나기도 합니다."],
+  wait:["Overheating can seriously damage the engine. If the engine overheats or you see steam, pull over safely, shut off the engine and arrange a tow. Stay clear of steam. Never open a hot cooling system cap.","引擎過熱可造成嚴重損壞。如果引擎過熱或冒出蒸氣，請在安全地點停車、熄匙並安排拖車。遠離蒸氣，切勿在高溫時打開水箱蓋或冷卻液儲液罐蓋。","发动机过热可能造成严重损坏。如果发动机过热或冒出蒸汽，请在安全地点停车、熄火并安排拖车。远离蒸汽，切勿在高温时打开散热器盖或冷却液储液罐盖。","과열되면 엔진이 심하게 손상될 수 있습니다. 엔진이 과열되거나 수증기가 보이면 안전한 곳에 정차하고 시동을 끈 뒤 견인을 요청하세요. 수증기에 가까이 가지 말고, 뜨거울 때는 라디에이터나 냉각수 보조 탱크의 캡을 절대 열지 마세요."],
+  sources:[["HELLA · Radiators","https://www.hella.com/forvia-us/assets/documents/BI_Thermal_Management_Radiator_2026.pdf#page=2"],["HELLA · Cooling system checks","https://www.hella.com/techworld/us/technical/car-cooling-system/cooling-system-check/"],["Mazda · Overheating","https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2025/m3s/2025-mazda3-hatchback-sedan-owners-manual.pdf#page=459"]],
+  brief:["Radiator","水箱","散热器","라디에이터"]
  }
 ];
-for(const item of chassisRepairs){
+for(const item of componentRepairs){
  const {key,code,brief,symptoms,question}=item;
- item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
+ if(key!=="rad")item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
  codes[key]=code;
  order.push(key);
  serviceQuestions[key]=question;
  serviceSymptoms[key]=symptoms;
  catalog.push({...item,short:brief[0],shortKo:brief[3]});
 }
-const chassisKeys=new Set(chassisRepairs.map(item=>item.key));
+const componentKeys=new Set(componentRepairs.map(item=>item.key));
 // Ignore position and quantity only while looking up a complete part name.
 // "Lower arm bushing" and "outer CV boot" must never select the whole assembly.
-const chassisRepair=(()=>{
+const componentRepair=(()=>{
  const names=new Map();
- for(const item of chassisRepairs){
+ for(const item of componentRepairs){
   if(item.legacyOnly)continue;
   for(const name of [...item.names,...item.aliases]){
    names.set(name.toLowerCase().replace(/[-()（）]/g," ").replace(/\s+/g," ").trim(),item.key);
@@ -2125,6 +2142,7 @@ const chassisRepair=(()=>{
  }
  const corner=/\b(?:front|rear|left|right|lh|rh|lf|rf|lr|rr|fl|fr|rl|l h|r h)\b/g;
  return q=>{
+  if(/^(?:replace|r&r|remove and replace) (?:the )?(?:leaking |cracked )?(?:engine )?(?:rad|radiator)(?: assembly)?(?: (?:due to )?(?:leak|leaking))?$/.test(q))return "rad";
   let part=q.replace(/^(?:replace|replacement of|change|renew|r\s*&\s*r|remove and replace) (?:the )?/,"")
    .replace(/^(?:both|2|two|4|all four|all 4|pair of) /,"")
    .replace(corner," ").replace(/\s+/g," ").trim()

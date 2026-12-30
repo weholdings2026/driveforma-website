@@ -254,7 +254,7 @@
  "tr": ["Tire repair","輪胎修補","轮胎修补","타이어 수리","tires tyre tyres puncture flat patch fix 補胎 补胎"],
  "ti": ["Tire replacement","輪胎更換","轮胎更换","타이어 교체","tires tyre tyres replace new tread 換胎 换胎"]
 };
- for(const item of chassisRepairs){
+ for(const item of componentRepairs){
   directory[item.key]=[...item.names,item.keywords,...item.brief];
   short[item.key]=item.brief;
  }
@@ -290,7 +290,7 @@
   const l=language,terms=wordsOf(input.value);
   const items=idsForGuide();
   const matches=(t,w)=>/[\u3400-\u9fff\uac00-\ud7a3]/.test(t)?w.includes(t):w.startsWith(t);
-  const exact=chassisRepair(terms.join(" "));
+  const exact=componentRepair(terms.join(" "));
   matching=items.filter(k=>{
    if(exact)return k===exact;
    const category=sections.find(s=>s.keys.includes(k));
@@ -447,6 +447,7 @@
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
    active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:
+   active==="rad"?["Radiator seam leak","水箱接縫滲漏","散热器接缝渗漏","라디에이터 이음부 누수"]:
    active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle];
   set("caption",caption[l]);
   set("what",item.what[l]);showBattery(l);

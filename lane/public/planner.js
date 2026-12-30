@@ -1537,7 +1537,8 @@ window.LanePlanner=(()=>{
    panel.append(diff);
   }
   // A leak or a measurement triggers these jobs. Never infer a due date from distance.
-  for(const id of ["sh","vs","be","wa"]){
+  for(const id of ["sh","vs","be","wa","rad"]){
+   if(id==="rad"&&electric())continue;
    const item=catalog.find(entry=>entry.key===id),d=el("details");
    d.open=state.focus===id;
    const name=id==="wa"?t("Wheel alignment & toe adjustment|四輪定位及前束調整|四轮定位及前束调整|휠 얼라인먼트 및 토 조정"):item.names[lang];
