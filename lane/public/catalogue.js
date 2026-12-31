@@ -39,7 +39,7 @@ const serviceSections=[
  {"labels":["Engine","引擎","发动机","엔진"],"keys":["db","bt","oc","of","sp"]},
  {"labels":["Intake & emissions","進氣與排放","进气与排放","흡기 및 배출가스"],"keys":["ef","ma","me","tb"]},
  {"labels":["Lights & wipers","車燈與雨刷","车灯与雨刮","등화 장치 및 와이퍼"],"keys":["lb","wi"]},
- {"labels":["Suspension & steering","懸掛與轉向","悬架与转向","서스펜션 및 조향"],"keys":["sh","lc","uc","bj","sl","te"]},
+ {"labels":["Suspension & steering","懸掛與轉向","悬架与转向","서스펜션 및 조향"],"keys":["sh","lc","uc","bj","sl","te","psf"]},
  {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮","타이어 및 휠"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
 ];
 const codes = {
@@ -2138,11 +2138,28 @@ const componentRepairs=[
   wait:["A recharge can restore cooling, but it can’t seal a leak. If cooling fades again, have the leak located and repaired. A weak A/C system can also take longer to clear fog from the windshield.","加注冷媒可以恢復製冷，但無法堵住漏點。若冷氣很快又不夠凍，應找出漏點並修復。冷氣效能下降也可能令擋風玻璃除霧需時更長。","加注制冷剂可以恢复制冷，但无法堵住漏点。如果空调很快又不够冷，应查找并修复漏点。制冷效果差还可能使前挡风玻璃除雾变慢。","냉매를 채우면 다시 시원해질 수 있지만 누출 부위가 막히지는 않습니다. 냉방이 다시 약해지면 새는 곳을 찾아 수리하세요. 에어컨 성능이 떨어지면 앞유리의 김이 더 늦게 사라질 수도 있습니다."],
   sources:[["EPA · A/C recharge and leaks","https://www.epa.gov/mvac/options-recharging-your-air-conditioner"],["HELLA · A/C testing and service","https://www.hella.com/techworld/en/technical/car-air-conditioning/car-air-conditioning/"],["Mazda · Windshield defogging","https://www.mazda.ca/en/digital-owners-manual/2021/mazda3/contents/06010403.html"]],
   brief:["A/C recharge","加注冷媒","加制冷剂","냉매 충전"]
+ },
+ {
+  key:"psf",
+  code:"yP",
+  names:["Power steering fluid service","動力轉向油保養","动力转向液保养","파워 스티어링 오일 정비"],
+  cut:["fluid service","轉向油保養","转向液保养","오일 정비"],
+  brief:["Power steering fluid","轉向油","转向液","파워 스티어링 오일"],
+  aliases:["Power steering fluid","Power steering fluid change","Power steering fluid exchange","Power steering fluid flush","Power steering flush","Power steering oil","PSF","PSF service","PSF flush","PS fluid","P S fluid","PS flush","P S flush","動力轉向油","軚油","更換軚油","更換動力轉向油","方向機油","动力转向液","更换动力转向液","转向助力油","更换转向助力油","方向机油","파워 스티어링 오일","파워 스티어링 오일 교환","파워오일","파워 핸들 오일"],
+  keywords:"power steering powersteering fluid oil psf p s hydraulic electrohydraulic electro hydraulic assisted pump reservoir level change flush exchange replacement rack hoses leak heavy steering 轉向 輔助油 軚盤油 轉向機油 液壓 液压 助力 转向油 方向盘油 파워스티어링 핸들 유압 조향 펌프",
+  tags:[["Fluid reservoir","轉向油壺","转向液储液罐","오일 탱크"],["Steering rack","轉向齒條","转向齿条","스티어링 랙"]],
+  what:["A pump sends pressurized fluid to the steering rack to help you turn the wheels. Hydraulic and electrohydraulic steering both use fluid. Fully electric power steering (EPS) has no steering fluid to change.","油泵把加壓的轉向油送往轉向齒條，讓你轉動軚盤時更省力。液壓及電動液壓轉向系統都需要轉向油，純電動輔助轉向系統（EPS）則沒有轉向油需要更換。","油泵将加压的转向液送到转向齿条，让你转动方向盘时更省力。液压和电子液压助力转向系统都使用转向液。纯电动助力转向系统（EPS）没有需要更换的转向液。","펌프가 스티어링 랙에 압력을 가한 오일을 보내 바퀴를 쉽게 돌릴 수 있게 합니다. 유압식과 전동 유압식은 모두 오일을 사용합니다. 순수 전동식 파워 스티어링(EPS)에는 교환할 조향 오일이 없습니다."],
+  question:["Does a fluid check mean I need a change?","檢查轉向油就要換油嗎？","检查转向液就得换油吗？","오일 점검 시기가 되면 꼭 교환해야 하나요?"],
+  why:["A scheduled check means the technician checks the level and looks for leaks. A low level can point to a leak. An exchange may be needed if the wrong fluid was added or the vehicle’s maintenance schedule calls for it.","定期檢查時，技師會查看油位及有沒有滲漏。油位偏低可能是漏油的跡象。若曾加入規格不符的油，或車廠保養表列明要更換，才可能需要換油。","定期检查时，技师会查看液位并检查是否渗漏。液位偏低可能是漏油的迹象。如果曾加错油液，或厂家保养表要求更换，就可能需要换液。","정기 점검 시 정비사는 오일 양과 누유 여부를 확인합니다. 오일이 부족하면 누유가 원인일 수 있습니다. 규격에 맞지 않는 오일을 넣었거나 제조사 정비 주기에 해당하면 교환이 필요할 수 있습니다."],
+  benefit:["When a change is needed, the technician removes the old fluid, refills the system with the specified fluid and checks steering assist. The correct fluid and level help protect the pump. A leak needs a separate repair.","需要換油時，技師會排出舊油，加入符合車廠規格的新油，再測試轉向輔助功能。使用合適的油並維持正常油位有助保護油泵。若有滲漏，須另外維修。","需要换液时，技师会排出旧液，加入符合厂家规定的新液，再测试转向助力。使用正确的油液并保持正常液位有助于保护油泵。渗漏需要单独维修。","교환이 필요하면 정비사가 기존 오일을 빼고 제조사 규격에 맞는 오일을 채운 뒤 조향 보조 기능을 확인합니다. 적절한 오일과 오일 양은 펌프를 보호하는 데 도움이 됩니다. 누유는 별도로 수리해야 합니다."],
+  symptoms:["You may hear a whine when turning, notice fluid under the car or need more effort to steer while parking. These symptoms need a steering inspection to find the cause.","轉動軚盤時可能聽到嗡嗡聲，車底可能有油漬，或泊車時要更用力轉軚。需要檢查轉向系統才能確定原因。","转动方向盘时可能听到嗡嗡声，车底可能有油迹，或停车时需要更用力转向。需要检查转向系统才能确定原因。","핸들을 돌릴 때 윙윙거리는 소리가 나거나 차 밑에 오일 자국이 보일 수 있습니다. 주차할 때 핸들이 무거워질 수도 있습니다. 원인을 찾으려면 조향 장치를 점검해야 합니다."],
+  wait:["Driving with too little fluid can damage the pump and reduce steering assist. If steering suddenly feels heavy or unpredictable, pull over safely and call roadside assistance before driving again.","轉向油不足時繼續行駛，可能損壞油泵並削弱轉向輔助。若軚盤突然變重或轉向反應不穩，請安全靠邊停車，切勿繼續行駛，並聯絡道路救援。","转向液不足时继续行驶，可能损坏油泵并减弱转向助力。如果方向盘突然变重或转向反应异常，请安全靠边停车，不要继续行驶，并联系道路救援。","오일이 부족한 채로 운전하면 펌프가 손상되거나 조향 보조력이 약해질 수 있습니다. 핸들이 갑자기 무거워지거나 조향 반응이 불안정하면 안전한 곳에 차를 세우고 운전을 멈춘 뒤 긴급 출동을 요청하세요."],
+  sources:[["Nissan · Hydraulic and electric steering","https://parts.nissanusa.com/blog/how-does-steering-system-work"],["Mazda3 · Fluid level and pump protection","https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2011/mazda3/2011-mazda3-owners-manual.pdf#page=403"],["Honda Accord · Fluid specification and leaks","https://techinfo.honda.com/rjanisis/pubs/OM/A50808/A50808OM.pdf#page=331"],["Ford · Electric steering","https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/14focom1e.pdf#page=240"]]
  }
 ];
 for(const item of componentRepairs){
  const {key,code,brief,symptoms,question}=item;
- if(!["rad","acr"].includes(key))item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
+ if(!["rad","acr","psf"].includes(key))item.keywords+=" front rear left right lf rf lr rr fl fr rl both replace";
  codes[key]=code;
  order.push(key);
  serviceQuestions[key]=question;
@@ -2168,6 +2185,11 @@ const componentRepair=(()=>{
   const job=q.replace(/\ba\s+c\b/g,"ac").replace(/^perform (?:an? )?/,"").replace(/\s*&\s*/g," and ").replace(/\bre gas\b/g,"regas");
   if(/^(?:(?:ac|air conditioning|air conditioner|aircon|hvac)(?: system)?(?: refrigerant)? (?:recharge|regas|refill|(?:evac(?:uate)?|recover) and recharge)|(?:recharge|regas|(?:evac(?:uate)?|recover) and recharge) (?:the )?(?:ac|air conditioning|air conditioner|aircon|hvac)(?: system)?|refrigerant recharge|evac(?:uate)? and recharge)$/.test(job))return "acr";
   if(names.get(q)==="acr"||names.get(job)==="acr")return "acr";
+  // Only a complete fluid job matches. A level check, a warning or a
+  // pump, hose or rack repair does not imply a fluid exchange.
+  const fluid=job.replace(/^(?:change|replace|renew|exchange|flush|service) (?:the )?/,"")
+    .replace(/^p s /,"ps ").replace(/^(?:power steering|ps) (?:fluid|oil)(?= |$)/,"psf");
+  if(/^psf(?: (?:service|flush|change|exchange|replacement))?$/.test(fluid)||names.get(job)==="psf")return "psf";
   let part=q.replace(/^(?:replace|replacement of|change|renew|r\s*&\s*r|remove and replace) (?:the )?/,"")
    .replace(/^(?:both|2|two|4|all four|all 4|pair of) /,"")
    .replace(corner," ").replace(/\s+/g," ").trim()
@@ -2183,7 +2205,7 @@ const componentRepair=(()=>{
    .replace(/^cv (?:inner|outer) /,"cv ")
    .replace(/^cv (?:axle|joint) (?:inner|outer) boots?$/,"cv boot");
   const key=names.get(part.replace(/^wheel brg$/,"wheel bearing"));
-  return key==="acr"?"":key||"";
+  return key==="acr"||key==="psf"?"":key||"";
  };
 })();
 // Keep invalid edits out of the field. Don't salvage digits from a mixed
@@ -2284,9 +2306,9 @@ function encodeGuide(d){
 function decodeGuide(hash){
  const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
  if(readings)hash=hash.slice(0,-9);
- if(!/^#2[ETSK](?:XX|\d{2})[A-Z0-9]{2}(?:z?[A-Z][kti]?){1,99}[1-9][0-9]?$/.test(hash))return null;
+ if(!/^#2[ETSK](?:XX|\d{2})[A-Z0-9]{2}(?:[yz]?[A-Z][kti]?){1,99}[1-9][0-9]?$/.test(hash))return null;
  const lang="ETSK".indexOf(hash[2]),year=hash.slice(3,5),model=hash.slice(5,7),items=new Map();
- const tokens=hash.slice(7).match(/z?[A-Z][kti]?/g);
+ const tokens=hash.slice(7).match(/[yz]?[A-Z][kti]?/g);
  for(const token of tokens){
    const key=token.replace(/[kti]$/,""),id=order.find(k=>codes[k]===key);
    if(!id||items.has(id))return null;

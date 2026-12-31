@@ -447,6 +447,7 @@
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
   const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
    active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:
+   active==="psf"?["Hydraulic steering assist","液壓轉向輔助","液压转向助力","유압식 조향 보조"]:
    active==="acr"?["Refrigerant service and cooling check","加注冷媒及測試製冷效果","加注制冷剂并检查制冷效果","냉매 충전 및 냉방 성능 확인"]:
    active==="rad"?["Radiator seam leak","水箱接縫滲漏","散热器接缝渗漏","라디에이터 이음부 누수"]:
    active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle];
