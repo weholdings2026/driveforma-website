@@ -40,7 +40,7 @@ const serviceSections=[
  {"labels":["Intake & emissions","進氣與排放","进气与排放","흡기 및 배출가스"],"keys":["ef","ma","me","tb"]},
  {"labels":["Lights & wipers","車燈與雨刷","车灯与雨刮","등화 장치 및 와이퍼"],"keys":["lb","wi"]},
  {"labels":["Suspension & steering","懸掛與轉向","悬架与转向","서스펜션 및 조향"],"keys":["sh","lc","uc","bj","sl","te","psf"]},
- {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮","타이어 및 휠"],"keys":["ti","tr","ro","wb","wa","vs","be","wh"]}
+ {"labels":["Tires & wheels","輪胎與車輪","轮胎与车轮","타이어 및 휠"],"keys":["ti","tr","ro","wb","wa","vs","be","wh","bulge","sidewall"]}
 ];
 const codes = {
  al:"zA",
@@ -2155,6 +2155,104 @@ const componentRepairs=[
   symptoms:["You may hear a whine when turning, notice fluid under the car or need more effort to steer while parking. These symptoms need a steering inspection to find the cause.","轉動軚盤時可能聽到嗡嗡聲，車底可能有油漬，或泊車時要更用力轉軚。需要檢查轉向系統才能確定原因。","转动方向盘时可能听到嗡嗡声，车底可能有油迹，或停车时需要更用力转向。需要检查转向系统才能确定原因。","핸들을 돌릴 때 윙윙거리는 소리가 나거나 차 밑에 오일 자국이 보일 수 있습니다. 주차할 때 핸들이 무거워질 수도 있습니다. 원인을 찾으려면 조향 장치를 점검해야 합니다."],
   wait:["Driving with too little fluid can damage the pump and reduce steering assist. If steering suddenly feels heavy or unpredictable, pull over safely and call roadside assistance before driving again.","轉向油不足時繼續行駛，可能損壞油泵並削弱轉向輔助。若軚盤突然變重或轉向反應不穩，請安全靠邊停車，切勿繼續行駛，並聯絡道路救援。","转向液不足时继续行驶，可能损坏油泵并减弱转向助力。如果方向盘突然变重或转向反应异常，请安全靠边停车，不要继续行驶，并联系道路救援。","오일이 부족한 채로 운전하면 펌프가 손상되거나 조향 보조력이 약해질 수 있습니다. 핸들이 갑자기 무거워지거나 조향 반응이 불안정하면 안전한 곳에 차를 세우고 운전을 멈춘 뒤 긴급 출동을 요청하세요."],
   sources:[["Nissan · Hydraulic and electric steering","https://parts.nissanusa.com/blog/how-does-steering-system-work"],["Mazda3 · Fluid level and pump protection","https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2011/mazda3/2011-mazda3-owners-manual.pdf#page=403"],["Honda Accord · Fluid specification and leaks","https://techinfo.honda.com/rjanisis/pubs/OM/A50808/A50808OM.pdf#page=331"],["Ford · Electric steering","https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/14focom1e.pdf#page=240"]]
+ },
+ {
+  key:"bulge",code:"yB",
+  names:["Tire bulge","輪胎鼓包","轮胎鼓包","타이어 혹"],
+  brief:["Tire bulge","輪胎鼓包","轮胎鼓包","타이어 혹"],
+  cut:["bulge","鼓包","鼓包","혹"],
+  aliases:["Tire bubble","Sidewall bulge","Sidewall bubble","Tyre bulge","Tyre bubble","Tire sidewall bulge","Tire sidewall bubble","Bulging sidewall","Bulging tire","Bubble in tire","Bump on tire","胎側鼓包","輪胎起泡","胎側起泡","爆胎肚","車胎生瘤","胎壁鼓包","胎侧鼓包","轮胎起包","轮胎起泡","타이어 옆면 혹","타이어 부풀음","타이어 옆면 부풀음","타이어 코드절상","타이어 코드 절상"],
+  keywords:"blister lump swelling bump balloon bubble bulging side wall impact pothole curb cords tire bubbles tyre bubbles driver passenger 胎側凸起 車胎起泡 胎邊鼓起 胎壁凸起 轮胎凸起 胎侧凸包 타이어 부풀어 오름 사이드월 혹",
+  tags:[["Sidewall bulge","胎側鼓包","胎侧鼓包","옆면의 혹"],["Damaged cords","受損簾線","受损帘线","손상된 코드"]],
+  safety:[
+   "A tire with a bulge needs replacement. Do not drive on it. Pull over safely. Have a suitable spare fitted or call roadside assistance for a tow.",
+   "輪胎鼓包必須換胎，切勿繼續行駛。請安全靠邊停車，換上合適的後備輪胎或聯絡道路救援安排拖車。",
+   "轮胎鼓包必须换胎，切勿继续行驶。请安全靠边停车，换上合适的备胎或联系道路救援安排拖车。",
+   "혹이 생긴 타이어는 교체해야 합니다. 그대로 주행하지 마세요. 안전한 곳에 정차한 뒤 차량에 맞는 예비 타이어로 교체하거나 긴급 출동 서비스에 견인을 요청하세요."
+  ],
+  caption:["Inside a tire bulge","輪胎鼓包的內部","轮胎鼓包的内部","타이어 혹의 내부"],
+  what:[
+   "A tire bulge is a bubble that sticks out from the side of the tire. A hard hit against a pothole or curb can break the cords that hold the tire in shape. Air pressure then pushes the rubber outward at the weak spot.",
+   "輪胎鼓包是指胎側向外凸起。車輪猛烈撞到坑洞或路壆時，支撐輪胎的簾線可能斷裂。胎內氣壓會把薄弱位置的橡膠向外推，形成鼓包。",
+   "轮胎鼓包是指胎侧向外凸起。车轮猛烈撞上坑沿或路缘石时，支撑轮胎的帘线可能断裂。胎内气压会把薄弱处的橡胶向外推，形成鼓包。",
+   "타이어 옆면이 혹처럼 바깥으로 튀어나온 상태입니다. 깊은 웅덩이나 연석에 세게 부딪히면 타이어 모양을 유지하는 보강 섬유인 코드가 끊어질 수 있습니다. 이때 내부 공기압이 약해진 고무를 밀어내면서 혹이 생깁니다."
+  ],
+  question:["Why can’t a shop patch the bulge?","為何鼓包不能補胎？","为什么鼓包不能修补？","왜 패치로 고칠 수 없나요?"],
+  why:[
+   "A patch or plug can seal certain small holes in the tread. Neither can reconnect broken cords in the sidewall. The tire can still hold air even when those cords have failed.",
+   "部分胎面小孔可以用補胎膠釘配合補片密封，但這種方法無法接回胎側斷裂的簾線。即使輪胎沒有漏氣，內部結構也可能已經受損。",
+   "胎面上的部分小孔可以用补胎胶钉配合补片密封，但这种方法无法接回胎侧断裂的帘线。即使轮胎没有漏气，内部结构也可能已经受损。",
+   "접지면에 생긴 작은 구멍은 경우에 따라 패치와 플러그로 막을 수 있습니다. 하지만 끊어진 옆면 코드는 다시 연결할 수 없습니다. 코드가 끊어져도 공기압이 유지될 수 있습니다."
+  ],
+  remedy:["Replace the damaged tire","更換受損輪胎","更换受损轮胎","손상된 타이어 교체"],
+  benefit:[
+   "The technician removes the damaged tire, checks the wheel for impact damage and mounts a suitable replacement. Balancing helps the new tire and wheel spin smoothly. Balancing alone cannot fix a bulge.",
+   "技師會拆下受損輪胎，檢查輪圈有沒有撞傷，再裝上合適的新胎並做車輪平衡。平衡工序能令車輪轉動更順暢，但單靠平衡無法修復鼓包。",
+   "技师会拆下受损轮胎，检查轮辋是否受到撞击损伤，再装上合适的新胎并做动平衡。动平衡能让车轮转动更平稳，但仅靠动平衡无法消除鼓包。",
+   "정비사가 손상된 타이어를 분리하고 휠의 충격 손상을 확인한 뒤 규격에 맞는 새 타이어를 장착합니다. 휠 밸런스를 맞추면 바퀴가 부드럽게 회전하지만, 밸런스 조정만으로 혹을 고칠 수는 없습니다."
+  ],
+  wait:[
+   "The weakened sidewall can burst without warning and make the vehicle hard to control. Even a short drive to the shop puts weight on that weak spot. If you’re moving, pull over safely.",
+   "薄弱的胎側可能突然爆裂，令車輛難以控制。即使只駛一小段路到車房，受損處仍會承受車重。如正在行駛，請安全靠邊停車。",
+   "薄弱的胎侧可能突然爆裂，导致车辆难以控制。即使只开一小段路去修理厂，受损处也会承受车重。如正在行驶，请安全靠边停车。",
+   "약해진 옆면이 갑자기 터지면 차량을 제어하기 어려울 수 있습니다. 정비소까지 짧은 거리를 이동할 때도 손상 부위에 하중이 실립니다. 주행 중이라면 안전한 곳에 정차하세요."
+  ],
+  symptoms:[
+   "Look for a raised lump on the inner or outer sidewall. A shallow inward indentation can be normal on a radial tire. If you’re unsure which you see, have the tire inspected before driving.",
+   "鼓包會從輪胎內側或外側向外凸起。子午線輪胎表面輕微向內凹陷則可能是正常現象。如未能分辨，請先安排檢查才行車。",
+   "鼓包会从轮胎内侧或外侧向外凸起。子午线轮胎表面轻微向内凹陷则可能是正常现象。如果无法分辨，请先安排检查再行驶。",
+   "타이어 안쪽이나 바깥쪽 옆면이 볼록하게 솟을 수 있습니다. 반대로 래디얼 타이어의 옆면이 살짝 안으로 들어간 자국은 정상일 수도 있습니다. 구분이 어려우면 운전하기 전에 점검받으세요."
+  ],
+  sources:[["Michelin Canada · Bulges and bubbles","https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-bulge-or-bubble"],["Michelin Canada · Indentations and bulges","https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-indentation"],["Michelin Canada · Wheel balancing","https://www.michelin.ca/en/auto/learn/tire-maintenance/wheel-alignment-balancing"]]
+ },
+ {
+  key:"sidewall",code:"yS",
+  names:["Tire sidewall damage","輪胎胎側損傷","轮胎胎侧损伤","타이어 옆면 손상"],
+  brief:["Sidewall damage","胎側損傷","胎侧损伤","옆면 손상"],
+  cut:["damage","損傷","损伤","손상"],
+  aliases:["Sidewall damage","Tyre sidewall damage","Sidewall cut","Cut sidewall","Sidewall crack","Cracked sidewall","Sidewall tear","Sidewall puncture","Sidewall scuff","Sidewall scrape","Sidewall gouge","Torn sidewall","Exposed sidewall cords","胎側損傷","胎壁破損","胎邊割傷","胎側割傷","胎壁裂紋","胎侧损伤","胎壁破损","胎侧割伤","胎侧裂纹","轮胎侧面破损","타이어 측면 손상","타이어 사이드월 손상","옆면 손상","타이어 옆면 찢어짐"],
+  keywords:"tyre side wall sidewalls cut slice slash scrape curb rash scuffed abrasion gouge cracking weathering cracks dry rot puncture torn exposed cords showing impact rubber 輪胎側面 胎邊 爆胎 胎側裂紋 胎壁刮花 露線 轮胎侧面 胎壁开裂 划伤 露线 타이어 균열 갈라짐 긁힘 옆구리 코드 노출",
+  tags:[["Surface scuff","表面擦痕","表面擦痕","표면 긁힘"],["Exposed cords","簾線外露","帘线外露","코드 노출"]],
+  safety:[
+   "If the sidewall is cut, punctured, bulging or showing cords, or the tire is losing air, pull over safely and call roadside assistance. If in doubt, get it checked before driving.",
+   "如胎側被割傷、刺穿、簾線外露、鼓包或漏氣，請安全靠邊停車並聯絡道路救援。若不肯定損傷有多深，請先安排檢查才行車。",
+   "如胎侧被割伤、刺穿、帘线外露、鼓包或漏气，请安全靠边停车并联系道路救援。如果无法判断损伤深度，请先安排检查再行驶。",
+   "옆면이 베이거나 뚫렸거나 코드가 보이거나 옆면이 부풀었거나 공기가 새면 안전한 곳에 정차하고 긴급 출동을 요청하세요. 손상 깊이를 판단하기 어렵다면 운전 전에 점검받으세요."
+  ],
+  caption:["Surface or structural damage?","擦痕還是結構損傷？","擦痕还是结构损伤？","표면 손상일까요, 구조 손상일까요?"],
+  what:[
+   "The sidewall is the flexible part between the tread and the wheel rim. A curb can leave a surface scuff or cut through the rubber to the strong fibres underneath. Those fibres, called cords, help the tire carry the vehicle’s weight.",
+   "胎側是胎面與輪圈之間可屈曲的部分。擦到路壆可能只留下表面擦痕，也可能割穿橡膠，傷及裏面的高強度纖維。這些纖維稱為簾線，協助輪胎承托車重。",
+   "胎侧是胎面与轮辋之间可以弯曲的部分。蹭到路缘石可能只留下表面擦痕，也可能割穿橡胶，伤及里面的高强度纤维。这些纤维称为帘线，帮助轮胎承受车重。",
+   "타이어 옆면은 노면에 닿는 부분과 휠 테두리 사이에서 유연하게 휘어지는 부분입니다. 연석에 긁히면 표면에만 자국이 남기도 하고, 고무 안쪽의 튼튼한 섬유까지 손상되기도 합니다. 코드라고 부르는 이 섬유는 차의 무게를 지탱하는 데 도움을 줍니다."
+  ],
+  question:["Does every scrape mean I need a new tire?","有擦痕就一定要換胎嗎？","有擦痕就一定要换胎吗？","긁힌 자국이 있으면 무조건 교체해야 하나요?"],
+  why:[
+   "A light rub may leave a cosmetic mark. A technician checks how deep the damage goes and looks for a tear, exposed cords or a bulge. A tire can hold air even when the cords are damaged.",
+   "輕微摩擦可能只影響外觀。技師會檢查損傷深度，查看有沒有撕裂、簾線外露或鼓包。即使輪胎仍能保壓，簾線也可能已經受損。",
+   "轻微摩擦可能只影响外观。技师会检查损伤深度，查看是否有撕裂、帘线外露或鼓包。即使轮胎仍能保持胎压，帘线也可能已经受损。",
+   "가볍게 스치면 겉에 자국만 남을 수 있습니다. 정비사는 손상 깊이와 함께 찢어진 부분, 드러난 코드, 볼록하게 솟은 부분이 있는지 확인합니다. 공기압이 유지돼도 코드가 손상됐을 수 있습니다."
+  ],
+  remedy:["When replacement is necessary","甚麼情況需要換胎？","什么情况需要换胎？","교체가 필요한 경우"],
+  benefit:[
+   "Have a tire professional inspect the damage. A sidewall puncture, tear or damaged cord requires tire replacement. The sidewall flexes with every turn of the wheel, so a plug or patch cannot safely restore it.",
+   "請安排輪胎技師檢查。如胎側被刺穿、撕裂或簾線受損，便要更換輪胎。車輪每轉一圈，胎側都會屈曲，補胎膠條或補片無法安全修復。",
+   "请安排轮胎技师检查。如果胎侧被刺穿、撕裂或帘线受损，就要更换轮胎。车轮每转一圈，胎侧都会弯曲，补胎胶条或补片无法安全修复。",
+   "타이어 전문가에게 점검을 받으세요. 옆면이 뚫리거나 찢어졌거나 코드가 손상됐다면 타이어를 교체해야 합니다. 옆면은 바퀴가 한 바퀴 돌 때마다 휘어지므로 플러그나 패치로 안전하게 수리할 수 없습니다."
+  ],
+  wait:[
+   "A weakened sidewall can give way suddenly, even if the tread looks new. If the tire starts losing air or the car begins to shake, pull over safely and arrange roadside help.",
+   "即使胎紋看起來很新，受損的胎側仍可能突然破裂。如輪胎開始漏氣或車身震動，請安全靠邊停車並聯絡道路救援。",
+   "即使胎纹看起来很新，受损的胎侧仍可能突然破裂。如果轮胎开始漏气或车身抖动，请安全靠边停车并联系道路救援。",
+   "타이어 무늬가 새것처럼 보여도 약해진 옆면은 갑자기 터질 수 있습니다. 공기가 새거나 차가 떨리면 안전한 곳에 정차하고 긴급 출동을 요청하세요."
+  ],
+  symptoms:[
+   "A scrape can look like a dull streak. A deeper cut can leave a flap of rubber or reveal strands of fabric. Cracks can also develop as rubber ages. Damage on the inner sidewall can be hard to see.",
+   "表面擦痕可能是一道暗啞的痕跡。較深的切口可能令橡膠翹起或露出纖維。橡膠老化也會形成裂紋。輪胎內側的損傷較難看見。",
+   "表面擦痕可能是一道暗淡的痕迹。较深的切口可能使橡胶翘起或露出纤维。橡胶老化也会形成裂纹。轮胎内侧的损伤较难看见。",
+   "가벼운 긁힘은 흐린 줄처럼 보일 수 있습니다. 깊게 베이면 고무가 들뜨거나 섬유 가닥이 드러납니다. 고무가 오래되면 균열이 생기기도 합니다. 차체 쪽 옆면의 손상은 눈에 잘 띄지 않을 수 있습니다."
+  ],
+  sources:[["Continental · Sidewall repair limits","https://www.continental-tires.com/tire-knowledge/tire-repair/"],["Michelin Canada · Sidewall cracks and impact damage","https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-indentation"]]
  }
 ];
 for(const item of componentRepairs){
@@ -2178,7 +2276,34 @@ const componentRepair=(()=>{
   }
  }
  const corner=/\b(?:front|rear|left|right|lh|rh|lf|rf|lr|rr|fl|fr|rl|l h|r h)\b/g;
+ // An estimate may use "mount and balance" for the work and put the
+ // actual finding after it. Require a complete tire-specific finding.
+ function tireFinding(q){
+  const alias=names.get(q);
+  if(alias==="bulge"||alias==="sidewall")return alias;
+  if(!/\b(?:t[iy]res?|side ?walls?)\b/.test(q))return "";
+  let finding=q.replace(/\btyre(s?)\b/g,"tire$1").replace(/\bside wall\b/g,"sidewall")
+   .replace(/^(?:mount (?:and |& )?balance (?:1 |one )?tires? ){1,2}/,"")
+   .replace(/^(?:replace|replacement of|r&r) (?:the |one |1 )?/,"")
+   .replace(/\b(?:driver|passenger)(?:['’]s| s)?(?: side)?\b/g," ")
+   .replace(corner," ").replace(/\s+/g," ").trim();
+  // Discard a trailing tire spec only after a complete finding. Reject
+  // status, inspection and uncertainty words even when a size follows.
+  if(/\b(?:declined?|completed?|approved?|cancelled|canceled|rejected|refused|no|not|none|without|possible|suspected|inspect|check|monitor|maybe|verify|old|previous|repaired|resolved|fixed|only|negative|plus|and|or|unlikely|ruled out|suspect|recommended against)\b|[?？]/.test(finding))return "";
+  const sized=finding.match(/^(.+\b(?:tire|sidewall|bubble|bulge|cut|damage|tear|scuff|puncture))(?: [a-z0-9]+){0,6} (?:p|lt)?\d{3} \d{2}z?r\d{2}(?: \d{2,3}[a-z])?$/);
+  if(sized)finding=sized[1];
+  finding=finding.replace(/^tire (?:has |with |due to |for )?(?:a )?sidewall /,"sidewall ")
+   .replace(/^(tire|sidewall) (?:has|with|due to|for|is) (?:a )?/,"$1 ")
+   .replace(/^(?:a )?(.+?) (?:in|on) (?:the )?(?:tire )?(tire|sidewall)$/,"$2 $1");
+  if(/^(?:tire|sidewall) (?:bulge|bubble|bump|blister|bulging|lump|swelling)$/.test(finding)||
+     /^(?:bulging|bulged) (?:tire|sidewall)$/.test(finding))return "bulge";
+  if(/^sidewall (?:damage|damaged|cut|tear|split|crack|cracks|cracking|cracked|torn|gouge|puncture|punctured|scuff|scrape|abrasion|slash|exposed cords)$/.test(finding)||
+     /^(?:cut|damaged|torn|punctured|cracked|split) (?:tire )?sidewall$/.test(finding))return "sidewall";
+  return "";
+ }
  return q=>{
+  const damage=tireFinding(q);
+  if(damage)return damage;
   if(/^(?:replace|r&r|remove and replace) (?:the )?(?:leaking |cracked )?(?:engine )?(?:rad|radiator)(?: assembly)?(?: (?:due to )?(?:leak|leaking))?$/.test(q))return "rad";
   // A recommendation must explicitly name the refrigerant work. Symptoms,
   // leak checks and general A/C service notes do not identify a recharge.
@@ -2205,7 +2330,7 @@ const componentRepair=(()=>{
    .replace(/^cv (?:inner|outer) /,"cv ")
    .replace(/^cv (?:axle|joint) (?:inner|outer) boots?$/,"cv boot");
   const key=names.get(part.replace(/^wheel brg$/,"wheel bearing"));
-  return key==="acr"||key==="psf"?"":key||"";
+  return ["acr","psf","bulge","sidewall"].includes(key)?"":key||"";
  };
 })();
 // Keep invalid edits out of the field. Don't salvage digits from a mixed

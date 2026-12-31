@@ -273,6 +273,7 @@ html,body{margin:0;background:#f5f4ee}button,select,.cursor-interaction{cursor:p
 /* The public directory and selected-service guides share the same reader. */
 #lane-example #ln-count{font-size:14px;font-variant-numeric:tabular-nums;min-width:66px;text-align:center;color:#455464;font-weight:650}
 #lane-example #ln-heading:focus{outline:none}
+#lane-example #ln-safety{margin:0 0 18px;padding:13px 16px;border-inline-start:4px solid #b63527;background:#fff0eb;color:#762117;border-radius:6px 13px 13px 6px;font-size:clamp(15px,1.6vw,17px);font-weight:650;line-height:1.45;text-wrap:pretty}
 #lane-example #ln-directory{min-width:0}
 #lane-example .ln-finder{display:flex;flex-direction:column;gap:12px}
 #lane-example .ln-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
