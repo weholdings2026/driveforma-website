@@ -1,6 +1,7 @@
 {
   "overlay": {
-    "pricing.html": "c4472b1e4066fd26160420eab50e9c8789ad6a26f5afd5891b9e440bc2e582d0"
+    "pricing.html": "7a981f4c1a137021290ba1f815d15320c61dce31df5ea0e0680f1b5d729cfb4b",
+    "terms.html": "a3ea6a93599fc4e0dc0f868b40d39bf4362ac82b27e97c4d2cf2ad76e6271a5c"
   },
   "published": {
     "404.html": "6456005bc66bd9800b433f966b51594dfe6971770d64bdc8df04d86e1019486c",
@@ -205,7 +206,7 @@
     "policy-shortcuts.css": "9c75bbf89396673be5c3178243bd9f51904e6667b8bd560197299f3bdd64902f",
     "presentation-app-v160.css": "18c21967e458a381127e91eba2a952b48429da390a3ead8eb06c37bad13b0290",
     "presentation-header-v123.css": "0333b2ca98ed961662a4a1018c3fd20a221a4fcd8eaf44ae3873ed0373b543c6",
-    "pricing.html": "c4472b1e4066fd26160420eab50e9c8789ad6a26f5afd5891b9e440bc2e582d0",
+    "pricing.html": "7a981f4c1a137021290ba1f815d15320c61dce31df5ea0e0680f1b5d729cfb4b",
     "privacy.html": "66ff879e832a58acfb428fdf9a77e035901354a9174f0dcbf661d84395fe851f",
     "refinements-v3.css": "7825eeb0f5e770fb1a7a88c205472277dffac20b04de4df1ef8660ae472e661c",
     "revision-assets-v101/followup-closing-screen.webp": "33c2693b60ad1edc91b898ed84d8e40f19c52973e523ecb8a45161607e5a0ba0",
@@ -289,7 +290,7 @@
     "teams-staff-v118.js": "281d85f82a74144fd2d25ca59741f548af1cc5f360b1923760235573c4b399fc",
     "teams-v103.css": "379f3bc3487c8a8e60a64c2720a1640da1a6a3f33c3d5fbc2aab0c4d958a33a5",
     "teams-v103.js": "a2f5ec01c6796938a45b766bb02aa1855b2ffa3c9509ae934b12acde6814c547",
-    "terms.html": "f93b1f3ecce3030fb57d388eab1d1c7c1d6d435cc9d6ac82d42387dfe7e10e13",
+    "terms.html": "a3ea6a93599fc4e0dc0f868b40d39bf4362ac82b27e97c4d2cf2ad76e6271a5c",
     "type-scale-v14.css": "e4723fbc00f009b8e395ed4af4572f3ab483c23e44a0c360a65ecf603e8d3c08",
     "typography-refinement.css": "249972167d7f3b1878f9767d5d81eac6d917312176d7927a0439e6fe706cde7b",
     "v7-polish.css": "217acbf19ea83b93293e35c5efcd71e5f945a9d8c2aaa4e37fe59a5ee857b879",
