@@ -744,6 +744,45 @@ function draw(item,lang,oilMode="flush"){
    tags([23,24,46,54],[411,108,379,82]);
  }
 
+ if(k==="psf"){
+  // Reservoir to pump, pressure line to the steering valve, return to the reservoir.
+  const hose=d=>glint(d,ink,14)+glint(d,"#704324",8)+flows(d,gold,5);
+  const reservoir=box(61,31,51,22,5,rim)+
+   path("M52 48H120Q132 48 132 63V106Q132 123 115 123H58Q41 123 41 106V63Q41 48 52 48Z","#dfeaff",ink,4)+
+   path("M47 79Q64 74 86 79T126 79V105Q126 117 114 117H59Q47 117 47 105Z",oil,"#eb8835",1.6)+
+   motion(glint("M53 84Q66 80 82 84","#fff2b5",2.5),"wave")+
+   glint("M50 66V61Q50 56 57 56H109",white,4)+glint("M51 93V104Q51 111 58 111",white,3)+
+   glint("M100 67H120M100 99H120",dark,3.4)+rep(3,i=>glint("M112 "+(75+8*i)+"H120",dark,2))+
+   box(54,19,65,24,6,rub,ink,3.5)+rep(8,i=>glint("M"+(62+7*i)+" 25v11",sil,2.5))+
+   [62,103].map(y=>box(129,y-8,11,16,2,metal,ink,2.3)).join("");
+  const pump=box(160,89,60,23,5,metal)+box(194,114,19,16,4,metal)+
+   dot(203,85,39,rim,ink,4)+dot(203,85,32,rub,ink,3)+
+   spin(203,85,6,radial(203,85,6,box(198,58,10,20,4,violet,ink,2))+
+   dot(203,85,13,metal,ink,2.6)+hex(203,85,8))+
+   glint("M176 65Q187 49 209 51",white,2.6);
+  const wheel=group(dot(0,0,48,none,ink,18)+dot(0,0,48,none,rub,11)+
+   glint("M-43 -13A45 45 0 0 1 34 -30","#98aacb",3)+
+   path("M-44 -10Q0 -3 44 -10V3L22 9L10 41H-10L-22 9L-44 3Z",metal,ink,3.5)+
+   glint("M0 19V39",dark,6)+dot(0,0,20,rub,ink,3)+dot(0,0,11,violet,ink,2.6)+
+   glint("M-5 -5Q0 -9 5 -5",white,2),"translate(350 78)");
+  const boot=group(path("M0 -20L-47 -10V10L0 20Z",rub,ink,3)+
+   rep(5,i=>box(-44+i*9,-12-i*2,9,24+i*4,4,rub,ink,2.3)+glint("M"+(-40+i*9)+" "+(-7-i*2)+"v6",sil,2.2)));
+  const rack=box(19,187,402,14,5,metal)+[21,419].map(x=>dot(x,194,11,rim)+hex(x,194,6)).join("")+
+   group(boot,"translate(101 194)")+group(boot,"translate(339 194) scale(-1 1)")+
+   box(97,171,246,46,10,metal,ink,4)+glint("M110 176H268",white,2.7)+
+   box(116,180,148,28,5,oil,ink,2.6)+
+   motion(box(110,189,160,10,3,metal,ink,2)+box(181,180,17,28,3,violet,ink,2.4),"wave")+
+   [98,256,326].map(x=>box(x,168,15,52,4,rim,ink,3)+glint("M"+(x+5)+" 173v12",white,2.2)).join("")+
+   path("M271 151L293 136L322 157L317 203Q316 216 303 216H282Q269 216 269 201Z",metal,ink,3.5)+
+   dot(293,192,18,rub)+dot(293,192,12,violet,ink,2.3)+hex(293,192,7);
+  art=hose("M133 103H172")+hose("M203 124Q203 138 217 138H242Q254 138 254 151Q254 160 269 160H285")+
+   hose("M291 150L276 137Q267 129 267 116V45Q267 22 242 22H167Q148 22 148 42V50Q148 62 132 62")+
+   arrow(154,103,0,white,.76)+arrow(235,138,0,white,.76)+arrow(267,78,-90,white,.78)+arrow(188,22,180,white,.78)+
+   reservoir+pump+pipe("M290 155L347 84",15)+
+   group(box(-12,-14,24,28,5,rim)+glint("M-10 -6H10M-10 6H10",sil,3),"translate(303 139) rotate(39)")+
+   wheel+rack+pal(66,153,.64,true)+tags([24,36,62,73],[378,232,317,205]);
+ }
+
  const desc=(item.names[lang]+" · A — "+item.tags[0][lang]+" · B — "+item.tags[1][lang]).replaceAll("&","&amp;");
  return `<svg class="ln-mechanism" role="img" aria-label="${desc}" viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><title>${desc}</title>${defs}${e(219,235,159,12,'#0d142b',none,0,'opacity=".52"')}${star(27,152,6)}${star(412,131,5,lilac)}${star(335,21,5)}${star(102,231,5,ice)}${art}</svg>`;
 }

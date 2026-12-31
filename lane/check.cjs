@@ -2266,7 +2266,7 @@ async function tests(files,origin="https://preview.example"){
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
    ok(!h("client").hidden&&h("home").hidden&&h("person").hidden&&h("foot").hidden,"example without customer");
-   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 48"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
+   ok(active()===serviceButtons()[0].value&&h("count").textContent==="1 / 49"&&h("art").innerHTML.includes(apiNames.get(active())[l])&&!h("pager").hidden,"library opens at first menu item");
    ok(h("guide").textContent===["Service library","保養項目一覽","保养项目一览"][l],"library labelled");
    home.window.location.hash="";home.window.hashchange();
    ok(!h("home").hidden&&h("client").hidden&&h("title-start").textContent.includes(cn),"return from sample");
@@ -2399,7 +2399,7 @@ async function tests(files,origin="https://preview.example"){
  ok(!direct.window.LaneLights&&!direct.get("ln-client").hidden,"customer links skip dashboard JavaScript");
  for(const hash of ["#sample","#sample-sp-tc","#sample-cf-sc","#services","#services-sc","#services-tc"]){
   home.window.location.hash=hash;home.window.hashchange();
-  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===48,"compatible "+hash);
+  ok(h("shell").className==="client lane-library"&&h("person").hidden&&serviceButtons().length===49,"compatible "+hash);
   const names=new Set();
   for(const option of serviceButtons()){
    option.onclick();
@@ -2407,7 +2407,7 @@ async function tests(files,origin="https://preview.example"){
    for(const id of ["what","why","benefit","wait"])ok(h(id).textContent.length>=15,"service explanation "+id+" "+option.value);
    names.add(option.textContent);
   }
-  ok(names.size===48,"unique library items");
+  ok(names.size===49,"unique library items");
  }
  home.window.location.hash="#services";home.window.hashchange();
  ok(active()===serviceButtons()[0].value,"plain service URL starts at first menu item");
@@ -2424,6 +2424,7 @@ async function tests(files,origin="https://preview.example"){
  home.click("ln-next");ok(active()==="db"&&h("shift").hidden&&!h("shift-text").textContent,"no transmission carryover");
  go("#services");
  ok(filter("driveline")==="bo,ax,cj,fd,rd,at,mt"&&sectionTitles()==="Driveline","filter by category");
+ for(const q of ["PSF","power steering fluid","P/S fluid flush","steering fluid","軚油","转向助力油","파워 스티어링 오일"])ok(filter(q)==="psf","steering fluid search "+q);
  for(const [q,items] of [["A/C","acr,cf,ac"],["A/C service","acr,ac"],["AC recharge","acr"],["A/C recharge","acr"],["refrigerant","acr"],["evaporator","ac"],["Climate control service","ac"],["cooling system","co,rad"],["radiator flush","co"],["rad","rad"],["冷卻系統","co,rad"],["냉매 충전","acr"]])ok(filter(q)===items,"service search "+q+" returned "+filter(q));
  for(const q of ["A/C evaporator cleaning","AC cleaning","Climate control","冷氣蒸發器清潔","空调蒸发器清洁","에어컨 증발기 세척"]){
   ok(filter(q)==="ac"&&serviceButtons()[0].textContent==="Climate control service","climate service label for "+q);
@@ -2435,19 +2436,19 @@ async function tests(files,origin="https://preview.example"){
   ok(filter(q)==="of","find the oil flush guide by "+q);
   ok(serviceButtons()[0].textContent==="Engine Oil Flush","consistent result for "+q);
  }
- ok(filter("")==="acr,cf,ac,al,ba,bc,kf,st,bf,fm,rm,fr,rr,bs,co,rad,bo,ax,cj,fd,rd,at,mt,db,bt,oc,of,sp,ef,me,ma,tb,lb,wi,bj,lc,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
+ ok(filter("")==="acr,cf,ac,al,ba,bc,kf,st,bf,fm,rm,fr,rr,bs,co,rad,bo,ax,cj,fd,rd,at,mt,db,bt,oc,of,sp,ef,me,ma,tb,lb,wi,bj,lc,psf,sh,sl,te,uc,be,tr,ti,ro,vs,wa,wb,wh","component order");
  for(const [q,keys] of [["cca","ba"],["br","bf,fm,rm,fr,rr,bs"],["BR f","bf,fm,fr,bs"],["br fr","fm,fr"],["br rear mach","rm"],["front pad replace","fr"],["車削","fm,rm"],["brake fl","bf"],["sp","sp"],["spark pl","sp"],["diff","fd,rd"],["rear   diff","rd"],["Diff re","rd"],["diff fluid","fd,rd"],["MAF","ma"],["ti re","te,be,tr,ti,vs,wh"],["tyre repai","be,tr"],["rear shocks","sh"],["front shocks","sh"],["shock absorber replacement","sh"],["suspension shock","sh"],["前避震器","sh"],["后减振器","sh"],["앞 쇼크","sh"],["valve stems","vs"],["bead seal","be"],["adjust toe","wa"],["胎唇","be"],["气门嘴","vs"],["뒤 쇼크","sh"],["迫力","bf,fm,rm,fr,rr,bs"],["煞車","bf,fm,rm,fr,rr,bs"],["刹车","bf,fm,rm,fr,rr,bs"],["火花塞","sp"],["差速器","fd,rd"],["LCA","lc"],["upper control arm","uc"],["rear lower control arm","lc"],["control arms","lc,uc"],["control arm bushing","lc,uc"],["suspension bushings","lc,uc"],["bushing","lc,uc"],["torn bushing","lc,uc"],["lower control arm bushings","lc"],["upper arm bushing","uc"],["LCA bushing","lc"],["UCA bushing","uc"],["襯套","lc,uc"],["衬套","lc,uc"],["부싱","lc,uc"],["sway bar bushing",""],["sway bar links","sl"],["upper ball joint","bj"],["tie rod ends","te"],["CV axle","ax"],["axles","ax"],["axle boots","bo"],["outer CV joint","cj"],["hub bearing","wh"],["下擺臂","lc"],["上摆臂","uc"],["등속조인트 부트","bo"],["radiator","rad"],["rad","rad"],["radiator flush","co"],["散熱器","rad"],["水箱","rad"],["散热器","rad"],["라디에이터","rad"],["unlikely",""]]){
   ok(filter(q)===keys,"search "+q+" returned "+filter(q));
  }
  ok(!h("empty").hidden,"no results");
- home.click("ln-clear");ok(serviceButtons().length===48&&h("empty").hidden,"restore directory");
+ home.click("ln-clear");ok(serviceButtons().length===49&&h("empty").hidden,"restore directory");
  filter("sp");h("search").onkeydown({key:"Enter",isComposing:true,preventDefault(){}});
  ok(h("art").innerHTML.includes(apiNames.get("acr")[0]),"ignore IME composition");
  h("search").onkeydown({key:"Enter",preventDefault(){}});
  ok(active()==="sp"&&h("art").innerHTML.includes("Spark plug"),"enter selects first result");
  languageChoice(h("langs"),1);ok(active()==="sp"&&serviceButtons()[0].textContent==="火花塞","language keeps search and choice");
  h("search").onkeydown({key:"Escape",preventDefault(){}});
- ok(serviceButtons().length===48,"escape clears search");
+ ok(serviceButtons().length===49,"escape clears search");
  for(const code of apiNames.keys()){
   home.window.location.hash="#services-"+code+"-sc";home.window.hashchange();
   const target=["fb","rb"].includes(code)?"bs":code;
@@ -2599,11 +2600,11 @@ async function tests(files,origin="https://preview.example"){
  const brakeGroup=g("choices").children.find(group=>group.children[0].textContent==="Brakes");
  ok(brakeGroup.children[1].children.map(x=>x.children[0].value).join()==="bf,fm,rm,fr,rr,bs","fluid, combined service and four repairs");
  const byGroup=Object.fromEntries(g("choices").children.map(block=>[block.children[0].textContent,block.children[1].children.map(n=>n.children[0].value).sort().join()]));
- for(const [name,ids] of [["A/C & cabin air",["ac","acr","cf"]],["Battery & electrical",["al","ba","bc","kf","st"]],["Brakes",["bs","fm","rm","fr","rr","bf"]],["Cooling system",["co","rad"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Engine",["db","bt","oc","of","sp"]],["Intake & emissions",["ef","ma","me","tb"]],["Lights & wipers",["lb","wi"]],["Suspension & steering",["sh","lc","uc","bj","sl","te"]],["Tires & wheels",["ti","tr","ro","wb","wa","vs","be","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
+ for(const [name,ids] of [["A/C & cabin air",["ac","acr","cf"]],["Battery & electrical",["al","ba","bc","kf","st"]],["Brakes",["bs","fm","rm","fr","rr","bf"]],["Cooling system",["co","rad"]],["Driveline",["fd","rd","at","mt","ax","bo","cj"]],["Engine",["db","bt","oc","of","sp"]],["Intake & emissions",["ef","ma","me","tb"]],["Lights & wipers",["lb","wi"]],["Suspension & steering",["sh","lc","uc","bj","sl","te","psf"]],["Tires & wheels",["ti","tr","ro","wb","wa","vs","be","wh"]]])ok(byGroup[name]===ids.sort().join(),"service group "+name);
  click("new");check("at");check("mt");ok(g("preview").href.endsWith("#2EXXXXzM1"),"one transmission type per guide");
  g("paste").value="ATF, MTF, cabin air filter";click("import");
  ok(g("total").textContent==="1"&&!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXK1"),"conflicting transmissions require review");
- ok(!api.decodeGuide("#2EXXXXzTzM2")&&!api.decodeGuide("#2EXXXXzZ1"),"reject conflicts and undefined codes");
+ ok(!api.decodeGuide("#2EXXXXzTzM2")&&!api.decodeGuide("#2EXXXXzZ1")&&!api.decodeGuide("#2EXXXXyZ1"),"reject conflicts and undefined codes");
  click("new");check("bs");
  ok(g("preview").href.endsWith("#2EXXXXU1")&&api.decodeGuide("#2EXXXXU1").items.has("bs"),"combined service");
  const both=run("index.html","#2EXXXXU1");
@@ -2707,7 +2708,12 @@ async function tests(files,origin="https://preview.example"){
   g("paste").value=s+", A/C recharge";click("import");
   ok(g("matching").hidden&&g("preview").href.endsWith("#2EXXXXQI2"),"cleaning and recharge are distinct "+s);
  }
+ for(const note of ["Low power steering fluid","Check power steering fluid level","Power steering pump replacement","EPS warning","Declined PSF service","Power steering fluid leak","Power steering rack replacement","Check PSF"]){
+  g("paste").value=note+", HOF";click("import");
+  ok(!g("matching").hidden&&g("preview").href.endsWith("#2EXXXXO1"),"no assumed steering fluid service "+note);
+ }
  const chassisCases=[
+  ["psf","yP","PSF","power steering fluid","Power steering flush","P/S fluid flush","P/S flush","PSF exchange","replace power steering fluid","perform power steering fluid service","更換軚油","转向助力油","파워 스티어링 오일 교환"],
   ["acr","I","A/C recharge","AC recharge","Refrigerant recharge","Recharge A/C","Evacuate and recharge the A/C system","A/C evac & recharge","AC re-gas","air conditioning recharge","perform a/c recharge","evac & recharge","加雪種","空调加氟","에어컨 가스 충전"],
   ["lc","zL","Replace left rear lower control arm assembly","Replace both front lower control arms","R&R RR LCA","Replace LF lower control arm due to a torn bushing","Rear lower control arm","LF and RF LCAs","lower wishbone"],
   ["uc","zU","Front upper control arms","UCA","LR upper arm replacement","R&R right rear upper control arm","Replace both upper arms for torn bushings"],
@@ -2755,8 +2761,20 @@ async function tests(files,origin="https://preview.example"){
   const selectedRepairs=run("index.html","#2"+lang+"XXXXzLzUzDzXzFzQ6");
   ok(serviceButtons(selectedRepairs.get("ln-list")).map(b=>b.value).join()==="bo,ax,cj,lc,bu,uc","shared repair guides "+lang);
  }
+ g("paste").value="PSF, A/C recharge";click("import");
+ ok(g("matching").hidden&&g("preview").href.endsWith("#2EXXXXIyP2"),"PSF customer link alongside existing service");
+ for(const [l,lang] of [..."ETSK"].entries()){
+  const item=api.catalog.find(c=>c.key==="psf");
+  const library=run("index.html","#services-psf"+["","-tc","-sc","-ko"][l]);
+  const client=run("index.html","#2"+lang+"XXXXIyP2");
+  client.click("ln-next");
+  for(const page of [client,library]){
+   ok(page.get("ln-art").innerHTML.includes(item.names[l])&&page.get("ln-what").textContent.includes("EPS"),"steering guide and electric exclusion "+lang);
+   ok(page.get("ln-why").textContent===item.why[l]&&page.get("ln-benefit").textContent===item.benefit[l],"inspection and exchange explained "+lang);
+  }
+ }
  const allJobs={lang:0,year:"",model:"",items:new Map(api.catalog.filter(c=>!["bt","fb","rb","fm","rm","mt"].includes(c.key)).map(c=>[c.key,"i"]))};
- ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===45,"full guide including extra brake service");
+ ok(api.decodeGuide(api.encodeGuide(allJobs))?.items.size===46,"full guide including extra brake service");
  let n=0;for(const lang of [0,1,2,3])for(const model of ["",...Object.keys(api.models)])for(const c of api.catalog)for(const reason of ["","i","t","k"]){
    const input={year:model?"2025":"",model,lang,items:new Map([[c.key,reason]])};
    const hash=api.encodeGuide(input);
@@ -2767,7 +2785,7 @@ async function tests(files,origin="https://preview.example"){
      const test=run("index.html",hash),art=test.get("ln-art").innerHTML;
      const text=id=>test.get("ln-"+id).textContent;
      ok(!test.get("ln-signs").open&&!text("symptoms-title").includes("What you might notice"),"symptoms are secondary "+c.key);
-     if(["al","bf","oc","of","co","ti","wb","rad"].includes(c.key))ok(/stop safely|pull over|停車|停车|정차|멈추|세우/i.test(text("wait")),"visible safety "+c.key+" "+lang);
+     if(["al","bf","oc","of","co","ti","wb","rad","psf"].includes(c.key))ok(/stop safely|pull over|停車|停车|정차|멈추|세우/i.test(text("wait")),"visible safety "+c.key+" "+lang);
      ok(text("symptoms").length>=(lang?20:60)&&!text("symptoms").includes("undefined"),"symptoms "+c.key+" "+lang);
      ok(test.get("ln-shift").hidden===!["at","mt"].includes(c.key),"shift advice only on transmissions");
      if(c.key==="at"||c.key==="mt")ok(text("shift-text").includes(["flush","沖洗","冲洗","세척"][lang])&&text("shift-text").includes(c.key==="at"?["filter","濾芯","滤芯","필터"][lang]:["synchronizer","同步環","同步环","동기화 링"][lang]),"what a fluid service can fix");
@@ -2841,6 +2859,13 @@ async function tests(files,origin="https://preview.example"){
  ok(mp&&db&&db.rows.length>500&&db.profiles.length>80,"planner data");
  const findRow=(yr,name,predicate=()=>true)=>db.rows.find(v=>v.year===yr&&v.model===name&&v.verified&&predicate(v));
  const spec=(...args)=>db.profiles[findRow(...args).profile];
+ for(const [y,m] of [[2005,"Tribute"],[2006,"MPV"],[2005,"Mazda3"],[2013,"Mazda3"],[2015,"Mazda5"],[2013,"Mazda6"],[2015,"CX-9"],[2012,"CX-7"],[2015,"MX-5"],[2013,"Mazdaspeed3"],[2007,"Mazdaspeed6"]]){
+  ok(spec(y,m).powerLevel?.join()==="8000,4","Canadian steering fluid check "+y+" "+m);
+ }
+ for(const y of [2005,2006,2007,2008,2009,2010])ok(spec(y,"B-Series").powerLevel?.join()==="0,6","semiannual steering fluid level "+y);
+ for(const [y,m] of [[2008,"Tribute"],[2009,"Tribute"],[2010,"Tribute"],[2011,"Tribute"],[2013,"CX-5"],[2014,"Mazda3"],[2016,"MX-5"],[2016,"CX-9"]]){
+  ok(!spec(y,m).powerLevel,"electric steering has no fluid "+y+" "+m);
+ }
  const fractional=mp.calc([7500,7.5],12000,month0,month0+9);
  ok(fractional.lastMonth===month0+7.5&&fractional.dueDate===month0+15&&fractional.dueKm===15000,"preserve 7.5-month service cycles");
  const early=mp.calc([3750,3.75],100,month0,month0+3,{km:50,month:month0});
@@ -2873,6 +2898,8 @@ async function tests(files,origin="https://preview.example"){
   if(!v.verified){ok(v.profile<0,"no fallback "+id);continue}
   const profile=db.profiles[v.profile];
   ok(profile&&profile.brakes,"profile "+id);
+  if(v.year===2012&&v.model==="Mazda3")ok(profile.powerLevel?.join()==="8000,4","including SKYACTIV "+id);
+  if(v.model==="Tribute"&&v.year>=2008||v.model==="CX-5")ok(!profile.powerLevel,"no fluid reminder "+id);
   if(/^(?:2\.5|3\.3)L .*Turbo/.test(v.engine))ok(profile.plug===commonTurbo,"shared plug rule "+id);
   if(v.plugReview)ok(profile.plug===commonTurbo&&v.plugReview===48&&v.sources.some(s=>/maintenance.*pdf/.test(s)),"service menu "+id);
   if(profile.beltCheck){
@@ -3050,6 +3077,16 @@ async function tests(files,origin="https://preview.example"){
   if(market!=="CA")choose("market",market);
   choose("year",year);choose("make",brand);choose("model",model);
  };
+ for(const [y,m,fluid] of [["2011","Mazda3",true],["2008","Tribute",false]]){
+  startPlan("CA",y,"Mazda",m);choose("trim","GX");
+  for(const k of ["engine","gear","drive"]){
+   const n=control(k);
+   if(n&&!n.value)choose(k,n.children.find(o=>o.value).value);
+  }
+  setOdo("23500");schedule();
+  ok(hasText(y+" "+m)&&hasText("Power steering fluid level")===fluid,"steering inspection shown only where specified "+y+" "+m);
+  ok(Boolean(query(n=>n.href==="#services-psf"))===fluid&&!query(n=>n.id==="mx-psf"),"explain the level check without scheduling an exchange "+m);
+ }
  startPlan("US","2023","Mazda","CX-9 4WD");setOdo("1000","mi");schedule();
  ok(/United States \(Schedule 1\) · Every 7,500 mi or 12 months.*Canada.*8,000 km or 6 months/.test(crossText("oil")),"US first and Canadian comparison");
  ok(crossText("oil").includes("7,500 mi")&&!crossText("oil").includes("16,000 km"),"US clock keeps miles");

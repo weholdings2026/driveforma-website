@@ -107,6 +107,31 @@ The public directory and advisor checklist use the same ten groups in `serviceSe
 
 Recharge depends on findings or a repair that opened the system. Never generate a mileage or age reminder for it. Only import an explicit recharge recommendation. Keep symptoms, inspections and leak tests for advisor review. See [EPA refrigerant recovery, charging and leaks](https://www.epa.gov/mvac/options-recharging-your-air-conditioner), [HELLA A/C checks](https://www.hella.com/techworld/en/technical/car-air-conditioning/car-air-conditioning/) and [Mazda windshield defogging](https://www.mazda.ca/en/digital-owners-manual/2021/mazda3/contents/06010403.html).
 
+## Power steering fluid
+
+The Suspension & steering entry uses #services-psf and yP. The y prefix extends the existing link codes without renumbering any service. PSF, P/S fluid and power steering fluid exchange refer to the same guide. An inspection, low level, warning, leak or pump repair needs advisor review before selecting an exchange.
+
+The powerLevel rule is a level inspection only. Link it to the explanation under What’s included. Hydraulic and electrohydraulic systems use fluid. Fully electric steering has no reservoir. Never infer a change interval from a level check or from the engine type.
+
+### Canadian Mazda sources
+
+Each vehicle’s first source in public/mazda.js links to its manual or Canadian schedule. These are the one-based PDF pages for the Schedule 2 fluid inspection, every 8,000 km or four months, whichever comes first. The owner checks also apply at oil changes, including the shorter oil cycle for the 2005 Mazdaspeed MX-5.
+
+| Model | Years | Inspection pages in year order |
+| --- | --- | --- |
+| CX-7 | 2007–2012 | 303, 299, 343, 389, 400, 400 |
+| CX-9 | 2007–2015 | 379, 5, 421, 467, 486, 486, 475, 483, 484 |
+| MX-5 | 2005–2015 | 223, 275, 295, 289, 333, 335, 340, 344, 336, 339, 334 |
+| Mazda3 | 2005–2013 | 235, 254, 281, 275, 293, 368, 380, 390, 473 |
+| Mazda5 | 2006–2010, 2012–2015 | 252, 254, 269, 268, 274, 325, 338, 339, 340 |
+| Mazda6 | 2005–2013 | 255, 273, 271, 5, 349, 403, 407, 406, 405 |
+| Mazdaspeed3 | 2007–2013 | 281, 275, 293, 5, 380, 390, 473 |
+| Mazdaspeed6 | 2006–2007 | 259, 261 |
+
+The 2005–2010 B-Series owner checks call for at least two checks per year. The planner spaces them six months apart. See PDF pages 200, 210, 214, 219, 234 and [245](https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/b-series/2010_b-series_manual_en_optimized.pdf#page=245) respectively.
+
+For 2008–2011 Tribute models, the steering chapter specifies electric assist with no fluid reservoir. This overrides the generic checklist. See PDF pages [172](https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/tribute/2008_tribute_manual_en_optimized.pdf#page=172), 192, 202 and [201](https://www.mazda.ca/globalassets/mazda-canada/en/pdf/manuals/vehicles/tribute/2011_tribute_manual_en_optimized.pdf#page=201) respectively. Preserve the hydraulic checks for 2005 and 2006.
+
 ## Engine radiator
 
 Radiator replacement uses `zP` and `#services-rad`. Show it after inspection only. A radiator flush belongs to coolant service. Hoses, fans, caps and unconfirmed leaks need review. Keep this guide out of recurring intervals and electric drive coolant schedules.

@@ -255,9 +255,9 @@ window.LanePlanner=(()=>{
   "检查气门间隙异响", "밸브 간극 이상 소음 점검"
  ],
  "powerLevel": [
-  "Check power steering fluid",
-  "檢查動力轉向油",
-  "检查动力转向液", "파워 스티어링 오일 수위 점검"
+  "Check power steering fluid level",
+  "檢查動力轉向油油位",
+  "检查动力转向液液位", "파워 스티어링 오일 수위 점검","psf"
  ],
  "cooling": [
   "Inspect cooling system and hoses",
@@ -1285,6 +1285,12 @@ window.LanePlanner=(()=>{
    const block=el("div","","mx-checks");
    block.append(el("strong",terms[x.id][lang]),note(cadence(x)));
    showComparison(block,x);details.append(block);
+  }
+  if(checks.some(x=>x.id==="powerLevel")){
+   const item=el("div","","mx-checks");
+   if(row.year===2005&&row.model==="MX-5"&&row.engine==="1.8L Turbo I4")item.append(note(t("Also check the fluid level at each earlier oil change.|如提早更換機油，每次換油時也要檢查轉向油油位。|如提前更换机油，每次换油时也要检查转向液液位。|엔진 오일을 더 일찍 교환하는 경우에도 매번 조향 오일 양을 확인하세요.")));
+   item.append(link(t("Power steering fluid · Check or change?|動力轉向油要檢查還是更換？|动力转向液要检查还是更换？|파워 스티어링 오일 점검과 교환의 차이"),"#services-psf"+suffix(lang)));
+   details.append(item);
   }
   if(!rotation&&!row.code&&!profile.compatibleRotation)details.append(note(t("Tire rotation depends on wear and whether the tire setup allows it.|視乎輪胎磨損及輪胎配置是否適合，決定是否換位。|根据轮胎磨损情况及轮胎配置是否合适，决定是否换位。|타이어 위치 교환 여부는 마모 상태와 앞뒤 타이어의 규격 및 장착 방식에 따라 달라집니다.")));
   if(belt){
