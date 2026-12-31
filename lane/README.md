@@ -107,6 +107,19 @@ The public directory and advisor checklist use the same ten groups in `serviceSe
 
 Recharge depends on findings or a repair that opened the system. Never generate a mileage or age reminder for it. Only import an explicit recharge recommendation. Keep symptoms, inspections and leak tests for advisor review. See [EPA refrigerant recovery, charging and leaks](https://www.epa.gov/mvac/options-recharging-your-air-conditioner), [HELLA A/C checks](https://www.hella.com/techworld/en/technical/car-air-conditioning/car-air-conditioning/) and [Mazda windshield defogging](https://www.mazda.ca/en/digital-owners-manual/2021/mazda3/contents/06010403.html).
 
+## Tire bulge and sidewall damage
+
+The Tires & wheels group offers two independent guides in all four languages. They are inspection findings with no time or distance triggers.
+
+- **Tire bulge** uses #services-bulge and yB. Show the stop-driving warning before the illustration and lead a shared guide with this item. A confirmed outward sidewall bulge requires replacement even if the tire holds air.
+- **Tire sidewall damage** uses #services-sidewall and yS. Compare a scuff with a cut exposing cords. Explain when an inspection is needed and when replacement is necessary. Cross-link both pages in the public library.
+
+Only an explicit finding selects either item on import. A mount and balance heading can precede the finding. Ignore position and tire specification in the shared link. Keep puncture repair, balancing and general replacement as distinct jobs. Do not infer any of those from a bulge.
+
+- [Michelin Canada on tire bulges](https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-bulge-or-bubble)
+- [Michelin Canada on indentations, impact and cracks](https://www.michelin.ca/en/auto/learn/tire-damage/sidewall-problems/symptom-indentation)
+- [Continental on tire repair limits](https://www.continental-tires.com/tire-knowledge/tire-repair/)
+
 ## Power steering fluid
 
 The Suspension & steering entry uses #services-psf and yP. The y prefix extends the existing link codes without renumbering any service. PSF, P/S fluid and power steering fluid exchange refer to the same guide. An inspection, low level, warning, leak or pump repair needs advisor review before selecting an exchange.

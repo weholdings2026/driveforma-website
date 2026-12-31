@@ -270,7 +270,11 @@
  const compact=()=>window.matchMedia?.("(max-width: 819px)").matches||false;
  let matching=[],buttons=[],expanded=false;
  function idsForGuide(){
-  return sortedKeys.filter(k=>selected.items.has(k));
+  const ids=sortedKeys.filter(k=>selected.items.has(k));
+  // Lead shared recommendations with the stop-driving warning. Keep the
+  // full service directory alphabetical and leave link encoding alone.
+  if(!library&&selected.items.has("bulge"))return ["bulge",...ids.filter(k=>k!=="bulge")];
+  return ids;
  }
  function showList(open){
   expanded=open;
@@ -442,15 +446,18 @@
   const heading=item.names[l],accent=item.cut[l],at=heading.indexOf(accent);
   const colored=make("span","accent");colored.textContent=accent+(l===0?".":"");
   get("heading").replaceChildren(heading.slice(0,at),colored,heading.slice(at+accent.length));
+  const safety=get("safety");
+  safety.hidden=!item.safety;
+  safety.textContent=item.safety?.[l]||"";
   paint();set("first",item.tags[0][l]);set("second",item.tags[1][l]);
   const component=item.brakeService||active;
   const axle=["fd","fb"].includes(component)?"front":["rd","rb"].includes(component)?"rear":"example";
-  const caption=active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
+  const caption=item.caption||(active==="bs"?["All four wheels","四輪","四轮","네 바퀴 모두"]:
    active==="sh"?["Front or rear","前輪或後輪","前轮或后轮","앞쪽 또는 뒤쪽"]:
    active==="psf"?["Hydraulic steering assist","液壓轉向輔助","液压转向助力","유압식 조향 보조"]:
    active==="acr"?["Refrigerant service and cooling check","加注冷媒及測試製冷效果","加注制冷剂并检查制冷效果","냉매 충전 및 냉방 성능 확인"]:
    active==="rad"?["Radiator seam leak","水箱接縫滲漏","散热器接缝渗漏","라디에이터 이음부 누수"]:
-   active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle];
+   active==="of"?["Inside an oil passage","機油通道內部","机油通道内部","오일 통로 내부"]:labels[axle]);
   set("caption",caption[l]);
   set("what",item.what[l]);showBattery(l);
   const signs=get("signs");
@@ -466,8 +473,8 @@
   set("damper-title",active==="bt"?damperTitle[l]:"");
   set("damper-text",active==="bt"?damperText[l]:"");
   for(const key of ["why","benefit","wait"]){
-   set(key+"-title",key==="why"?serviceQuestions[active][l]:labels[key][l]);
-   set(key,(key==="why"?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
+   set(key+"-title",key==="why"?serviceQuestions[active][l]:key==="benefit"&&item.remedy?item.remedy[l]:labels[key][l]);
+   set(key,(key==="why"&&(!item.safety||selected.items.get(active)==="i")?labels.preambles[selected.items.get(active)][l]:"")+item[key][l]);
   }
   window.LanePlanner.topic(get("timing"),active,l,selected.year,models[selected.model]||"",library);
   get("continue").hidden=ids.length===1;

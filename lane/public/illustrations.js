@@ -783,6 +783,61 @@ function draw(item,lang,oilMode="flush"){
    wheel+rack+pal(66,153,.64,true)+tags([24,36,62,73],[378,232,317,205]);
  }
 
+ if(k==="bulge"){
+  // A fixed lump on the sidewall. Only the emphasis and the air arrows move.
+  const wheel=dot(108,133,99,rub,ink,4)+
+   radial(108,133,36,glint("M102 39l10 7","#7786a4",3)+glint("M103 36l11 7",ink,2.5))+
+   dot(108,133,86,rub,ink,2.8)+dot(108,133,70,none,"#627692",2)+
+   dot(108,133,62,metal,ink,4)+dot(108,133,54,ink,"#8094af",2.6)+
+   radial(108,133,5,path("M99 120L93 82Q108 76 123 82L117 120Z",rim,ink,2.3)+
+    glint("M100 86L104 114",white,2.6)+glint("M115 88L112 110","#56688b",3))+
+   dot(108,133,23,metal,ink,3)+radial(108,133,5,dot(108,117,3.7,dark,ink,1.6))+
+   dot(108,133,9,violet,ink,2.3)+glint("M103 130Q106 126 111 128",white,2.3);
+  const bubble="M137 58C156 55 158 38 178 38C204 39 219 64 209 86Q201 95 193 111";
+  const lump=glint(bubble,ink,8)+path(bubble+"C163 106 144 84 137 58Z",rub,none)+
+   glint(bubble,red,4)+glint("M171 49Q190 43 200 65","#e6efff",4)+
+   glint("M141 69Q156 97 186 104","#6e809f",3)+
+   motion(glint("M192 29l3 -10M208 38l9 -9M218 52l11 -3",gold,4),"light");
+  const shell="M229 120H254C282 120 281 64 329 64S376 120 404 120H426";
+  const cords="M231 149H291L305 143M231 137H279L299 130M231 161H287L300 164"+
+   "M425 149H367L355 155M425 137H376L360 130M425 161H375L361 166";
+  const detail=path(shell+"V176H231Z",rub,ink,4)+
+   glint("M243 126H260C286 126 287 71 329 71S369 126 398 126H416","#899aba",3)+
+   path("M283 133C298 118 297 85 329 85S360 118 375 133L354 147L363 155L344 175H312L296 160L307 150Z",blue,ink,3)+
+   path("M230 175H300L311 180H346L359 175H428V228H230Z","#204775",none)+
+   glint("M234 175H293L309 180M424 175H365L348 180",sil,4)+
+   glint(cords,ink,9)+glint(cords,gold,5)+
+   glint("M299 130l4 -6M299 130l8 -1M305 143l5 -5M305 143l5 3M355 155l-7 -1M355 155l-4 6M360 130l-5 -5M360 130l-6 2",white,2.5)+
+   motion(glint("M329 199V115",ice,5)+arrow(329,111,-90,white,1.3)+arrow(329,145,-90,white,1.3),"light");
+  const lens='<defs><clipPath id="ln-bulge-detail"><circle cx="329" cy="131" r="90"/></clipPath></defs>'+
+   dot(329,131,94,"#18263b",ink,4)+group(detail,"",'clip-path="url(#ln-bulge-detail)"')+
+   dot(329,131,91,none,lilac,4);
+  art=wheel+lump+path("M213 64L272 59M204 96L242 160",none,lilac,2.6,'stroke-dasharray="5 6"')+
+   lens+tags([110,25,173,73],[399,223,362,155]);
+ }
+
+ if(k==="sidewall"){
+  // The same shoulder, sidewall and rim at the same scale. Only the cut reveals radial cords.
+  const cut="M-63 121L-34 99L-39 98L-10 87L-4 89L11 81L13 84L53 78L38 91L44 92L19 105L11 104L-9 114L-15 112Z";
+  const mask='<defs><clipPath id="ln-sw-panel">'+box(-98,32,196,194,19,white,none)+'</clipPath><clipPath id="ln-sw-cut">'+path(cut,white,none)+'</clipPath></defs>';
+  const wheel=dot(0,211,170,rub,ink,4)+
+   rep(11,i=>group(path("M-13 42L-9 57L8 58L13 42Z",rub,ink,2)+glint("M-8 46H6L4 52",sil,1.7),"rotate("+(i-5)*9+" 0 211)"))+
+   dot(0,211,149,none,"#65779b",2.2)+dot(0,211,145,none,ink,2.6)+
+   dot(0,211,90,none,"#455779",2)+dot(0,211,84,none,ink,3)+
+   dot(0,211,79,metal,ink,3)+dot(0,211,74,none,white,2)+dot(0,211,68,rub,ink,3)+
+   radial(0,211,5,path("M-10 195L-21 147Q0 139 21 147L10 195Z",rim,ink,2.8)+glint("M-14 150L-6 188",white,2.3))+
+   dot(0,211,28,metal)+radial(0,211,5,hex(0,192,4.7))+dot(0,211,11,violet);
+  const scuff=path("M-65 120L-28 100L-49 105L-17 91L21 85L13 90L53 85L23 96L39 96L-14 109L-9 105L-45 118L-31 111Z","#79869c",none)+
+   glint("M-41 110L-4 96M-16 105L14 95M10 90L40 86M-50 118L-28 112","#aeb8cb",2.2)+
+   glint("M-54 108L-18 96M-31 111L3 100M6 94L28 89M2 103L12 101","#465572",1.7);
+  const damage=path(cut,"#131421",ink,7)+group(rep(13,i=>
+   group(glint("M0 61V145","#b89062",6)+glint("M-1 61V145",white,3),"rotate("+(i-6)*5+" 0 211)")),"",'clip-path="url(#ln-sw-cut)"')+
+   path(cut,none,ink,4)+motion(path(cut,none,red,2.5),"light");
+  const panel=(x,detail,color)=>group(box(-98,32,196,194,19,"#172238",ink,6)+
+   group(wheel+detail,"",'clip-path="url(#ln-sw-panel)"')+box(-98,32,196,194,19,none,color,2.5),"translate("+x+" 0)");
+  art=mask+panel(114,scuff,lilac)+panel(326,damage,gold)+tags([31,29,88,104],[409,29,351,92]);
+ }
+
  const desc=(item.names[lang]+" · A — "+item.tags[0][lang]+" · B — "+item.tags[1][lang]).replaceAll("&","&amp;");
  return `<svg class="ln-mechanism" role="img" aria-label="${desc}" viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><title>${desc}</title>${defs}${e(219,235,159,12,'#0d142b',none,0,'opacity=".52"')}${star(27,152,6)}${star(412,131,5,lilac)}${star(335,21,5)}${star(102,231,5,ice)}${art}</svg>`;
 }

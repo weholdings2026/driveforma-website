@@ -640,6 +640,12 @@ window.LanePlanner=(()=>{
     note(t("Compare the same test standard on the label and tester. CCA applies to a starting battery with a CCA rating. It does not measure the condition of a hybrid or EV traction battery.|標籤及測試儀須採用相同標準。CCA 適用於標有該額定值的起動電池，不能用來判斷混能車或電動車的動力電池狀況。|标签和测试仪须使用相同标准。CCA 适用于有该额定值的启动电池，不能用来判断混动或电动汽车的动力电池状况。|배터리 라벨과 측정기에 같은 시험 기준이 적용됐는지 확인하세요. 저온 시동 전류(CCA)는 CCA 등급이 표시된 시동용 배터리에만 적용됩니다. 이 수치로는 하이브리드차나 전기차의 구동 배터리 상태를 알 수 없습니다.")));
    cite(box,[["Virginia Tech · Kerley",studies.battery[1][0][1].replace("#page=14","#page=22")]]);target.append(box);
   }
+  if(library&&(key==="sidewall"||key==="bulge")){
+   const other=key==="bulge"?"sidewall":"bulge";
+   const label=key==="bulge"?t("See sidewall cuts and scuffs|查看胎側割傷及擦痕|查看胎侧割伤及擦痕|옆면의 베임과 긁힘 보기"):
+    t("See what a tire bulge looks like|查看輪胎鼓包的外觀|查看轮胎鼓包的外观|타이어 혹이 생긴 모습 보기");
+   target.append(link(label,"#services-"+other+suffix(l)));
+  }
   const references=serviceSources[key]||catalog.find(item=>item.key===key)?.sources;
   if(references&&!studies[key]){
    const box=el("details","","mx-evidence");
@@ -1548,12 +1554,12 @@ window.LanePlanner=(()=>{
    panel.append(diff);
   }
   // A leak or a measurement triggers these jobs. Never infer a due date from distance.
-  for(const id of ["sh","vs","be","wa","rad","acr"]){
+  for(const id of ["sh","vs","be","wa","rad","acr","bulge","sidewall"]){
    if(id==="rad"&&electric())continue;
    const item=catalog.find(entry=>entry.key===id),d=el("details");
    d.open=state.focus===id;
    const name=id==="wa"?t("Wheel alignment & toe adjustment|四輪定位及前束調整|四轮定位及前束调整|휠 얼라인먼트 및 토 조정"):item.names[lang];
-   d.append(el("summary",name),note(item.why[lang]),link(t("See the illustration|查看動畫|查看动画|그림으로 보기"),"#services-"+id+suffix(lang)));
+   d.append(el("summary",name),note((item.safety||item.why)[lang]),link(t("See the illustration|查看動畫|查看动画|그림으로 보기"),"#services-"+id+suffix(lang)));
    panel.append(d);
   }
   // Keep inspection-only guides compact and outside all recurring service rules.
