@@ -96,6 +96,9 @@ python3 apply_website_update.py --source "$previous" --output "$final" --release
 previous="$final"
 final="$release_tmp/v200"
 python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v200
+previous="$final"
+final="$release_tmp/v201"
+python3 apply_website_update.py --source "$previous" --output "$final" --release website-updates/v201
 test -s "$final/plans-v197.css"
 test -s "$final/plans-v195.css"
 test -s "$final/plans-v192.css"
@@ -122,4 +125,4 @@ test -s "$final/luxury-examples-v177/bmw-m5.webp"
 python3 lane/publish.py "$final"
 rm -rf -- public
 mv "$final" public
-printf 'DriveForma marketing website v200 ready.\n'
+printf 'DriveForma marketing website v201 ready.\n'
