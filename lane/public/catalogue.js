@@ -2416,7 +2416,19 @@ function batteryTest(d,language=d.lang){
  return {rated:+rated,tested:+tested,gap,percent,review:10*tested<7*rated||gap>=100,
   suffix:"c"+rated.padStart(4,"0")+tested.padStart(4,"0")};
 }
+// Version 3 uses a public directory key. Link text can never supply a vehicle name.
+function guideVehicle(ref,year){
+ if(!/^[0-9A-F]{12}$/.test(ref))return null;
+ const row=window.LaneAdvisorVehicles?.[ref];
+ if(!row||year&&!row[2].match(/../g).includes(year.slice(2)))return null;
+ return row;
+}
 function encodeGuide(d){
+ if(d.ref){
+   if(!/^[0-9A-F]{12}$/.test(d.ref)||d.model||d.year&&!/^20\d{2}$/.test(d.year))return "";
+   const body=encodeGuide({...d,year:"",ref:""});
+   return body?"#3"+body[2]+(d.year?d.year.slice(2):"XX")+d.ref+body.slice(7):"";
+ }
  const lng="ETSK"[d.lang],model=d.model||"XX",year=d.year||"";
  if(!lng||!d.items.size||serviceAlternatives.some(group=>group.filter(k=>d.items.has(k)).length>1)||model!=="XX"&&!Object.hasOwn(models,model))return "";
  if(year&&(!/^20[0-9]{2}$/.test(year)||model==="XX"))return "";
@@ -2429,6 +2441,14 @@ function encodeGuide(d){
 }
 
 function decodeGuide(hash){
+ const indexed=/^#3([ETSK])(XX|\d{2})([0-9A-F]{12})([a-zA-Z0-9]+)$/.exec(hash);
+ if(indexed){
+   const d=decodeGuide("#2"+indexed[1]+"XXXX"+indexed[4]);
+   if(!d)return null;
+   d.year=indexed[2]==="XX"?"":"20"+indexed[2];
+   d.ref=indexed[3];
+   return encodeGuide(d)===hash?d:null;
+ }
  const original=hash,readings=hash.match(/c(\d{4})(\d{4})$/);
  if(readings)hash=hash.slice(0,-9);
  if(!/^#2[ETSK](?:XX|\d{2})[A-Z0-9]{2}(?:[yz]?[A-Z][kti]?){1,99}[1-9][0-9]?$/.test(hash))return null;
@@ -2444,7 +2464,11 @@ function decodeGuide(hash){
  return encodeGuide(d)===original?d:null;
 }
 
-function vehicle(d){return [d.year,models[d.model]].filter(Boolean).join(" ")}
+function vehicle(d){
+ if(!d.ref)return [d.year,models[d.model]].filter(Boolean).join(" ");
+ const row=guideVehicle(d.ref,d.year);
+ return row?[d.year,row[0],row[1]].filter(Boolean).join(" "):"";
+}
 
 function vehicleHeading(d,lang){
  const value=vehicle(d);

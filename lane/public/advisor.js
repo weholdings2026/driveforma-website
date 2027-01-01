@@ -206,17 +206,17 @@ function draftFrom(data){
 }
 function safeVehicleText(raw){
  const value=clean(raw);
- return /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+'’()&\-]{0,39}$/u.test(value)&&
-   !/https?|www\.|[a-z0-9]{17}|\d{5}|(?:\d[ .-]*){7}/i.test(value)&&
+ return /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+'’()&,/\-]{0,89}$/u.test(value)&&
+   !/https?|www\.|\/\/|[a-z0-9]{17}|\d{5}|(?:\d[ .-]*){7}/i.test(value)&&
    !/[a-hj-npr-z0-9]{8}[0-9x][a-hj-npr-z0-9]{4}\d{4}/i.test(value.replace(/[ .-]/g,""))?value:"";
 }
 function advisorVehicle(d){
  if(!d.custom)return vehicle(d);
  return [d.year,safeVehicleText(d.make),safeVehicleText(d.other)].filter(Boolean).join(" ");
 }
-// Version 2 links only carry known Mazda codes. Free text is message-only.
+// Only directory matches and established Mazda codes can identify a car in a link.
 function shareable(d){
- return encodeGuide(d.custom?{...d,year:"",model:""}:d);
+ return encodeGuide(d.custom&&!d.ref?{...d,year:"",model:""}:d);
 }
 function sms(d,href){
  const first=clean(d.name).split(" ")[0],car=advisorVehicle(d);
@@ -261,27 +261,37 @@ function sms(d,href){
  const vin=$("vin"),make=$("make"),other=$("model-other"),picker=$("model");
  const {vehiclePattern,patternYear,decodePattern}=window.LaneVin;
  const normalized=s=>clean(s).toLowerCase().replace(/[^a-z0-9]/g,"");
- const makes=new Map([["mazda","Mazda"]]);
- function loadMakes(){
-   for(const market of Object.values(window.LaneVehicles||{})){
-     for(const year of Object.values(market)){
-       for(const brand of Object.keys(year))makes.set(normalized(brand),brand);
-     }
-   }
-   $("makes").replaceChildren(...[...makes.values()].sort().map(v=>option(v,v)));
-   suggestModels();
+ // Match case, spacing and hyphens without conflating, for example, a plus model with its base.
+ const modelKey=value=>clean(value).toLowerCase().replace(/[ -]/g,"");
+ const makes=new Map([["mazda","Mazda"]]),directory=new Map();
+ for(const [ref,[brand,model]] of Object.entries(window.LaneAdvisorVehicles||{})){
+   const makeKey=normalized(brand);
+   makes.set(makeKey,brand);
+   if(!directory.has(makeKey))directory.set(makeKey,[]);
+   directory.get(makeKey).push({ref,model});
  }
+ $("makes").replaceChildren(...[...makes.values()].sort().map(v=>option(v,v)));
+ function availableModels(brand,year){
+   const options=new Map();
+   for(const {ref,model} of directory.get(normalized(brand))||[]){
+     if(!guideVehicle(ref,year))continue;
+     const key=modelKey(model);
+     if(!options.has(key)||/[a-z]/.test(model))options.set(key,{ref,model});
+   }
+   return options;
+ }
+ let suggested=new Map();
  function suggestModels(){
-   const list=new Set(),brand=makes.get(normalized(d.make));
-   if(d.custom&&brand&&d.year){
-     for(const market of Object.values(window.LaneVehicles||{})){
-       for(const [name] of market[d.year]?.[brand]||[])list.add(name);
-     }
-   }
-   $("model-list").replaceChildren(...[...list].sort().map(v=>option(v,v)));
+   suggested=availableModels(d.make,d.year);
+   const names=d.custom?[...suggested.values()].map(x=>x.model).sort():[];
+   $("model-list").replaceChildren(...names.map(v=>option(v,v)));
  }
- $("vehicle-data").onload=loadMakes;
- if(window.LaneVehicles)loadMakes();
+ function matchGuide(){
+   d.ref=d.custom?suggested.get(modelKey(d.other))?.ref:"";
+   if(d.custom)$("model-note").textContent=d.ref?"The vehicle will appear in the message and service guide.":
+     d.other?"This model isn’t listed for that make and year. It appears in the message only.":
+     "Choose a suggested model or enter one manually.";
+ }
  function modelOptions(year){
    const names=byYear.get(latest&&year>latest?latest:year);
    return names?allKeys.filter(k=>names.has(models[k])):allKeys;
@@ -296,15 +306,18 @@ function sms(d,href){
    make.value=d.make??(d.model?"Mazda":"");
    $("model-picker").hidden=!!d.custom;
    $("model-entry").hidden=!d.custom;
-   picker.replaceChildren(option(d.year?"Select model":"Generic",""),...keys.map(k=>option(models[k],k)),option("Other model","other"));
+   const extras=d.year?[...availableModels("Mazda",d.year).values()].filter(x=>!normalizeModel(x.model)).sort((a,b)=>a.model.localeCompare(b.model)):[];
+   picker.replaceChildren(option(d.year?"Select model":"Generic",""),...keys.map(k=>option(models[k],k)),
+     ...extras.map(x=>option(x.model,x.ref)),option("Other model","other"));
    picker.value=d.model;
    other.value=d.other||"";
    suggestModels();
-   $("model-note").textContent=d.custom?"The vehicle appears in the message. The link shows a general service guide.":
+   matchGuide();
+   if(!d.custom)$("model-note").textContent=
      !make.value?"Choose a Mazda model or enter another make. Leave all three fields blank for a general guide.":
      !year?"Choose a year to filter Mazda models.":
      latest&&year>latest?"Showing "+latest+" models as suggestions. Confirm the "+year+" model.":
-     "Showing Canadian Mazda models for "+year+". Choose Any to see all models.";
+     "Showing Mazda models for "+year+". Choose Any to clear the year.";
  }
  // A pending response belongs to exactly one edit of one draft.
  let lookup=null;
@@ -385,13 +398,14 @@ function sms(d,href){
    d.make=makes.get(normalized(make.value))||clean(make.value);
    vehicleFields();refresh(false);
  };
- other.oninput=()=>{manualChange();d.other=other.value;refresh(false)};
+ other.oninput=()=>{manualChange();d.other=other.value;matchGuide();refresh(false)};
  picker.onchange=()=>{
    manualChange();
-   d.custom=picker.value==="other";
+   const extra=guideVehicle(picker.value,d.year);
+   d.custom=!!extra||picker.value==="other";
    d.model=d.custom?"":picker.value;
    d.make=picker.value?"Mazda":"";
-   d.other="";
+   d.other=extra?.[1]||"";
    vehicleFields();refresh(false);
    if(d.custom)other.focus();
  };
@@ -453,7 +467,7 @@ function sms(d,href){
    $("total").textContent=String(d.items.size);
    $("clear").disabled=!d.items.size;
    $("language").textContent=labels.buttons[d.lang];
-   $("subject").textContent=d.model?vehicleHeading(d,d.lang):labels.guide[d.lang];
+   $("subject").textContent=d.model||d.ref?vehicleHeading(d,d.lang):labels.guide[d.lang];
    $("subject").lang=labels.locale[d.lang];
    $("empty").hidden=!!d.items.size;
    $("langs").value=labels.langs[d.lang];
