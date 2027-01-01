@@ -1,0 +1,29 @@
+.home-page.home-video-preview .hero.hero-v31.hero-video-stage #hero-title {
+  font-size:clamp(2.3rem,5.6vw,5.9rem);line-height:1.035;letter-spacing:-.059em;white-space:normal
+}
+.home-page #hero-title span{display:block;white-space:normal}
+.df-arrival,.df-steps,.df-explore {
+  width:min(89%,1300px);margin:clamp(48px,7.4vw,116px) auto;color:#16232c;font-family:var(--df-ui-font,sans-serif)
+}
+.df-arrival {display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(24px,5.2vw,80px);align-items:center}
+.df-arrival-photo img {display:block;width:100%;height:auto;border-radius:16px}
+.df-arrival .df-arrival-copy h2,.df-steps h2 {
+  font-family:var(--df-display-font,var(--df-ui-font,sans-serif));font-size:clamp(2.25rem,4.3vw,4.5rem);font-weight:550;
+  line-height:1.06;letter-spacing:-.055em;margin:.85rem 0 1.4rem;text-wrap:balance;max-width:23ch
+}
+.df-arrival .eyebrow,.df-steps .eyebrow {color:#443db9;font-size:.875rem;font-weight:720;letter-spacing:.08em;text-transform:uppercase}
+.df-steps p:not(.eyebrow),.df-arrival-copy p:not(.eyebrow) {font-size:clamp(1rem,1.26vw,1.16rem);line-height:1.58;margin:0 0 1em;max-width:76ch;color:#465560;text-wrap:pretty}
+.df-steps a,.df-explore a,.df-arrival a {font-size:1.02rem;font-weight:650;color:#4039ad;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.df-explore{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(20px,4vw,60px);border-top:1px solid #d4d7d1;padding:1.7rem 0;margin-bottom:2rem}
+.df-steps .df-explore {justify-content:flex-start;margin:1rem 0 0;padding:.5rem 0;width:100%}
+.df-methods {display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:2rem 0 1rem;margin:2rem 0;border-block:1px solid #d4d7d1}
+.df-steps h3 {font-size:clamp(1.4rem,2vw,2rem);font-weight:630;letter-spacing:-.04em;line-height:1.15;margin-bottom:1rem}
+@media(max-width:900px){
+  .df-arrival,.df-methods {grid-template-columns:1fr;gap:24px}
+  .df-arrival,.df-steps,.df-explore{width:min(90%,650px)}
+  .df-explore{justify-content:flex-start}
+  .home-page.home-video-preview .hero.hero-v31.hero-video-stage #hero-title{font-size:clamp(1.7rem,8.6vw,3.5rem)}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .home-page.home-video-preview .hero.hero-v31.hero-video-stage #hero-title{font-size:clamp(1.75rem,4.5vw,2.45rem)}
+}

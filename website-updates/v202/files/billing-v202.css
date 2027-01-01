@@ -1,0 +1,23 @@
+.plans-page .rates-intro {padding:1rem 0 2rem}
+.plans-page .rates-intro h1,.plans-page #billing h2 {font-size:clamp(2.7rem,5.5vw,5rem);font-weight:560;line-height:1.07;letter-spacing:-.062em;margin:.65rem 0 1rem}
+.plans-page .rates-intro>p:not(.bill-overline),.plans-page #billing h2+p {font-size:clamp(1rem,1.36vw,1.24rem);max-width:78ch;line-height:1.55;color:var(--detail)}
+.plans-page .rates-intro strong {color:var(--ink)}
+.plans-page .bill-overline {font-size:.875rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750;color:#4843bd}
+.rates-intro nav,.bill-links {display:flex;flex-wrap:wrap;column-gap:1.6rem;margin-top:.85rem}
+.rates-intro a,#billing a {color:#403ab1;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.rates-intro a,.bill-links a {display:inline-flex;align-items:center;min-height:44px}
+.plans-page .price-plans>section {grid-row:span 4}
+.plans-page .bill-note,.bill-qa p {margin-top:1rem;color:var(--detail);font-size:1rem;line-height:1.65}
+.plans-page #billing,.plans-page #listing-time.roi {border-top:var(--rule);margin-top:clamp(2rem,4vw,4rem);padding-top:clamp(2rem,4vw,4rem)}
+.plans-page #billing h2{font-size:clamp(2rem,4vw,3.75rem)}
+.bill-sequence {list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:2rem 0 1rem;gap:1px;background:#464d5c;border-radius:16px;overflow:hidden}
+.bill-sequence li {display:grid;align-content:start;gap:.45rem;padding:clamp(16px,2vw,32px);font-size:1rem;line-height:1.5;background:#16232c;color:white}
+.bill-sequence span {font-weight:650;color:#cad3ff}
+.bill-sequence strong {font-size:clamp(1.55rem,2.4vw,2.35rem);font-weight:600;letter-spacing:-.045em;line-height:1.3}
+.bill-sequence li:nth-child(3) {background:#4742b6}
+.bill-sequence li:nth-child(3) span {color:#fff}
+.bill-qa {display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2rem}
+.plans-page .bill-qa h3 {font-size:1.3rem;font-weight:650;letter-spacing:-.03em}
+@media(max-width:920px){.bill-qa{display:block}.bill-qa h3{margin-top:1.5rem}.bill-sequence{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.bill-sequence{grid-template-columns:1fr}.bill-sequence li{grid-template-columns:1fr auto;align-items:center;gap:.12rem}.bill-sequence strong{grid-row:1/3;grid-column:2;font-size:1.27rem}.bill-sequence li,.bill-sequence span{font-size:.9rem}}
+@media(max-width:359px){.bill-sequence li{display:flex;flex-direction:column;align-items:start}}
