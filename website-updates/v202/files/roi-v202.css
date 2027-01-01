@@ -1,0 +1,115 @@
+.plans-page #listing-time.roi {
+  margin-top: clamp(40px, 5vw, 74px);
+  padding-top: clamp(38px, 5vw, 72px);
+  border-top: 1px solid #c8cec7;
+  --roi-ink: #16232c;
+  --roi-blue: #443db9;
+  --roi-line: 1px solid #d9dcd6;
+  color: var(--roi-ink);
+}
+.roi [hidden] { display: none !important; }
+.roi p { color: #465560; font-size: 1rem; line-height: 1.55; margin: 0; text-wrap: pretty; }
+.roi .roi-kicker {
+  color: var(--roi-blue);
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.plans-page .roi h2 {
+  font-size: clamp(2rem, 4.25vw, 4.1rem);
+  line-height: 1.07;
+  font-weight: 550;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.roi .roi-lead { font-size: clamp(1rem, 1.35vw, 1.2rem); margin: 16px 0 24px; max-width: 68ch; }
+.roi-card {
+  background: #fff;
+  border: 1px solid #d4d7d1;
+  border-radius: 14px;
+  padding: var(--pad, 24px);
+  container-type: inline-size;
+}
+.roi-head, .roi-total, .roi dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+.plans-page .roi h3 { font-size: 1.45rem; font-weight: 650; letter-spacing: -.035em; margin: 0 auto 0 0; }
+.roi label { display: grid; align-content: end; gap: .45rem; font-size: .95rem; font-weight: 620; line-height: 1.35; min-width: 0; }
+.roi .roi-head label { display: flex; align-items: center; }
+.roi-head { margin-bottom: 14px; }
+.roi input, .roi select, .roi button {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .6rem .75rem;
+  border: 1px solid #84909a;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--roi-ink);
+}
+.roi .roi-head select, .roi button { width: auto; }
+.roi button, .roi summary, .roi select { cursor: pointer; }
+.roi button { padding-inline: 0; border: 0; color: var(--roi-blue); font-size: .94rem; font-weight: 680; }
+.roi button:hover { text-decoration: underline; }
+.roi :is(input, select, summary, button):focus-visible { outline: 3px solid #4b46c8; outline-offset: 3px; }
+.roi input[aria-invalid="true"] { border-color: #b22325; }
+.roi .roi-error { color: #a11d22; font-weight: 550; font-size: .86rem; }
+.roi-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 1.4rem; margin: 20px 0; }
+.roi .roi-mode { max-width: 26rem; margin-top: 20px; }
+.roi-total { padding: 1rem 1.25rem; margin-bottom: 4px; background: var(--roi-ink); color: #fff; font-weight: 560; border-radius: 10px; }
+.roi-total strong { font-size: clamp(1.45rem, 2.5vw, 2.3rem); letter-spacing: -.04em; font-weight: 640; }
+.roi summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 0;
+  font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  font-weight: 640;
+  list-style: none;
+}
+.roi summary::-webkit-details-marker { display: none; }
+.roi summary::after {
+  content: "";
+  flex: none;
+  width: .55em;
+  height: .55em;
+  margin: -.2em .35em 0 0;
+  border: solid var(--roi-blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.roi details[open] summary::after { transform: rotate(225deg); margin-top: .2em; }
+.roi summary:hover { color: var(--roi-blue); }
+.roi details + details, .roi .roi-note { border-top: var(--roi-line); }
+.roi details[open] { padding-bottom: 1.3rem; }
+.roi dl { margin: 1.2rem 0 .85rem; padding: .35rem 1.2rem; background: #f3f4fd; border-radius: 10px; }
+.roi dl > div { padding: .66rem 0; font-size: .97rem; line-height: 1.4; }
+.roi dl > div + div { border-top: 1px solid #dbdeef; }
+.roi dd, .roi-total strong { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.roi dd { font-size: 1.1rem; font-weight: 700; color: var(--roi-blue); }
+.roi .roi-note { padding-top: 1rem; font-size: .9rem; }
+.roi .roi-method summary { font-size: 1.05rem; color: var(--roi-blue); justify-content: flex-start; }
+.roi .roi-method p { max-width: 85ch; margin-bottom: .75rem; }
+@container (min-width: 56rem) {
+  .roi details .roi-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 32rem) {
+  .roi-fields { grid-template-columns: minmax(0, 1fr); }
+  .roi-head h3 { width: 100%; }
+  .roi-head { gap: .65rem; }
+  .roi .roi-head label { flex-wrap: wrap; }
+  .roi dl, .roi-total { padding-inline: .85rem; }
+  .roi dl > div { display: grid; gap: .18rem; }
+}

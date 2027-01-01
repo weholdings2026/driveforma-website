@@ -1,0 +1,47 @@
+[
+  {
+    "slot": 1,
+    "published": false,
+    "customer": null,
+    "approved_copy": null,
+    "baseline": null,
+    "period": null,
+    "methodology": null,
+    "results": null,
+    "limitations": null,
+    "source_review_date": null,
+    "customer_approval_date": null,
+    "approved_uses": null,
+    "approval_expiry": null
+  },
+  {
+    "slot": 2,
+    "published": false,
+    "customer": null,
+    "approved_copy": null,
+    "baseline": null,
+    "period": null,
+    "methodology": null,
+    "results": null,
+    "limitations": null,
+    "source_review_date": null,
+    "customer_approval_date": null,
+    "approved_uses": null,
+    "approval_expiry": null
+  },
+  {
+    "slot": 3,
+    "published": false,
+    "customer": null,
+    "approved_copy": null,
+    "baseline": null,
+    "period": null,
+    "methodology": null,
+    "results": null,
+    "limitations": null,
+    "source_review_date": null,
+    "customer_approval_date": null,
+    "approved_uses": null,
+    "approval_expiry": null
+  }
+]
