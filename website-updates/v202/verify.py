@@ -14,6 +14,10 @@ for name, digest in manifest['overlay'].items():
 assert manifest['published'] == {**manifest['source'], **manifest['overlay']}
 for label in ('terms', 'pricing'):
     copy = (published / (label + '.html')).read_text()
+    assert 'Review draft' not in copy and '1599271 B.C. Ltd.' in copy
+    assert 'currently waive' in copy and 'fourth billing period' in copy
+    assert 'on the first of every month' in copy and 'secure' in copy
+    assert 'seven calendar days' not in copy
     for token in ['C$699','US$499','C$69','US$49','C$99','US$69','C$338.23',
                   '30 days','Pacific Time','January 31','cheque','separate authorization',
                   'prorated third period','regular','without penalty']:
@@ -21,6 +25,7 @@ for label in ('terms', 'pricing'):
     for token in ['three months free', 'for the first three months', 'first month prorated']:
         assert token not in copy.lower(), (label,token)
 privacy = (published / 'privacy.html').read_text()
+assert 'Review draft' not in privacy and '1599271 B.C. Ltd.' in privacy
 assert all(x in privacy for x in ('id="billing"', 'payment processor', 'refunds','separate authorization'))
 assert 'Keep your inventory, listings and buyer follow-up in sync.' in (published / 'index.html').read_text()
 slots = json.loads((root / 'case-studies.json').read_text())
