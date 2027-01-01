@@ -13,7 +13,7 @@
 <script defer src="/lane/catalogue.js"></script>
 <script defer src="/lane/mazda.js"></script>
 <script defer src="/lane/vin.js"></script>
-<script async id="vehicle-data" src="/lane/vehicles.js"></script>
+<script defer src="/lane/advisor-vehicles.js"></script>
 <script defer src="/lane/__WORKSPACE__/advisor.js"></script>
 </head>
 <body>
@@ -38,13 +38,13 @@
 <label>VIN <small>· optional</small><input id="vin" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Paste 17 characters" aria-describedby="vin-help vin-status"></label>
 <label>First name <small>· text only</small><input id="name" autocomplete="off" spellcheck="false" maxlength="48" placeholder="Optional"></label>
 </div>
-<p class="minor" id="vin-help">Press Tab or click away to fill the vehicle. Only a partial VIN goes to NHTSA.</p>
+<p class="minor" id="vin-help">Press Tab or click away to fill the vehicle (Canada and US, 2000 onward). Only a partial VIN goes to NHTSA.</p>
 <p class="minor" id="vin-status" role="status" aria-live="polite" hidden></p>
 <div class="fields">
 <label>Year<select id="year" autocomplete="off"></select></label>
 <label>Make<input id="make" list="makes" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Enter make"></label>
 <label id="model-picker">Model<select id="model" autocomplete="off" aria-describedby="model-note"></select></label>
-<label id="model-entry" hidden>Model<input id="model-other" list="model-list" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Enter model" aria-describedby="model-note"></label>
+<label id="model-entry" hidden>Model<input id="model-other" list="model-list" autocomplete="off" spellcheck="false" maxlength="90" placeholder="Enter model" aria-describedby="model-note"></label>
 </div>
 <datalist id="makes"></datalist><datalist id="model-list"></datalist>
 <label class="langs">Guide and message language<select id="langs" autocomplete="off" aria-label="Guide and message language"></select></label>

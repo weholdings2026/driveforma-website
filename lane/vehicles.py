@@ -4,6 +4,7 @@ Only official public vehicle tables are fetched at build time. Never submit a VI
 customer details, or a planner selection. Keep trim/drive unknown when omitted.
 """
 import csv
+import hashlib
 import io
 import json
 import re
@@ -177,8 +178,9 @@ def collect(task):
     try:
         source=rows_us() if market=="US" else rows_ca(src) if market=="CA" else rows_mx(src)
         found=set()
+        first=2000 if market in ("CA","US") else 2005
         for y,make,m,spec,gear,d,k in source:
-            if not str(y).strip().isdigit() or not 2005<=int(y)<=MAX_YEAR:continue
+            if not str(y).strip().isdigit() or not first<=int(y)<=MAX_YEAR:continue
             if not clean(make) or not clean(m):continue
             found.add((market,int(y),make_name(make),clean(m),clean(spec),clean(gear),d,k))
         # CONUEE 2026 repeats eight Buick trims under BAIC. Only coalesce
@@ -188,7 +190,7 @@ def collect(task):
             for item in tuple(found):
                 if item[2]=="Baic" and item[3] in ("ENCLAVE B","ENCLAVE P","ENCORE GX F","ENCORE GX G","ENVISION F","ENVISION G","ENVISTA D","ENVISTA U") and (*item[:2],"Buick",*item[3:]) in found:
                     found.remove(item)
-        if not found:raise ValueError("no matching rows")
+        if not any(row[1]>=2005 for row in found):raise ValueError("no matching rows")
         return found
     except Exception as err:
         print("Lane catalogue input unavailable",market,str(src).split("/")[-1],type(err).__name__,getattr(err,"code",""))
@@ -294,6 +296,55 @@ def add_ferrari(fleet):
     add("US", 2023, 2024, "296 GTB", plug6, "Automatic (AM-S8)", "RWD", "PHEV")
     add("US", 2023, 2024, "296 GTS", plug6, "Automatic (AM-S8)", "RWD", "PHEV")
 
+# Only peel off explicit body-door counts and drive labels. Never trim a
+# model by prefix, trim name or engine (e.g. Corolla Cross vs Corolla).
+ADVISOR_SUFFIX = re.compile(r" (?:AWD|FWD|RWD|[24]WD|4x[24]|[245][ -]?(?:door|dr))$", re.I)
+
+def advisor_index(early, fleet):
+    """Collect labels and exact market years independently of schedule rules."""
+    years={}
+    def include(year, make, name):
+        if not 2000<=int(year)<=MAX_YEAR or not make:return
+        make={"mclarenautomotive":"McLaren","vinfast":"VinFast","bmwalpina":"BMW Alpina",
+              "srt":"SRT","ineosautomotive":"Ineos","rufautomobile":"RUF"}.get(norm(make),make)
+        while name:
+            years.setdefault((make,name),set()).add(int(year))
+            # Retain the published label as well as its simpler alternatives.
+            suffix=ADVISOR_SUFFIX.search(name)
+            if not suffix:break
+            name=name[:suffix.start()].rstrip()
+
+    for market,year,make,name in early:
+        if market in ("CA","US"):include(year,make,name)
+    for market in ("CA","US"):
+        for year, makes in fleet.get(market,{}).items():
+            for make, rows in makes.items():
+                for name,*_ in rows:include(year,make,name)
+    # Identity depends on the printed names, never a changing list position.
+    labels={}
+    for (make,name),available in sorted(years.items()):
+        key=hashlib.sha256((make+"\0"+name).encode("utf-8")).hexdigest()[:12].upper()
+        if key in labels:
+            raise RuntimeError("Ambiguous advisor vehicle key")
+        labels[key]=[make,name,"".join(f"{year-2000:02d}" for year in sorted(available))]
+    return labels
+
+def write_advisor_vehicles(directory, early, fleet):
+    # Report a partial early feed even when the other market has overlapping years.
+    for region in ("CA","US"):
+        available={year for source,year,_,_ in early if source==region}
+        if not set(range(2000,2005))<=available:
+            print("Lane advisor incomplete early data",region,sorted(available))
+    labels=advisor_index(early,fleet)
+    brands={make for make,_,_ in labels.values()}
+    years={2000+int(yy) for _,_,codes in labels.values() for yy in re.findall("..",codes)}
+    if any(year not in years for year in range(2000,2005)):
+        raise RuntimeError("Missing 2000-04 advisor vehicle data")
+    count=sum(len(codes)//2 for _,_,codes in labels.values())
+    print(f"Lane advisor CA/US {min(years)}-{max(years)} {len(years)} years {len(brands)} makes {len(labels)} labels {count} label-year pairs")
+    payload=json.dumps(labels,ensure_ascii=True,separators=(",",":")).replace("<",r"\u003c")
+    (directory/"advisor-vehicles.js").write_text("window.LaneAdvisorVehicles="+payload+";\n",encoding="utf-8")
+
 def build(directory):
     tasks=[("US",US)]+[("CA",url) for url in CA]+[("MX",year) for year in MX]
     records=set()
@@ -302,8 +353,13 @@ def build(directory):
         for (market,src),batch in zip(tasks,pool.map(collect_with_retry,tasks)):
             if market=="CA" and not batch:missing_ca.add(src)
             records.update(batch)
+    # Keep advisor-only years out of the planner and its coverage checks.
+    early=[]
     fleet={}
     for region,y,brand,name,*spec in sorted(records):
+        if y<2005:
+            early.append((region,y,brand,name))
+            continue
         fleet.setdefault(region,{}).setdefault(str(y),{}).setdefault(brand,[]).append([name,*spec])
     # Keep the last public data for a missing market/year if a source is temporarily down.
     # Re-serialize data only. No code is imported or evaluated from the website.
@@ -340,6 +396,7 @@ def build(directory):
             raise RuntimeError("Missing Canadian vehicle data: "+src.split("/")[-1])
         print("Lane catalogue retained Canadian rows", src.split("/")[-1], restored)
     add_ferrari(fleet)
+    write_advisor_vehicles(directory,early,fleet)
     for region,years in fleet.items():
         brands={make for makes in years.values() for make in makes}
         count=sum(len(models) for makes in years.values() for models in makes.values())

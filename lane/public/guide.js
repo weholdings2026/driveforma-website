@@ -426,13 +426,27 @@
    "实测值符合顾问评估是否需要更换蓄电池的条件（低于额定值的 70%，或比额定值低至少 100 CCA）。如果测试确认电池性能衰退，建议更换。","측정값이 정격 CCA의 70% 미만이거나 정격보다 100 CCA 이상 낮아 담당자가 교체를 검토하는 기준에 해당합니다. 검사로 배터리 성능 저하가 확인되면 교체를 권장합니다."]:["This reading alone doesn’t trigger the advisor’s replacement review. The full test result and any starting problems still matter.","單憑這個讀數未達顧問的更換評估門檻，仍要參考完整測試結果及起動情況。","仅凭此读数未达到顾问的更换评估门槛，仍要参考完整测试结果及启动情况。","이 수치만으로는 교체 검토 기준에 해당하지 않습니다. 전체 검사 결과와 시동 문제도 함께 확인해야 합니다."])[l];
   box.append(values,info,result);
  }
+ // Keep the services readable even if the vehicle directory is unavailable.
+ let requestedVehicles=false;
+ function vehicleTitle(){
+  if(!selected)return;
+  const title=vehicleHeading(selected,language);
+  set("person",title);get("person").hidden=!title;
+  if(!selected.ref||window.LaneAdvisorVehicles||requestedVehicles)return;
+  requestedVehicles=true;
+  const script=make("script");
+  script.src="/lane/advisor-vehicles.js";
+  script.onload=vehicleTitle;
+  script.onerror=()=>{requestedVehicles=false};
+  document.head.append(script);
+ }
  function render(){
   const ids=idsForGuide(),i=ids.indexOf(active),item=source.get(active),l=language;
   directoryView(l);
   mast(l);
   document.title=(library?libraryLabel[l]:labels.guide[l])+" · lane. by DriveForma";
   set("guide",library?libraryLabel[l]:labels.guide[l]);
-  const title=vehicleHeading(selected,l);set("person",title);get("person").hidden=!title;
+  vehicleTitle();
   set("count",`${i+1} / ${ids.length}`);
   get("pager").hidden=ids.length===1;
   for(const name of ["prev","next","services"])get(name).setAttribute("aria-label",labels[name==="services"?"jump":name][l]);

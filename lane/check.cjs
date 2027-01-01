@@ -2194,6 +2194,14 @@ async function tests(files,origin="https://preview.example"){
   append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n}
   focus(){}select(){} setAttribute(n,v){this.attrs[n]=v}removeAttribute(n){delete this[n]}
  }
+ const advisorVehicles={
+  "40500C72312A":["Subaru","Impreza","171819"],
+  "59B3FD1B27D9":["Honda","Civic","0001"],
+  "28A72550DC57":["Mazda","Protege","0001"],
+  "F376A4E81F1D":["Oldsmobile","Alero","0001020304"],
+  "DC7BB62327AE":["Pontiac","Grand Am","0102"],
+  "5E96C8B62A6C":["Ferrari","F8 Tributo","20"]
+ };
  function run(page,hash="",pathname="/lane"){
   const dom={},src=files[page];
   for(const m of src.matchAll(/ id="([^"]+)"/g)){ok(!dom[m[1]],"Duplicate ID "+m[1]);dom[m[1]]=new El(m[1])}
@@ -2202,7 +2210,9 @@ async function tests(files,origin="https://preview.example"){
   const window={history:{replaceState:(_,title,path)=>{window.normalized=path}},location:{hash,origin,pathname,search:"?source=QR",replace:url=>{window.redirect=url}},addEventListener:(n,f)=>window[n]=f,scrollTo(){}};
   const nav={clipboard:{writeText:async t=>{nav.text=t}}};
   const js=[...src.matchAll(/<script defer src="\/lane\/([^"]+)"/g)].map(m=>files[m[1].replace(/^__WORKSPACE__\//,"")]).join("\n");
+  if(page==="advisor.html")window.LaneAdvisorVehicles=advisorVehicles;
   doc.head={append:script=>{
+   if(script.src==="/lane/advisor-vehicles.js"){window.LaneAdvisorVehicles=advisorVehicles;script.onload();return}
    if(script.src==="/lane/schedules.js"){for(const n of regions)new Function("window",files[n])(window);script.onload();return}
    if(script.src==="/lane/vehicles.js"){window.LaneVehicles={"CA":{"2018":{"Subaru":[["Impreza 4-Door AWD","2.0 L · 4 cyl","AV7","AWD",""],["Impreza 4-Door AWD","2.0 L · 4 cyl","M5","AWD",""]],"Test make":[["Grouped","2.0 L · 4 cyl","AS6","AWD",""],["Grouped","2.0 L · 4 cyl","AV7","AWD",""],["Grouped","2.0 L · 4 cyl","M5","AWD",""]]},"2019":{"Toyota":[["Yaris Hatchback","1.5 L · 4 cyl","M5","",""],["Yaris","1.5 L · 4 cyl","AS6","",""]]},"2020":{"Toyota":[["Yaris (SIL)","1.5 L · 4 cyl","M6","",""]]},"2027":{"Toyota":[["bZ Woodland AWD (All-Terrain Tire)","BEV · 280 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","M6","",""]]},"2012":{"Toyota":[["Corolla","1.8 L · 4 cyl","A4","",""],["Highlander Hybrid 4WD","3.5 L · 6 cyl · HEV","AV","4WD","HEV"]]},"2013":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS6","",""]]},"2021":{"Toyota":[["RAV4 AWD","2.5 L · 4 cyl","AS8","AWD",""],["Tacoma 4WD","3.5 L · 6 cyl","AS6","4WD",""]]},"2024":{"Toyota":[["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"],["RAV4 Plug-in Hybrid (Prime)","2.5 L · 4 cyl · PHEV · 134 kW","AV","","PHEV"]]},"2026":{"Toyota":[["Sienna AWD","2.5 L · 4 cyl","AV","AWD",""]]},"2023":{"Toyota":[["RAV4","2.5 L · 4 cyl","AS8","",""],["RAV4 AWD","2.5 L · 4 cyl","AS8","AWD",""],["RAV4 AWD (Stop/Start)","2.5 L · 4 cyl","AS8","AWD",""],["RAV4 Hybrid AWD","2.5 L · 4 cyl · HEV","AV","AWD","HEV"]],"Cadillac":[["CT5","3.0 L · 6 cyl","AS10","",""]],"Tesla":[["Model 3","BEV","A1","","BEV"]]},"2025":{"Honda":[["Civic","2.0 L · 4 cyl","AV","",""]],"Tesla":[["Model Y AWD","BEV · 280 kW","A1","AWD","BEV"]],"Toyota":[["Corolla","2.0 L · 4 cyl","AV","",""],["Corolla (1-mode)","2.0 L · 4 cyl","AV","",""],["Corolla Hybrid","1.8 L · 4 cyl · HEV","AV","","HEV"],["RAV4 AWD LE","2.5 L · 4 cyl","AS8","AWD",""],["bZ4X AWD (18\" Wheels)","BEV · 160 kW","A1","AWD","BEV"],["GR Corolla","1.6 L · 3 cyl","AS8","",""],["GR86","2.4 L · 4 cyl","M6","",""]],"Volkswagen":[["Golf GTI","2.0 L · 4 cyl","AM7","",""]]}},"US":{"2023":{"Mazda":[["CX-9 4WD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2025":{"Mazda":[["CX-5 AWD","2.5 L · 4 cyl · Turbo","Automatic (S6)","AWD",""]]},"2024":{"Toyota":[["Camry","2.5 L · 4 cyl","Automatic 8-spd","FWD",""],["Camry","3.5 L · 6 cyl","Automatic 8-spd","FWD",""]],"Honda":[["CR-V AWD","1.5 L · 4 cyl · Turbo","CVT","AWD",""]]}},"MX":{"2025":{"Ford":[["Ranger","2.3 L · 4 cyl","Automática","",""]],"Test make":[["No schedule","2.0 L · 4 cyl","M6","",""]]}}};script.onload();return}
    if(script.src==="/lane/mazda.js"){new Function("window",files["mazda.js"])(window);script.onload();return}
@@ -2857,7 +2867,7 @@ async function tests(files,origin="https://preview.example"){
   ok(anchors.length===2 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
   ok(!files[page].includes('>driveforma.ai<')&&/<a [^>]*href="https:\/\/driveforma\.ai\/"[^>]*><img src="\/brand-assets\/driveforma-wordmark-dark\.svg"/.test(files[page]),"DriveForma wordmark is the home link");
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","#maintenance","/lane#maintenance","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||page==="advisor.html"&&m[1]==="/lane/vehicles.js"||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","#maintenance","/lane#maintenance","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||page==="advisor.html"&&m[1]==="/lane/advisor-vehicles.js"||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  const vinOrigin="https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/";
  {
@@ -2887,8 +2897,42 @@ async function tests(files,origin="https://preview.example"){
   sel("langs","en");w.fetch=async()=>reply(imp);await blur(subaru);
   ok(f("year").value==="2018"&&/^subaru$/i.test(f("make").value)&&f("model-other").value==="Impreza"&&!f("model").value,"advisor replaces Mazda selection");
   await click("copy");
-  ok(/2018 Subaru Impreza/i.test(nav.text)&&nav.text.endsWith(guideURL+"#2EXXXXK1")&&!/JM3KFBCD|4S3GKAB6|000000/.test(nav.text),"non-Mazda message and generic service link");
-  await click("link");ok(nav.text===guideURL+"#2EXXXXK1"&&f("preview").href===nav.text,"no VIN or free text in link");
+  ok(/2018 Subaru Impreza/i.test(nav.text)&&nav.text.endsWith(guideURL+"#3E1840500C72312AK1")&&!/JM3KFBCD|4S3GKAB6|000000/.test(nav.text),"non-Mazda message and directory service link");
+  await click("link");ok(nav.text===guideURL+"#3E1840500C72312AK1"&&f("preview").href===nav.text,"no VIN or free text in link");
+  const publicGuide=run("index.html",nav.text.slice(guideURL.length));
+  ok(publicGuide.get("ln-person").textContent==="Your 2018 Subaru Impreza","directory vehicle on customer view");
+  languageChoice(publicGuide.get("ln-langs"),3);
+  ok(publicGuide.window.normalized==="#3K1840500C72312AK1","keep car on language change");
+  for(const code of "ETSK"){
+   const battery="#3"+code+"0059B3FD1B27D9V1c06000400";
+   ok(api.encodeGuide(api.decodeGuide(battery))===battery,"year 2000 vehicle and battery round trip");
+   ok(run("index.html",battery).get("ln-person").textContent.includes("2000 Honda Civic"),"localized vehicle label");
+  }
+  for(const bad of ["#3E0040500C72312A","#3E00NAME40500CCCZZ1","#3E1840500C72312AK2","#3E1840500C72312AK1?bad"])ok(!api.decodeGuide(bad),"invalid directory link");
+  const outdated=run("index.html","#3E0040500C72312AK1");
+  ok(outdated.get("ln-person").hidden&&!outdated.get("ln-client").hidden,"missing year never mislabels a vehicle");
+  type("model-other","Legacy");
+  ok(f("preview").href===guideURL+"#2EXXXXK1","unlisted free-form model stays in text only");
+  type("model-other","Impreza+");
+  ok(f("preview").href===guideURL+"#2EXXXXK1","different model suffix never mislabelled");
+  type("model-other","Impreza AWD / Sport");
+  ok(!f("copy").disabled,"safe model punctuation accepted");
+  for(const [sample,year,brand,model] of [
+   ["JM1NB3539Y0000000","2000","MAZDA","MX-5 Miata"],
+   ["1G2NF52E01C000000","2001","Pontiac","Grand Am"],
+   ["1G3NL52EX4C000000","2004","Oldsmobile","Alero"],
+   ["1FTWW33P84E000000","2004","Ford","F-350"]
+  ]){
+   w.fetch=async url=>{ok(url.endsWith("modelyear="+year),"early VIN lookup year");return reply({...cx,Make:brand,Model:model,ModelYear:year})};
+   await blur(sample);
+   ok(f("year").value===year&&f("make").value.toLowerCase()===brand.toLowerCase(),"2000-04 VIN make and year");
+   ok(brand==="MAZDA"?f("model").value==="T5":f("model-other").value===model,"early VIN model");
+  }
+  sel("year","2000");type("make","Honda");type("model-other","Civic");
+  ok(f("preview").href===guideURL+"#3E0059B3FD1B27D9K1","2000 manual selection");
+  sel("year","2020");type("make","Ferrari");type("model-other","F8 Tributo");
+  ok(f("preview").href===guideURL+"#3E205E96C8B62A6CK1","Ferrari manual selection");
+  w.fetch=async()=>reply(imp);await blur(subaru);
   type("model-other","Legacy");ok(/Subaru Legacy/i.test(f("text").value),"manual model correction");
   click("reset");w.fetch=async()=>reply({...imp,Model:"N/A"});await blur(subaru);
   ok(f("year").value==="2018"&&/^subaru$/i.test(f("make").value)&&!f("model-other").value&&f("vin-status").textContent,"partial decode leaves missing model editable");
