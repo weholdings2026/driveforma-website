@@ -2857,13 +2857,80 @@ async function tests(files,origin="https://preview.example"){
   ok(anchors.length===2 && anchors.every(([tag,url,attrs],i)=>url===social[i] && attrs.includes('rel="noopener noreferrer"') && attrs.includes('target="_blank"')),"DriveForma social links and order");
   ok(!files[page].includes('>driveforma.ai<')&&/<a [^>]*href="https:\/\/driveforma\.ai\/"[^>]*><img src="\/brand-assets\/driveforma-wordmark-dark\.svg"/.test(files[page]),"DriveForma wordmark is the home link");
   ok(files[page].includes('href="/privacy.html#lane"'),"Lane privacy link");
-  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","#maintenance","/lane#maintenance","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
+  for(const m of files[page].matchAll(/(?:src|href)="([^"]+)"/g))ok(["https://driveforma.ai/","/lane","/privacy.html#lane","https://driveforma.ai/lane","#services","#lights","#maintenance","/lane#maintenance","/terms.html","/brand-assets/drive-product-dark.svg","/brand-assets/driveforma-wordmark-dark.svg"].includes(m[1])||page==="advisor.html"&&m[1]==="/lane/vehicles.js"||social.includes(m[1])||m[1].startsWith("/lane/")&&!!files[m[1].slice(6).replace(/^__WORKSPACE__\//,"")],m[1]);
  }
  const vinOrigin="https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/";
+ {
+  // Synthetic VINs. Typing alone must not send a request.
+  const {get:f,window:w,nav,sel,click}=run("advisor.html");
+  const mazda="JM3KFBCD4S0000000",subaru="4S3GKAB69J3000000";
+  const cx={ErrorCode:"6",Make:"MAZDA",ModelYear:"2025",Model:"CX-5"};
+  const imp={ErrorCode:"6,14",Make:"SUBARU",ModelYear:"2018",Model:"Impreza"};
+  const reply=data=>({ok:true,json:async()=>({Results:[data]})});
+  const type=(id,value)=>{f(id).value=value;f(id).oninput()};
+  const blur=vin=>{type("vin",vin);return f("vin").onblur()};
+  const hits=[];
+  w.fetch=async(url,opts)=>{hits.push([url,opts]);return reply(cx)};
+  for(const invalid of ["","123","IIIIIIIIIIIIIIIII","4S3GKAB60J3000000"])await blur(invalid);
+  ok(!hits.length&&f("vin-status").textContent,"advisor rejects bad VIN before lookup");
+  click("reset");type("name","Sam");sel("langs","tc");
+  const cabin=f("choices").children.flatMap(g=>g.children[1].children).map(l=>l.children[0]).find(b=>b.value==="cf");
+  cabin.checked=true;cabin.onchange();
+  type("vin"," jm3kfbcd4 s0000000 ");
+  ok(!hits.length,"advisor waits for blur");
+  await f("vin").onblur();
+  const [url,opts]=hits[0];
+  ok(hits.length===1&&url===vinOrigin+"JM3KFBCD*S0?format=json&modelyear=2025"&&opts.credentials==="omit"&&opts.referrerPolicy==="no-referrer"&&opts.cache==="no-store"&&opts.redirect==="error"&&!opts.body,"advisor sends only a masked pattern");
+  ok(f("year").value==="2025"&&/^mazda$/i.test(f("make").value)&&f("model").value==="M5","advisor Mazda fields");
+  ok(f("name").value==="Sam"&&f("langs").value==="tc"&&f("preview").href===guideURL+"#2T25M5K1","advisor preserves language, service, name and legacy link");
+  await click("link");ok(nav.text===f("preview").href,"advisor Mazda clipboard");
+  sel("langs","en");w.fetch=async()=>reply(imp);await blur(subaru);
+  ok(f("year").value==="2018"&&/^subaru$/i.test(f("make").value)&&f("model-other").value==="Impreza"&&!f("model").value,"advisor replaces Mazda selection");
+  await click("copy");
+  ok(/2018 Subaru Impreza/i.test(nav.text)&&nav.text.endsWith(guideURL+"#2EXXXXK1")&&!/JM3KFBCD|4S3GKAB6|000000/.test(nav.text),"non-Mazda message and generic service link");
+  await click("link");ok(nav.text===guideURL+"#2EXXXXK1"&&f("preview").href===nav.text,"no VIN or free text in link");
+  type("model-other","Legacy");ok(/Subaru Legacy/i.test(f("text").value),"manual model correction");
+  click("reset");w.fetch=async()=>reply({...imp,Model:"N/A"});await blur(subaru);
+  ok(f("year").value==="2018"&&/^subaru$/i.test(f("make").value)&&!f("model-other").value&&f("vin-status").textContent,"partial decode leaves missing model editable");
+  w.fetch=async()=>reply({...imp,Make:""});await blur(subaru);
+  type("make","Subaru");f("make").onchange();
+  ok(f("model-other").value==="Impreza","retain partial model when entering the missing make");
+  type("model-other",mazda);
+  ok(f("copy").disabled&&!f("text").value,"reject VIN pasted into model");
+  w.fetch=async()=>reply({...cx,Model:"3"});await blur(mazda);
+  ok(f("model").value==="A3"&&!f("vin").value,"Mazda 3 name and transient input");
+  w.fetch=async()=>reply({...cx,Model:"MX-5 Miata"});await blur(mazda);
+  ok(f("model").value==="T5","Canadian MX-5 name");
+  for(const result of [{...cx,ModelYear:"2024"},{...cx,ErrorCode:"6,11,14"},{...cx,SuggestedVIN:"JM3KFBCD*S0"}]){
+   click("reset");w.fetch=async()=>reply(result);await blur(mazda);
+   ok(!f("model").value&&!f("model-other").value&&f("vin-status").textContent,"reject conflicting advisor decode");
+  }
+  click("reset");w.fetch=async()=>{throw Error("offline")};await blur(subaru);
+  ok(!f("model").value&&!f("model-other").value&&f("vin-status").textContent,"network failure allows manual entry");
+  const delay=()=>{
+   let release;
+   w.fetch=()=>new Promise(resolve=>{release=resolve});
+   const pending=blur(mazda);
+   ok(f("copy").disabled&&f("link").disabled&&!f("text").value,"pending VIN blocks stale copy");
+   return async()=>{release(reply(cx));await pending};
+  };
+  click("reset");let finish=delay();
+  w.fetch=async()=>reply(imp);await blur(subaru);await finish();
+  ok(f("year").value==="2018"&&f("model-other").value==="Impreza","second VIN wins");
+  finish=delay();
+  ok(f("year").value==="2025"&&!f("make").value&&!f("model-other").value,"stale fields cleared for fresh VIN");
+  type("make","Honda");type("model-other","Civic");await finish();
+  ok(f("make").value==="Honda"&&f("model-other").value==="Civic","manual vehicle edit wins");
+  for(const action of ["reset","new","pagehide"]){
+   finish=delay();if(action==="pagehide")w.pagehide();else click(action);await finish();
+   ok(!f("year").value&&!f("model").value&&!f("model-other").value&&!f("vin").value,"no stale VIN after "+action);
+  }
+ }
+
  const vinCall='window.fetch("'+vinOrigin+'"+pattern+"?format=json&modelyear="+yearCode,';
- ok(files["planner.js"].includes(vinCall)&&files["index.html"].includes("connect-src "+vinOrigin+";"),"Only allow the NHTSA pattern endpoint");
+ ok(files["vin.js"].includes(vinCall)&&["index.html","advisor.html"].every(page=>files[page].includes("connect-src "+vinOrigin+";")&&files[page].includes('src="/lane/vin.js"')),"Only allow the NHTSA pattern endpoint");
  for(const [name,file] of Object.entries(files)){
- const f=name==="planner.js"?file.replace(vinCall,""):file;
+ const f=name==="vin.js"?file.replace(vinCall,""):file;
  ok(!/fetch\s*\(|localStorage|sessionStorage|\.cookie|indexedDB|XMLHttpRequest|WebSocket|setWidgetState|openai\.|SMZWS|Signature Mazda|Walter Lam|\.com\/service#|onrender\.com/.test(f),"unexpected content in "+name);
  }
  // Canadian maintenance catalogue, calculations and language routing.

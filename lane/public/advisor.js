@@ -42,6 +42,10 @@ function validatePerson(d){
  const name=clean(d.name),year=clean(d.year),model=modelText(d.model);
  if(name&&(!/^[\p{L}][\p{L}\p{M} '’·.-]{0,47}$/u.test(name)||/https?|www\./i.test(name)))return "Use a first name of up to 48 characters, without contact details.";
  if(year&&!/^(?:19|20)\d{2}$/.test(year))return "Enter a four-digit model year or leave it blank.";
+ if(d.custom){
+   if(!safeVehicleText(d.make)||!safeVehicleText(d.other))return "Enter a make and model without a VIN or contact details, or reset the vehicle.";
+   return "";
+ }
  if(year&&!model)return "Choose a model for "+year+" or set Year to Any.";
  if(model&&(!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+\-]{0,39}$/u.test(model)||!/\p{L}/u.test(model)||/https?|www\.|[a-z0-9]{17}|\d{5}|(?:\d[\s.-]*){7}/i.test(model)))return "Use a short vehicle model only. Leave out VINs, order numbers and contact details.";
  return "";
@@ -200,8 +204,22 @@ function draftFrom(data){
  const missing=!!data.model&&!model||!!data.year&&!/^20\d{2}$/.test(data.year);
  return {lang:0,model,year:model&&!missing?data.year:"",name:data.name,items:data.items,missed:data.missed,missing,state:"check"};
 }
+function safeVehicleText(raw){
+ const value=clean(raw);
+ return /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .+'’()&\-]{0,39}$/u.test(value)&&
+   !/https?|www\.|[a-z0-9]{17}|\d{5}|(?:\d[ .-]*){7}/i.test(value)&&
+   !/[a-hj-npr-z0-9]{8}[0-9x][a-hj-npr-z0-9]{4}\d{4}/i.test(value.replace(/[ .-]/g,""))?value:"";
+}
+function advisorVehicle(d){
+ if(!d.custom)return vehicle(d);
+ return [d.year,safeVehicleText(d.make),safeVehicleText(d.other)].filter(Boolean).join(" ");
+}
+// Version 2 links only carry known Mazda codes. Free text is message-only.
+function shareable(d){
+ return encodeGuide(d.custom?{...d,year:"",model:""}:d);
+}
 function sms(d,href){
- const first=clean(d.name).split(" ")[0],car=vehicle(d);
+ const first=clean(d.name).split(" ")[0],car=advisorVehicle(d);
  const text=[(first?"Hi "+first+", here":"Here")+"'s a closer look at the services we recommend for your "+(car||"vehicle")+" and how each one helps.",
  (first?first+"，":"")+"您好！請按以下連結，了解"+(car?"您的 "+car+" ":"")+"今次建議的保養項目、原因及好處。",
  (first?first+"，":"")+"您好！请点击以下链接，了解"+(car?"您的 "+car+" ":"")+"本次建议的保养项目、原因和好处。",
@@ -240,22 +258,144 @@ function sms(d,href){
    if(year>=2003)include(year,"Mazda6");
    if(year>=2004)for(const name of ["Mazda3","Mazda3 Sport","RX-8"])include(year,name);
  }
+ const vin=$("vin"),make=$("make"),other=$("model-other"),picker=$("model");
+ const {vehiclePattern,patternYear,decodePattern}=window.LaneVin;
+ const normalized=s=>clean(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+ const makes=new Map([["mazda","Mazda"]]);
+ function loadMakes(){
+   for(const market of Object.values(window.LaneVehicles||{})){
+     for(const year of Object.values(market)){
+       for(const brand of Object.keys(year))makes.set(normalized(brand),brand);
+     }
+   }
+   $("makes").replaceChildren(...[...makes.values()].sort().map(v=>option(v,v)));
+   suggestModels();
+ }
+ function suggestModels(){
+   const list=new Set(),brand=makes.get(normalized(d.make));
+   if(d.custom&&brand&&d.year){
+     for(const market of Object.values(window.LaneVehicles||{})){
+       for(const [name] of market[d.year]?.[brand]||[])list.add(name);
+     }
+   }
+   $("model-list").replaceChildren(...[...list].sort().map(v=>option(v,v)));
+ }
+ $("vehicle-data").onload=loadMakes;
+ if(window.LaneVehicles)loadMakes();
+ function modelOptions(year){
+   const names=byYear.get(latest&&year>latest?latest:year);
+   return names?allKeys.filter(k=>names.has(models[k])):allKeys;
+ }
  function vehicleFields(){
-   const year=Number(d.year),provisional=latest>0&&year>latest;
-   const names=byYear.get(provisional?latest:year);
-   const keys=names?allKeys.filter(k=>names.has(models[k])):allKeys;
+   const year=Number(d.year),keys=modelOptions(year);
    if(d.model&&!keys.includes(d.model)){
      d.model="";
      d.missing=true;
    }
    $("year").value=d.year;
-   $("model").replaceChildren(option(d.year?"Select model":"Generic",""),...keys.map(k=>option(models[k],k)));
-   $("model").value=d.model;
-   if($("model-note"))$("model-note").textContent=!year?"Choose a year to filter models, or leave both blank for a generic guide.":
-     provisional?"Showing "+latest+" models as suggestions. Confirm the "+year+" model.":
-     names?"Showing Canadian models for "+year+". Choose Any to see all models.":
-     "Showing all models. Confirm the model year.";
+   make.value=d.make??(d.model?"Mazda":"");
+   $("model-picker").hidden=!!d.custom;
+   $("model-entry").hidden=!d.custom;
+   picker.replaceChildren(option(d.year?"Select model":"Generic",""),...keys.map(k=>option(models[k],k)),option("Other model","other"));
+   picker.value=d.model;
+   other.value=d.other||"";
+   suggestModels();
+   $("model-note").textContent=d.custom?"The vehicle appears in the message. The link shows a general service guide.":
+     !make.value?"Choose a Mazda model or enter another make. Leave all three fields blank for a general guide.":
+     !year?"Choose a year to filter Mazda models.":
+     latest&&year>latest?"Showing "+latest+" models as suggestions. Confirm the "+year+" model.":
+     "Showing Canadian Mazda models for "+year+". Choose Any to see all models.";
  }
+ // A pending response belongs to exactly one edit of one draft.
+ let lookup=null;
+ function vinMessage(text="",warning=false){
+   const status=$("vin-status");
+   status.textContent=text;
+   status.hidden=!text;
+   status.setAttribute("data-tone",warning?"warning":"normal");
+   $("vin-help").hidden=!!text;
+ }
+ function cancelLookup(clear=true){
+   lookup?.controller?.abort();
+   lookup=null;
+   if(clear)vin.value="";
+   vin.removeAttribute("aria-invalid");
+   vinMessage();
+ }
+ vin.oninput=()=>{cancelLookup(false);dirty();refresh(false)};
+ vin.onblur=async()=>{
+   if(!vin.value.trim())return;
+   const pattern=vehiclePattern(vin.value),year=patternYear(pattern);
+   if(!pattern||!year||Number(year)<2000||Number(year)>lastYear){
+     vin.setAttribute("aria-invalid","true");
+     vinMessage(!pattern||!year?"Check the 17 characters, or clear the VIN and enter the vehicle manually.":"This year is outside the guide range. Clear the VIN to enter manually.",true);
+     refresh(false);
+     return;
+   }
+   cancelLookup();
+   const controller=window.AbortController?new window.AbortController():null;
+   const request=lookup={controller};
+   const timer=controller&&setTimeout(()=>controller.abort(),12000);
+   // A correction made during lookup must not inherit a previous vehicle.
+   d.year=year;
+   d.make=d.model=d.other="";
+   d.custom=d.missing=d.partialMake=false;
+   vehicleFields();
+   vinMessage("Looking up the make and model.");
+   dirty();refresh(false);
+   let result;
+   try{result=await decodePattern(pattern,controller?.signal)}
+   catch{/* Keep manual entry available when the service is unavailable. */}
+   finally{if(timer)clearTimeout(timer)}
+   if(lookup!==request)return;
+   lookup=null;
+   const brand=safeVehicleText(result?.make),model=safeVehicleText(result?.model);
+   d.make=makes.get(normalized(brand))||brand;
+   const mazda=d.make==="Mazda";
+   const name=model.replace(/^MX-5 Miata( RF)?$/i,"MX-5$1");
+   const code=mazda&&(normalizeModel(name)||normalizeModel("Mazda "+name));
+   d.model=code&&modelOptions(+year).includes(code)?code:"";
+   d.custom=!!((brand&&!mazda)||(model&&!d.model));
+   d.other=d.custom?model:"";
+   d.partialMake=!!model&&!brand;
+   d.missing=false;
+   vehicleFields();
+   const complete=!!(brand&&model);
+   vinMessage(complete?"Vehicle filled. Confirm the year, make and model.":result?
+     "Partial match. Check the year and complete any missing fields.":
+     "Only the year could be read from the VIN. Confirm it and enter the make and model.",!complete);
+   dirty();refresh(false);
+ };
+ function manualChange(){
+   cancelLookup();d.missing=false;dirty();
+ }
+ make.oninput=()=>{
+   manualChange();
+   if(normalized(make.value)!==normalized(d.make??(d.model?"Mazda":""))){
+     // Preserve a model-only partial result when completing an unknown make.
+     if(!d.custom||d.make&&!d.partialMake)d.other="";
+     d.model="";
+     d.custom=!!make.value.trim()&&(normalized(make.value)!=="mazda"||!!d.other);
+   }
+   d.make=make.value;
+   vehicleFields();refresh(false);
+ };
+ make.onchange=()=>{
+   d.partialMake=false;
+   d.make=makes.get(normalized(make.value))||clean(make.value);
+   vehicleFields();refresh(false);
+ };
+ other.oninput=()=>{manualChange();d.other=other.value;refresh(false)};
+ picker.onchange=()=>{
+   manualChange();
+   d.custom=picker.value==="other";
+   d.model=d.custom?"":picker.value;
+   d.make=picker.value?"Mazda":"";
+   d.other="";
+   vehicleFields();refresh(false);
+   if(d.custom)other.focus();
+ };
+ $("year").onchange=()=>{manualChange();d.year=$("year").value;vehicleFields();refresh(false)};
  function resetCopy(){
    revision++;$("fallback").value="";$("fallback").hidden=true;
  }
@@ -265,7 +405,7 @@ function sms(d,href){
  function queue(){
   $("queue").hidden=rows.length===1&&d.state==="manual";
   $("rows").replaceChildren(...rows.map((r,i)=>{
-    const head=[clean(r.name),vehicle(r)].filter(Boolean).join(" · ")||"Guide "+(i+1);
+    const head=[clean(r.name),advisorVehicle(r)].filter(Boolean).join(" · ")||"Guide "+(i+1);
     const node=button(head,()=>select(r));
     node.setAttribute("aria-pressed",String(r===d));
     const caption={manual:"Draft",waiting:"Waiting for parts",check:"Needs review",ready:"Reviewed"}[r.state];
@@ -274,6 +414,7 @@ function sms(d,href){
   }));
  }
  function select(row){
+   cancelLookup();
    d=row;
    search.value="";
    filterChoices();
@@ -285,7 +426,7 @@ function sms(d,href){
    refresh();
  }
  function add(incoming){
-   if(d.state==="manual"&&!d.name&&!d.items.size&&!d.model&&!d.year)rows=rows.filter(r=>r!==d);
+   if(d.state==="manual"&&!d.name&&!d.items.size&&!d.model&&!d.make&&!d.other&&!d.year)rows=rows.filter(r=>r!==d);
    for(const row of incoming){
      if(+row.year>lastYear){row.year="";row.missing=true}
    }
@@ -328,7 +469,9 @@ function sms(d,href){
    $("cca-summary").textContent=!test?"Optional. Use the same CCA standard for both readings, or leave both blank.":test.error||
      (test.percent+"% of rated CCA · "+(!test.gap?"Matches rating. ":Math.abs(test.gap)+" CCA "+(test.gap<0?"above":"below")+" rating. ")+
        (test.review?"Review for replacement. Confirm the tester result and retest if undercharged.":"No shop threshold reached. Check the tester result."));
-   const problem=validatePerson(d)||test?.error,hash=encodeGuide(d);
+   const pending=!!lookup||!!vin.value.trim();
+   const problem=pending?"Finish the VIN lookup or clear the VIN.":
+     validatePerson(d)||test?.error,hash=pending?"":shareable(d);
    const allowed=!!hash&&!problem&&["ready","manual"].includes(d.state);
    const link=hash?guideURL+hash:"";
    $("copy").disabled=$("link").disabled=!allowed;
@@ -340,7 +483,7 @@ function sms(d,href){
  }
  async function copy(linkOnly){
    if($(linkOnly?"link":"copy").disabled)return;
-   resetCopy();const current=revision,value=linkOnly?guideURL+encodeGuide(d):$("text").value;
+   resetCopy();const current=revision,value=linkOnly?guideURL+shareable(d):$("text").value;
    try{
     await navigator.clipboard.writeText(value);
     if(revision===current)$("tip").textContent=linkOnly?"Link copied.":"Message and link copied. Paste into TruVideo.";
@@ -405,8 +548,6 @@ function sms(d,href){
  $("copy").onclick=()=>copy(false);$("link").onclick=()=>copy(true);
  $("status").onchange=()=>{d.state=$("status").value;refresh(false)};
  $("name").oninput=()=>{d.name=$("name").value;refresh(false)};
- $("model").onchange=()=>{d.model=$("model").value;d.missing=false;dirty();refresh(false)};
- $("year").onchange=()=>{d.year=$("year").value;d.missing=false;vehicleFields();dirty();refresh(false)};
  function clearBattery(){
   delete d.cca;
   $("cca-rated").value=$("cca-tested").value="";
@@ -422,9 +563,9 @@ function sms(d,href){
    "Use letters, spaces and name punctuation only.")
  ];
  $("clear").onclick=()=>{d.items.clear();clearBattery();dirty();refresh()};
- $("reset").onclick=()=>{d.model=d.name=d.year="";d.missing=false;clearBattery();dirty();select(d)};
+ $("reset").onclick=()=>{d.make=d.other=d.model=d.name=d.year="";d.custom=d.partialMake=false;d.missing=false;clearBattery();dirty();select(d)};
  const pasteClose=()=>{$("paste-box").hidden=true;$("paste").value="";$("notice").textContent=""};
- $("new").onclick=()=>{pasteClose();add([blank()]);$("name").focus()};
+ $("new").onclick=()=>{pasteClose();add([blank()]);vin.focus()};
  $("remove").onclick=()=>{rows=rows.filter(r=>r!==d);if(!rows.length)rows=[blank()];select(rows[0])};
  $("paste-open").onclick=()=>{$("paste-box").hidden=false;$("paste").focus()};
  $("paste-close").onclick=pasteClose;

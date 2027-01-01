@@ -121,7 +121,7 @@ for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wor
         raise SystemExit("Missing Lane footer asset " + name)
 
 # No directory listing, advisor files or private link in the public guide.
-for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "market.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
+for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "market.js", "vin.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
 # Download the regional rule sets only on the maintenance planner screen.
 schedule_files = ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"]
