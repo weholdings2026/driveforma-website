@@ -10,6 +10,12 @@ Use only permitted, minimal recommendations and review against the estimate. The
 
 Version 2 fragments use language E/T/S/K, two-digit 2000s year or XX, model code or XX, ordered service codes with optional reason (i, k, t), and decimal count. A guide with 12 V battery replacement (V) may append c and two four-digit, zero-padded CCA readings after the count, rated first and tested second. A below-70% reading or a gap of at least 100 CCA flags an advisor review. Confirm the tester result before recommending replacement. These readings are visible to anyone with the link. Test delivery through the actual messaging channel before sharing with customers.
 
+## Advisor VIN lookup
+
+Paste a 17-character North American VIN and press Tab or click away. The advisor and planner share the check-digit validator and masked NHTSA vPIC lookup in `public/vin.js`. Only positions 1–8, a placeholder, positions 10–11 and the derived year go to vPIC. A valid lookup clears the input. Never keep a VIN in a draft, link or message. When vPIC has no reliable result, confirm the provisional year and enter the remaining fields manually. Check the vehicle against the estimate before sharing.
+
+Version 2 guide links still encode supported Mazda models. Other makes and models appear in the draft and copied message with a general service link. Use `node check.cjs` to exercise the advisor and planner with synthetic VINs and simulated vPIC responses.
+
 ## Dashboard symbols
 
 The directory at `/lane#lights` loads public/lights.js on demand. The fragment stores only a permanent symbol ID and an optional language suffix. For example, `#lights-cel`, `#lights-tpms-tc` and `#lights-rear-fog-sc` open the selected entry. Keep these IDs stable. Search terms, filter settings and customer information never enter these links. The public site needs no new database, upload endpoint, redirect service or analytics.
