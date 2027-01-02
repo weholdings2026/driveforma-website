@@ -131,7 +131,8 @@ test -s "$final/brand-assets/walkthrough-lettering.svg"
 test -s "$final/video-preview/driveforma-owner-film-loop.mp4"
 test -s "$final/luxury-examples-v177/bmw-m5.webp"
 # Only the guide is public. A separate workspace is created at build time.
+cp website-updates/v207/drive-footer-v207.css "$final/"
 python3 lane/publish.py "$final"
 rm -rf -- public
 mv "$final" public
-printf 'DriveForma marketing website v206 ready.\n'
+printf 'DriveForma marketing website v207 ready.\n'
