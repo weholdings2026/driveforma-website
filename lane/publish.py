@@ -126,7 +126,7 @@ for name in ("brand-assets/drive-product-dark.svg", "brand-assets/driveforma-wor
         raise SystemExit("Missing Lane footer asset " + name)
 
 # No directory listing, advisor files or private link in the public guide.
-for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "market.js", "vin.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
+for name in ("catalogue.js", "guide.js", "illustrations.js", "care.js", "gle53-suv.webp", "market.js", "vin.js", "planner.js", "planner.css", "mazda.js", "lights.js", "care.css", "guide.css", "footer.css", "mark.svg"):
     copy(name, guide / name)
 # Download the regional rule sets only on the maintenance planner screen.
 schedule_files = ["toyota-ca.js","schedule-jp.js","schedule-eu.js","schedule-us.js","schedule-kr.js"]
@@ -161,7 +161,7 @@ if not slug:
 if not re.fullmatch("[0-9a-f]{48}", slug):
     raise SystemExit("Invalid workspace path format")
 for item in [*guide.iterdir(), legacy / "index.html"]:
-    if slug in item.read_text(encoding="utf-8"):
+    if slug.encode("ascii") in item.read_bytes():
         raise SystemExit("Workspace path found in public guide")
 template = (src / "advisor.html").read_text(encoding="utf-8")
 if template.count("__WORKSPACE__") != 2 or 'content="no-referrer"' not in template or 'content="noindex,nofollow,noarchive"' not in template:

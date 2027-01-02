@@ -4,13 +4,13 @@ const laneCare = (() => {
  const stories=[
   {title:["Catch wear early","及早發現磨損","及早发现磨损","마모를 미리 발견해요"],
    text:["A routine inspection can spot a worn belt or an uneven tire before it interrupts your trip.","定期檢查可及早發現皮帶老化或輪胎磨損不均，減少旅程中途受阻的機會。","定期检查可及早发现皮带老化或轮胎磨损不均，减少旅程中断的风险。","정기 점검을 받으면 벨트 마모나 타이어 편마모를 주행 중 문제가 생기기 전에 발견할 수 있어요."],
-   alt:["A car rises on a workshop lift as a magnifying glass checks a tire.","升降台升起汽車，放大鏡檢視輪胎。","举升机升起汽车，放大镜检查轮胎。","정비용 리프트가 자동차를 들어 올리고 돋보기로 타이어를 확인합니다."]},
+   alt:["A white Mercedes-AMG GLE 53 SUV rises on a workshop lift as a magnifying glass checks the front tire.","升降台升起白色 Mercedes-AMG GLE 53 SUV，放大鏡檢視前輪。","举升机升起白色 Mercedes-AMG GLE 53 SUV，放大镜检查前轮。","정비용 리프트가 흰색 Mercedes-AMG GLE 53 SUV를 들어 올리고 돋보기로 앞 타이어를 확인합니다."]},
   {title:["Keep grit out","隔走油中雜質","滤掉油中杂质","불순물을 걸러 내요"],
    text:["As oil circulates, the filter traps tiny particles that could scratch moving engine parts.","機油循環時，濾芯截留細小雜質，減少引擎活動零件被刮傷的機會。","机油循环时，滤芯截留细小杂质，降低发动机活动部件被划伤的风险。","엔진 오일이 순환하는 동안 필터가 움직이는 부품에 흠집을 낼 수 있는 작은 입자를 걸러 줍니다."],
    alt:["In a cutaway oil filter, grit stays in the pleats while clean oil travels to a piston.","機油濾芯剖面顯示雜質被隔紙截留，清潔的機油流向活塞。","机油滤芯剖面显示杂质被滤纸截留，清洁的机油流向活塞。","오일 필터 단면에서 불순물은 여과지 주름에 남고 깨끗한 오일은 피스톤으로 흐릅니다."]},
   {title:["Go the distance","讓愛車走得更遠","让爱车跑得更远","더 오래, 더 멀리 달려요"],
    text:["Keeping up with scheduled care helps parts last longer and reduces the chance of a roadside breakdown.","按時保養有助延長零件壽命，減少愛車在路上拋錨的機會。","按时保养有助于延长零件寿命，降低车辆半路抛锚的风险。","정비 일정을 지키면 부품을 더 오래 쓰고 주행 중 고장 위험을 줄일 수 있어요."],
-   alt:["A smiling car passes a service stop and heads into the mountains.","微笑的小車駛過保養站，向山區進發。","微笑的小车驶过保养站，向山区进发。","미소 짓는 자동차가 정비소를 지나 산으로 향합니다."]}
+   alt:["A white Mercedes-AMG GLE 53 SUV passes a service sign on a mountain road.","白色 Mercedes-AMG GLE 53 SUV 在山路上駛過保養站標誌。","白色 Mercedes-AMG GLE 53 SUV 在山路上驶过保养站标志。","흰색 Mercedes-AMG GLE 53 SUV가 산길의 정비소 표지판을 지나갑니다."]}
  ];
  const defs='<defs>'+[
   ["paint","#fff","#e4e9ff","#aaa6ff","#6462d1"],["glass","#455f86","#253a5b","#0e192f"],["rim","#fff","#c8ddf2","#6881a2"],
@@ -19,17 +19,38 @@ const laneCare = (() => {
  const group=(body,t="",c="")=>'<g transform="'+t+'" class="'+c+'">'+body+'</g>';
  const star=(x,y,s)=>group('<path class="lc-star" fill="#ffe197" stroke="none" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>','translate('+x+' '+y+') scale('+s+')');
  const face=(x,y,s)=>group('<g fill="#101931" stroke="none"><ellipse cx="-11" cy="0" rx="3.5" ry="5.5"/><ellipse cx="11" cy="0" rx="3.5" ry="5.5"/><circle cx="-12" cy="-2" r="1.4" fill="#fff"/><circle cx="10" cy="-2" r="1.4" fill="#fff"/></g><path d="M-4 5Q0 11 4 5" fill="none" stroke-width="2.2"/>','translate('+x+' '+y+') scale('+s+')');
- const wheel=x=>group('<circle r="26" fill="#1a2640"/><circle r="21" fill="none" stroke="#384767" stroke-width="1.7"/><circle r="17" fill="url(#lc-rim)"/>'+group(Array.from({length:5},(_,i)=>'<path transform="rotate('+i*72+')" d="M-2-6L-4-13Q0-15 4-13L2-6Z" fill="#283a57" stroke-width="1"/>').join('')+'<circle r="5" fill="#ffcf6e" stroke-width="2"/>',"","lc-wheel"),'translate('+x+' 95)');
- function car(){
-  return '<path d="M6 75L9 40L3 31L42 22Q65 4 92 4H145Q162 4 184 19L211 40L259 50Q274 54 279 65L284 92L273 103H12L3 94Z" fill="url(#lc-paint)"/>'+
-  '<path d="M16 41H196L169 20Q158 12 146 12H83Q65 12 53 24L44 31Z" fill="url(#lc-glass)"/><path d="M110 12L106 41M57 21L66 41" stroke-width="6"/>'+
-  '<path d="M79 16L63 37M84 18L72 37M149 18L132 37" stroke="#e1f3ff" opacity=".32" stroke-width="4"/>'+
-  '<path d="M8 48L209 47L258 56M78 81H202" stroke="#fff" stroke-width="2.5" fill="none"/>'+
-  '<path d="M108 47L106 88M193 48L199 84M14 57L217 56" stroke="#6b73af" fill="none" stroke-width="1.5"/>'+
-  '<path d="M6 86H18C23 48 80 48 87 87H199C205 48 261 48 266 87H283L285 94L274 103H11L3 95Z" fill="#2a3956"/>'+
-  '<path d="M98 94H188" stroke="#c8d0f7" stroke-width="3"/><path d="M10 51L38 52L31 63H8Z" fill="#ff8a68"/>'+
-  '<path d="M243 57L272 60L279 70H260Z" fill="#ffdf93"/><path d="M86 54H94M119 54H127" stroke-width="3"/>'+
-  '<rect x="174" y="35" width="24" height="12" rx="6" fill="url(#lc-rim)"/>'+face(153,69,1)+wheel(53)+wheel(233);
+ // The body, wheel faces and inspection lens share one original SUV illustration.
+ // All anchors use the artwork's 1774 by 887 coordinate space. Tire contact is at y=821.
+ const gleArt='<defs>'+
+   '<image id="lc-gle53" href="/lane/gle53-suv.webp" width="1774" height="887"/>'+
+   '<clipPath id="lc-body"><path d="M0 0H1774V722H0Z"/></clipPath>'+
+   '<clipPath id="lc-tire"><circle r="161"/></clipPath>'+
+   '<clipPath id="lc-rim-face"><circle r="124"/></clipPath>'+
+   '<clipPath id="lc-detail"><circle r="38"/></clipPath>'+
+   '<radialGradient id="lc-beam"><stop stop-color="#ffdb89" stop-opacity=".5"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient>'+
+   '</defs>';
+ const artwork=(x=0,y=0)=>'<use href="#lc-gle53" x="'+x+'" y="'+y+'"/>';
+ // The stock fender emblem spans about 2.5% of the SUV's length in profile.
+ const fenderBadge='<g class="lc-fender-badge" transform="translate(1257 420) rotate(1.8) scale(.41)" aria-hidden="true">'+
+   '<path fill="#1c2946" stroke="#fff" stroke-width="2" paint-order="stroke" fill-rule="evenodd" d="'+
+   'M0 14L7 0H15L8 14ZM11 14L18 0H24L17 14ZM20 14L27 0H31L24 14ZM27 14L34 0H37L30 14ZM33 14L40 0H42L35 14Z'+
+   'M37 14L47 0H55L58 14H52L51.5 11H45L43 14ZM47 8H51L50 3Z'+
+   'M59 14L62 0H69L71 8L77 0H84L81 14H76L77.5 6L72 14H68L66 6L64 14Z'+
+   'M104 0L103 4H91L90 10H98L98.5 8H94L94.5 6H104L102 14H87Q83 14 84 10L85 4Q86 0 90 0Z"/>'+
+   '<rect x="24" y="16" width="78" height="16" rx="2" fill="#223050" stroke="url(#lc-rim)" stroke-width="2"/>'+
+   '<text x="29" y="28.5" fill="#f8fbff" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="900" font-style="italic" textLength="68" lengthAdjust="spacingAndGlyphs">4MATIC+</text></g>';
+ function wheel(x){
+  const tire=artwork(-x,-659);
+  return group('<circle r="162" fill="#091025" stroke="none"/>'+
+   '<g clip-path="url(#lc-tire)">'+tire+'</g>'+
+   '<g clip-path="url(#lc-rim-face)"><g class="lc-wheel">'+tire+'</g></g>','translate('+x+' 659)');
+ }
+ function car(x,y,scale,driving=false){
+  const lamps=driving?'<ellipse cx="1682" cy="446" rx="106" ry="64" fill="url(#lc-beam)" stroke="none"/>':"";
+  const body='<g clip-path="url(#lc-body)">'+artwork()+fenderBadge+'</g>'+lamps;
+  // The suspension moves the shell while the tires stay planted.
+  return gleArt+group(group(body,"","lc-shell")+wheel(380)+wheel(1442),
+   'translate('+x+' '+y+') scale('+scale+') translate(-49 -821)',driving?"lc-car":"lc-parked");
  }
  function inspect(){
   const checks=[0,1,2].map(i=>group('<path d="M0 0L5 5L14-6" stroke="#ffbc51" stroke-width="4"/><path d="M23 0H44" stroke="#c1caf2" stroke-width="4"/>','translate(0 '+(i*19)+')','lc-check lc-check-'+i)).join("");
@@ -37,10 +58,10 @@ const laneCare = (() => {
    '<rect x="34" y="30" width="29" height="192" rx="6" fill="url(#lc-shade)"/><path d="M46 43V208" stroke="#a8b2ed" stroke-width="4"/><rect x="19" y="216" width="58" height="11" rx="3" fill="url(#lc-rim)"/>'+
    '<rect x="192" y="108" width="30" height="110" fill="url(#lc-rim)"/><rect x="175" y="190" width="64" height="34" rx="6" fill="url(#lc-shade)"/>'+
    group('<rect x="322" y="10" width="80" height="88" rx="10" fill="#152642" stroke="#a9baed" stroke-width="2"/><rect x="343" y="4" width="38" height="15" rx="5" fill="url(#lc-rim)"/>'+group(checks,"translate(339 37)"),"rotate(6 362 54)")+
-   group(group(car(),"translate(68 30)")+'<rect x="42" y="151" width="337" height="16" rx="4" fill="url(#lc-honey)"/><path d="M52 159H366" stroke="#1a2342" stroke-dasharray="13 12" stroke-width="8"/>',"","lc-lift")+
-   group('<path d="M24 26L82 86" stroke-width="21"/><path d="M32 34L82 86" stroke="url(#lc-honey)" stroke-width="13"/><circle r="46" fill="url(#lc-rim)"/><circle r="39" fill="#273958"/><circle r="27" fill="url(#lc-rim)"/>'+
-    Array.from({length:5},(_,i)=>'<path transform="rotate('+i*72+')" d="M0-11L-4-20H4Z" fill="#22365b"/>').join("")+
-    '<circle r="6" fill="#ffc062"/><path d="M-32-8A34 34 0 0 1 8-32" stroke="#fff" stroke-width="4" opacity=".8" fill="none"/>',"translate(301 125)","lc-lens")+
+   group(car(62,151,.175)+'<rect x="42" y="151" width="337" height="16" rx="4" fill="url(#lc-honey)"/><path d="M52 159H366" stroke="#1a2342" stroke-dasharray="13 12" stroke-width="8"/>',"","lc-lift")+
+   group('<path d="M24 26L82 86" stroke-width="21"/><path d="M32 34L82 86" stroke="url(#lc-honey)" stroke-width="13"/><circle r="46" fill="url(#lc-rim)"/><circle r="39" fill="#273958"/><g clip-path="url(#lc-detail)">'+
+    group(artwork(-1442,-659),"scale(.244)")+'</g>'+
+    '<path d="M-32-8A34 34 0 0 1 8-32" stroke="#fff" stroke-width="4" opacity=".8" fill="none"/>',"translate(301 125)","lc-lens")+
     star(96,32,1.1)+star(381,147,.72)+star(246,22,.62);
  }
  function clean(){
@@ -72,7 +93,7 @@ const laneCare = (() => {
    '<path class="lc-road" d="M-10 222H990" stroke="#ffecc2" stroke-width="5" stroke-dasharray="52 44"/>'+
    group('<path d="M66 83V178" stroke="#172340" stroke-width="10"/><path d="M66 83V178" stroke="#acb9d3" stroke-width="4"/><rect x="36" y="30" width="60" height="60" rx="12" fill="url(#lc-shade)" stroke="#b4a8ff" stroke-width="2"/><path d="M50 59L61 70L82 47" stroke="#fff" fill="none" stroke-width="7"/>',"","lc-sign")+
    '<ellipse cx="227" cy="196" rx="143" ry="10" fill="#0d182b" stroke="none"/>'+
-   group(group(car(),"translate(105 89) scale(.88)"),"","lc-car")+
+   car(95,196,.157,true)+
    star(128,45,.85)+star(393,50,1.2)+star(308,70,.55);
  }
  function drawStory(i,l){

@@ -1,6 +1,6 @@
 // Build-time smoke tests for the static site. No dependencies or customer data.
 const fs = require('node:fs');
-const files = Object.fromEntries(fs.readdirSync('public').map(name=>[name,fs.readFileSync('public/'+name,'utf8')]));
+const files = Object.fromEntries(fs.readdirSync('public').filter(name=>name!=='gle53-suv.webp').map(name=>[name,fs.readFileSync('public/'+name,'utf8')]));
 async function tests(files,origin="https://preview.example"){
  const guideURL="https://driveforma.ai/lane";
  let checks=0;const ok=(v,msg)=>{if(!v)throw Error(msg);checks++};
@@ -2244,6 +2244,8 @@ async function tests(files,origin="https://preview.example"){
  ok(!home.window.LaneLights,"landing avoids loading the warning catalogue");
  ok(!footer.includes("ln-privacy-top")&&footer.split('href="/privacy.html#lane"').length===2,"one legal link");
  ok(h("e2").textContent.includes("caliper slide pin")&&h("a2").textContent.includes("expensive"),"benefit precedes brake servicing example");
+ const gle=fs.readFileSync("public/gle53-suv.webp");
+ ok(gle.toString("ascii",0,4)==="RIFF"&&gle.toString("ascii",8,12)==="WEBP"&&(gle[20]&16)&&gle.length<160000,"transparent GLE web asset");
  const motionFiles=["guide.css","care.css"].map(f=>files[f]);
  for(const css of motionFiles){
   const declarations=[...css.matchAll(/\banimation:\s*([^;}]+)/g)];
@@ -2272,6 +2274,12 @@ async function tests(files,origin="https://preview.example"){
   for(const [i,name] of stories.entries()){
    ok(h("demo-title").textContent===name[l]&&h("story-text").textContent.length>12,"story translation");
    const art=h("demo-art").innerHTML;
+   if(i===1)ok(!art.includes("lc-gle53"),"oil cutaway remains independent");
+   else {
+    ok(art.includes('href="/lane/gle53-suv.webp"')&&art.includes('GLE 53 SUV')&&art.match(/class="lc-wheel"/g)?.length===2,"both SUV wheels and localized description");
+    ok(art.match(/class="lc-fender-badge"/g)?.length===1&&art.includes("4MATIC+"),"one AMG fender badge");
+    ok(i===2?art.includes('class="lc-car"'):art.includes('class="lc-parked"')&&art.includes('class="lc-lens"'),"only road wheels turn");
+   }
    ok(art.includes('role="img"')&&art.includes(["lc-lift","lc-piston","lc-road"][i])&&!art.includes("undefined"),"story illustration");
    ok(h("demo").href==="#services"+suffix,"browse link independent of story");
    const sampleHash=h("demo").href;home.window.location.hash=sampleHash;home.window.hashchange();
