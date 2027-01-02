@@ -82,7 +82,11 @@ def drive_footer(original):
     note = '<div class="lane-note">' + ''.join(f'<p>{item}</p>' for item in notices) + '</div>' if notices else ''
     if not links or 'data-app-login' not in menu:
         raise SystemExit("Review Drive footer destinations")
-    result = template.replace(primary, brand + f'\n<p id="ln-tagline">{tagline}</p>')
+    # Keep the Drive footer's tab order in sync with the single-column mobile layout.
+    signature = brand + f'\n<p id="ln-tagline">{tagline}</p>'
+    result = template.replace(nav_slot, '').replace(
+        primary, signature + '\n</div>\n' + nav_slot + '\n<div class="df-discover">'
+    )
     result = result.replace(secondary, f'<a class="ln-product" href="/lane">{lane_mark}<span>{lane_tagline}</span></a>')
     result = result.replace(nav_slot, '<nav class="ln-explore" aria-labelledby="ln-explore">\n<h2 id="ln-explore">Explore</h2>\n' + '\n'.join(links) + '\n</nav>')
     result = result.replace(note_slot, note)
@@ -110,6 +114,7 @@ for file in sorted(root.rglob("*.html")):
         raise SystemExit(f"Review footer styles in {name}")
     updated = drive_footer(footer.group())
     html = html[:footer.start()] + updated + html[footer.end():]
+    html = html.replace("/drive-footer-v206.css", "/drive-footer-v207.css")
     html = html.replace("</head>", stylesheet + "\n</head>", 1)
     file.write_text(html, encoding="utf-8")
     linked.add(name)
