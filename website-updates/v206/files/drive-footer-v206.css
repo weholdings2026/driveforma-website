@@ -1,0 +1,25 @@
+/* The two product signatures in the Drive marketing footer share a 44px logo row. */
+#site-footer.ln-footer .ln-product[href="/lane"] {
+  display: grid;
+  width: fit-content;
+  grid-template-rows: 44px auto;
+  gap: 2px;
+  align-items: center;
+  justify-items: start;
+  padding: 0;
+}
+#site-footer.ln-footer .ln-product[href="/lane"] svg {
+  height: 35px;
+  width: auto;
+  max-width: 100%;
+}
+#site-footer.ln-footer .ln-product[href="/lane"] span {
+  color: #526069;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 24px;
+  letter-spacing: -.02em;
+}
+@container df-footer (max-width: 820px) {
+  #site-footer.ln-footer .ln-product[href="/lane"] svg { height: 29px; }
+}
