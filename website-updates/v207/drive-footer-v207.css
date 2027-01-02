@@ -9,30 +9,6 @@
 #site-footer .df-discover { grid-area: discover; align-self: end; }
 #site-footer.ln-footer .df-discover .ln-sibling { margin-top: 0; }
 
-#site-footer.ln-footer .ln-product[href="/lane"] {
-  display: grid;
-  width: fit-content;
-  grid-template-rows: 30px auto;
-  gap: 2px;
-  align-items: center;
-  justify-items: start;
-  padding: 0;
-}
-#site-footer.ln-footer .ln-product[href="/lane"] svg {
-  height: 21px;
-  width: auto;
-  max-width: 100%;
-}
-#site-footer.ln-footer .ln-product[href="/lane"] span {
-  color: #526069;
-  font-size: 16px;
-  font-weight: 450;
-  line-height: 24px;
-  letter-spacing: -.02em;
-}
-@container df-footer (max-width: 820px) {
-  #site-footer.ln-footer .ln-product[href="/lane"] { grid-template-rows: 36px auto; }
-}
 @container df-footer (max-width: 620px) {
   #site-footer.ln-footer .ln-fgrid {
     grid-template-areas: "brand" "menu" "discover";
