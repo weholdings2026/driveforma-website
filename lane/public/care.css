@@ -105,8 +105,9 @@
  #lane-example .lc-grit{animation:lc-sift 1.35s linear infinite}
  #lane-example .lc-drop{animation:lc-float 2.2s ease-in-out infinite}
  #lane-example .lc-piston{animation:lc-pump 1.1s ease-in-out infinite}
- #lane-example .lc-car{animation:lc-bob .85s ease-in-out infinite}
- #lane-example .lc-car .lc-wheel{animation:lc-wheel 1s linear infinite}
+ #lane-example .lc-car .lc-shell{animation:lc-bob 1.6s ease-in-out infinite}
+ /* 576 scene units every 4s. Tire radius 162 × .157, one full turn per 1.11s. */
+ #lane-example .lc-car .lc-wheel{transform-origin:0 0;transform-box:view-box;animation:lc-wheel 1.11s linear infinite}
  #lane-example .lc-trees{animation:lc-trees 6s linear infinite}
  #lane-example .lc-sign{animation:lc-sign 6s linear -4.67s infinite}
  #lane-example .lc-road{animation:lc-road 4s linear infinite}
@@ -123,7 +124,7 @@
 @keyframes lc-sift{0%{opacity:0;transform:translateX(-9px)}28%,70%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
 @keyframes lc-float{50%{translate:0 -9px}}
 @keyframes lc-pump{50%{transform:translateY(-19px)}}
-@keyframes lc-bob{50%{transform:translateY(-2px)}}
+@keyframes lc-bob{26%{transform:translateY(-4px)}58%{transform:translateY(1px)}78%{transform:translateY(-2px)}}
 @keyframes lc-wheel{to{transform:rotate(360deg)}}
 /* The skyline repeats every three trees. The sign wraps outside the clipped scene. */
 @keyframes lc-trees{to{transform:translateX(-348px)}}
